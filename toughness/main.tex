@@ -1,0 +1,487 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Graph toughness and Hamilton paths}
+\fancyhead[R]{\small\color{ink}Research note}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{3\cdot 10^{49}}
+\hypersetup{pdftitle={A smaller toughness bound for Hamilton-connectedness}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} A smaller toughness bound for Hamilton-connectedness\par}
+\medskip
+{\large Two children per vertex and disjoint sets of six\par}
+\end{center}
+\begin{abstract}
+We modify the construction in Section 4.3 of Chen, Folz and Shan
+\cite{cfs}. Choosing the reserved set before the levels removes a large
+list-incidence cost. Sampling in disjoint blocks then reduces the number
+of reserved neighbors needed for an unsaturated vertex from 340 to six.
+Two of these six suffice for the final path construction. With the other
+main lemmas of \cite{cfs} unchanged, this gives a sufficient toughness
+of $\T$. The optimal threshold remains undetermined.
+\end{abstract}
+
+\section{Statement and scope}
+For a finite simple graph $G$, write $c(G)$ for its number of components.
+It is $t$-tough if $|S|\ge t\,c(G-S)$ whenever $c(G-S)\ge2$.
+Hamilton-connectedness means that every two distinct vertices are the ends
+of a spanning path.
+
+\begin{theorem}\label{main}
+Every $(\T)$-tough graph of order at least three is Hamilton-connected.
+\end{theorem}
+
+This is a proof by modification of the preprint, using its auxiliary
+results. We refer to version 2 as CFS and use its numbering and notation.
+The authors' Lean verification covers their original theorem. The
+modified construction below has not been formalized.
+
+\paragraph{Where the number comes from.}
+In the first row of the table on CFS p.~40, the two demands on the
+ambient graph are a toughness inequality for joining pieces, bounded by
+$8.18\cdot10^{51}$, and an independent-set expansion inequality of
+$8.730462\cdot10^{51}$. Already the latter number suffices with their
+choices. We change both demands. The new first row requires less than
+$1.71\cdot10^{33}$ for joining and less than $2.96\cdot10^{49}$ for
+expansion. The remaining rows run on induced subgraphs.
+
+\paragraph{Reduction to the structure theorem.}
+It suffices to prove CFS Theorem 2.1 with $t_0=\T$, keeping all its
+conclusions, including (2.4), (2.5), and the quantifier over $Y$ in part
+(5). All other constants of CFS (2.1)--(2.3) are fixed, in particular
+\[
+ f=2\cdot10^{33},\quad f_0=10^9,\quad b=6.8\cdot10^{11},\quad
+ k=3.5\cdot10^8,\quad \Lambda=3.8\cdot10^{42},\quad \xi=4\cdot10^{-8}.
+\]
+The assembly in CFS Section 2 after the application of Theorem 2.1
+uses only its outputs and the unchanged auxiliary results. In particular
+the switch and rotation arguments have no further requirement on the
+ambient toughness. We detail the reduction back to spanning paths at the end.
+
+\paragraph{Why six?}
+For the vertices covered by Lemma~\ref{six}, the six neighbors play
+three roles before the final cover. At most one enters the initial
+sample for an inner tough set. At most two are needed to connect its
+pieces, and at most one of the remaining three receives a tree color.
+The last two neighbors give the two potential outgoing edges needed
+to cover a vertex. The only obstruction to simply processing vertices
+in order is a directed cycle, which we handle separately on the last page.
+
+\newpage
+\section{Reserve first, then assign levels}
+Fix an edge $e=z_1z_2$ in a $T$-tough graph $G$ of order $n\ge 2T$,
+where $T=\T$. Write $X_0=\{z_1,z_2\}$. Use
+\[
+ u=7.41\cdot10^{46},\qquad v=2.54\cdot10^{46},\qquad
+ \rho=1.8\cdot10^{48},\qquad \tau=10^{18}.
+\]
+The thresholds $u$ and $v$ apply to modules at level one and higher
+levels, respectively. Write $F_0$ for an $f_0$-factor given by CFS
+Theorem 3.2. For clarity, these are the four applications of CFS Lemma
+4.7, including its Corollary 4.8(1) for the second row. The last row
+will have a sampling modification proved in Section~\ref{blocks}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Set & Input toughness & $d_2$ & $p$ & Output toughness & Expansion\\
+\midrule
+$S_0$ before $X_0$ & $T$ & $10^{14}$ & $.068$ & $\tau$ & $\rho$\\
+$R^+$ above level one & $v$ & $1.961kf$ & $1/(4k)$ & $1080$ & $1700f$\\
+$R$ above level one & $1080$ & $11$ & $.19$ & $2$ & $40f$\\
+$S'_0$ & $\tau$ & $200f_0$ & $.16$ & $50000$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For output toughness $a$, expansion $r$ and local parameter $K$
+equal to $k$ in row two and $10^7$ otherwise, put $s=\lceil4.1a\rceil$.
+The input graph must be $P$-tough and satisfy $|N(I)|\ge E|I|$ for
+every independent set $I$, where
+\[
+ P=\frac{25s}{6}(2+d_2+3/p),\qquad
+ E=1.04\left\lceil\frac{1.075}{p}
+ \max\{10^3 K^3,r,200s(s+1)\}\right\rceil.
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Set & $P$ at most & $E$ at most & Available expansion\\
+\midrule
+$S_0$ & $1.71\cdot10^{33}$ & $2.96\cdot10^{49}$ & $T$\\
+$R^+$ & $2.533\cdot10^{46}$ & $5.322\cdot10^{45}$ & $v$\\
+$R$ & $1079.61$ & $4.708\cdot10^{35}$ & $1700f$\\
+$S'_0$ & $1.71\cdot10^{17}$ & $6.988\cdot10^{24}$ & $\rho$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two expansion inputs follow from CFS Lemma 3.3. The last two
+are inherited from the preceding selections of $R^+$ and $S_0$.
+
+\paragraph{The first selection.}
+Apply row one with only the neighborhoods of $F_0$ as first-family
+lists and no second family. Omit the second sampling. Partition each
+neighborhood into parts of size $10^5$. Each vertex occurs in $f_0$
+neighborhoods, so $d_2=10^{14}$ suffices. Add $X_0$ to the result to
+obtain $S_0$. Lemma 4.7(1) applies to supersets, so $G[S_0]$ is
+$\tau$-tough and $|N_G(I)\cap S_0|\ge\rho|I|$ for all independent $I$.
+For every vertex $x$,
+\begin{equation}\label{s0}
+ .064 f_0 \le |N_{F_0}(x)\cap S_0|\le .0715 f_0 .
+\end{equation}
+Indeed $.95(.068)>.064$ and $1.05(.068)+2/10^5+2/f_0<.0715$.
+Counting in $F_0$ gives $|S_0|\ge .064n$.
+
+\newpage
+\section{Modules and the six reserved neighbors}
+Run CFS Stage 1 on $G-S_0$, keeping the original $h_i,m_i,l$ computed
+from $n$. Assign all of $S_0$ level $l+1$. Part (1) of Theorem 2.1
+requires patches or lists only through level $l$. Thus every patch
+and every descending list now avoids $S_0$. The small-set sparsity
+proof in Stage 1 is unchanged, since every set to which it is applied
+lies outside $S_0$.
+
+Call a vertex saturated if it occurs in $f$ descending lists. For each
+such $x$, let $P_x$ be the set of the $f$ vertices whose lists contain
+$x$. Each vertex belongs to at most $b$ sets $P_x$, and
+$P_x\subseteq N_G(x)\setminus S_0$. As in CFS (4.12), a vertex of
+level $i$ outside $S_0$ has fewer than $b$ unsaturated neighbors of
+levels at most $i-2$. Otherwise it would have received a list at step
+$i-1$, when all these neighbors still had capacity.
+
+\paragraph{The modules.}
+At each level $i\le l$ choose a maximal disjoint family of modules
+as in Stage 3, using $w_i=u$ for $i=1$ and $w_i=v$ otherwise.
+A module has order at least $w_i+1$, is $w_i$-tough and has the
+$(3/4,1)$-component property of CFS (1.1). Write $B_1$ for vertices
+outside $S_0$ and all modules, and set $w_{l+1}=v$.
+For every $H\subseteq B_1$ at a single level $i$,
+\begin{equation}\label{alpha}
+ \alpha(G[H])\ge |H|/(3.01w_i).
+\end{equation}
+Indeed the splitting proof of CFS Claim 4.2 with $j$ final pieces gives
+$.998|H|\le(2w_i+2^{36}+w_i+1)j$ for $i\le l$.
+The last level gives $\alpha\ge |H|/(2f)$ by the same maximal
+bounded-degree subgraph argument, since $h_l\ge n$. Both estimates
+imply \eqref{alpha}.
+
+\begin{lemma}\label{six}
+Every unsaturated vertex of $B_1$ can be assigned six neighbors in
+$S_0\setminus X_0$ so that all assigned vertices are distinct.
+\end{lemma}
+\begin{proof}
+For any nonempty subset $H$ of these vertices process its odd levels
+in decreasing order. At level $i$ choose an independent set $I_i$
+from the remaining vertices there as in \eqref{alpha}, then delete its
+neighbors on lower odd levels. At most $b|I_i|$ are deleted below.
+The union is independent. Repeat separately for the even levels.
+If $M$ is the larger of the two resulting independent set sizes, then
+\[
+ |H|\le (3.01u+b)M+(3.01v+b)M.
+\]
+The larger set has at least $\rho M-2\ge 6|H|$ neighbors in
+$S_0\setminus X_0$, since $\rho>6(3.01(u+v)+2b)+2$. Apply Hall's
+theorem with six copies per vertex.
+\end{proof}
+
+There is a reason for treating saturated vertices separately. Their
+sets $P_x$ now lie wholly outside $S_0$, so the original Stage 5
+argument counting $P_x\cap S_0$ would fail. Instead, the small
+incidence of the $P_x$ allows us to give these vertices their own
+children outside $S_0$ in Section~6. The six reserved neighbors are
+needed only for the other vertices of $B_1$.
+
+\newpage
+\section{Cores and the inner reserved set}\label{blocks}
+\paragraph{Module choices.}
+Use CFS Stage 4 with the first-level threshold $u$ in Corollary
+4.8(2) and row two above for the higher levels. The additional lists
+are the $F_0$-neighborhoods, descending lists, patch neighborhoods and
+$P_x$. Sizes lie in $[f_0,f]$, and incidence is at most
+$f_0+2f+b<4f$. Thus the two selections together use at most $1/200$
+of each additional list in $R^+$. For higher modules use the same
+cores as in CFS, with thresholds $f,3f$. The existence proof still
+works since $v>10f$. The omitted vertices $B_{2,D}$ in each such
+module still get disjoint lists of size 340 in $D\cap R^+$ by Stage 5.
+Apply row three precisely as in Stage 6, including the factor of degree
+1080. Each of these lists has at least 17 vertices outside $R$. Here
+$|D\cap R^+|\ge |D|/(8k)>2f_0+1$ as required. No list of size six
+is used in the module choices.
+
+\paragraph{Sampling fact.}
+Within a block of $d$ vertices, give each vertex probability $p$
+of selection by selecting one uniformly with probability $dp\le1$
+and none otherwise. Make different blocks independent. The number
+selected on any fixed list is a sum of independent indicators, one
+per block meeting the list. Hence the usual two-sided Chernoff
+bound holds with mean $p$ times the list size. This also works for
+several mutually exclusive colors if the sum of their probabilities
+per vertex is at most $1/d$. For a union of colors count the block
+once if it supplies a vertex of that union on the list.
+
+\paragraph{Row four.}
+In $G[S_0]$ take an $f_0$-factor $F_*$ by CFS Theorem 3.2. The ordinary
+first-family lists are its neighborhoods and all $N_{F_0}(x)\cap S_0$.
+They have size at least $10^7$ and incidence at most $2f_0$.
+Split each into parts of size 100 with a possible shorter last part.
+Use the six-sets of Lemma~\ref{six} as blocks, and singleton blocks
+elsewhere. In the first sampling of Lemma 4.7 use the sampling fact
+with $p=.16$. Test ordinary and expansion lists as on CFS p.~37.
+Each test on $r$ entries fails with probability at most
+$2e^{-.16r/1200}\le e^{-2\nu r}$ for $\nu=4\cdot10^{-5}$.
+It involves at most $r$ independent blocks. The incidence per block
+is at most six times the incidence per vertex, hence at most
+$6(2r^4+e^{\nu r/4})\le e^{\nu r/2}$ for $r\ge10^7$ by the expansion-list
+estimate on that page. The sampling convention therefore applies.
+
+In particular, the disjoint expansion lists from Lemma 4.3 give
+at least $(49/50)(.95)pg|I|$ neighbors in the sample for each
+independent $I$ of $G[S_0]$, where $g=E/1.04$ in row four. This is
+at least $200s(s+1)|I|$. Apply Lemma 4.5 with $a=m=100s$.
+
+When adding paths by Lemma 4.6, include each six-set as one additional
+part. The union through a vertex has size at most $1+99(2f_0)+5
+\le200f_0$. At most one path has internal vertices in each six-set,
+so at most two more vertices are lost there. Omit the second sampling.
+This proves the row-four conclusions and leaves at least three of each six.
+
+\newpage
+\section{Colors and children}
+Put $L=S'_0\setminus X_0$ and $B_0=S_0\setminus(S'_0\cup X_0)$.
+Deleting at most two vertices leaves $G[L]$ at least $49999$-tough.
+Each ordinary list in row four has proportions in $L$ and $B_0$
+respectively in $[.151,.19]$ and $[.81,.85]$, since the lower sample
+fraction is $.152$ and the upper bound including paths is
+$.168+2\lceil r/100\rceil/r$, with at most two further exceptions.
+In particular $|N_{F_0}(x)\cap B_0|\ge .035f_0$ for all $x$.
+Each six-set avoids $X_0$, so at least three entries are in $B_0$.
+
+\paragraph{The colors outside $S_0$.}
+On available vertices outside $S_0\cup R^+$ use the following
+probabilities in place of CFS Table 2. The part $A_s$ is new.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Color & Level one & Other levels\\
+\midrule
+$A,W,A_f,B_f$ (each) & 0 & .041\\
+$C_f,\ Z$ (respectively) & 0,\ 0 & .102,\ .05625\\
+$W',\ S_1^-$ & .304,\ .329 & .304,\ 0\\
+$S_1^+,\ S_2$ & .063,\ .103 & .063,\ .103\\
+$A'_0,\ A_0,\ A''_0,\ A_s$ & .008,\ .161,\ .026,\ .002 & .008,\ .161,\ .026,\ .002\\
+\bottomrule
+\end{tabular}
+\end{center}
+Make the choices independently at different vertices. The column
+sums are $.996$ and $.98925$. Leave the remaining probability
+unassigned. Use the same tests as
+in Stage 7, testing $S_2$ only on descending lists, and also test
+$A_s$ on every $P_x$ with relative error $.10$. For the original
+tests keep the original tolerances. Every descending list and patch
+neighborhood has at least $.995$ available. Thus the lower fractions
+for $S_2,S_1^+$ are at least $.995^2(.103)>.1$ and
+$.98(.995)(.063)>.06$. At level one the fractions for $S_1^-$
+are between $.995^2(.329)>.236$ and $1.005(.329)<.331$.
+The ratio for $W'$ to $S_1^-$ is unchanged. All module and core tests,
+including the first-level lists for (2.4), have their old probabilities
+and availability bounds.
+
+For the $A_0$ test in $F_0$, availability is at least
+$1-.0715-.005>.923$, so the mean exceeds $.09f_0$.
+Among the other old tests with tolerance $.005$ the mean is still at
+least $.09r$, and for tolerance $.02$ it is at least $.974(.008)r$.
+New tests have mean at least $.995(.002)f$ and failure probability
+at most $2\exp(-.995(.002)f/300)$. Thus the non-$Z$ failure bound
+$e^{-7.2\cdot10^{-7}r}$ on CFS p.~45 applies, with ordinary incidence
+still below $100f$ (the added tests contribute at most $b$). The
+expansion tests and $Z$ estimates are unchanged. The same local
+lemma calculation gives all the tests simultaneously.
+
+\paragraph{The first-level stars.}
+To check the largest leaf requirement explicitly, write $X=X_1\cup
+X_2$ for any subset of $R_D$ split according to Corollary 4.8(2).
+The retained lists are disjoint within each part and lie outside
+$R_D$ in $D$, so all their entries were available. Each list has
+fraction at least $.3$ in $W'$. Consequently
+\[
+ |N_G(X)\cap D\cap W'|\ge
+ \max\{1.14\Lambda|X_1|,8.4\Lambda|X_2|\}\ge\Lambda |X|.
+\]
+The first term suffices when $|X_1|\ge .88|X|$, and otherwise the
+second suffices. This recovers (2.4) with the original $\Lambda$.
+
+\newpage
+\section{The sixteen trees}
+Keep three vertices in $B_0$ from each six-set and use these triples as
+blocks, with singletons on the rest of $B_0$. Sample the tree colors
+$U_0$ and $U_{i,r}$ ($1\le i\le15$, $1\le r\le6$) with probabilities
+$.05$ for $U_0$ and $a_r$ for $U_{i,r}$, where
+\[
+ a_1=.0002,\qquad a_2=1.2a_1,\qquad a_{r+1}=2.4a_r\quad(2\le r<6).
+\]
+Split each $U_{i,1}$ equally in probability between $U_i^-,U_i^+$.
+Since $.05+15\sum_r a_r<1/3$, use the sampling fact so that at most
+one vertex of each triple gets any tree color.
+
+For each $F_*$-neighborhood restricted to $B_0$ require counts within
+$5\%$ of their means for $U_0$ and all 90 unsplit colors. In each
+$F_0$-neighborhood restricted to $B_0$ require at least a quarter of the
+mean for $U_0$ and all 30 split colors. Each failure has probability
+below $e^{-100}$ by the bounds
+\[
+ 2\exp(-.05^2\cdot .81a_1 f_0/3),\qquad
+ \exp\bigl(-(9/32)\cdot .035a_1 f_0/2\bigr).
+\]
+A block appears in at most $3(91+31)f_0$ tests and a test uses at most
+$f_0$ blocks. Giving each failure value $e^{-90}$ proves the claim
+by CFS (3.1) and Lemma 3.5. In particular $U_0$ and each $U_i^\pm$
+meet every $F_0$-neighborhood in at least $.035a_1 f_0/8>\xi f_0$
+vertices.
+
+\paragraph{Assign two distinct children per vertex outside the cores.}
+All assignments below are injective across parents and across the two
+choices. The five possible target sets are pairwise disjoint.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Unsaturated vertices in $B_1$ take two uncolored vertices of
+their triples. Denote the set of these children by $B'_0$.
+\item Saturated vertices $x$ in $B_1$ take children in $P_x\cap A_s$.
+There are at least $.90(.995)(.002)f>2b$ candidates each and each
+vertex occurs at most $b$ times, so Hall applies.
+\item Vertices of $S_0$ take children in $A_0$ along $F_0$. The forward
+degree is at least $.995(.923)(.161)f_0>2(.0715)f_0$ and the reverse
+degree at most $.0715f_0$ by \eqref{s0}. Again apply Hall.
+\item Each vertex of $B_{2,D}$ uses two of its 17 available entries
+in $R^+\setminus R$. Vertices of $R^+$ take two children in $A''_0$
+by the original Stage 7 Hall estimate in $F_D$.
+\end{itemize}
+A core exists, since otherwise $2n$ distinct children would be needed.
+Set
+\[
+ L_0=A_0\cup A'_0\cup A''_0\cup A_s\cup(R^+\setminus R).
+\]
+All children are in $B'_0\cup L_0$. In particular no child can be a
+vertex of $X_0$, a tree color, or a vertex of $L$.
+
+\newpage
+\section{Parity and the path cover}
+\paragraph{Building the starting sets.}
+As in CFS Stage 8, give each vertex in $U_{i,1}$ one child in $U_{i,2}$
+and each vertex in $U_{i,r}$ for $2\le r<6$ two in $U_{i,r+1}$,
+using $F_*$ with distinct choices. These edges are solely for building
+the trees. Hall's condition follows from
+$.95(.81)(1.2)>1.05(.85)$ and the ratio $2.4$ thereafter.
+Starting from all roots in $U_{i,1}$ produces disjoint binary trees
+with 16 leaves each. Each root with its 16 leaves forms a node.
+The starting set for partition $i$ is the union of its nodes.
+
+\paragraph{Labeling $U_0$.}
+Orient the outside-core child assignments of the previous section
+toward their children. As in CFS Stage 9, give each module 1400
+distinct representatives in $U_0$, each with an additional arc into
+$A'_0$ in a core of that module. Indeed one fixed core per module
+supplies at least $.0076 f$ such vertices, using $F_D$ at level one
+and $F_V$ otherwise. Split off 1400 disjoint groups of $\lceil1/\xi\rceil$
+vertices each. Every group sends at least $f_0$ edges of $F_0$ to
+$U_0$, and a vertex there receives at most $f_0$ edges overall.
+Hall gives distinct representatives for the groups.
+
+Indegrees in the child digraph are at most one. No arc enters $U_0$,
+$L$, $X_0$ or any $U_{i,r}$. From each vertex of $U_0$ follow child
+arcs to a core, using its additional arc if present. Such a walk cannot
+enter a directed cycle since each vertex of a cycle already has its
+unique incoming arc there. These paths are disjoint for the same
+reason and because no arc enters a start. Label each start by its
+terminal module. Every label class has size at least 1400. These
+classes are the nodes of the sixteenth partition.
+
+\paragraph{Connecting the nodes.}
+Use CFS Lemma 4.6, inequality (4.11), on $G[S_0]$ with $F_*$ and
+interiors in $L$. Take $j=16$, $m=17$, $\lambda=.151$,
+$\beta'=.19$, $\mu=.00015$ and $t=49999$.
+Every starting set meets every $F_*$-neighborhood in at least
+$.95(.81)a_1f_0>\mu f_0$ vertices. The first 15 sets have total upper
+fraction at most $15(1.05)(.85)(a_1+a_6)<.11$. The last has upper
+fraction at most $1.05(.85)(.05)<.05$. Thus (4.11) is bounded by
+\[
+ 4\left(\frac{16+.19/.00015}{49999}+\frac1{17}
+      +\frac{.11/17+.05/1400}{.151}\right)<.52.
+\]
+Restoring the binary trees gives the 15 disjoint subcubic trees of
+part (4). The roots have degree at most two since the connecting
+paths have distinct ends. Extend each connecting path of the last
+partition at both ends by the corresponding paths from $U_0$ to cores.
+The resulting paths are disjoint and avoid the 15 trees and $X_0$.
+Their ends are in cores of the two modules joined by the tree edge.
+
+\newpage
+\paragraph{Using just two children.}
+Let $S_0^*$ be $S_0$ outside the first 15 trees and fix \emph{any}
+$Y$ with $S_0^*\cup L_0\subseteq Y\subseteq V(G)$. Every child is
+in $L_0\cup B'_0\subseteq Y$. The extended paths lie in $Y$ because
+their connecting segments lie in $S_0^*$ and every later vertex is
+a child. Keep the edge $e$ and alternate edges of each extended path,
+starting with either parity. Each internal vertex of an extended path
+now has degree one. Reserve all child arcs along these paths exclusively
+for this alternating choice, even those currently unused. Each internal
+vertex still has at least one outgoing child arc available. No available
+arc enters an extended path, since its vertices either have no incoming
+arc or already have their unique incoming arc on that path.
+
+Consider only ordinary child arcs with tails in $Y$, omitting those
+reserved above and ignoring unused additional arcs. Directed cycles
+are disjoint and avoid $X_0$ and the extended paths. On each cycle
+keep all but one arc, obtaining a path even for a directed two-cycle.
+From each of its two ends take its off-cycle child arc. These lead to
+distinct vertices outside all cycles by uniqueness of incoming arcs.
+In a two-cycle this uses the common undirected edge once. This gives degree
+two throughout the cycle, and each of its vertices has a chosen
+directed route off it. No other arc enters a cycle.
+
+Process the remaining noncore vertices of $Y$ in topological order
+of the available arcs between them. At an end of $e$ or an internal
+vertex of an extended path take one outgoing arc. Elsewhere at most
+one chosen arc enters and both outgoing arcs are available. Take
+enough to give degree two. These choices are independent of the
+alternating parities. Every noncore vertex now has a directed route
+along chosen ordinary arcs to a core, since the chosen arcs are acyclic
+and every noncore vertex has a successor. Core vertices have degree
+at most one. There are no edges entirely within the cores in this
+construction, so every nontrivial component is a path with ends in
+cores and in $L_0$. One contains $e$.
+
+Reversing the alternation on an extended path toggles the number of
+ends modulo two in exactly the two incident modules. The modules
+with odd counts are even in number. Root the last tree and reverse
+on a parent edge precisely when its descendant subtree contains an
+odd number of these modules. This makes every count even, proving (5).
+
+\paragraph{Conclusion.}
+This proves the modified structure theorem. For prescribed ends add
+their edge $e$ if absent, preserving toughness. A complete graph is
+immediate. Otherwise deleting all but two nonadjacent vertices gives
+$n\ge 2T+2$. Apply the structure theorem and CFS Sections 2.2--2.5
+(Theorems 2.2--2.6 and Lemmas 2.7--2.8). They build disjoint switches,
+pair their terminals by paths covering the remaining vertices, and
+join the cycles while retaining $e$. Removing $e$ proves
+Theorem~\ref{main}. \hfill$\square$
+
+\begin{thebibliography}{1}
+\small
+\bibitem{cfs} G. Chen, F. Folz and S. Shan,
+\emph{A Proof of Chv\'atal's Toughness Conjecture},
+\href{https://arxiv.org/abs/2612.22466v2}{arXiv:2612.22466v2} (2026).
+See also the authors' \href{https://github.com/Altifina-Dev/chvatal-toughness/blob/main/manuscript/NOTES.md}{reading notes}.
+\end{thebibliography}
+\end{document}
