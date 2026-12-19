@@ -1,0 +1,994 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Three paths and toughness}
+\fancyhead[R]{\small\color{ink}Research note}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\hypersetup{pdftitle={Three paths and the 9/4 toughness conjecture}}
+\setlength{\parskip}{2pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Three paths and the $9/4$ toughness conjecture\par}
+\end{center}
+\begin{abstract}
+We study whether every graph with minimum path cover number three
+admits a vertex deletion $S$ leaving at least $(13+4|S|)/9$
+components. We reduce this question to graphs with a spanning
+collection of exactly four cycles, three of them triangles.
+We give an exact test in this class, prove sharp bounds on cuts
+obtained from spanning path endpoints, and prove the three-path
+inequality through order eighteen by extending small 2-factors.
+We also study an obstruction of minimum order.
+The general conjecture remains open.
+\end{abstract}
+
+\section{The question}
+For a nonempty finite simple graph $G$ write $p(G)$ for the least
+number of vertex-disjoint paths covering its vertices, allowing
+singletons. Let $c$ count components, with $c(\varnothing)=0$, and set
+\[
+ \D(G)=\max_{S\subseteq V(G)}(9c(G-S)-4|S|).
+\]
+We ask whether $p(G)=3$ forces $\D(G)\ge13$. As shown in
+\cite{previous}, this is equivalent to the universal assertion
+\begin{equation}\label{goal}
+ \D(F)\ge 4p(F)+1
+\end{equation}
+and to Hamilton-connectedness of every $9/4$-tough graph of order
+at least three. Here $t$-toughness means $|S|\ge t c(G-S)$
+for all deletions with $c(G-S)\ge2$. The constructions of
+Bauer, Broersma and Veldman \cite{bbv} show why the threshold
+cannot be lowered.
+
+Adjoining $a$ universal vertices to a nonempty $F$ gives the join
+$K_a\vee F$. Then
+\[
+ p(K_a\vee F)=\max(1,p(F)-a),\qquad
+ \D(K_a\vee F)=\max(9,\D(F)-4a).
+\]
+Every new vertex can join two paths, and deleting it splits at most
+one. A disconnecting cut must delete all the new vertices.
+In particular, if \eqref{goal} fails, then $p(F)\ge3$ since
+$\D(F)\ge9$. Adding $p(F)-3$ universal vertices gives the
+three-path case. Conversely, any failure in that case violates
+\eqref{goal} directly.
+
+\newpage
+\section{Three triangles and one cycle}
+We give the reduction explicitly, including a way to obtain an
+arbitrarily large margin on every disconnecting cut.
+
+\begin{lemma}\label{surplus}
+If some $Q$ satisfies $\D(Q)\le4p(Q)+1$, then $4p(F)-\D(F)$ is unbounded
+above, even for connected graphs.
+\end{lemma}
+\begin{proof}
+Put $q=p(Q)\ge2$ and form $B=K_q\vee Q$.
+Mark two new vertices $x,y$. No spanning path between them exists,
+since removing the clique from it would cover $Q$ by at most $q-1$
+paths. In $B-S$, let $b(S)$ count components containing neither
+mark. Then $9b(S)-4|S|\le1$. Indeed a disconnecting deletion
+scores at most $\D(Q)-4q\le1$, and a sole component can count
+only after both marks are deleted.
+
+Take $m$ copies of $B$ with all $2m$ marks made a clique to give
+$F$. Every path cover has an end outside the marks in each copy.
+Otherwise, on restriction, the unmarked vertices of that copy all
+have degree two and acyclicity forces one spanning path between
+its two marks. Thus $2p(F)\ge m$. After any deletion at most
+one component contains a mark, so $\D(F)\le9+m$. Hence
+$4p(F)-\D(F)\ge m-9$.
+\end{proof}
+
+\begin{theorem}\label{four}
+If \eqref{goal} fails, then for every integer $b\ge1$ there
+is a graph $G$ with $p(G)=3$ and
+\[
+ 4|S|-9c(G-S)\ge b\qquad(c(G-S)\ge2)
+\]
+having a 2-factor of four cycles but none with fewer cycles.
+Three cycles are triangles with the same external neighborhood,
+a clique of at least $b$ universal vertices on the fourth cycle.
+\end{theorem}
+\begin{proof}
+Choose $F$ by Lemma~\ref{surplus} with $4p(F)-\D(F)\ge
+4b+27$. Put $a=p(F)$, so $a\ge b$ and $a\ge3$. Let
+\[
+ G=K_a\vee(F\cup 3K_3)
+\]
+where the union is disjoint. Path cover numbers and deletion
+scores are additive over components. Thus $p(G)=a+3-a=3$ and
+a disconnecting cut scores at most $\D(F)+27-4a\le-b$.
+Place the $a$ paths of a minimum cover of $F$ cyclically between
+the $a$ universal vertices. Together with the triangles this is
+the claimed 2-factor. In a connected graph two adjacent cycles
+can be joined into a path by opening one edge at each end of a
+connecting edge. Thus three or fewer cycles would give at most
+two paths.
+\end{proof}
+
+\newpage
+\section{The exact score thirteen}
+\begin{theorem}\label{thirteen}
+The following universal statements are equivalent.
+\begin{enumerate}
+\item The inequality $\D(F)\ge4p(F)+1$ holds.
+\item The inequality $\D(F)\ge4p(F)+2$ holds.
+\item No graph with $p(G)=3$ has $\D(G)=13$.
+\end{enumerate}
+If any fails, there is a graph of score exactly thirteen with
+three paths, exactly eight universal vertices, and a 2-factor
+with four cycles, three of them triangles. The unique maximizing
+deletion is the set of eight universal vertices. It leaves four
+triangles and one component of path-cover number seven.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{surplus} shows that (1) implies (2), and (2) gives
+(3). Conversely suppose (1) fails. Take $F$ as in the proof
+of Theorem~\ref{four}, with $\Delta=4p(F)-\D(F)\ge40$.
+Put $a=p(F)+1$. In $K_a\vee F$, fix eight of the added vertices
+as a set $W$. Add four disjoint triangles, joining every triangle
+vertex to every member of $W$ and to no other outside vertex.
+Call the result $G$.
+
+Removing the $a$ added clique vertices leaves $p(F)+4$ paths
+necessary, so $p(G)\ge3$. To cover $G$, arrange the $p(F)$
+paths of an optimal cover of $F$ and one triangle opened into
+a path cyclically between the $a$ clique vertices. Place the
+triangle between two members of $W$. This gives a cycle and
+leaves three triangles. Open the large cycle at a vertex of
+$W$, append one of the triangles there, and take one path
+from each of the other two triangles. Hence $p(G)=3$.
+
+Every disconnecting deletion contains $W$. If one of the
+other clique vertices survives, there are at most five components,
+so the score is at most $45-32=13$, with equality only at $W$.
+If all $a$ are deleted, the score is at most
+$\D(F)+36-4a=32-\Delta<13$. Thus $\D(G)=13$, contradicting
+(3). The large component of $G-W$ is $K_{a-8}\vee F$,
+of path-cover number seven by the join formula.
+\end{proof}
+\newpage
+\section{Minimality after the reduction}
+The graph in Theorem~\ref{four} is deliberately large. To study a
+smallest obstruction, choose $d\in\{0,1\}$. Assume
+\eqref{goal} fails and among graphs with
+$\D(F)\le4p(F)+d$ minimize $|F|+p(F)$, where
+$|F|=|V(F)|$. Break ties first by least order, then by most edges.
+Put $q=p(F)$. If $q\ge3$, then $K_{q-3}\vee F$ is a smallest
+three-path graph with score at most $12+d$. When $d=1$ the
+case $q=2$ is possible in the reduction and must be retained.
+Equivalently $K_{q-2}\vee F$ then has $p=2$ and $\D=9$.
+
+\begin{lemma}\label{minimal}
+$F$ is connected and has no universal vertex. Every nonempty proper
+induced subgraph $J$ satisfies $\D(J)\ge4p(J)+1+d$. For every
+nonedge $uv$ of $F$ there is a minimum cover in which $u,v$
+are ends of different paths. In particular, for all vertices $v$,
+\[
+ q-1\le p(F-v)\le q.
+\]
+\end{lemma}
+\begin{proof}
+Deleting $h$ vertices increases the path count by at most $h$.
+Thus $|J|+p(J)\le|F|+q$ and the tie break on order proves
+the assertion on $J$. Additivity now implies connectivity.
+A universal vertex would give $p(F-v)=q+1$ and
+$\D(F-v)\le\D(F)+4\le4(q+1)+d$, a contradiction.
+
+Adding a nonedge cannot increase $\D$. If $p$ were unchanged
+it would contradict the final tie break. Cutting that new edge
+in an optimal cover therefore gives a minimum cover of $F$
+with the prescribed ends. Every vertex has a nonneighbor, so
+it can be deleted from some minimum cover without increasing
+its size. The other inequality follows by adding a singleton.
+\end{proof}
+
+\begin{proposition}\label{balance}
+For every nonempty proper $X\subset V(F)$ let
+$C_1,\ldots,C_k$ be the components of $F-X$. Then
+\[
+ 4\left(q+|X|-\sum_i p(C_i)\right)
+ \ge 4q-\D(F)+\sum_i(\D(C_i)-4p(C_i))\ge (1+d)k-d.
+\]
+In particular when $d=1$, $h(X)=q+|X|-p(F-X)$ is at least
+$\lceil(2k-1)/4\rceil$.
+\end{proposition}
+\begin{proof}
+Delete $X$ and independently choose an optimal deletion in each
+$C_i$. This gives $\D(F)\ge\sum_i\D(C_i)-4|X|$.
+Now use Lemma~\ref{minimal}.
+\end{proof}
+
+\newpage
+\section{Cut vertices and the cost of a branch}
+For a cut vertex $v$ of $F$, let $C_1,\ldots,C_k$ be the components
+of $F-v$ and put $a_i=p(C_i)$. Say that $C_i$ is accessible if
+some minimum cover of $C_i$ has an endpoint adjacent to $v$.
+An end of a singleton is allowed.
+
+\begin{theorem}\label{branches}
+Every cut vertex $v$ separates exactly two components, one
+accessible and the other inaccessible. Moreover,
+\[
+ p(F-v)=q,\qquad
+ \sum_{i=1}^2(\D(C_i)-4a_i)\le4+d.
+\]
+Each component requires at least two paths. In the accessible
+component every vertex occurs as an endpoint of some minimum
+cover. In particular if $q=3$ there is no cut vertex.
+\end{theorem}
+\begin{proof}
+Write $a=\sum_i a_i$. Lemma~\ref{minimal} gives $q=a$ or
+$q=a+1$. In the latter case no branch is accessible, since
+one could append $v$ to an accessible path. Choose neighbors
+$u,w$ of $v$ in two different branches. They form a nonedge,
+so by Lemma~\ref{minimal} they are ends of different paths
+in some minimum cover of $F$.
+
+Delete $v$ from that cover. The two branches containing $u,w$
+each require at least one path more than their respective minima,
+since $u,w$ are still endpoints. Thus $v$ was internal, the two
+branches use exactly one extra path each, and the path through
+$v$ ran between these two branches. Indeed a branch not incident
+to that path could be replaced by its own minimum cover.
+Consider the segment in the branch of $u$, with end $u'$ adjacent
+to $v$ on the original path. If $u$ were on a different path
+from $u'$, we could join those paths via $u,v,u'$, using $a_i$
+paths on that branch together with $v$. Taking minimum covers
+elsewhere gives $a$ paths, impossible. So $u$ is on this segment,
+and likewise $w$ is on the opposite segment. This puts $u,w$
+on the same original path, a contradiction.
+
+We have $q=a$. At most one branch is accessible, since two
+could be joined through $v$, saving a path. If two branches
+were inaccessible, again choose neighbors $u,w$ in them and
+use a minimum cover with these ends. Deleting $v$ would require
+at least $a+2$ paths, whereas at most $a+1$ result. Thus $k=2$
+and exactly one branch is accessible.
+
+\newpage
+Finally, pair any vertex of the accessible branch with a neighbor
+of $v$ in the other branch. Deleting $v$ from the corresponding
+minimum cover uses the entire extra path in the inaccessible
+branch, leaving a minimum cover with the chosen endpoint in the
+accessible branch. The inequality on the two scores follows from
+Proposition~\ref{balance}. Since each summand is at least $1+d$, neither
+can be at least five, as it would be for a traceable component.
+\end{proof}
+
+\section{A two-vertex separator}
+We use a traversal of a component $C$ of $F-\{u,v\}$ to mean
+a path from $u$ to $v$ with interior exactly $V(C)$.
+
+\begin{lemma}\label{edge}
+If a component has a traversal, then $uv\in E(F)$ and the
+component is a singleton.
+\end{lemma}
+\begin{proof}
+Suppose $uv$ is absent. In a minimum cover of $F+uv$ the
+edge $uv$ must be used, by saturation. If its path avoids
+$C$, replace $uv$ by the traversal and discard the separate
+paths in $C$. If the path meets $C$ on the $u$ side of $uv$,
+the part before $u$ lies entirely in $C$ because $C$ has no
+other exit except $v$. The analogous assertion holds on the
+$v$ side. If just one side meets $C$, replace the portion
+consisting of $C$-vertices, $u$ and $v$ by the traversal, in
+the orientation ending at the side facing the rest of the path.
+If both sides meet $C$, replace the whole path by the traversal.
+In all cases discard any leftover paths in $C$. This contradicts
+the strict decrease in path count.
+
+Now contract $C$ to a vertex $w$ adjacent to $u,v$, obtaining
+$J$. Deletions leaving $w$ expand with component counts unchanged.
+If $w$ is deleted, restore all of $C$ in $F$. Its surviving
+neighbors form a clique, so no components merge. Hence
+$\D(J)\le\D(F)$. Every path cover of $J$ expands through $C$
+by using the traversal, omitting either or both outside ends
+as appropriate. Conversely in a cover of $F$ a segment through
+$C$ between $u,v$ can be replaced by $u,w,v$. If no such segment
+exists, remove the vertices of $C$ and append $w$ at any end
+exposed by that removal. If there is no such end, some whole
+path was removed, so add $w$ as a singleton. Thus $p(J)=q$.
+By minimality $|C|=1$.
+\end{proof}
+
+\newpage
+\section{Separators with one unit to spare}
+For a nonempty proper $X\subset V(F)$ put $L=F-X$ and set
+\[
+ h(X)=q+|X|-p(L).
+\]
+Proposition~\ref{balance} shows that $h(X)\ge1$. For a path
+cover $P$ of $F$ let $P[L]$ denote its restriction to $L$ and
+let $e_P(X)$ count the edges within $X$ used by $P$. Write $p(P)$
+for the number of paths of a linear forest $P$.
+
+\begin{theorem}\label{budget}
+For every minimum cover $P$,
+\[
+ h(X)=\sum_{x\in X}(2-\deg_P x) + e_P(X)
+       +p(P[L])-p(L).
+\]
+In particular if $h(X)=1$ the following properties hold.
+\begin{enumerate}
+\item $X$ is a clique and every nonempty $Y\subseteq X$
+satisfies $p(F-Y)=q+|Y|-1$.
+\item In all but at most one component of $L$, every vertex is
+an endpoint of some minimum cover of its component.
+\item Every vertex failing that endpoint condition is adjacent
+to the whole of $X$. In a cut with $|X|=1$, the neighbors in
+the inaccessible component are exactly those vertices failing it.
+\item For each $x\in X$ there is a minimum cover of $L$ in
+which the vertices of $X-\{x\}$ can be inserted, each joining
+two paths, followed by appending $x$ at a path end.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Removing $X$ loses $\sum_{x\in X}\deg_P x-e_P(X)$ edges and
+$|X|$ vertices. Counting vertices minus edges proves the identity.
+The last difference is the sum of the excess path counts over
+the individual components and is nonnegative.
+
+If $h(X)=1$ then two nonadjacent vertices of $X$ would by
+Lemma~\ref{minimal} force two end incidences in $X$, impossible.
+The function $h$ is nondecreasing under inclusion, since each
+deletion raises the path count by at most one. This proves (1).
+For (2), vertices failing the condition in different components
+would be nonadjacent. A minimum cover of $F$ with both as ends
+would force excess at least two upon restriction, also impossible.
+The same argument with one such vertex and a nonneighbor in
+$X$ proves (3), using in addition the definition of inaccessibility.
+
+\newpage
+For (4), take a minimum cover with $x$ as an end, possible by
+Lemma~\ref{minimal}. This spends the one available unit. Thus
+$x$ has degree one, every other vertex in $X$ has degree two,
+no edge within $X$ is used, and the restriction is optimal.
+Reinsert the vertices of $X-\{x\}$ using their two edges in
+any order. They must join different paths each time, since the
+entire cover is acyclic. Finally append $x$.
+\end{proof}
+
+\begin{corollary}\label{two}
+Suppose $d=0$, $q=3$ and $X=\{u,v\}$ disconnects $F$. There are
+exactly two components $A,B$ of $F-X$,
+\[
+ \D(A)+\D(B)\le20,\qquad p(A),p(B)\le2.
+\]
+If $p(A)=p(B)=2$ then $uv$ is an edge and at least one component
+allows every vertex to be an end of some minimum cover.
+Neither component can be traversed between $u,v$ unless it
+is a singleton.
+\end{corollary}
+\begin{proof}
+Deleting $X$ leaves at most $\lfloor(12+8)/9\rfloor=2$
+components. Combining their optimal deletions gives the sum
+bound. Each has score at least nine, hence at most eleven, and
+minimality applies. When both need two paths, $h(X)=1$.
+Use Theorem~\ref{budget} and Lemma~\ref{edge}.
+\end{proof}
+
+\paragraph{One limitation of enlargement.}
+For a maximal $X$ with $h(X)=1$, deleting a further vertex
+of $L$ cannot increase its cover number, since otherwise
+$h$ would stay one. This does not imply that every vertex
+of $L$ is a possible end. In a triangle with a leaf attached
+at each of two different corners, the third corner is never
+an end of a spanning path. Yet deleting it leaves a spanning
+path. Thus testing the path count after a deletion loses
+information about possible ends.
+
+\newpage
+\section{An exact test for a four-cycle graph}
+Let $H$ have a spanning cycle, and let $A\subseteq V(H)$ be
+nonempty. Add three disjoint triangles, each joined completely to
+$A$ and to no other outside vertices. Call this graph $G(H,A)$.
+No adjacency inside $A$ is assumed. Write $B=V(H)\setminus A$.
+For a path cover $P$ of $H$ let $b,u,z$ be the numbers of paths
+with respectively zero, one and two ends in $A$. Count both ends
+of a singleton.
+
+\begin{theorem}\label{test}
+The graph $G(H,A)$ has path-cover number at most three.
+It has a cover by at most two paths if and only if $H$ has a
+cover with
+\[
+r=b+u+z\le11,\qquad b\le1,\qquad z>b,\qquad 2b+u\le4.
+\]
+If $A$ is a clique we may require $r\le5$ instead, in which
+case $2b+u\le4$ follows from $z>b$.
+Moreover if $B\ne\varnothing$, writing $H^+$ for $H$ with
+all edges added inside $A$, we have
+\[
+ \D(G(H,A))=\max\{\D(H^+),\,\D(H)-36,\,
+                     27-4|A|+\D(H[B])\}.
+\]
+\end{theorem}
+\begin{proof}
+Open the spanning cycle at a vertex in $A$, append one triangle,
+and cover the other triangles separately. For the cut formula,
+when all of $A$ is deleted each triangle scores at most nine and
+attains this when untouched. With any member of $A$ surviving,
+as long as at least one triangle vertex survives the count
+is exactly that of $H^+$ after the interior deletions. Hence
+keep all triangle vertices in that case. Deleting all nine
+instead costs 36. These last two maxima may be taken over
+all deletions in $H$ because terms deleting all of $A$ are
+dominated by the triangle contribution already counted.
+
+Restrict a cover of $G(H,A)$ by at most two paths to $H$.
+The removed triangle vertices occur in $t$ maximal segments,
+$3\le t\le9$. The cover was formed by putting together $r+t$
+pieces using at most $u+2z$ joins at $A$, and at most $2t$
+joins in all. Hence
+\[
+  r+t-2\le\min(u+2z,2t).
+\]
+In particular $r\le t+2\le11$ and $z-b\ge t-2\ge r-4$.
+The latter inequality gives $2b+u\le4$. At most one
+path is unavailable for joining, since at least one path must
+contain triangle vertices. Thus $b\le1$. If $A$ is a clique,
+we may also assume $t=3$. In each triangle expand one occurrence
+to all three vertices and remove the others, joining the neighbors
+of each discarded internal segment by a clique edge.
+
+\newpage
+Conversely, set $t=\max(3,r-2)$. Then $t\le9$ and
+$t-2\le z-b$, so $u+2z\ge r+t-2$. Divide the three triangles
+into $t$ nonempty path segments, using between one and three
+segments in each triangle. Each segment can join two different
+paths by their $A$ ends, or attach to one free $A$ end.
+
+Suppose $r\ge3$. Arrange the paths of $H$ in two nonempty
+groups. If $b=1$, keep that path alone in one group. The other
+group has at most two paths with one $A$ end each. If $b=0$,
+partition into two nonempty groups with at most two one-end
+paths in each, possible since $u\le4$. Within each group put
+one-end paths at the extremes and orient the paths so that
+each consecutive pair faces one another at ends in $A$. Join
+each consecutive pair using a segment. This uses $r-2$ segments
+and $2(r-2)$ ends in $A$. At least $t-(r-2)$ such ends remain,
+so the remaining segments can be appended one per end. For $r=2$
+we have at least three ends in $A$ for the three segments.
+For $r=1$ both ends lie in $A$, so append one triangle at
+each end and leave the third on its own.
+\end{proof}
+
+\paragraph{A useful identity.}
+Let $r_B$ be the path count of $P[B]$ and $e_A$ the number
+of edges of $P$ inside $A$. Then
+\[
+ z-b=(u+2z)-r=|A|-r_B-e_A .
+\]
+Indeed $P$ has $|V(H)|-r$ edges, of which $|B|-r_B$ are
+in $B$. Substituting the remaining edge counts in the sum of
+degrees on $A$ proves the identity. Thus any successful cover
+requires $p(H[B])\le |A|-1$. If $A$ consists of universal
+vertices of $H$ this is sufficient too, by the join formula.
+
+\paragraph{Finite check.}
+The script \texttt{check\_three\_paths.py} independently tests
+the joining step. It records the remaining ends of each piece
+by type, tries every possible joining of distinct paths, and
+compares with the criterion. It checks 454 general profiles and
+83 clique profiles, including the first excluded order in each
+case. The proof does not require the computation.
+
+\newpage
+\section{Exchanges and endpoint cuts}
+Suppose $p(G(H,A))=3$. Fix a spanning cycle of $H$. No two
+vertices of $A$ occur consecutively on it, since opening the cycle
+there would give a successful one-path profile. Put $a=|A|$.
+The vertices of $B$ thus occur in $a$ nonempty segments between
+successive vertices of $A$.
+
+\begin{proposition}\label{segments}
+The union of any two different segments induces a graph of
+path-cover number two. More generally if three different
+segments can be covered by two paths, no such cover has an
+end adjacent to a vertex of $A$ exposed by removing the three
+segments from the cycle.
+\end{proposition}
+\begin{proof}
+If two segments could be covered by a single path, remove both
+from the cycle, leaving two paths with both ends in $A$. Add
+the proposed path through the segments. The profile is
+$(b,u,z)=(1,0,2)$, contradicting Theorem~\ref{test}.
+Removing three segments leaves three paths with both ends in
+$A$. If one of two proposed replacement paths can be joined
+to one of them, we obtain profile $(1,1,2)$, again impossible.
+Here a singleton in $A$ retains one free end after the join.
+\end{proof}
+
+For a nonempty graph $J$ write $E(J)$ for the set of vertices
+that are ends in at least one minimum cover of $J$. Define
+\[
+ \rho(J)=\D(J[E(J)])-4|V(J)\setminus E(J)|.
+\]
+This is the best score of a deletion required to contain every
+vertex outside $E(J)$. If $J_1,\ldots,J_k$ are induced graphs
+of separate segments, no edge joins $E(J_i)$ to $E(J_j)$ for
+$i\ne j$, by Proposition~\ref{segments}. We can therefore
+delete $A$ and combine optimal deletions for the $\rho(J_i)$.
+In a three-path counterexample this gives
+\[
+ 27-4a+\sum_{i=1}^a \rho(J_i)\le12.
+\]
+In particular, writing $m_i=|V(J_i)\setminus E(J_i)|$, we need
+$4\sum_i m_i\ge5a+15$. Also $a\ge6$, by deleting $A$ alone
+and counting at least four components.
+
+\begin{corollary}\label{common}
+Write $s$ for the number of singleton segments and $t$ for
+the number of nonsingletons whose two ends in the given
+ordering are nonadjacent. A three-path counterexample of
+this form satisfies
+\[
+ 4|H|\ge 17a-4s+9t+15,\qquad a\ge6,\quad t\ge1.
+\]
+In particular $|G(H,A)|\ge39$.
+\end{corollary}
+\begin{proof}
+In a singleton keep its vertex, contributing thirteen to
+$9c+4|S|$ where $S$ denotes the kept set. In a nonsingleton
+with adjacent ends keep the entire segment. All its vertices
+are possible ends by cyclic ordering, and the contribution
+is at least seventeen. In each other segment keep only its
+two ends for contribution twenty-six. The three triangles
+contribute 27 to the cut score, so
+$12\ge27-4|H|+13s+17(a-s-t)+26t$.
+The bound on $\sum m_i$ implies $t\ge1$.
+Since $s\le a-1$, $4|H|\ge13a+28\ge106$. If $a\ge7$
+this is at least 119. If $a=6$ and $t\ge2$, the bound is
+at least 119 as well.
+
+Suppose $a=6$, $t=1$. Write $J$ for the exceptional segment.
+All other segments have every vertex available as an end.
+We have $\D(H[B])\le4a-15=9$, so $H[B]$ has minimum degree
+at least three. Indeed deleting at most two neighbors of a
+vertex of smaller degree would give score at least ten.
+Every possible end in $J$ has no neighbors in the other
+segments, hence has degree at least three inside $J$.
+Theorem~\ref{degree3} below gives
+$9\ge5\cdot9+\min(9,42-4|J|)$, by the independent endpoint
+cuts. Thus $|J|\ge20$, $|H|\ge31$ and $|G(H,A)|\ge40$.
+In all cases the order is at least 39.
+\end{proof}
+
+\newpage
+\section{Ordered paths in an arbitrary three-path graph}
+Let $p(G)=3$ and $\D(G)\le12$. For every minimum cover and
+every partition of its paths into groups, the induced graph $J_i$
+on a group's vertices has path-cover number equal to the group
+size. Also, there is no edge between $E(J_i)$ and $E(J_j)$
+for distinct groups. Otherwise take the two witnessing covers
+and join two ends. Thus
+\[
+ \sum_i\rho(J_i)\le12,\qquad
+ 4\sum_i |V(J_i)\setminus E(J_i)|\ge 9k-12
+\]
+for $k$ groups. For three individual paths at least four vertices
+cannot start a spanning path in their own group. If exactly four
+are excluded, each endpoint set induces a connected graph,
+otherwise the deletion leaves at least four components for
+score $36-16>12$. Each excluded vertex then meets at least
+two of the endpoint sets, since restoring it saves four units
+and must lower the component count.
+
+Now choose a minimum cover with lexicographically smallest
+nondecreasing sequence of orders $a\le b\le c$. Write $P,Q,R$
+for its paths, $J_P,J_Q,J_R$ for the induced graphs and
+$E_P,E_Q,E_R$ for their endpoint sets.
+
+\begin{lemma}\label{length}
+For two paths of orders $s\le t$, no possible end of the longer
+path is adjacent to the shorter path. A possible end of the
+shorter path can only meet the longer at a vertex having at least
+$s$ vertices strictly to each side in every spanning ordering
+of its induced graph. This applies in both directions for ties.
+\end{lemma}
+\begin{proof}
+Choose the end in question and any spanning ordering of the
+other path. The edge cannot hit an end, by optimality. At an
+internal vertex one may attach the end and delete either of
+the two incident path edges, leaving the corresponding side
+as a separate path. If that side has order less than the
+smaller of the two original orders, the sorted triple decreases
+lexicographically even after reinserting the unaffected path.
+When the shorter path is split, both its sides are too small.
+\end{proof}
+
+In particular no vertex of $P$ meets $E_Q$ or $E_R$, and no
+vertex of $Q$ meets $E_R$. If $c<2b+1$, even $E_Q$ has no
+edge out of $Q$.
+
+\newpage
+\section{A sharp bound for a traceable piece}
+\begin{theorem}\label{rho}
+If $J$ is traceable of order $n$ and each vertex of $E(J)$
+has degree at least two in $J$, then
+\[
+ \rho(J)\ge \min(9,34-4n).
+\]
+This is sharp for every $n\ge3$.
+\end{theorem}
+\begin{proof}
+If $J$ has a spanning cycle, then $E(J)=V(J)$ and the empty
+deletion suffices. Otherwise set $E=E(J)$ and let $M$ be the
+complement of $J[E]$. For every $x\in E$ take a spanning path
+$x=v_1,\ldots,v_n=y$. For each $i$ with $xv_i$ an edge, the
+sequence
+\[
+ v_{i-1},v_{i-2},\ldots,v_1,v_i,v_{i+1},\ldots,v_n
+\]
+is a spanning path. The $\deg_J x$ possible ends opposite
+$y$ are all nonneighbors of $y$, since otherwise there would
+be a spanning cycle. In particular $\delta(M)\ge2$.
+Also $\deg_M y\ge\deg_J x$ whenever $x,y$ occur as opposite
+ends.
+
+Keeping just a set $S\subseteq E$ gives score
+$9c(J[S])+4|S|-4n$. If $|E|\ge7$ take $S=E$. If $M$ contains
+a triangle take its three vertices. If $M$ contains a four-cycle
+take its four vertices, since in $J$ the two opposite pairs
+are separated. In these cases $9c(J[S])+4|S|$ is at least
+37, 39 and 34 respectively.
+
+Otherwise $M$ has at most six vertices, minimum degree two,
+and girth at least five. A vertex of degree at least three
+would have three neighbors and at least three distinct
+second neighbors, impossible. Thus $M$ is a five- or six-cycle.
+Since every $x\in E$ has an opposite end, $\deg_J x\le2$.
+The six-cycle is impossible as its complement has degree three.
+For a five-cycle $J[E]$ itself is a five-cycle and there are no
+edges leaving $E$. Connectivity now contradicts the assumption
+that $J$ is non-Hamiltonian.
+\end{proof}
+
+For $3\le n\le6$ take a complete graph. For $n\ge7$ join
+two disjoint triangles by a path having $n-6$ internal vertices.
+The only possible ends are the two nonattachment vertices in
+each triangle. All four are possible, and keeping all four is
+optimal. The score is $18-4(n-4)=34-4n$.
+
+\newpage
+\begin{theorem}\label{degree3}
+If $J$ is traceable of order $n$ and each vertex of $E(J)$ has
+degree at least three in $J$, then $\rho(J)\ge\min(9,42-4n)$. The bound is sharp for
+every $n\ge4$.
+\end{theorem}
+\begin{proof}
+Take the same notation $E,M$ and assume the claim fails.
+The graph is non-Hamiltonian, $E$ is proper and
+$\delta(M)\ge3$. Taking $S=E$ shows $4\le m=|E|\le8$.
+For each $x\in E$ write
+\[
+ l_x=\max(3,\deg_{J[E]} x),\quad h_x=\deg_M x,\quad
+ B_x=\{y\in N_M(x):h_y\ge l_x,\ h_x\ge l_y\}.
+\]
+The rotation in Theorem~\ref{rho} implies that all the possible
+opposite ends of $x$ lie in $B_x$, and there are at least three.
+Let $d_x$ be the third largest value of $h_y$ over $y\in B_x$.
+Then $\deg_J x\le d_x$. At least two edges leave $E$ since
+a spanning path starts and ends there and visits its complement.
+Consequently
+\[
+ L=\sum_{x\in E}(d_x-\deg_{J[E]}x)\ge2.
+\]
+The accompanying \texttt{check\_endpoint\_sets.py} enumerates
+the graphs $M$ up to isomorphism with \texttt{geng -qd3}.
+It retains those with every $|B_x|\ge3$ and
+$9c(J[S])+4|S|<42$ for every nonempty $S\subseteq E$,
+where $J[E]$ is the complement of $M$.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+$m$&Graphs tested&Values of $L$ for survivors\\\midrule
+4&1&none\\5&3&none\\6&19&6\\7&150&1, 1\\8&2590&0\\
+\bottomrule\end{tabular}
+\end{center}
+The only possibility with $L\ge2$ has $J[E]$ a six-cycle.
+Each endpoint has exactly three nonneighbors in $E$, so each
+nonneighbor occurs opposite it. Take a spanning path from
+vertex 0 to vertex 2 in cyclic numbering. Vertex 1 is a common
+neighbor. Rotating from 0 makes the predecessor of 1 an end,
+and rotating from 2 makes the successor of 1 an end. Both lie
+in $E$, so they must be 0 and 2. This leaves no room for the
+other vertices, a contradiction.
+\end{proof}
+For $4\le n\le8$ take a clique. For $n\ge9$, join two disjoint
+copies of $K_4$ by a path with $n-8$ internal vertices. The
+six possible ends have degree three, and keeping all six gives
+the optimum $18-4(n-6)=42-4n$.
+
+\newpage
+\section{Four cycles with arbitrary contacts}
+Let $G$ have $p(G)=3$, $\D(G)\le12$ and a 2-factor with
+four cycles. The graph on its cycles is connected. Two disjoint
+edges would give a two-path cover by joining each pair separately.
+A connected graph on four vertices with no matching of size two
+is a star. Write $C$ for the central cycle and $L_1,L_2,L_3$
+for the other cycles, and set $n=|C|$.
+For $v\in V(C)$ put $I(v)=\{i:v\text{ has a neighbor in }L_i\}$.
+A contact is a vertex with nonempty $I(v)$.
+
+\begin{theorem}\label{star}
+In any cyclic ordering given by a spanning cycle of $G[V(C)]$,
+count the runs of consecutive contacts, say $r$. Each run is
+either a singleton with multiple choices or consists of contacts
+with the same singleton choice. Let $m$ count the former and
+let $s$ be the number of distinct singleton choices among the
+latter. Then
+\[
+ m+s\ge3,\qquad 4(n-r)\ge 9(3+m+s)-12 .
+\]
+In particular $n\ge14$ and $|G|\ge26$.
+\end{theorem}
+\begin{proof}
+If a spanning path of the center has ends reaching two different
+leaves, append those two cycles opened at the contacts' neighbors
+and take the third cycle as one path. Hence this cannot occur.
+Opening an edge of the central cycle proves the assertion about
+runs. There are noncontacts, since otherwise every vertex would
+have the same singleton choice.
+
+Each leaf has at least two contacts, since a cut vertex would
+give score at least fourteen. There are at least six contacts
+altogether, since deleting them leaves three leaves and at
+least one nonempty part of the center. If $m\le1$, every leaf
+therefore has a singleton choice, giving $s=3$. If $m=2$,
+there is at least one singleton choice, and $m\ge3$ needs
+no further argument.
+
+In the given orientation retain only the immediate successor
+of the last contact of each run, deleting the other $n-r$
+vertices of the center. These $r$ vertices have no neighbors
+in the leaves. If two of them were adjacent, cut the two
+edges from the preceding contacts and join the successors.
+This makes a spanning path of the center with those contacts
+as ends. Thus adjacency is possible only for two preceding
+contacts with the same singleton choice. At least $m+s$
+components survive in the center, proving the bound. Since
+$r\ge m+s\ge3$, we get $n\ge3+\lceil42/4\rceil=14$.
+
+If $m+s\ge4$, then $r\ge4$ and $n-r\ge13$, giving order at
+least $17+9=26$. Suppose $m+s=3$. The case $m=1$ was
+excluded above, and $m=3$ would leave only three contacts.
+For $m=2$, the two leaves without singleton choices become
+separate components when the two multiple contacts are deleted.
+Together with a remaining central vertex this gives score at
+least $27-8=19$. Thus $m=0$.
+
+Let $t$ count the triangular leaves. Each of them needs at
+least two runs. Indeed, for any two consecutive contacts in
+one run, edges from them to distinct vertices of that triangle
+would merge the two cycles, leaving a three-cycle factor.
+Hence throughout a single run all contacts reach just one
+common triangle vertex. If it were the only run for that
+leaf, the common vertex would be a cut vertex. Consequently
+$r\ge3+t$ and the leaves have at least $12-t$ vertices.
+Adding gives $|G|\ge(3+t)+11+(12-t)=26$.
+\end{proof}
+
+\newpage
+\section{Searching by extending cycle covers}
+We use the preceding theorem with the result of
+\cite[Theorem 16]{previous} that every three-path obstruction
+of score at most twelve has a 2-factor. Its fewest cycles must
+be at least four. Below order 23 the four-cycle case has just
+been excluded, so the search need only start at unions of
+five or more cycles.
+
+\begin{lemma}
+Let $Q$ be a spanning subgraph of a possible counterexample.
+If $p(Q)\le2$, no such counterexample exists. Otherwise,
+if $9c(Q-S)-4|S|>12$, some edge absent from $Q$ must join
+two distinct components of $Q-S$ in any counterexample
+extending $Q$.
+\end{lemma}
+\begin{proof}
+A cover remains valid when edges are added. If no edge joins
+the indicated components, their count survives the extension
+and the score stays too large.
+\end{proof}
+
+The program \texttt{three\_search.cpp} recursively adds possible
+joining edges of a violating cut. Every recursive step
+adds an edge, so the search terminates. The canonical form from
+nauty \cite{nauty} is stored in full, and only isomorphic states
+are identified. This is legitimate since later edges are
+unrestricted except for necessary exclusions proved below.
+A branch surviving the path test and every cut test would give
+a graph with score at most twelve and at least three paths.
+Adding $p-3$ universal vertices would produce the requested
+three-path graph.
+
+\paragraph{Branching.}
+Set $l=\lfloor(12+4|S|)/9\rfloor$ for the violating cut.
+Choose any $l$ components of $Q-S$. Some joining edge must
+touch this collection, since otherwise these $l$ components
+and at least one other would remain. We branch over the individual
+eligible edges touching that collection. If none exists the
+branch is blocked. A node limit stops a run with a distinct
+error status. Only completed runs are counted.
+
+\paragraph{Minimum cycle count.}
+Choose a 2-factor with the fewest cycles in a hypothetical
+counterexample. The search starts separately from each possible
+list of cycle orders. An edge joining different starting cycles
+is forbidden if an existing edge joins a cyclic neighbor of one
+end to a cyclic neighbor of the other end. Otherwise breaking
+the indicated cycle edges and using the two joining edges
+would merge the cycles. More generally, store both ends of paths
+traversing a subset of cycles successively as described below.
+If the subset has size at least two, closing any such path into
+a cycle is forbidden for the same reason.
+This argument concerns the minimum
+cycle count of the final graph. Hence isomorphism pruning is
+valid even when the isomorphism does not preserve the starting
+cycles. The image of a completion still has that same minimum
+cycle count, so every starting factor with that count is minimum.
+
+\newpage
+\paragraph{Path ends.}
+For each subset of the starting cycles store possible ends of
+a path obtained by traversing those cycles successively, opening
+one edge in each. A single cycle allows every end. From a
+stored end adjacent to a vertex of a new cycle, both cyclic
+neighbors of that vertex become possible ends for the enlarged
+subset. For any partition into three groups with nonempty lists
+of ends, an edge between ends of two different groups is forbidden.
+The witnessing paths are disjoint and the extra edge would give
+a two-path cover. A partition into two groups with nonempty
+lists already gives such a cover.
+
+The general path test uses that the parent graph had no two-path
+cover. A new cover must use the last edge added. Close the cover
+into a cycle using two universal vertices and remove that edge.
+This leaves a spanning path with prescribed ends. Conversely,
+closing this path by the edge and removing the two universal
+vertices gives the required cover. We search for that path in
+one orientation, breaking symmetry between the universal vertices
+and rejecting states where a required internal degree is impossible.
+A second test, enabled by
+\texttt{CHECK\_PARTITIONS=1}, computes the possible ends on
+every nonempty vertex set by deleting the last vertex in a path.
+It checks whether the full set, or both sides of any bipartition,
+admit spanning paths. We used this independent check at every
+state for orders fifteen and sixteen. For these orders we also
+checked the edge exclusions from three groups using the second
+path test and checked the direct two-cycle mergers by path search.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cycle lengths & Distinct states & Two paths & Branched & Blocked\\\midrule
+$3,3,3,3,3$ & 5 & 0 & 4 & 1\\
+$3,3,3,3,4$ & 392 & 223 & 130 & 39\\
+$3,3,3,3,5$ & 8,447 & 5,246 & 2,424 & 777\\
+$3,3,3,4,4$ & 9,454 & 6,145 & 3,155 & 154\\
+$3,3,3,3,6$ & 152,482 & 117,971 & 30,940 & 3,571\\
+$3,3,3,4,5$ & 1,028,951 & 740,595 & 285,461 & 2,895\\
+$3,3,4,4,4$ & 68,523 & 49,295 & 18,750 & 478\\
+$3,3,3,3,3,3$ & 19 & 0 & 13 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The largest search, $3,3,3,4,5$, can also be verified
+by the much shorter independent test on the next page.
+
+\newpage
+\section{A second certificate for five cycles}
+Write $W$ for the graph on the five cycle indices. For each
+oriented edge $ij$ of $W$, let $A_{ij}$ consist of vertices of
+cycle $i$ with a neighbor on cycle $j$. The test uses only the
+sets $A_{ij}$, without specifying how their vertices are paired.
+
+\begin{lemma}
+Every five-cycle factor of a three-path obstruction satisfies
+the following conditions.
+\begin{enumerate}
+\item Each cycle has at least two vertices with neighbors on other
+cycles. Each $A_{ij}$ is nonempty for $ij\in E(W)$.
+\item If $j,k$ are distinct neighbors of $i$ in $W$ and the two
+indices outside $\{i,j,k\}$ are adjacent, no vertex of $A_{ij}$
+is consecutive on cycle $i$ to any vertex of $A_{ik}$.
+\item For every nonempty proper set $X$ of indices, put
+$U_i=\bigcup_{j\in X,\ ij\in E(W)} A_{ij}$ for $i\notin X$.
+Let $Y$ consist of those $i\notin X$ whose cycle has vertices
+outside $U_i$. Then
+\[
+9(c(W[X])+c(W[Y]))-4\sum_{i\notin X}|U_i|\le12 .
+\]
+\end{enumerate}
+For testing (3) we may enlarge the contact sets to any
+inclusion-maximal choice satisfying (1) and (2).
+\end{lemma}
+\begin{proof}
+One contact vertex would be a cut vertex. A consecutive pair
+in (2) gives a spanning path through three cycles, and the other
+two cycles can be joined as well. For (3) delete the indicated
+unions. Each component of $W[X]$ survives separately, and the
+remaining cycles yield at least $c(W[Y])$ further components.
+For any enlargement, perform the same deletion in the original
+graph. It still separates the cycles in $X$ from all the others,
+so the estimate remains necessary.
+\end{proof}
+
+The script \texttt{check\_five\_cycles.py} enumerates all 728
+connected labeled index graphs and all maximal contact sets on
+each cycle, retaining just their union sizes for (3). No choices
+survive for any five-cycle list in the preceding table except
+$3,3,3,3,6$, where 23 index
+graphs survive and the edge search is needed.
+
+\begin{corollary}
+Every graph with $p(G)=3$ and $\D(G)\le12$ has order at least
+nineteen. If it admits a 2-factor of four cycles, its order
+is at least twenty-six.
+\end{corollary}
+\begin{proof}
+Below order nineteen a minimum 2-factor would have four,
+five or six cycles by \cite[Theorem 16]{previous} and the
+two-cycle joining argument. Theorem~\ref{star} excludes four.
+The table covers all partitions into five or six parts of
+size at least three. No search returned a counterexample.
+\end{proof}
+
+\newpage
+\section{Reproduction and scope}
+For any failure $F$ of \eqref{goal}, adding $p(F)-3$ universal
+vertices gives an obstruction of order $|F|+p(F)-3$. The
+finite result therefore implies $|F|+p(F)\ge22$. This sum
+bound concerns the unrooted inequality. It does not give
+the same order bound for graphs with two prescribed endpoints.
+
+For the finite checks, use a C++17 compiler, Python 3 and
+nauty 2.9.3 with its headers and \texttt{geng} installed.
+From the repository root the commands are
+\begin{verbatim}
+python3 toughness/check_three_paths.py
+python3 toughness/check_endpoint_sets.py
+python3 toughness/check_five_cycles.py
+c++ -O3 -std=c++17 toughness/three_search.cpp -lnauty \
+    -o /tmp/three_search
+CHECK_PARTITIONS=1 CHECK_EDGES=1 /tmp/three_search 3 3 3 3 3
+CHECK_PARTITIONS=1 CHECK_EDGES=1 /tmp/three_search 3 3 3 3 4
+/tmp/three_search 3 3 3 3 5
+/tmp/three_search 3 3 3 4 4
+/tmp/three_search 3 3 3 3 6
+/tmp/three_search 3 3 3 4 5
+/tmp/three_search 3 3 4 4 4
+/tmp/three_search 3 3 3 3 3 3
+\end{verbatim}
+
+Theorem~\ref{four} and Theorem~\ref{star} describe the same
+remaining problem from opposite directions. The first forces
+a particularly simple arrangement of three leaves if the
+conjecture is false. The second restricts how they can attach.
+Neither bounds the order of the central cycle from above.
+The outstanding case is to show that the cut inequality forces
+a successful cover in Theorem~\ref{test}, or to give a center
+for which every such cover fails.
+
+\begin{thebibliography}{3}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman,
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}, Discrete Applied Mathematics
+\textbf{99} (2000), 317--321.
+\bibitem{nauty} B. D. McKay and A. Piperno,
+\href{https://pallini.di.uniroma1.it/}{nauty and Traces},
+version 2.9.3.
+\bibitem{previous} \emph{Path covers and the $9/4$ toughness
+conjecture}, \href{https://github.com/geneweng/math-open/blob/2ff1095/toughness/path_cover.tex}{revision 2ff1095}.
+\end{thebibliography}
+\end{document}
