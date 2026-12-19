@@ -1,0 +1,1011 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A Hamiltonian center and three triangles}
+\fancyhead[R]{\small\color{ink}Path covers and toughness}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\wt}{\mathop{\rm wt}}
+\hypersetup{pdftitle={A Hamiltonian center and three identically attached triangles}}
+\setlength{\parskip}{2pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A Hamiltonian center and three triangles\par}
+\medskip
+{\large A fixed separator and two cuts for the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+We study three disjoint triangles joined to the same set of vertices
+of a Hamiltonian graph. We show that the full path-cover conjecture
+reduces to six common neighbors, even with a unique maximizing
+deletion and arbitrary prescribed slack on cuts deleting the six
+contacts and splitting the rest of the center. For arbitrary common neighborhoods we combine endpoint
+rotations with a second cut using successors on several paths.
+This raises the minimum possible order of a counterexample in the
+family from 39 to 56. For six contacts complete to the rest of
+the center the bound rises to 60. The general conjecture remains open.
+\end{abstract}
+
+\section{The problem}
+For a finite simple graph $F$ let $p(F)$ be the least number of
+vertex-disjoint paths covering all its vertices. A single vertex
+counts as a path. Let $c$ count components, with $c(\varnothing)=0$,
+and put
+\[
+ \D(F)=\max_{S\subseteq V(F)}\{9c(F-S)-4|S|\}.
+\]
+The conjecture under study is
+\begin{equation}\label{conj}
+ \D(F)\ge4p(F)+1\qquad(F\ne\varnothing).
+\end{equation}
+It is equivalent to Hamilton-connectedness of all $9/4$-tough
+graphs of order at least three \cite{paths}. Here $9/4$-toughness
+requires $4|S|\ge9c(F-S)$ when $c(F-S)\ge2$.
+
+Let $H$ have a spanning cycle and let $\varnothing\ne A\subseteq V(H)$.
+Form $G$ by adding three disjoint triangles, each vertex of which
+has exactly $A$ as its neighborhood outside its triangle. Write
+$a=|A|$, $h=|H|$ and $B=H-A$. Open the cycle at a vertex of $A$
+and append one triangle there. Opening the other two triangles shows
+$p(G)\le3$. Thus the only obstruction in this family has
+\begin{equation}\label{bad}
+ p(G)=3,\qquad \D(G)\le12.
+\end{equation}
+
+\newpage
+\section{Exactly six common neighbors}
+\begin{theorem}\label{fixed}
+The following statements are equivalent.
+\begin{enumerate}
+\item Equation \eqref{conj} holds for every nonempty graph.
+\item Every nonempty graph $B$ with $\D(B)=9$ has $p(B)\le5$.
+\item No graph in \eqref{bad} has $a=6$ and all edges between
+$A$ and $B$.
+\end{enumerate}
+In (3) one may prescribe any graph on $A$. If the conjecture fails,
+for each integer $b>0$ an example in (3) can be chosen with
+$\D(G)=12$, uniquely attained at $A$, and score at most $-b$
+for every deletion splitting $B$ into two or more components
+and containing $A$.
+\end{theorem}
+\begin{proof}
+Clearly (1) implies (2). In (3) we have $B\ne\varnothing$, since
+the six contacts alone can be interleaved with five paths obtained
+by splitting the triangles. Deleting $A$ and then making any
+deletion in $B$ gives
+\begin{equation}\label{cutB}
+ \D(B)\le 4a-15 .
+\end{equation}
+At $a=6$ this forces $\D(B)=9$. If $p(B)\le5$, the paths in $B$
+and the three opened triangles give at most eight paths. Insert
+the six contacts between paths, joining different paths while
+possible. If fewer than seven paths were available, split some
+triangle paths first to reach seven. This gives at most two paths
+in $G$ and proves (2) implies (3).
+
+For the converse, suppose $Q$ violates \eqref{conj} and put $q=p(Q)$.
+In $K_q\vee Q$, mark two clique vertices $x,y$. No spanning
+$x,y$-path exists since removing the clique would leave at most
+$q-1$ paths on $Q$. For a deletion $S$, let $d(S)$ count surviving
+components containing neither mark. Then $9d(S)-4|S|\le1$.
+If a clique vertex survives the sole component counts only when
+both marks are deleted. Otherwise use $\D(Q)-4q\le0$.
+
+Take $m$ copies and make all marks into a clique, giving $J$.
+Each copy must contribute an unmarked end to every path cover.
+Otherwise its unmarked vertices would all have degree two in the
+restriction, forcing a spanning path between its marks by acyclicity.
+At most one component after any deletion can contain marks.
+Thus, with $k=p(J)$,
+\[
+ 2k\ge m,\qquad \D(J)\le9+m .
+\]
+This is the replication argument of \cite{bbv,three}.
+
+\newpage
+Take $m\ge b+60$ and put $B=K_{k-6}\vee J$. Adding a universal
+vertex lowers the path count by one until it reaches one, since
+the vertex can join two paths and its removal splits at most one.
+Thus $p(B)=6$. A disconnecting cut in $B$ deletes the entire
+new clique and scores at most
+\[
+ 9+m-4(k-6)\le33-m .
+\]
+In particular $\D(B)=9$ uniquely at the empty set. Make $H$ by
+adding the six vertices of $A$ complete to $B$, with any specified
+edges inside $A$. Alternate the six paths of $B$ with these six
+vertices to obtain a spanning cycle. Removing $A$ from a cover of
+$G$ leaves at least nine paths, so $p(G)=3$.
+
+Deleting $A$ scores twelve. If in addition the deletion splits
+$B$, the score is at most $3+33-m\le-b$. Otherwise any nonempty
+further deletion scores at most eight. With a contact surviving,
+the graph stays connected unless every vertex outside $A$ is
+deleted, in which case the score is at most $54-4(|B|+9)<0$.
+This proves the assertion. The score eight is unavoidable since
+one may delete $A$ and one triangle vertex.
+\end{proof}
+
+\paragraph{A useful distinction.}
+For arbitrary adjacencies between $A$ and $B$ with $a=6$, a
+spanning path in $B$ would suffice. The other path would
+alternate the six contacts and five triangle pieces. In the
+complete case the exact obstruction is $p(B)=6$, since the
+cycle gives six paths and deletion of the contacts supplies the
+matching lower bound in $G$. Thus it suffices for the full
+conjecture to save a single path in this six-path case.
+
+\section{How to reattach replacement paths}
+Assume \eqref{bad} for the rest of the paper. We recall the
+joining criterion from \cite[Theorem 10]{three}, using the proof
+below for the only profiles needed here. If a cover of $H$ has
+two paths with both ends in $A$, at most two with one end in $A$
+and one further path with neither end in $A$, then we can join
+all except that last path into one. Place the paths with one end
+in $A$ at the extremes. Use one triangle between each successive
+pair and append unused triangles at the remaining ends in $A$.
+A singleton in $A$ has two available ends. This gives a cover of
+$G$ by two paths. Likewise a spanning path of $H$ with both ends
+in $A$ suffices, by appending two triangles and leaving the third
+alone.
+
+\newpage
+Fix a Hamilton cycle of $H$. No two contacts are consecutive,
+by opening the edge between them. Thus $B$ consists of $a$
+nonempty segments along the cycle, and deleting $A$ together
+with an optimal deletion in $B$ gives \eqref{cutB}, hence $a\ge6$.
+Write $J_i$ for the graph induced by segment $i$. A path on a
+segment may be reordered. Call an end \emph{original} if it was
+one of the two ends on the fixed cycle. It has a specified edge
+back to $A$.
+
+\begin{lemma}\label{replace}
+For $d=2,3,4$, it is impossible to replace $d$ segments by
+$d-1$ disjoint paths covering their vertices if the number
+of those paths having an original end is at least $0,1,3$ for
+$d=2,3,4$, respectively.
+\end{lemma}
+\begin{proof}
+Removing the segments leaves $d$ paths with both ends in $A$.
+For $d=2$ the claim follows directly. For $d=3$ attach one
+replacement by its original edge to get one path with one
+end in $A$, two with both ends in $A$, and one with neither.
+For $d=4$ choose an original incidence back to $A$ on each
+of the three new paths. They cannot all lead to one remaining
+path, which has only two end incidences. Attach two replacements
+to different remaining paths to get the claimed contradiction.
+\end{proof}
+
+\section{The first cut, using all possible ends}
+Let $E_i$ be the possible ends of spanning paths in $J_i$. By
+Lemma~\ref{replace} with $d=2$, no edge joins distinct $E_i$.
+Call a segment \emph{full} if $E_i=V(J_i)$, and \emph{restricted}
+otherwise. There is at least one restricted segment since
+$9a>4a-15$. A restricted segment has nonadjacent original ends.
+
+For $U\subseteq V(B)$ put $\wt(U)=9c(B[U])+4|U|$. By \eqref{cutB},
+\begin{equation}\label{weight}
+ 4h\ge 15+\wt(U).
+\end{equation}
+For each segment we may choose any subset of $E_i$ and add its
+weight to those of the other choices. A full segment contributes
+at least $13+4(|J_i|-1)$. A restricted one contributes at least
+26 by keeping its original ends. For a stronger dichotomy we
+examine the graph on all possible ends. In the next lemma
+$J$ is the graph induced by one restricted segment, so any
+neighbor mentioned in its statement lies within that segment.
+
+\newpage
+\begin{lemma}\label{ends}
+Let $E$ be the possible ends of $J$. Either $E$ contains an
+independent triple or $J[E]$ consists of two disjoint cliques
+$P,Q$. In the latter case every spanning path consists of one
+clique, the nonempty middle $J-E$, and the other clique, in
+either direction. Each clique has a single neighbor in the
+middle. Holding the ordered middle fixed, any chosen vertices
+of $P$ and $Q$ can occur simultaneously as the two ends.
+\end{lemma}
+\begin{proof}
+Assume there is no independent triple. Write $M$ for the
+complement of $J[E]$ on $E$, and $m=|E|$. Then $M$ is
+triangle-free. For any spanning path
+$x=v_1,\ldots,v_n=y$, each neighbor $v_i$ of $x$ gives the path
+\[
+ v_{i-1},v_{i-2},\ldots,v_1,v_i,v_{i+1},\ldots,v_n .
+\]
+The new first vertex is a nonneighbor of $y$, since $J$ cannot
+have a spanning cycle. Thus for every opposite pair $x,y$,
+\[
+ \deg_J x\le\deg_M y,\qquad \deg_J y\le\deg_M x.
+\]
+
+
+Choose $x\in E$ adjacent to a vertex outside $E$, possible by
+connectivity, and a spanning path from $x$ to some $y$.
+Then $\deg_J x\ge m-\deg_M x$. Since $xy\in E(M)$ and $M$
+is triangle-free, the two neighborhoods in $M$ are disjoint.
+They must therefore partition $E$. Put $P=N_M(y)$ and
+$Q=N_M(x)$. Both are cliques in $J$.
+
+In the chosen path the predecessor of each member of
+$P\setminus\{x\}$ belongs to $P$, by rotating $x$ as above.
+So $P$ is an initial block. Symmetrically $Q$ is a final block.
+Let $p$ be the last vertex of $P$ and $q$ the first of $Q$.
+Both have neighbors outside $E$ on this path. No edge from
+$p$ to $Q$ is possible, since $\deg_J p\le |P|$ by taking
+any opposite end of $p$ (it must be in $Q$). Similarly $q$
+has no neighbor in $P$. Any remaining edge across $P,Q$ would
+allow permutation of the two clique blocks, keeping $p,q$ at
+their interior boundaries, to close a spanning cycle.
+Therefore $J[E]$ is the disjoint union of the cliques.
+
+For any spanning path the two ends must now be in different
+cliques, and the same predecessor argument puts the cliques
+at the two extremes. Return to the original path. Every vertex
+of $P$ other than $p$ can be put first by permuting the clique.
+Any neighbor of such a vertex in the middle must have its
+predecessor in $P$ by rotation, so it is the first middle
+vertex. The degree bound at $p$ permits only that same middle
+neighbor there. The argument for $Q$ is symmetric.
+
+If $|P|>1$ then at least two of its vertices see its sole
+middle neighbor. Indeed $p$ itself must occur as an end of
+some spanning path, requiring another exit. Thus the clique
+can be ordered from any prescribed first vertex to an exit.
+This also holds for a singleton. Both choices are independent.
+\end{proof}
+
+\newpage
+\section{The second cut, using successors}
+Use the original segment orders and orient the restricted ones.
+On each full segment of size at most three give every vertex
+its own label. Such segments are cliques. On a larger full
+segment use one common label on all its vertices. Divide the
+restricted segments into two classes as follows.
+\begin{itemize}
+\item In class $I$ the possible ends contain an independent
+triple. Give no labels on these segments.
+\item In class $L$ the possible ends form the two cliques of
+Lemma~\ref{ends}. Give the final clique one common label.
+On at most one such segment we can also give the initial
+clique a label of its own.
+\end{itemize}
+All labels are distinct across segments.
+
+A \emph{pivot} is a vertex of a restricted segment with a neighbor
+carrying a label on a different segment. Its choices are the
+labels reached this way. It must be internal, by
+Lemma~\ref{replace} for two segments. Count in $m$ all pivots
+having at least two choices or a choice on a singleton segment.
+Call the rest ordinary. Let $f$ count the distinct labels seen
+by ordinary pivots.
+
+\begin{lemma}\label{successors}
+One can retain all full segments, the first vertex of each
+restricted segment, and $m+f$ more vertices of restricted
+segments so that every retained vertex of a restricted segment
+is isolated in the retained graph.
+\end{lemma}
+\begin{proof}
+Two pivots in the same segment are called compatible if they
+can choose different labels, or if both see the same singleton.
+For different labels on one donor segment there is a spanning
+path with the two specified vertices as ends. This follows from
+the clique rule for small full segments and from the
+clique permutations in Lemma~\ref{ends} for a doubly labeled
+segment. For a single
+use of a full segment, any chosen vertex can start a spanning
+path by definition.
+
+Consecutive pivots on one segment cannot be compatible.
+If the two choices use the same donor, insert it between the
+pivots. For different donors, open the edge between the pivots
+and append one donor to each half. The original ends of the
+receiving segment are preserved. Both cases contradict
+Lemma~\ref{replace}. Thus each of the $m$ pivots stands alone
+in its run of consecutive pivots, and all other runs have a
+single common ordinary label. Select all $m$ and the last pivot
+of one run for each of the $f$ ordinary labels. The immediate
+successors of these pivots are distinct nonpivots.
+
+\newpage
+Let $u^+$ be a selected successor in segment $J$, with pivot
+$u$. It has no neighbors in any full segment. An edge to the
+first vertex of $J$ would give a spanning ordering with end $u$
+by reversing the prefix through $u$. Such an end cannot see
+another segment's possible end. An edge to the first vertex
+of another restricted segment $K$ is also impossible. Indeed,
+if the choice at $u$ lies in the final clique of $K$, insert
+$K$ between $u,u^+$, keeping its original first vertex.
+If the choice is in the initial clique of $K$, then that
+clique is labeled and $u^+$ would itself be a pivot. Otherwise use the edge from $u$ to a third segment and
+attach $K$ to $u^+$, replacing three segments by two paths with
+original ends.
+
+It remains to exclude an edge $u^+v^+$ between selected
+successors. Choose labels at $u,v$ which differ or which both
+refer to the same singleton, possible by selection. Cut $uu^+$
+and $vv^+$ and add $u^+v^+$.
+\begin{itemize}
+\item If the pivots lie in one segment, assume $u$ comes first.
+There are two paths, one ending at $u$, the other at $v$.
+A common donor joins them into one. Two different donors can
+be appended separately, preserving the two original outer ends.
+\item For different receiving segments there are now two prefixes
+ending at $u,v$ and a third path joining the two suffixes.
+If both donors are outside the receiving segments, a common
+donor joins the prefixes, or two distinct donors extend them.
+In the latter case each of the three paths has an original end,
+including the path formed from the suffixes.
+\item If just one choice points to the other receiving segment,
+reorder the indicated end clique so the edge uses the actual
+end. This leaves all pivots fixed since none is a possible end.
+It also leaves the selected successors fixed. If either lay
+in a labeled clique, the other would be a pivot because of
+the edge between them.
+The edge joins one prefix to the other prefix or to the joined
+suffixes. Append the external donor at the remaining pivot.
+This gives two paths on three segments with an original end.
+If both choices point to the other receiving segment, use the
+same permutations. The choices
+cannot both point to first vertices. Two last vertices join
+the prefixes to opposite ends of the combined suffixes.
+One first and one last vertex join the prefixes together
+and then to the suffixes. In either case there is a spanning
+path on the two segments.
+\end{itemize}
+Every case contradicts Lemma~\ref{replace}. The original first
+vertices are mutually nonadjacent and miss all full segments,
+so all claimed isolations follow.
+\end{proof}
+
+\newpage
+\section{Counting the labels}
+Let $s,e,t,c$ count full segments of orders one, two, three
+and at least four, respectively. Let $\ell,i$ count segments of
+classes $L,I$. Put $d=1$ if $\ell>0$ and $\ell+i\ge2$, and
+$d=0$ otherwise. Use the extra initial label on one class $L$
+segment exactly when $d=1$. Write $R=m+f$ as in
+Lemma~\ref{successors}.
+
+\begin{lemma}\label{count}
+The selected successors satisfy
+\[
+ 4R\ \ge\ 24-4a+9s+8e+9t+4c+4(\ell+d).
+\]
+\end{lemma}
+\begin{proof}
+Delete the $m$ pivots having multiple choices or seeing a
+singleton. For each full segment or labeled end clique, call
+a label active if seen by an ordinary pivot. We spend four
+units per active label, a total of $4f$. If $w$ additional
+vertices are deleted to separate $j$ components in addition
+to at least one remaining component, \eqref{cutB} gives
+\[
+ 4R\ge24-4a+9j-4w+4f .
+\]
+The following choices bound $9j-4w+4f$ from below. Edges
+between different sets of possible ends are absent.
+\begin{itemize}
+\item A singleton is isolated, worth nine. In a full segment
+of order two or three delete exactly the vertices carrying
+active labels. If some vertex remains, the surviving clique
+is isolated and the active labels pay for the deletions.
+Otherwise the active labels alone contribute eight or twelve.
+\item A larger full segment contributes four if its label
+is active and nine as a separate component otherwise.
+\item A labeled end clique contributes four if active.
+Otherwise delete its single neighbor in the middle and
+count the clique as a component, worth at least $9-4=5$.
+Shared deletions can only help.
+\end{itemize}
+At least one vertex outside the counted components survives.
+Take an original end of a class $I$ segment, or an unlabeled
+initial clique of class $L$. Such a choice exists by the rule
+for $d$. This proves the bound.
+\end{proof}
+
+\newpage
+\section{The resulting order bound}
+\begin{theorem}\label{order}
+If $G$ satisfies \eqref{bad}, then $|G|\ge55$.
+\end{theorem}
+\begin{proof}
+Let $X=4e+8t+12c$ and $Y=9s+8e+9t+4c+4(\ell+d)$.
+In the first cut retain the full segments, two ends per class
+$L$ segment and an independent triple per class $I$ segment.
+In the second cut retain the vertices in
+Lemma~\ref{successors}. Applying \eqref{weight} to both gives
+\begin{equation}\label{integer}
+ 4h\ \ge\ 13a+15+X+
+ 13\max\left\{\ell+2i,\ 6-a+\left\lceil Y/4\right\rceil\right\}.
+\end{equation}
+Write $Q$ for the maximum in \eqref{integer}. Its second
+argument equals $6+s+e+t+\lceil(s+t)/4\rceil-i+d$. Adding
+the two arguments gives
+\[
+ 2Q\ge 6+a-c+\lceil(s+t)/4\rceil+d.
+\]
+Consequently
+\[
+ 4h\ge \frac{39a}{2}+54+4e+8t+\frac{11c}{2}
+       +\frac{13}{2}\big(\lceil(s+t)/4\rceil+d\big).
+\]
+For $a\ge7$ this exceeds 180. At $a=6$ the constant part is
+171, so $c\ge2$ suffices. For $c\le1$, if $s+t+d>0$ then
+$Q\ge7$ for $c=0$ and $Q\ge6$ for $c=1$. In either case
+\eqref{integer} gives at least 183.
+
+It remains to take $s=t=d=0$. Now $Q\ge6$ for $c\le1$,
+so $e+c\ge3$ suffices by $X\ge12$. If $e+c\le2$, at least
+four segments are restricted and $d=0$ forces $\ell=0$.
+Thus $Q\ge2i\ge8$. We conclude $4h>180$, so $h\ge46$ and
+$|G|=h+9\ge55$.
+\end{proof}
+
+\paragraph{Arithmetic check.}
+The script \texttt{check\_triangle\_center.py} independently
+minimizes the right side of \eqref{integer} over the six
+nonnegative segment counts with sum $a$ and $\ell+i>0$.
+It enumerates only integer profiles. The resulting
+lower bounds need not be attainable.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$a$&6&7&8&9&10&11&12\\\midrule
+Profiles&378&672&1122&1782&2717&4004&5733\\
+Minimum bound on $4h$&183&197&222&240&262&283&301\\
+Order at least&55&59&65&69&75&80&85\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Short paths with six complete contacts}
+Assume $a=6$ and that every contact is adjacent to every vertex
+of $B$. Then $\D(B)=9$ and $p(B)=6$. Every minimum cover of
+$B$ can serve as the segments by placing its paths between
+the six contacts. In particular $|B|\ge40$ by Theorem~\ref{order}.
+
+\begin{proposition}\label{short}
+Among minimum covers of $B$ choose one whose nondecreasing
+sequence of path orders is lexicographically largest. It has
+no path of order less than three.
+\end{proposition}
+\begin{proof}
+A singleton can be adjacent only to the middle vertex of a
+three-vertex path. Indeed, an edge to an end saves a path.
+If one side of an internal neighbor has at least two vertices,
+detach that side and join the singleton to the neighbor. Both
+resulting paths are nonsingletons.
+
+Suppose there is a singleton. It can exchange places with
+either end of any three-vertex path whose middle vertex it
+sees. All such exchanges preserve the optimal length sequence.
+Start from one singleton and repeat these exchanges in every
+possible way, always moving that singleton. Let $W$ consist
+of the middle vertices used in at least one exchange, and let
+$Z$ consist of all possible positions of the singleton. The set
+of middle vertices does not change. Thus $Z$ consists of the
+original singleton and both original ends at each member of
+$W$. Indeed when a middle vertex is first used in a sequence
+its ends are untouched, and exchanges never use other vertices.
+Every neighbor of $Z$ belongs to $W$, by applying the first
+paragraph at the position witnessing each singleton.
+Deleting $W$ therefore leaves at least $1+2|W|$ components,
+contrary to $\D(B)=9$ since $B$ is connected and $W\ne\varnothing$.
+
+Let $e$ count the two-vertex paths. Every outside neighbor of
+such a path must again be internal, with at most two vertices
+strictly to each side. Otherwise the same exchange yields two
+paths of order at least three. Thus each path of order at most
+five offers at most two positions and all longer paths offer
+none. There is at least one longer path by $|B|\ge40$.
+Deleting all these neighboring positions separates the $e$
+paths and leaves at least one more component. Hence
+$9e\le 8(5-e)$, so $e\le2$.
+
+\newpage
+For $e=2$ there are at most three receiving paths. When one
+offers two occupied positions they are consecutive, and both
+must see only the same vertex of the two short paths. Otherwise
+insert one short path or attach two different short paths by
+opening the edge between the positions. Both operations save
+a path. Start by charging one deletion per receiving path.
+Delete a single occupied position directly. For a pair of
+positions, delete instead their common neighbor on a short path.
+If this would delete both vertices of some short path, keep
+one of those vertices and delete all pairs pointing to it,
+choosing the vertex with fewer pairs. At most three pairs
+exist, so this costs at most one extra deletion. The two short
+paths each have a surviving part isolated from everything else,
+while the long path survives. This gives three components for
+at most four deletions, impossible.
+
+It remains to exclude $e=1$. Denote the short path by $xy$.
+Suppose there are $k\ge3$ paths of orders three through five.
+Call them small. At most one path longer than five can have
+order at most eleven, since $2+3\cdot5+2\cdot11<40$ and
+$2+4\cdot5+11<40$. At least one path has order above eleven.
+
+Keep the two-vertex path and, in each small path, all vertices
+if full, or both original ends if restricted. If $j$ small
+paths are restricted we have $1+k+j$ separate components, by
+the two-segment exchange. Delete the unused vertices of small
+paths, at most $3j$ vertices. To separate the kept components
+from the longer paths, delete all positions on a path of order
+$n>5$ having at most five vertices on either side. These are
+the only possible neighbors of the kept vertices by maximality
+of the length sequence. For $6\le n\le11$ there are at most
+$\min(n-2,12-n)\le5$ such internal positions, and none for
+$n>11$. At least one further component remains. Thus
+\[
+ 9(1+k+j)\le4(3j+5),
+\]
+impossible since $k\ge3$ and $j\le k$.
+
+\newpage
+There are therefore at most two receiving paths. As in the case $e=2$,
+a single occupied position costs one deletion, and a pair
+costs one by deleting the common neighbor on $xy$. At least
+three deletions are necessary to separate even a surviving
+part of $xy$, since $18-8>9$. Thus both receiving paths have
+two occupied positions, one pair seeing $x$ and the other $y$.
+This reasoning applies to every cover of the same optimal
+length sequence.
+
+Write the receiving paths as $a,b,c,d$ and $f,g,h,j$ with
+$b,c$ adjacent to $x$ and $g,h$ to $y$. Replace $xy$ and the
+first path by $y,x,b,a$ and $c,d$. Again the two middle
+positions on each receiving path must see the same end of
+$c,d$, and each end is used once. Since $x$ sees $c$, both
+$g,h$ must see $d$. But in the original cover one can open
+$gh$, append $xy$ at $g$ via $y$ and append the first path
+at $h$ via $d$. This saves a path.
+\end{proof}
+
+\begin{lemma}\label{reciprocal}
+Suppose $b$ class $L$ segments receive initial labels in
+addition to their final labels. In Lemma~\ref{successors} the
+weight of the retained set decreases from the stated lower
+bound by at most $9\lfloor b/2\rfloor$.
+\end{lemma}
+\begin{proof}
+An edge between selected successors can remain only if the two choices point to each other's initial
+cliques. For an edge to survive, \emph{every} compatible choice
+must be of this form.
+
+Fix a receiving segment $J$ and its initial label $\alpha$.
+If a successor in $J$ has a neighbor among the successors in
+$K$, its pivot sees the initial label $\beta$ of $K$ and the
+other pivot sees $\alpha$. Neither pivot can have another
+choice. Indeed, the pivot in $J$ cannot see its own label
+$\alpha$, so any other choice there is compatible with
+$\alpha$ and avoids the exception. The same holds in $K$.
+Thus these are ordinary pivots and at most one selected pivot
+in the entire graph has each such label. Each segment can
+therefore occur in at most one reciprocal pair. There are at
+most $\lfloor b/2\rfloor$ edges of this type, each costing at
+most nine units of weight. All other parts of the proof of
+Lemma~\ref{successors} are unchanged.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{fourlabels}
+A full segment of order four can be labeled so that it contributes
+at least eight in Lemma~\ref{count} in place of four.
+\end{lemma}
+\begin{proof}
+A connected graph of order four with all vertices possible as
+ends has minimum degree at least two, since a leaf would force
+its neighbor to be internal. Thus it contains a four-cycle.
+For the cycle itself use its opposite pairs as two labels.
+For the cycle with one diagonal use the ends of the diagonal
+as one label and the remaining vertices as separate labels.
+For $K_4$ give all vertices different labels. Any two vertices
+with distinct labels can be opposite ends of a spanning path,
+which is all the successor argument needs.
+
+Two active labels suffice. With none, keep the whole segment.
+With one, delete all vertices of that label. If it has size one,
+the remaining three vertices contribute at least nine and four
+units are available to pay for the deletion. If it has size two,
+the remaining two vertices are nonadjacent, contributing eighteen.
+\end{proof}
+\begin{theorem}\label{complete}
+When $a=6$ and $A$ is complete to $B$, an obstruction has at
+least 59 vertices. Equivalently, a graph $B$ with $\D(B)=9$
+and $p(B)=6$ has at least 44 vertices.
+\end{theorem}
+\begin{proof}
+Use Proposition~\ref{short} and take $b=\ell$ if $i>0$,
+$b=\ell-1$ otherwise. This leaves a vertex available in the
+last paragraph of Lemma~\ref{count}, which therefore applies
+with $b$ in place of $d$. Let $u,v$ count full segments of
+order four and of order at least five respectively. By
+Lemmas~\ref{reciprocal} and \ref{fourlabels},
+\begin{align*}
+ 4h &\ge 93+8t+12u+16v+\max\{13(\ell+2i),\
+ 13R_0-9\lfloor b/2\rfloor\},\\
+ R_0&=\left\lceil(9t+8u+4v+4(\ell+b))/4\right\rceil .
+\end{align*}
+For each $k=1,\ldots,6$ take $t=0,\ldots,6-k$,
+$u=0,\ldots,6-k-t$, $v=6-k-t-u$, and
+$\ell=0,\ldots,k$, $i=k-\ell$. The table gives the minimum
+right side at each $k$. The accompanying script reproduces it.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$k$&1&2&3&4&5&6\\\midrule
+Minimum&238&209&203&200&200&197\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry exceeds 196, so $h\ge50$. Conversely any such $B$
+gives the asserted obstruction by alternating a minimum cover
+with the six contacts as in Theorem~\ref{fixed}.
+\end{proof}
+
+\newpage
+\section{Mixing the cuts at order 59}
+\begin{lemma}\label{mix}
+Suppose $a=6$, $A$ is complete to $B$, and both end cliques
+of every class $L$ segment are labeled. In any one restricted
+segment $J$ we may retain its first vertex and all its selected
+successors, while retaining the endpoint cut in every other
+segment. These vertices of $J$ are isolated.
+\end{lemma}
+\begin{proof}
+The only additional check is an edge from a selected successor
+to a possible end in another segment. Full segments and class
+$L$ are already excluded because all their possible ends are
+labeled. A class $I$ segment is never the donor. An edge to one
+of its possible ends would save a path by opening at the pivot
+and appending the donor and the class $I$ path on opposite sides.
+Here every path saving in $B$ is forbidden, whatever the ends.
+Reciprocal pairs require two segments using successors.
+\end{proof}
+
+\begin{theorem}\label{sixty}
+If $\D(B)=9$ and $p(B)=6$, then $|B|\ge45$. Consequently
+the six-contact obstruction of Theorem~\ref{fixed} with $A$
+complete to $B$ has at least 60 vertices.
+\end{theorem}
+\begin{proof}
+Suppose $|B|=44$. Use the cover of Proposition~\ref{short}.
+The table computation in Theorem~\ref{complete}, retaining
+all profiles with lower bound at most $4h=200$, gives four
+rows. Let $P=93+8t+12u+16v+13(\ell+2i)$ be the first bound.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$t$&$u$&$v$&$\ell$&$i$&$P$&$R_0$\\\midrule
+0&0&0&4&2&197&8\\
+0&0&1&3&2&200&7\\
+0&1&0&3&2&196&8\\
+2&0&0&1&3&200&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a class $L$ segment we can select at most one pivot,
+and in class $I$ at most two. Otherwise Lemma~\ref{mix} gives
+at least $P+13>200$. Hence $R_0\le\ell+2i$, excluding the
+third row. In each remaining row every choice of representatives
+saturates all these bounds.
+
+\newpage
+\paragraph{The first two rows.}
+The first bound has at most three units to spare, so every
+class $L$ end clique is a singleton. Each end is a leaf
+inside its segment. Every labeled end must be active. Indeed
+in Lemma~\ref{count} the lower bound on $4R$ equals
+$4(\ell+2i)$ exactly, and an inactive end would contribute five
+instead of four. In the second row the full segment must
+likewise be active. Hence $f=\ell+2i$ and $m=0$.
+
+Each label occurs in just one run. Moving a representative
+between different segments would exceed a saturated bound.
+Moving it within the same segment would change only one isolated
+vertex in the mixed cut, which has at most three units to spare.
+Restoring the old vertex would gain at least four since it
+can see at most its replacement. Each run has at least two
+pivots. For a leaf this follows from $\delta(B)\ge3$, since
+deleting at most two neighbors cannot separate a vertex in $B$.
+For the full segment an attachment to just one vertex would
+make that vertex a cut vertex.
+
+Take a class $I$ segment $J$, with ends $x,y$. It has exactly
+two runs. We can use any spanning ordering of this segment
+since it bears no labels and $p(B)=6$. The mixed cut on $J$
+always consists there of the first vertex and the two successors.
+Let $u',v'$ be the last pivots of the runs in order. If
+$y\ne (v')^+$, it must see both selected successors, since
+it misses $x$ and every other retained component.
+Rotate $y$ at $(u')^+$, reversing the part strictly after
+that vertex. The first run is unchanged and the second reverses.
+A pivot cannot become an end, so the second successor changes
+while the other two retained vertices stay fixed, impossible.
+Thus $y=(v')^+$, and $x$ immediately precedes the first run
+by reversal.
+
+A neighbor of $y$ followed by a pivot is impossible by
+rotation. A neighbor in the gap between the runs would allow
+the same reversal changing only the second successor. As $x$
+is excluded, only $u',v'$ can be neighbors of $y$ inside $J$.
+Therefore $y$ has an outside neighbor in $B$.
+
+Temporarily give $y$ its own last label, without labeling
+any other vertex of $J$. All the preceding selections within
+$J$ are unchanged. In a segment $K$ seeing $y$, any new pivot
+contributes a new representative if it has no other choice.
+If an old run of length $q\ge2$ has $j>0$ of its pivots now
+seeing $y$, it contributes $j+[j<q]\ge2$ representatives.
+Here $[\,\cdot\,]$ is the indicator. Thus there is a segment
+$K$ with a strict increase. The old labels were confined to
+their own runs, so no loss is needed elsewhere.
+
+Use the successor cut in $J,K$ only, keeping the first cut
+elsewhere. Lemma~\ref{mix} still excludes edges to the other
+retained sets. The proof of Lemma~\ref{successors} works with
+this new label because it is the last vertex in the unchanged
+ordering of $J$. The only possible conflict between the two
+sets of successors would require a labeled first end on both
+segments, and $J$ has none. This yields at least $P+13$,
+a contradiction.
+
+\newpage
+\paragraph{The last row.}
+The two full segments are triangles. For each of the other
+four paths let $n_j$ be its order and $d_j$ be two for class
+$L$, three for class $I$. For each distinct order $r$ of the
+six paths keep both triangles and $d_j$ independent possible
+ends in each other path of order at most $r$. Remove the
+unkept vertices in such paths. No edges join the retained
+sets on different paths.
+
+If $n_j>r$, any neighbor in this longer path of a kept vertex
+must have at most $r$ vertices strictly to either side.
+Otherwise choose an ordering realizing the kept end, append
+it to the neighbor and detach the longer side. The sorted
+sequence improves strictly, contrary to maximality. Thus at
+most $\max(0,2r+2-n_j)$ positions need removal. Alternatively
+remove all but the $d_j$ independent possible ends in this
+longer path, at cost $n_j-d_j$. Either choice leaves at least
+one vertex. These two estimates give a small integer test.
+
+Put $r_*=\max_j n_j$. Counting a further component when a
+longer path exists, $\D(B)=9$ requires
+\[
+ 9\left(2+\sum_{n_j\le r}d_j-[r=r_*]\right)
+ \le4\left(
+ \sum_{n_j\le r}(n_j-d_j)+
+ \sum_{n_j>r}\min\{n_j-d_j,(2r+2-n_j)_+\}
+ \right),
+\]
+where $z_+=\max(z,0)$. This is impossible at total order 44.
+To reproduce the calculation put $d=(2,3,3,3)$, take
+$3\le n_2\le n_3\le n_4$, and set
+$n_1=38-n_2-n_3-n_4\ge3$. Test $r$ in increasing order.
+The script gives the following counts of the first failed test.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$r$&3&4&5&6&7&8&9 or more\\\midrule
+Failures&660&16&24&9&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 710 possibilities fail, completing the proof.
+\end{proof}
+
+\newpage
+\section{Excluding order 55}
+We return to arbitrary adjacencies between $A$ and $B$. The
+preceding reciprocal-pair estimate applies here as well. It used
+only the original cycle and the exchanges of Lemma~\ref{replace}.
+
+\begin{theorem}\label{fiftyfive}
+Every graph satisfying \eqref{bad} has at least 56 vertices.
+\end{theorem}
+\begin{proof}
+Suppose $|G|=55$. By the arithmetic in Theorem~\ref{order},
+$a=6$. Thus $h=46$, $|B|=40$ and $\D(B)=9$. In the notation
+of Lemma~\ref{count}, take $b=\ell$ if $i>0$ and $b=\ell-1$
+otherwise. Put $Y_b=9s+8e+9t+4c+4(\ell+b)$. By
+Lemma~\ref{reciprocal} we need
+\[
+ 93+X+\max\{13(\ell+2i),\
+ 13\lceil Y_b/4\rceil-9\lfloor b/2\rfloor\}\le184.
+\]
+Among the 378 profiles of sum six with $\ell+i>0$ this leaves
+the following four, as verified in \texttt{check\_triangle\_center.py}.
+Here $R_0=\lceil Y_b/4\rceil$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrcr@{}}
+\toprule
+Case&$s$&$e$&$t$&$c$&$\ell$&$i$&$R_0$&Bound\\\midrule
+A&2&0&0&1&0&3&6&183\\
+B&0&3&0&0&0&3&6&183\\
+C&3&0&0&0&0&3&7&184\\
+D&2&0&0&0&1&3&7&184\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $b\le1$, so there is no loss from reciprocal
+pairs. Necessarily $R=R_0$. In each case the second cut has
+weight at least $4h-16$, within one of the maximum allowed
+by \eqref{weight}. Two consequences will be useful.
+\begin{enumerate}
+\item Every vertex outside the retained set sees at least two
+retained components. Otherwise restoring it increases the weight
+by at least four. In particular two valid choices of the isolated
+vertices cannot differ by replacing just one vertex.
+\item Each ordinary label occurs in just one run. Otherwise
+switch the representative to another run of the same label,
+changing exactly one isolated vertex.
+\end{enumerate}
+
+\paragraph{Case A.}
+The larger full segment has exactly four vertices, since one
+more would increase the weight by four. By Lemma~\ref{fourlabels} it contributes
+at least eight instead of four. This raises $Y_b$ to at least
+$18+8=26$, forcing $R\ge7$ and ruling out A.
+
+\newpage
+\paragraph{Cases B and C.}
+Every pivot sees a full segment of order at most two. In B all
+six labels are active, since any edge with an inactive label
+would contribute nine instead of eight in Lemma~\ref{count}.
+Thus $m=0$ and there are six runs. Each has at least two
+vertices, since $\delta(B)\ge3$ by \eqref{cutB}, and each end
+of a two-vertex segment has just one neighbor there. In C all
+seven pivots see singletons, so there are seven one-vertex runs.
+
+Every restricted segment receives at least two runs. Indeed,
+replace its first vertex and all its selected successors in the
+cut by three independent possible ends. These ends have no
+edges to the other retained vertices. For a successor in a
+different segment, an edge to such an end would allow cutting
+at its pivot, appending the full donor to one half and the path
+starting at that end to the other half, contrary to
+Lemma~\ref{replace} with $d=3$. Thus a segment receiving at
+most one run would give an increase of at least thirteen.
+In B each restricted segment therefore receives two runs,
+and in C at least one does.
+
+Fix a segment with two runs, with first and last vertices $x,y$.
+The second cut still works if just this segment is reordered
+along any spanning path. To check this, review
+Lemma~\ref{successors}. The donors are full and each single
+use of a donor leaves an original end. In a three-segment
+exchange at least one path still has an original end, either
+from a donor or from an unchanged receiving segment. In the
+four-segment exchange the two extended prefixes have donor
+ends and the joined suffixes have at least one unchanged end.
+The numbers of pivots and active labels are unchanged.
+Consequently both tightness conclusions still apply.
+
+Use a superscript $-$ for a predecessor and $+$ for a successor.
+Let $u,v$ be the last pivots of the two runs, in order.
+If $y\ne v^+$, it must see both $u^+$ and $v^+$, since it
+misses $x$ and all other retained vertices. Rotating $y$
+at $u^+$ reverses the tail strictly after $u^+$. If this
+would expose a pivot as an end, it is already impossible.
+Otherwise the first run is unchanged, the second reverses,
+and only its selected successor changes, a contradiction.
+Hence $y=v^+$. By reversing the segment, $x$ immediately
+precedes the first run.
+
+\newpage
+In B, $y$ has at most two neighbors in its own segment.
+A neighbor followed by a pivot is impossible by rotation,
+and $x$ is excluded. A nonpivot in the gap between the
+runs would again allow the rotation just used, changing only
+the second successor. This leaves just $u,v$.
+
+To bound external neighbors, temporarily give $y$ a new
+label as a last end of the original ordering. The successor proof still applies.
+Indeed the new donor offers one original end and there
+are no labeled first ends. Creating any new pivots adds an ordinary label to $f$,
+and changing an existing pivot from ordinary to multiple
+also increases $R$, since each affected old run of $q\ge2$ pivots now contributes
+at least two representatives, even if all $q$ become multiple. So $y$ has no external neighbor in $B$.
+This contradicts $\delta(B)\ge3$.
+
+In C, the two orientations select $\{x,u^+,y\}$ and
+$\{x,v^-,y\}$ in this segment. Thus $u^+=v^-$, forcing
+the order $x,u,u^+,v,y$. Neither $x$ nor $y$ sees $u^+$, since
+such an edge would expose a pivot by rotation. The edge $xy$
+is absent because the segment is restricted. By giving either $x$ or $y$ a
+temporary last label as above, all its external neighbors
+must be among the seven pivots. Deleting those pivots
+isolates $x,y$ and the three singletons, contradicting
+$4\cdot7<9(5-1)$.
+
+\paragraph{Case D.}
+Each end clique of the class $L$ segment is a singleton,
+since any extra vertex increases the first cut by four.
+Write $x,y$ for the two ends. Both are labeled and are
+leaves within that segment. As in B and C, each class $I$
+segment receives at least two runs. In the replacement
+argument the donor may now be the class $L$ segment, which
+is distinct from the class $I$ segment supplying the triple.
+The class $L$ segment itself receives at least one run, since
+its two ends miss all selected successors elsewhere by their
+labels. Replacing just its first vertex by both ends would
+otherwise improve the cut. Thus it receives exactly one run,
+a single pivot $u$ seeing a singleton $z$. Replacing its
+selected pair by $\{x,y\}$ shows that $y=u^+$, since a
+one-vertex change is impossible. Reverse the segment for
+$x=u^-$. The segment is $x,u,y$.
+
+No two consecutive pivots in another segment can both see
+$x$. Otherwise insert $x$ between them and use the path
+$y,u,z$, replacing three segments by two with original ends.
+The same holds for $y$. Consequently every run has length
+one. All neighbors in $B$ of the two singletons and of $x,y$
+are among the seven pivots, including $u$. Their deletion
+leaves these four isolated vertices and at least one more
+component, again impossible.
+\end{proof}
+
+\newpage
+\section{A cut for every path length}
+The test in the last row of Theorem~\ref{sixty} works with any
+number of paths. It uses no triangle or spanning-cycle hypothesis.
+
+\begin{proposition}\label{length}
+In a nonempty graph $F$ choose a minimum cover with
+lexicographically largest nondecreasing sequence of orders
+$n_1,\ldots,n_p$. For each path choose any nonempty set $U_j$
+of possible ends in its induced graph, and put
+$d_j=c(F[U_j])$, $w_j=n_j-|U_j|$. For any integer $r\ge1$,
+\begin{align*}
+ \D(F)\ \ge\
+ &9\left([r<n_p]+\sum_{n_j\le r} d_j\right)\\
+ &-4\left(\sum_{n_j\le r}w_j+
+ \sum_{n_j>r}\min\{w_j,(2r+2-n_j)_+\}\right).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Retain $U_j$ on each path with $n_j\le r$. These sets are
+pairwise nonadjacent, since two compatible ends on different
+paths would save a path. Consider a longer path. A vertex
+touching a retained end must be internal. If more than $r$
+vertices lie strictly to either side of it, detach that side
+and attach the shorter path by the specified end. Both new
+orders exceed the shorter order, improving the sorted sequence.
+Thus only positions numbered from $n_j-r$ through $r+1$ can
+touch the retained sets. Delete them, or keep just $U_j$ if
+cheaper. At least one vertex of every longer path survives by
+using the latter choice in a tie. The component count and
+deletion cost give the result.
+\end{proof}
+
+\paragraph{What is left.}
+For the full conjecture it suffices to exclude $p(B)=6$ when
+$\D(B)=9$. We have excluded $|B|\le44$ and shown how edges
+from possible ends are constrained at every length. Edges
+between internal vertices can still connect the pieces left
+by these cuts. The estimates do not bound the orders of the
+six paths from above.
+
+\begin{thebibliography}{3}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman,
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}, Discrete Applied Mathematics
+\textbf{99} (2000), 317--321.
+\bibitem{paths} \emph{Path covers and the $9/4$ toughness conjecture},
+\href{https://github.com/geneweng/math-open/blob/2ff1095/toughness/path_cover.tex}{revision 2ff1095}.
+\bibitem{three} \emph{Three paths and the $9/4$ toughness conjecture},
+\href{https://github.com/geneweng/math-open/blob/baf5893/toughness/three_paths.tex}{revision baf5893}.
+\end{thebibliography}
+\end{document}
