@@ -9,7 +9,7 @@
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\newcommand{\T}{3\cdot 10^{45}}
+\newcommand{\T}{2.4\cdot 10^{40}}
 \hypersetup{pdftitle={A smaller toughness bound for Hamilton-connectedness}}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{2pt}
@@ -20,17 +20,17 @@
 \begin{center}
 {\Large\bfseries\color{ink} A smaller toughness bound for Hamilton-connectedness\par}
 \medskip
-{\large Controlling switch conflicts and sampling the matching set\par}
+{\large A sparse subset of marks and a separate set of connectors\par}
 \end{center}
 \begin{abstract}
-We give a modification of the argument of Chen, Folz and Shan
-\cite{cfs} with sufficient toughness $\T$, improving the
-$3\cdot10^{49}$ of our previous note by a factor of $10^4$.
-Two changes reduce the degree costs. We extract first-level patches
-with a smaller maximum degree, and thin a factor at the higher levels
-to control the number of neighbors in the matching set. Merging two
-adjacent cells when necessary reduces the expansion required inside
-that set. The optimal threshold remains undetermined.
+We modify the proof of Chen, Folz and Shan \cite{cfs} to obtain
+sufficient toughness $\T$ for Hamilton-connectedness, a factor of
+$125000$ below the $3\cdot10^{45}$ of \cite{previous}. We take a
+larger sample for expansion, build the auxiliary multigraph on a
+small subset of the sample, and attach the other marks as leaves
+via distinct connectors. A three-way partition by indegree and
+thinning of the factor reduce the cost of path restrictions.
+The optimal threshold remains open.
 \end{abstract}
 
 \section{Statement and scope}
@@ -54,41 +54,41 @@ In CFS the vertices assigned to a level are grouped into modules.
 A module contains cores where paths can be rearranged. At level one
 each matching vertex needs a star with enough leaves to reach a switch
 despite conflicts. At higher levels the matching uses paths of length
-two through distinct connectors. Using the full degree for both the
-path construction and the choice of connectors is costly. We keep
-the full factor for the paths and use a subgraph for the connectors.
+two through distinct connectors. The old proof sampled very
+few vertices in order to provide many connectors per mark. Here
+only a small subset needs that many. The other marks need one each.
 
 Keep CFS (2.2)--(2.3) and the following constants from (2.1),
 \[
  f=2\cdot10^{33},\quad f_0=10^9,\quad b=\gamma f=6.8\cdot10^{11},
  \quad k=3.5\cdot10^8,\quad \xi=4\cdot10^{-8}.
 \]
-Change $t_0$ to $T=\T$, the level-one leaf requirement to
-$\Lambda=10^{38}$, and the expansion $q$ in the matching set to $10^{26}$.
-The next sections prove Theorem 2.1 with the following further changes.
+Set $d=2\cdot10^{27}$, $t_0=T=\T$, $\Lambda=10^{33}$ and
+$q=10^{26}$. In CFS Theorem 2.1 make these further changes.
 \begin{itemize}
-\item In (1) the degree interval at level one becomes
-$[3.1\cdot10^{11},2\cdot10^{24}]$. Require fractions $.13$ in $S_1^+$
-on patch neighborhoods and $.02$ in $S_2$ on descending lists.
-\item In (2) above level one replace the bounds into $R_D$ by
-the two sets of degree conditions in Section~\ref{thin}. We retain
-(2.5) and the full factor $F_D$.
+\item In (1) take all patch degrees in $[2.1\cdot10^{11},10^{21}]$.
+Require fractions at least $.13$ in $S_1^+$ on patch neighborhoods
+and $.02$ in $S_2$ on descending lists. Cap list incidence at $d$.
+\item In (2) use a $d$-factor $F_D$ in each module. At level one
+scale the degree bounds by $d/f$. Above level one impose the
+conditions in Section~\ref{thin}, retaining (2.5) at scale $f$.
 \end{itemize}
-Parts (3)--(5) are unchanged. Sections~\ref{switch} and
-\ref{match} verify how the changes affect the switches and the matching.
+Parts (3)--(5) are unchanged, including the full $f$-factors on the
+higher cores. Sections~\ref{switch} and \ref{match} check the switch
+and matching constructions.
 
 \newpage
 \section{Reserve first, then assign levels}
 Fix an edge $e=z_1z_2$ in a $T$-tough graph $G$ of order $n\ge 2T$,
 where $T=\T$. Write $X_0=\{z_1,z_2\}$. Use
 \[
- u=1.95\cdot10^{42},\qquad v=8\cdot10^{42},\qquad
- \rho=1.96\cdot10^{44},\qquad \tau=10^{18}.
+ u=1.95\cdot10^{37},\qquad v=6.4\cdot10^{37},\qquad
+ \rho=1.56\cdot10^{39},\qquad \tau=2\cdot10^{17}.
 \]
 The thresholds $u$ and $v$ apply to modules at level one and higher
 levels, respectively. Write $F_0$ for an $f_0$-factor given by CFS
 Theorem 3.2. We use the following four selections based on CFS Lemma
-4.7. The second row uses unequal sampling probabilities, and the last
+4.7. The second row uses extra neighborhood tests. The last
 two use blocks of dependent vertices. The table gives the probability
 of the first sample.
 \begin{center}
@@ -98,14 +98,14 @@ of the first sample.
 Set & Input toughness & $d_2$ & $p$ & Output toughness & Expansion\\
 \midrule
 $S_0$ before $X_0$ & $T$ & $10^{14}$ & $.074$ & $\tau$ & $\rho$\\
-$R^+$ above level one & $v$ & $10^{38}$ & $1.4/k$ & $2000$ & $14.01f$\\
+$R^+$ above level one & $v$ & $3\cdot10^{32}$ & $.0005$ & $2000$ & $14.01f$\\
 $R$ above level one & $2000$ & $7$ & $.14$ & $2$ & $10^{26}$\\
 $S'_0$ & $\tau$ & $200f_0$ & $.16$ & $50000$ & $1$\\
 \bottomrule
 \end{tabular}
 \end{center}
 For output toughness $a$, expansion $r$ and local parameter $K$
-equal to $10k$ in row two and $10^7$ otherwise, put $s_*=\lceil4.1a\rceil$.
+equal to $10^7$ throughout, put $s_*=\lceil4.1a\rceil$.
 The input graph must be $P$-tough and satisfy $|N(I)|\ge E|I|$ for
 every independent set $I$, where
 \[
@@ -119,8 +119,8 @@ every independent set $I$, where
 \toprule
 Set & $P$ at most & $E$ at most & Available expansion\\
 \midrule
-$S_0$ & $1.71\cdot10^{33}$ & $2.962\cdot10^{45}$ & $T$\\
-$R^+$ & $3.42\cdot10^{42}$ & $7.832\cdot10^{42}$ & $v$\\
+$S_0$ & $3.42\cdot10^{32}$ & $2.357\cdot10^{40}$ & $T$\\
+$R^+$ & $1.026\cdot10^{37}$ & $6.266\cdot10^{37}$ & $v$\\
 $R$ & $1142$ & $7.986\cdot10^{26}$ & $14.01f$\\
 $S'_0$ & $1.71\cdot10^{17}$ & $6.988\cdot10^{24}$ & $\rho$\\
 \bottomrule
@@ -147,7 +147,7 @@ Counting in $F_0$ gives $|S_0|\ge .064n$.
 
 \newpage
 \section{Patches of controlled maximum degree}
-Set $b_1=3.1\cdot10^{11}$ and $D_1=2\cdot10^{24}$. The first
+Set $b_1=2.1\cdot10^{11}$ and $D_1=10^{21}$. The first
 level needs a much smaller degree ratio than $f/b$. The following
 extraction still detects violations of the original sparsity condition.
 
@@ -163,35 +163,34 @@ average degree at most $2b$. Orient the edges by successively
 removing a vertex of degree at most $2b$ and directing its remaining
 edges outwards. Every outdegree is at most $2b$.
 
-Call a head high if its indegree exceeds $10^{11}b$. If at least
-half the edges have a low head, retain these edges. The maximum
-degree is at most $(10^{11}+2)b<D_1$ and there are at least
-$bN/2>b_1N$ edges. Otherwise let $C$ be the high heads, so
-$|C|\le N/10^{11}$. Independently sample each vertex as a tail with
-probability $p_*=2\cdot10^{-10}$. Retain arcs from sampled tails
-to $C$, discarding all arcs into any head receiving more than $10^{24}$
-such arcs. This graph has maximum degree at most $10^{24}+2b<D_1$.
+Set $M=2\cdot10^7$. Group heads by indegree into
+$[0,Mb]$, $(Mb,M^2b]$ and $(M^2b,M^3b]$, since $M^3b\ge f$.
+Some group receives at least $bN/3$ arcs. For the first group
+retain all these arcs. Their maximum degree is at most $(M+2)b$.
+For either other group write its interval as $(h,Mh]$ and its
+heads as $C$. Then $|C|\le bN/h$. Sample each vertex as a tail
+independently with probability $p_*=20b/h$. Keep the arcs from
+these tails into $C$, discarding all arcs into any head receiving
+more than $40Mb+1$. The maximum degree is at most $40Mb+1+2b<D_1$.
 
-Conditional on a given tail being sampled, the other sampled tails
-into its head have mean at most $p_*f=4\cdot10^{23}$. By CFS (3.2)
-the conditional loss probability is below $.01$. The expected number
-of retained edges is therefore at least $.99p_*bN/2$, whereas the
-expected size of the union of $C$ and the sampled tails is at most
-$1.05p_*N$. Since $.99b/2>1.05b_1$, some outcome has strictly more
-than $b_1$ edges per vertex. In either case delete vertices of current
-degree less than $b_1$ successively. The edge count ensures a nonempty
-remainder.
+Conditional on a particular tail being sampled, the other sampled
+tails into its head have mean at most $20Mb$. CFS (3.2) bounds the
+conditional loss probability by $.01$. Thus at least $.99p_*bN/3$
+arcs survive in expectation. The expected order of the union of
+$C$ and the sampled tails is at most $1.05p_*N$.
+Since $.99b/3>1.05b_1$, some outcome has more than $b_1$ edges
+per vertex. This also holds in the first group case. Pruning vertices
+of current degree below $b_1$ leaves a nonempty subgraph.
 \end{proof}
 
 \paragraph{Level assignment.}
 Run CFS Stage 1 on $G-S_0$ with the original $h_i,m_i,l$ computed
-from $n$. Give $S_0$ level $l+1$. Only the patch degree interval at
-step one changes, to $[b_1,D_1]$. No level-one vertex has a descending
-list. All patches and lists avoid $S_0$. A violation of (2.5) at level
-two on at most $h_1$ vertices supplies a patch by Lemma~\ref{patch}
-that was still available at the end of step one. Above level two the
-original deletion proof applies. The same reasoning works on the
-remaining vertices outside $S_0$ at level $l+1$, even for $l=1$.
+from $n$. Give $S_0$ level $l+1$. At every step use the new degree
+interval for patches and capacity $d$ in place of $f$ for descending
+lists, still of length $b$. All patches and lists avoid $S_0$. At
+level $i\ge2$ outside $S_0$, any violation of (2.5) on at most
+$h_{i-1}$ vertices gives by Lemma~\ref{patch} a patch available at
+the end of step $i-1$. This proves sparsity through level $l+1$.
 
 \begin{lemma}\label{small}
 Suppose $Y$ lies in one level $i\ge2$ outside $S_0$ and
@@ -207,20 +206,21 @@ at most $2b+1$ colors, and $(1-2\gamma)/(2b+1)\ge1/(4b)$.
 \end{proof}
 
 \section{Modules and six reserved neighbors}
-Call a vertex saturated if it occurs in $f$ descending lists. For each
-such $x$, let $P_x$ be the set of the $f$ vertices whose lists contain
+Call a vertex saturated if it occurs in $d$ descending lists. For each
+such $x$, let $P_x$ be the set of the $d$ vertices whose lists contain
 $x$. Each vertex belongs to at most $b$ sets $P_x$, and
 $P_x\subseteq N_G(x)\setminus S_0$. As in CFS (4.12), a vertex of
 level $i$ outside $S_0$ has fewer than $b$ unsaturated neighbors of
 levels at most $i-2$. Otherwise it would have received a list at step
 $i-1$, when all these neighbors still had capacity.
 
+\newpage
 \paragraph{The modules.}
 At each level $i\le l$ take a maximal family of disjoint modules
 as in Stage 3, using $w_1=u$ and $w_i=v$ for $i\ge2$.
 A module $D$ has order at least $w_i+1$ and $G[D]$ is $w_i$-tough
 with the
-$(3/4,1)$-component property of CFS (1.1). It has an $f$-factor
+$(3/4,1)$-component property of CFS (1.1). It has a $d$-factor
 $F_D$. Write $B_1$ for the vertices outside $S_0$ and all modules.
 For any $H\subseteq B_1$ at a single level,
 \begin{equation}\label{alpha}
@@ -248,7 +248,8 @@ If $M$ is the larger of the two resulting independent set sizes, then
 \[
  |H|\le 2(2.01v+b)M,
 \]
-where the same upper bound applies to both parities. The larger set has at least $\rho M-2\ge 6|H|$ neighbors in
+where the same upper bound applies to both parities. The larger independent set has at least
+$\rho M-2\ge 6|H|$ neighbors in
 $S_0\setminus X_0$, since $\rho>12(2.01v+b)+2$. Apply Hall's
 theorem with six copies per vertex.
 \end{proof}
@@ -256,18 +257,18 @@ theorem with six copies per vertex.
 \paragraph{Additional lists.}
 In each of the two module selections, use the $F_0$-neighborhoods,
 descending lists, patch neighborhoods and $P_x$ as additional lists.
-Their sizes lie in $[f_0,f]$ and their incidence is at most
-$f_0+2f+b<4f$. We shall use at most $1/400$ of any such list in
+Their sizes lie in $[f_0,d]$ and their incidence is at most
+$f_0+d+D_1+b<4d$. We shall use at most $1/400$ of any such list in
 each selection. The bound for $P_x$ will allow saturated vertices
 to receive children outside $S_0$.
 
 \paragraph{Level one.}
-Use CFS Corollary 4.8(2) with $u=19500\Lambda$ and $\Lambda=10^{38}$.
-In its proof $p=1/(6\Lambda)$ and $g=.96u$ still give $pg=3120$,
+Use CFS Corollary 4.8(2) with $u=19500\Lambda$ and $\Lambda=10^{33}$.
+Replace the factor parameter $f$ there by $d$. In its proof $p=1/(6\Lambda)$ and $g=.96u$ still give $pg=3120$,
 $pu=3250$. The incidence sum on p.~39 decreases and $p/1000$
 increases. The remaining path inequality, with $z=28\Lambda$, is
 \[
- 48\left(\frac{4+40000f+102\Lambda}{u}+\frac1{65}\right)<.992<1.
+ 48\left(\frac{4+40000d+102\Lambda}{u}+\frac1{65}\right)<.992<1.
 \]
 Here $8z\le u$. The list trimming, toughness and parity arguments are
 unchanged. Take $D\cap R^+=D\cap R=R_D$ equal to the resulting even
@@ -276,27 +277,32 @@ of neighbor lists of sizes $3.8\Lambda$ and $28\Lambda$.
 
 \newpage
 \section{Thinning the factor for the matching}\label{thin}
-For a module $D$ above level one keep its full factor $F_D$. Put $d=2\cdot10^{27}$, $\epsilon=10^{-4}$ and
-$\gamma_*=1.1\gamma$. Write $d_J(x,B)=|N_J(x)\cap B|$.
-In addition to (2.5), we shall arrange
+Keep $F_D$ of degree $d$ for the path argument and for assigning
+children. In a higher module take also an $f$-factor $F^*$ by CFS
+Theorem 3.2. Thin it as below to obtain $H$ for the matching and
+the trees at its roots. Put $\epsilon=10^{-4}$, $\gamma_*=1.1\gamma$.
+Write $d_J(x,B)=|N_J(x)\cap B|$. In place of the old module degree
+conditions above level one require, for every $x\in D$,
 \begin{align}
- d_{F_D}(x,R_D)&\le .0005f,\qquad
- .3f\le d_{F_D}(x,W')\le .306f,\label{full}\\
- .08d/k\le d_H(x,R_D)&\le 1.549d/k,\qquad
- .05591d\le d_H(x,Z)\le .05631d,\label{thincond}
+ d_{F_D}(x,R^+)&\le .002d,\quad
+ .000063d\le d_H(x,R_D)\le d_H(x,R^+)\le .0011d,\label{full}\\
+ .3d\le d_H(x,W')&\le .30355d,\quad
+ .05591d\le d_H(x,Z)\le .05631d,\label{thincond}\\
+ .0014d\le d_H(x,Z')&\le .0016d.\label{extra}
 \end{align}
-for every $x\in D$, where $H$ is the subgraph given below.
-Keep the CFS degree bounds into $Z$ in $F_D$ as well.
+Here $Z'$ is an additional disjoint color. In the use of Theorem
+2.3 allow the roots in $R_D\cup Z\cup Z'$. The sets $Z,Z'$ may
+equivalently be united after the two kinds of connectors are assigned.
 
 \begin{lemma}\label{sample}
-There is a spanning subgraph $H\subseteq F_D$ with every degree in
+There is a spanning subgraph $H\subseteq F^*$ with every degree in
 $[(1-\epsilon)d,(1+\epsilon)d]$ and
 $e(H[Y])\le\gamma_*d|Y|$ whenever $|Y|\le m_i^\theta$.
 \end{lemma}
 \begin{proof}
 Retain each edge independently with probability $d/f$. Forbid each
 degree failure and each density failure on a set $Y$ connected in
-$F_D$ of order $a\le m_i^\theta$. Testing connected sets suffices
+$F^*$ of order $a\le m_i^\theta$. Testing connected sets suffices
 by summing over components. Degree failure has probability at most
 $2\exp(-\epsilon^2d/3)$. By (2.5) the internal edge count has mean
 at most $\gamma da$. Its upper tail above $1.1\gamma da$ is at most
@@ -317,63 +323,39 @@ Thus CFS (3.1) gives products at least $e^{-1}$ and $e^{-a}$,
 respectively. Lemma 3.5 gives the required outcome.
 \end{proof}
 
-\paragraph{Why use both graphs?}
-A path added during the choice of $R^+$ can use two vertices from a
-part of a neighborhood. For the small upper bound in \eqref{thincond}
-we need parts of order $k$. The number of such parts containing a
-vertex is at most $(1+\epsilon)d$. Only a coarse upper bound is needed
-in $F_D$, so its parts can have constant size.
-
 \subsection{Choosing the outer matching set}\label{blocks}
 \paragraph{Row two.}
-Here $K=10k$, $r_0=10^3K^3$ and $\nu=10K^{-3}$. Apply the proof
-of CFS Lemma 4.7 simultaneously in the modules. Use $F_D$ as the
-factor, putting its neighborhoods in the second family for the
-lower bound. Take the first sample with probability $p=1.4/k$.
-Take the second with $p'=1/(4K)=.025/k$. The expansion lists, the
-path construction and the tree with added leaves use only $p$.
-In the second sample take $\alpha=(p')^2/2$, $\zeta=\nu/4$ and
-$l_{\min}=K^4$ as on CFS pp.~37--38. The tree degree is at most
-$3+\lceil3/p\rceil\le 3+12K$ and $(p')^2/8\ge2\nu$. Hence the
-component constant is at most $2K^8$ with exponent $1/2$.
+Use CFS Lemma 4.7 simultaneously in the higher modules with
+$K=10^7$, $p=.0005$, $r_0=10^3K^3$ and $\nu=10K^{-3}$. Put
+the neighborhoods in $F_D$ and $H$ in the first family. Each has
+size at least $r_0$ and their combined incidence is at most
+$(2+\epsilon)d$, well within the ordinary list bound $r^4$.
+Partition each $F_D$-neighborhood into parts of size $4000$ and
+each $H$-neighborhood into parts of size $10^5$, with a possible
+shorter last part.
 
-At each sampling impose the following upper bounds on new entries.
-Use comparison with a sample of the full list when some entries
-are unavailable.
-\begin{center}
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-List $U$ & Upper fraction at probability $p_j$ & Path part size\\
-\midrule
-Additional lists & $1/2000$ & $2000$ to $3999$\\
-$F_D$-neighborhoods & $1/10000$ & $10000$\\
-$H$-neighborhoods & $1.05p_j$ & at most $50k$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Also require fraction at least $.95p$ in every $H$-neighborhood in
-the first sample. Give these extra tests size $r=\max\{|U|,r_0\}$.
-The failure bounds are $e^{-|U|/12000}$, $e^{-f/60000}$ and
-$2e^{-p'|U|/1200}$, respectively, by CFS (3.2). Each is at most
-$e^{-2\nu r}$, using $\nu r_0=10^4$ and $|U|\ge(1-\epsilon)d$ in
-the last case. The total extra incidence is below $6f<e^{\nu r/4}$.
-Thus the sampling convention on CFS p.~32 applies in both samples.
-
-Fill the $H$ parts except possibly the last. In CFS Lemma 4.6
-the union of parts through any vertex has size at most
+Split additional lists into parts of sizes $4000$ through $7999$.
+At each of the two independent sampling stages impose an upper bound
+of $|U|/1000$ new entries on each additional list $U$. Comparison
+with a sample of the entire list and (3.2) give failure probability
+at most $e^{-|U|/6000}$. With test size $r=\max\{|U|,r_0\}$ this
+is at most $e^{-2\nu r}$ since $|U|\ge10^9$ and $\nu r_0=10^4$.
+The additional incidence is at most $4d<e^{\nu r/4}$. The sampling
+convention on CFS p.~32 therefore applies. Through a vertex the
+parts in the path construction have union of size at most
 \[
- 3999\cdot4f+10000f+50k(1+\epsilon)d<10^{38}.
+ 7999\cdot4d+4000d+10^5(1+\epsilon)d<3\cdot10^{32}.
 \]
-At most two internal vertices enter each part. Thus each additional
-list loses at most $.002$ of its entries, and each $F_D$-neighborhood
-at most $.0004f$ entries. For $U=N_H(x)$ we have
+Each part gains at most two internal vertices. Thus each additional
+list gains at most fraction $.002+2/4000=1/400$ overall.
+For the two kinds of ordinary neighborhoods the upper counts are
 \[
- .95p|U|\le |U\cap R^+|\le 1.05(p+p')|U|+
- 2\left\lceil\frac{|U|}{50k}\right\rceil\le 1.549d/k.
+ 2.1pd+2d/4000<.002d,\qquad
+ 2.1p(1+\epsilon)d+2\lceil(1+\epsilon)d/10^5\rceil<.0011d.
 \]
-Row two gives toughness $2000$ and expansion $14.01f$
-into $R^+\cap D$ for independent sets of $G[D]$.
+Both retain at least fraction $.95p$ in $R^+$. This yields
+toughness $2000$, expansion $14.01f$ into $R^+\cap D$ in $G[D]$,
+and the $(1/2,2K^8)$-component property by Lemma 4.7.
 
 \subsection{Seven neighbors for each vertex omitted from the cores}
 \paragraph{Cores.}
@@ -386,9 +368,9 @@ vertices were deleted. Each remaining set has at most $f$ vertices,
 so by Lemma~\ref{small} the total number remaining is at most
 $4b\alpha(G[Y])$. Since $j\le\alpha(G[Y])$, this gives
 $|Y|\le(2f+4b)\alpha(G[Y])$. Also
-$|D\cap R^+|\le .0004|D|$ by counting in $F_D$. Without a core
+$|D\cap R^+|\le .002|D|$ by counting in $F_D$. Without a core
 this would give an independent set of size at least
-$.9996|D|/(2f+4b)>|D|/v$, contradicting Lemma 3.3 in $G[D]$.
+$.998|D|/(2f+4b)>|D|/v$, contradicting Lemma 3.3 in $G[D]$.
 As $14.01f>7(2f+4b)$, expansion into $D\cap R^+$ and Hall give
 each vertex of $B_{2,D}$ seven neighbors there, all distinct.
 
@@ -405,14 +387,14 @@ once if it supplies a vertex of that union on the list.
 
 \paragraph{Row three, first sample and paths.}
 Let $J=G[D\cap R^+]$. Counting in $F_D$ using the lower bound
-$.95pf$ from row two gives $|V(J)|\ge .95p|D|>2001$.
+$.95(.0005)d$ from row two gives $|V(J)|\ge .95(.0005)|D|>2001$.
 Take a $2000$-factor of $J$ by CFS Theorem 3.2. Use the seven-sets
 as blocks with singletons elsewhere, with $p=.14$ in the sampling
 fact. For expansion lists and $N_H(x)\cap R^+$ require at least
 $.95p$ of every list. For the factor neighborhoods require at least
 $2000p/3$. The large lists have size $r\ge10^7$, with the latter
 ordinary family of incidence at most $(1+\epsilon)d\le r^4$
-since each has size at least $.95(1.4/k)(1-\epsilon)d$.
+since each has size at least $.95(.0005)(1-\epsilon)d$.
 With $\nu=4\cdot10^{-5}$, failure is at most $2e^{-.14r/1200}
 \le e^{-2\nu r}$. Per block the incidence is at most
 $7(r^4+e^{\nu r/4})\le e^{\nu r/2}$ as in CFS Lemma 4.7.
@@ -453,7 +435,7 @@ $e^{-r/2352}$ by (3.2), since the mean is at least $r/294$.
 There are at most $7e^{\zeta r}$ tests of size $r$ per block.
 The sampling convention with $\nu=4\cdot10^{-5}$ applies, as
 $7e^{\zeta r}\le e^{\nu r/2}$ and $1/2352>2\nu$. To check the
-component constant explicitly, let $c=2(10k)^8$. In the proof of
+component constant explicitly, let $c=2K_0^8$. In the proof of
 Lemma 4.4(1) take $l_1=K_0^4$, $\eta=K_0^5(c+1)$ as on p.~38.
 Here $h=1/(400(c+1))$, $\varepsilon=1/8$, $c_4\le24000$,
 $\rho_{\rm loc}=1$ and $\Delta\le25$. These choices satisfy the
@@ -463,10 +445,9 @@ Also $4/(\alpha h)\le10^5 K_0^2(c+1)$. Thus (4.7) gives
 $c'\le K_0^8(c+1)\le k^{17}$, with exponent $1/4$.
 
 Each seven-set retains at least $7-1-2-2=2$ entries outside $R$.
-The lower degree in \eqref{thincond} follows from
-$.95^2(.14)(1.4)(1-\epsilon)>.08$. Both upper bounds into $R_D$
-follow by containment in $R^+$. Independent sets of $G[R_D]$
-are independent in $J$, so the expansion bound still holds.
+The lower degree in \eqref{full} follows from
+$.95^2(.14)(.0005)(1-\epsilon)>.000063$. Independent sets of
+$G[R_D]$ are independent in $J$, so expansion $q$ still holds.
 
 \section{The inner reserve and the color classes}
 \paragraph{Row four.}
@@ -516,7 +497,7 @@ place on disjoint vertex sets.
 \subsection{Colors and stars}
 \paragraph{The colors outside $S_0$.}
 On available vertices outside $S_0\cup R^+$ use the following
-probabilities in place of CFS Table 2. The part $A_s$ is new.
+probabilities in place of CFS Table 2. The colors $A_s$ and $Z'$ are new.
 \begin{center}
 \small
 \begin{tabular}{@{}lrr@{}}
@@ -524,52 +505,54 @@ probabilities in place of CFS Table 2. The part $A_s$ is new.
 Color & Level one & Other levels\\
 \midrule
 $A,W,A_f,B_f$ (each) & 0 & .041\\
-$C_f,\ Z$ (respectively) & 0,\ 0 & .102,\ .05625\\
-$W',\ S_1^-$ & .304,\ .329 & .304,\ 0\\
+$C_f,\ Z,\ Z'$ & 0,\ 0,\ 0 & .102,\ .05625,\ .0015\\
+$W',\ S_1^-$ & .304,\ .329 & .302,\ 0\\
 $S_1^+,\ S_2$ & .135,\ .03 & .135,\ .03\\
 $A'_0,\ A_0,\ A''_0,\ A_s$ & .008,\ .172,\ .011,\ .002 & .008,\ .172,\ .011,\ .002\\
 \bottomrule
 \end{tabular}
 \end{center}
 Make the choices independently at different vertices. The column
-sums are $.991$ and $.98425$. Leave the remaining probability
+sums are $.991$ and $.98375$. Leave the remaining probability
 unassigned. Use the same tests as
 in Stage 7, testing $S_2$ only on descending lists, and also test
-$A_s$ on every $P_x$ with relative error $.10$. For the original
-tests keep relative error $.005$ for probabilities at least $.1$,
-$.02$ below $.1$, and $.001$ for $Z$ in $F_D$. Every descending list and patch
-neighborhood has at least $.995$ available. Thus the lower fractions
-for $S_2,S_1^+$ are at least $.98(.995)(.03)>.02$ and
-$.995^2(.135)>.13$. At level one the fractions for $S_1^-$
-are between $.995^2(.329)>.236$ and $1.005(.329)<.331$.
-The ratio for $W'$ to $S_1^-$ is at most
-$1.005(.304)/(.995(.329))<.934$. Use all module and core tests on CFS pp.~44--45, including
-those on the retained lists for (2.4). In particular all core
-expansion lists are available, and $A,A_f$ still each receive at
-least $.04$ of every such list. CFS Lemma 4.3 with $g=10^{30}$
-therefore gives the required expansion $(49/50)(.04)g>10^{18}$.
+$A_s$ on every $P_x$ with relative error $.10$. Use relative
+error $.005$ for probabilities at least $.1$ and $.02$ below $.1$,
+except for the special tests specified here. Every descending list
+and patch neighborhood has at least $.995$ available. Thus the
+fractions for $S_2,S_1^+$ are at least $.98(.995)(.03)>.02$ and
+$.995^2(.135)>.13$. At level one $S_1^-$ receives between
+$.995^2(.329)>.236$ and $1.005(.329)<.331$ and the ratio for $W'$
+to $S_1^-$ is at most $1.005(.304)/(.995(.329))<.934$.
 
-Above level one also test $Z$ on the $H$-neighborhoods with relative
-error $.0005$. Since at most $1.549d/k$ entries are in $R^+$, the
-resulting counts divided by $d$ lie between
-\[
- .9995(.05625)(1-\epsilon-1.549/k)>.05591
- \quad\text{and}\quad 1.0005(.05625)(1+\epsilon)<.05631.
-\]
-This completes \eqref{full}--\eqref{thincond} once the tests hold.
+Use the tests in $F_D$ for $A'_0,A''_0$ at all levels and for $W'$
+at level one. All have availability at least $.995$. Keep the
+level-one star list tests for $W'$ and all higher core tests in
+$F_V$ and on the expansion lists as on CFS p.~45. In particular
+$A,A_f$ each receive at least $.04$ of every core expansion list,
+giving expansion $(49/50)(.04)10^{30}>10^{18}$ by CFS Lemma 4.3.
+
+Above level one test $W',Z,Z'$ on the $H$-neighborhoods with relative
+errors $.005,.0005,.02$, respectively. Their available sizes divided
+by $d$ lie between $1-\epsilon-.0011$ and $1+\epsilon$.
+Multiplication by the color probabilities and error factors gives
+\eqref{thincond} and \eqref{extra}. For example, the lower value
+for $W'$ is $.995(.302)(1-\epsilon-.0011)>.3$.
 
 For the $A_0$ test in $F_0$, availability is at least
 $1-.078-.005=.917$, so the mean exceeds $.09f_0$.
 Among the other old tests with tolerance $.005$ the mean is still at
 least $.09r$, and for tolerance $.02$ it is at least $.974(.008)r$.
-The $A_s$ tests have mean at least $.995(.002)f$ and failure probability
-at most $2\exp(-.995(.002)f/300)$. Thus the non-$Z$ failure bound
-$e^{-7.2\cdot10^{-7}r}$ on CFS p.~45 applies, with ordinary incidence
-still below $100f$ (the added tests contribute at most $b$). The
-expansion tests and $Z$ estimates are unchanged. The extra $Z$ tests have failure at most $e^{-4\cdot10^{-9}d}$ and
-add at most $(1+\epsilon)d e^{-2\cdot10^{-9}d}$ per vertex to the
-sum of values, keeping it below $10^{-10}$. The same local
-lemma calculation gives all the tests simultaneously.
+The $A_s$ tests have mean at least $.995(.002)d$.
+Thus the usual failure bound $e^{-7.2\cdot10^{-7}r}$ on CFS p.~45
+applies outside the special $H$ tests. Ordinary incidence remains
+below $100f$ and the core expansion tests are unchanged. Each of
+the three $H$ tests fails with probability at most
+$e^{-4\cdot10^{-9}d}$ by Chernoff, the smallest exponent coming
+from $Z$. Giving these tests value $e^{-2\cdot10^{-9}d}$ adds at
+most $3(1+\epsilon)d e^{-2\cdot10^{-9}d}$ per vertex. The sum of
+values stays below $10^{-10}$, so CFS (3.1) suffices also for these
+tests, each on at most $(1+\epsilon)d$ variables.
 
 \paragraph{The first-level stars.}
 To check the largest leaf requirement explicitly, write $X=X_1\cup
@@ -619,7 +602,7 @@ choices. The five possible target sets are pairwise disjoint.
 \item Unsaturated vertices in $B_1$ take two uncolored vertices of
 their triples. Denote the set of these children by $B'_0$.
 \item Saturated vertices $x$ in $B_1$ take children in $P_x\cap A_s$.
-There are at least $.90(.995)(.002)f>2b$ candidates each and each
+There are at least $.90(.995)(.002)d>2b$ candidates each and each
 vertex occurs at most $b$ times, so Hall applies.
 \item Vertices of $S_0$ take children in $A_0$ along $F_0$. The forward
 degree is at least $.995(.917)(.172)f_0>2(.078)f_0$ and the reverse
@@ -627,7 +610,7 @@ degree at most $.078f_0$ by \eqref{s0}. Again apply Hall.
 \item Each vertex of $B_{2,D}$ uses two entries of its seven-set remaining
 in $R^+\setminus R$. Vertices of $R^+$ take two children in $A''_0$
 by Hall in $F_D$, since the forward degree is at least
-$.98(.995)(.011)f>2f/200$ and the reverse degree at most $f/200$.
+$.98(.995)(.011)d>2d/200$ and the reverse degree at most $d/200$.
 \end{itemize}
 A core exists, since otherwise $2n$ distinct children would be needed.
 Set
@@ -653,7 +636,7 @@ Orient the outside-core child assignments of the previous section
 toward their children. As in CFS Stage 9, give each module 1400
 distinct representatives in $U_0$, each with an additional arc into
 $A'_0$ in a core of that module. Indeed one fixed core per module
-supplies at least $.0076 f$ such vertices, using $F_D$ at level one
+supplies at least $.0076 d$ such vertices, using $F_D$ at level one
 and $F_V$ otherwise. Split off 1400 disjoint groups of $\lceil1/\xi\rceil$
 vertices each. Every group sends at least $f_0$ edges of $F_0$ to
 $U_0$, and a vertex there receives at most $f_0$ edges overall.
@@ -746,56 +729,107 @@ forbidden set $X$ still has size at most
 \]
 In a patch $P$ put $S=V(P)\cap S_1^-$, $X'=S\cap X$ and
 $d_-(x)=d_P(x,S)$. In $P[S\setminus X']$ delete vertices of
-current degree below $.2d_-(x)$ repeatedly. Write $B$ for the
-deleted vertices. At deletion each vertex has at least $.8d_-(x)$
-neighbors in $X'$ or earlier in $B$, and at most $.2d_-(x)$ later
+current degree below $.25d_-(x)$ repeatedly. Write $B$ for the
+deleted vertices. At deletion each vertex has at least $.75d_-(x)$
+neighbors in $X'$ or earlier in $B$, and at most $.25d_-(x)$ later
 in $B$. Internal edges count once in each direction, giving
 \[
- .6\sum_{x\in B}d_-(x)\le \sum_{x\in X'}d_-(x)\le .331D_1|X'|.
+ .5\sum_{x\in B}d_-(x)\le \sum_{x\in X'}d_-(x)\le .331D_1|X'|.
 \]
 A blocked leaf has all its $d_-$ neighbors in $X'\cup B$.
 A vertex $x$ of $X'\cup B$ meets at most $.934d_-(x)$ leaves
 by the hypothesis of Theorem 2.4. Summing over disjoint patches, the number
 blocked is at most
 \[
- \frac{.934\cdot.331D_1}{.236b_1}(1+1/.6)|X|
- < 1.03\cdot10^{34}h\quad(h>0).
+ \frac{.934\cdot.331D_1}{.236b_1}(1+1/.5)|X|
+ < 8.52\cdot10^{30}h\quad(h>0).
 \]
 For $h=0$ none are blocked. The remaining minimum degree is
-at least $.2(.236)b_1>10^{10}$ when nonempty. Lemma 6.1 supplies
+at least $.25(.236)b_1>10^{10}$ when nonempty. Lemma 6.1 supplies
 a switch at an available neighbor, and the three exits have unused
 choices as before. At most $h$ trees lose all $\Lambda$ leaves.
 CFS Lemma 3.6 now gives compatible options.
 
 \paragraph{Higher trees.}
-Use Lemma 6.2 in every patch with $a=.13b_1/f$ and $\beta=.13$.
-Then $af/4>10^{10}$, and the load bound is at most
-$1000\ell_i/a'$, where $a'=.02\gamma<a$. Any $r$ descending
-lists have together at least $.02br/f=a'r$ distinct entries in
+Use the proof of Lemma 6.2 with $a=.13b_1/f$, $\beta=.13$
+and deletion threshold $.4af>10^{10}$ instead of $af/4$.
+In its notation each deleted vertex has at least $.6d_{G[S]}(x)$
+neighbors already lost. The internal-edge term is at most
+$.5\sum_{x\in Y}d_{G[S]}(x)$, so the sum is at most $10f|W|$.
+Consequently at most $11|W|/(a\beta)$ starting vertices are
+blocked. The same exponential potential proof on pp.~64--65
+with $11$ replacing $5$ gives load $44\ell_i/(a\beta)$, at most
+$1000\ell_i/a'$ where $a'=.02\gamma<a$. Any $r$ descending
+lists have together at least $.02br/d\ge a'r$ distinct entries in
 $S_2$. Hall allows at most $\lceil1/a'\rceil$ children per parent.
 Use $a'$ throughout the option counts on CFS pp.~67--68.
 Since $1+\lceil1/a'\rceil<10^{24}$ and $1000/a'<2\cdot10^{27}$,
 the bound $b_i\le10^{69+36(i-1)}$ there still holds. Lemma 6.3
 and the remaining exit choices give Theorem 2.4 as required.
 
-\section{Matching via the thinned graph}\label{match}
-Use CFS Theorem 2.3 with \eqref{full}--\eqref{thincond}, Lemma
-\ref{sample}, the original bounds into $Z$ in $F_D$ and $q=10^{26}$.
-We verify the changes in its proof. First, in Section 5.2 the
-degree bound on $F_D[R_D\cup Z\cup W']$ becomes
-$(.306+.05631+.0005)f<.363f$. Thus Lemma 5.1 still uses $F_D$,
-with all its original bounds. Below write $R=R_D$ within one module,
-$\delta_0=25\cdot10^6$ and $\Delta_0=1.025\delta_0$.
+\section{Matching on a larger set of marks}\label{match}
+We prove the variant of CFS Theorem 2.3 given in Section~\ref{thin}.
+Within one higher module write $R=R_D$, $Z^*=Z\cup Z'$,
+$\delta_0=25\cdot10^6$ and $\Delta_0=1.025\delta_0$. Use
+$s=\lfloor m_i^{1/400}\rfloor$ as in (2.2). In particular
+$s\ge10^{1200000}$. A mark is any vertex of $R$.
 
-\paragraph{Connectors.}
-In Lemma 8.1 use $H$ instead of $F_D$. For $w\in Z$ put
-$d_w=d_H(w,R)$ and with probability $.645kd_w/d$ choose a uniform
-pair of distinct mark neighbors in $H$, independently across $w$.
-This probability is below one. The expected degree of a mark in the
-resulting multigraph is $1.29k\,d_H(x,Z)/d$, between
-$1.0097346\delta_0$ and $1.0169586\delta_0$.
+\subsection{Trees at the eventual roots}
+In CFS Section 5.2 put $V'=R\cup Z^*\cup W'$ and use
+$H[V']$ in place of $F_D[V']$. By \eqref{full}--\eqref{extra},
+\[
+ \Delta(H[V'])\le(.0011+.05631+.0016+.30355)d<.363d,
+ \qquad d_H(x,W')\ge.3d.
+\]
+The density bound is now $\gamma_*d$. We check the conclusion of
+the last case of Lemma 3.8 directly. From each vertex of $V'$
+choose $g=2\cdot10^{16}$ arcs independently and uniformly into its
+neighbors in $W'$ with replacement. Expected degrees are at most
+$\lambda=2.21g$. For $|Y|\le s^{100}$ the expected number of internal
+edges per vertex is at most $2g\gamma_*/.3<5\cdot10^{-5}$.
+For $|Y|\le500$ it is at most $500g/(.3d)<2\cdot10^{-8}$.
+Each degree depends on at most $10^{45}$ trials, each involving
+at most $10^{45}$ possible vertices.
 
-For $Y\subseteq R$, $|Y|\le s^{10}$, let $a_w=d_H(w,Y)$.
+Use the proof of CFS Lemma 3.7 with $u_{\rm loc}=4$ and the preceding
+two bounds for $\varepsilon$ and $\varepsilon_a$ when $a\le500$.
+In that proof the total value at a fixed trial of forbidden connected
+specifications on $a$ vertices is bounded by
+\[
+ (4.2\lambda)^{a-1}(3\varepsilon_a/u_{\rm loc})^{u_{\rm loc}a+2}.
+\]
+At $a=2$ this is below $2\cdot10^{-61}$. The ratio up to $500$
+is below $.4$ and for $a>500$ the bound is at most $.4^{a-1}$,
+since $4.2\lambda(3\varepsilon/4)^4<.4$. Including degree events
+of value $10^{-130}$ gives a total below $10^{-59}$ per trial.
+The local lemma products are therefore greater than $1/2$ for
+degree tests and $1.05^{-r}$ for $r$ specifications, as required
+on CFS p.~21. As $1.007\lambda<2.23g$, this gives (5.2) exactly.
+All arcs belong to $H$ and the bipartite version still has left
+degree $g$ and right degree at most $1.23g$. This proves CFS
+Lemma 5.1 with $Z^*$ and the original construction of the family
+$\mathcal B$, including its order and incidence bounds.
+
+\subsection{A small subset and private connectors}
+Independently select each mark with probability $3.75\cdot10^{-6}$
+to form $P$. Test every $N_H(x)\cap R$ with relative error $.01$.
+By \eqref{full} the mean is at least $.000063d(3.75\cdot10^{-6})$.
+Each failure probability is less than $e^{-1000}$ and each test
+shares a variable with fewer than $4d^2$ others. The symmetric local
+lemma gives, simultaneously for all $x$,
+\[
+ .08d/k\le d_H(x,P)\le1.549d/k.
+\]
+Call members of $P$ primary marks. We construct CFS Lemma 8.1 only
+on $P$, with connector set $Z$. Every $w\in Z$ chooses a uniform
+pair of distinct neighbors in $P$ with probability $.645kd_w/d$,
+where $d_w=d_H(w,P)$, independently across $w$. Otherwise it
+chooses nothing. This probability is below one. The expected degree
+of a primary mark in the resulting multigraph is
+$1.29k\,d_H(x,Z)/d$, between $1.0097346\delta_0$ and
+$1.0169586\delta_0$.
+
+For nonempty $Y\subseteq P$, $|Y|\le s^{10}$, let $a_w=d_H(w,Y)$.
 The expected internal edge count is
 \[
  \frac{.645k}{d}\sum_{w\in Z}a_w\frac{a_w-1}{d_w-1},
@@ -834,38 +868,85 @@ greater than $1/2$ for degree events and greater than $1.05^{-r}$
 for specifications of $r$ trials. The degree failure bound
 $10^{-170}$ is unchanged. This proves the conclusion of Lemma 8.1,
 including (8.1), since $.007\Delta_0$ fits both degree margins.
-Its paths lie in $H\subseteq F_D$.
+Its paths lie in $H$.
 
-\newpage
-\paragraph{Larger minimum cell size.}
-Retain the centers and the rooted trees in CFS Lemma 8.2. Each
-nearest-center class has size at least
+\begin{lemma}\label{attach}
+The marks outside $P$ can be attached as leaves to primary marks
+by paths of length two via distinct vertices of $Z'$, with at most
+$10^7$ leaves at each primary mark.
+\end{lemma}
+\begin{proof}
+From $R\setminus P$ to $Z'$ the forward degree in $H$ is at least
+$.0014d$ and the reverse degree at most $.0011d$. Hall gives
+distinct connectors. From these connectors into $P$ the forward
+degree is at least $.08d/k$ and the reverse degree at most $.0016d$.
+Since $.0016k/.08=7\cdot10^6$, Hall with copies gives the
+claimed load. These connectors are disjoint from those used on $P$.
+\end{proof}
+
+\subsection{Cells containing all marks}
+Work first on the multigraph on $P$. Assign each primary edge's
+connector to one endpoint. Assign each leaf connector to its leaf.
+For a member $B$ of $\mathcal B$ give each primary mark weight
+equal to the number of vertices of $B$ among itself and its owned
+connectors. For now the leaves and their connectors have zero weight.
+Thus the weights satisfy exactly the hypotheses of CFS Lemma 8.2,
+including the incidence estimate on p.~73. Choose centers and
+nearest-center classes on $P$ as there. Their primary trees have
+depth at most $a_1=\lceil2.2915\log_{\delta_0}s\rceil$. Mark just
+the primary vertices within the prescribed radius $a_2$ as shallow.
+Their total weight per $B$ is at most $s^{1.9751}$.
+
+Attach the leaves of Lemma~\ref{attach} before cutting classes,
+counting each attachment as one tree edge represented by its
+two-edge path. No added leaf is shallow. Each nonshallow primary
+mark has at most
 \[
- s^{.9355(1.06925-2/100000)}>s^{1.00026}>(\Delta_0+1)s
+ (1+10^7)s^{1.0015(.3205+2/100000)}\le s^{.3211}
 \]
-by (2.2). Cut subtrees and attach the remainder as on p.~73.
-Every cell now has between $s$ and $(\Delta_0+1)s$ marks, so every
-class has at least two cells. If the total number is odd, merge two
-cells adjacent in one original class tree, including their joining
-edge. The number becomes even and positive. Root each cell at its
-vertex nearest the original center. All downward paths are still
-parts of original downward paths, so all depth, weight and descendant
-bounds persist. The new cell orders lie in $[s,3\Delta_0s]$.
+descendants, by the unrounded depth estimate on CFS p.~73 and
+$s\ge10^{1200000}$. This holds also for leaves. The total depth
+is at most $a_1+1\le6\log_{\delta_0}s$.
 
+Each class has at least $s^{.9355(1.06925-2/100000)}>s^{1.00026}$
+primary marks, hence more than $(2\Delta_0+1)s$. Repeatedly cut
+off a subtree of a deepest vertex with at least $s$ descendants
+including itself. Each child subtree has fewer than $s$ vertices
+and there are at most $\Delta_0+10^7<2\Delta_0$ children.
+Attach a final remainder of fewer than $s$ vertices to a neighboring
+removed subtree. All pieces have order in $[s,(2\Delta_0+1)s]$,
+so each class has at least two. If their total number is odd, merge
+two adjacent pieces of one original class tree. Root the pieces at
+their vertices nearest the original center. Downward paths are
+preserved. The result is a positive even number of cells of orders
+in $[s,5\Delta_0s]$.
+
+\paragraph{Control of root counts.}
+In (8.2) use the actual owners, including the leaves. No mark owns
+more than $\Delta_0$ connectors. A connector belongs to a unique
+owner and this owner has at most $s^{.3211}$ descendants if
+nonshallow. Thus the sets $S(u)$ of that equation have the original
+size and multiplicity bounds. In particular leaf connectors, omitted
+from the shallow weights, are charged to their nonshallow leaf
+whenever kept. The shallow weight bound and (8.2) count all retained
+vertices just as in CFS.
+
+\paragraph{Expansion on the full set.}
+The quotient is formed from $G[R]$, including the leaves.
 Keep $\sigma=s/(3\Delta_0)$ in Lemma 8.3. Its proof uses
 $q\ge4f'$ for $f'=2\gamma f$, which still holds. The independent-set
 bound there extends to $s^{20}$ marks by exactly the same maximal
 subgraph and coloring argument, since $s^{20}\le s^{100}$.
 In Claim 8.2 apply Lemma 4.4(2) with cell lower bound $s$,
-$\tau_{\rm loc}=3\Delta_0$, $c_p=1$, tree degree bound
+$\tau_{\rm loc}=5\Delta_0$, $c_p=1$, tree degree bound
 $6030\Delta_0^2$ and the same local parameter $10^{60}$.
 The selection probability remains $s^{-.49}$, and now
 \[
- q/f'=10^{26}/(2\gamma f)>400000\cdot3\Delta_0+2.
+ q/f'=10^{26}/(2\gamma f)>400000\cdot5\Delta_0+2.
 \]
 Here $s\ge 10^{1200000}>(10^{60})^{1500}$,
 $c_2=k^{17}<(10^{60})^{20}$ and both the degree bound and
-$3\Delta_0$ are below $(10^{60})^3$. The contribution $s^{-2}$
+$5\Delta_0$ are below $(10^{60})^3$. The contribution $s^{-2}$
 to the sum of local lemma values at a mark is no larger than the
 previous $\sigma^{-2}$. The events for parts (ii) and (iii) of
 Claim 8.2 are unchanged. In particular, their contribution is at
@@ -873,11 +954,11 @@ most $s^{-2}$ and $2s^{-2}\le s^{-1}$ as required for the new
 choice of the lower cell bound.
 
 \paragraph{Assigning positions to marks.}
-In the proof of Theorem 2.3 on CFS p.~75, choose $r(z)$ for
+In the proof of Theorem 2.3 on CFS p.~75, choose $r(z)\in P$ for
 each position $z$ on a strand using $H$. For a set $X$ of positions,
 edge counting in $H$ gives
 \[
- |N_H(X)\cap R|\ge
+ |N_H(X)\cap P|\ge
  \frac{(.08d/k)|X|}{(1+\epsilon)d}>\beta_R|X|
  \qquad(X\ne\varnothing).
 \]
@@ -886,12 +967,12 @@ $\lceil1/\beta_R\rceil$ as before. The upper cell size is still
 at most $10\Delta_0s$. Thus the candidate sets $C(x)$ of Claim 8.2
 can be chosen as before and have the same incidence bounds.
 
-\paragraph{Returning to the full factor.}
-The connectors chosen in $H$ are distinct and belong to $Z$. Their
+\paragraph{Completing the matching.}
+The connectors chosen in $H$ are distinct and belong to $Z^*$. Their
 ownership still counts every connector used in a cell tree at one
 of its ends. The bound on shallow weight in Lemma 8.2 and the
 descendant bound (8.2) therefore apply to the sets $B$ constructed
-using $F_D$ in Section 5.2 of CFS. The retained marks and connectors
+using $H$ in the modified Section 5.2 of CFS. The retained marks and connectors
 give a root set $Q$ obeying the same sparsity bounds as in the proof of
 Theorem 2.3. The use of Lemma 5.1 for its trees, the contact conflict
 count and the final matching in Section 8 of CFS now apply unchanged.
@@ -918,7 +999,7 @@ level-one leaves meet its neighborhood bound because they lie in
 $W'$. CFS Theorem 2.5 pairs the exits with paths giving a connected
 multigraph on the switches.
 
-The vertices still to cover contain $S_0^*\cup L_0$ as well as
+Treat $Z\cup Z'$ as one color from now on. The vertices still to cover contain $S_0^*\cup L_0$ as well as
 $A_f\cup B_f\cup C_f$, by the disjoint colors. Apply part (5) on this
 set. Extend the resulting paths within modules as in CFS Step 3.
 The higher-level cores still satisfy Theorem 2.6, since their factors,
@@ -935,13 +1016,13 @@ cycle through $e$. Removing $e$ proves Theorem~\ref{main}.
 \paragraph{Numerical limit of these choices.}
 The first selection requires
 \[
- 1.04\lceil1.075\rho/.074\rceil\approx2.96119\cdot10^{45}
+ 1.04\lceil1.075\rho/.074\rceil\approx2.356865\cdot10^{40}
 \]
 in independent-set expansion. Here $\rho$ pays for six neighbors across
 two parities, and $v$ is set chiefly by the seven neighbors for
 each vertex left outside the higher cores. These are costs of this
-construction. The argument gives no lower bound on the optimal
-toughness.
+construction. Our companion note \emph{A cut inequality for prescribed
+Hamilton path endpoints} considers the conjectural threshold $9/4$.
 
 \begin{thebibliography}{1}
 \small
@@ -950,7 +1031,7 @@ toughness.
 \href{https://arxiv.org/abs/2612.22466v2}{arXiv:2612.22466v2} (2026).
 See also the authors' \href{https://github.com/Altifina-Dev/chvatal-toughness/blob/main/manuscript/NOTES.md}{reading notes}.
 \bibitem{previous} \emph{A smaller toughness bound for Hamilton-connectedness},
-earlier version with threshold $3\cdot10^{49}$,
-\href{https://github.com/geneweng/math-open/blob/a3cb2f5/toughness/main.tex}{revision a3cb2f5}.
+earlier version with threshold $3\cdot10^{45}$,
+\href{https://github.com/geneweng/math-open/blob/0f76c4a/toughness/main.tex}{revision 0f76c4a}.
 \end{thebibliography}
 \end{document}

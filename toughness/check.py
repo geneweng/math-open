@@ -19,19 +19,18 @@ f0 = 10**9
 k = 350 * 10**6
 b = 68 * 10**10
 gamma = Q(b, f)
-b1 = 31 * 10**10
-D1 = 2 * 10**24
-leaves = 10**38
+b1 = 21 * 10**10
+D1 = 10**21
+leaves = 10**33
 u = 19500 * leaves
-v = 8 * 10**42
-T = 3 * 10**45
-rho = 196 * 10**42
+v = 64 * 10**36
+T = 24 * 10**39
+rho = 156 * 10**37
 d = 2 * 10**27
 eps = q(.0001)
 q_marks = 10**26
-K = 10*k
-K0 = 10**7
-tau = 10**18
+K = K0 = 10**7
+tau = 2 * 10**17
 
 
 def row(name, toughness, degree_bound, p, output, need, expansion, p_max, e_max, K=10**7):
@@ -46,33 +45,34 @@ def row(name, toughness, degree_bound, p, output, need, expansion, p_max, e_max,
     return expand
 
 
-# Table of selections. K is local to the R+ construction.
+# The four selections and their local lemma parameters.
 p = q(.074)
-first = row("S0", T, 10**14, p, tau, rho, T, q(1.71e33), q(2.962e45))
-p1, p2 = Q(14, 10*k), Q(1, 4*K)
-row("R+", v, 10**38, p1, 2000, q(14.01)*f, v, q(3.42e42), q(7.832e42), K)
+first = row("S0", T, 10**14, p, tau, rho, T, q(3.42e32), q(2.357e40))
+p1 = q(.0005)
+row("R+", v, 3*10**32, p1, 2000, q(14.01)*f, v, q(1.026e37), q(6.266e37), K)
 row("R", 2000, 7, q(.14), 2, q_marks, q(14.01)*f, 1142, q(7.986e26))
 row("S0'", tau, 200*f0, q(.16), 50000, 1, rho, q(1.71e17), q(6.988e24))
 assert first == q(1.04) * ceil(q(1.075) * rho / p)
 assert q(.95)*p > q(.064)
 assert q(1.05)*p + Q(2, 10**5) + Q(2, f0) < q(.078)
 assert 2*f0 + 1 < q(.064)*2*T
-assert f0 + 2*f + b < 4*f and v > 10*f and v > 8*k*(2*f0 + 1)
-assert u < v and 10000*T == 3*10**49
+assert f0 + d + D1 + b < 4*d and v > 10*f
+assert f0 < b1 <= b <= D1 < d < f < u < v and 125000*T == 3*10**45
 
-# Patch extraction, switch pruning, and propagation along descending lists.
-pt = q(2e-10)
-assert (10**11+2)*b < D1 and 10**24+2*b < D1
-assert pt*f == 4*10**23 and 2*pt*f+1 < 10**24
-assert pt + Q(1, 10**11) == q(1.05)*pt
-assert q(.99)*b/2 > q(1.05)*b1
-assert q(.2)*q(.236)*b1 > 10**10
+# Three indegree ranges and the revised switch counts.
+M = 2*10**7
+assert M**3*b >= f and 40*M*b+1+2*b < D1
+for h in (M*b, M*M*b):
+    pt = Q(20*b,h)
+    assert pt < 1 and Q(b,h)+pt == q(1.05)*pt and pt*M*h == 20*M*b
+assert q(.99)*b/3 > q(1.05)*b1
+assert q(.25)*q(.236)*b1 > 10**10
 assert 2*q(2.27e20) + Q(90*f0, 40-2) <= q(4.55e20)
-blocked = q(.934)*q(.331)*D1*(1+1/q(.6))*q(4.55e20)/(q(.236)*b1)
-assert blocked < q(1.03e34) < leaves
+blocked = q(.934)*q(.331)*D1*(1+1/q(.5))*q(4.55e20)/(q(.236)*b1)
+assert blocked < q(8.52e30) < leaves
 a, ap = q(.13)*b1/f, q(.02)*gamma
-assert a*f/4 > 10**10 and a > ap
-assert 20/(a*q(.13)) <= 1000/ap
+assert q(.4)*a*f > 10**10 and a > ap
+assert 44/(a*q(.13)) <= 1000/ap
 assert 1+ceil(1/ap) < 10**24 and 1000/ap < 2*10**27
 assert q(2.28)*q(2.27)*2 < 100 and 69+36+Q(3*120, 99) <= 120-2
 
@@ -86,31 +86,28 @@ assert rho > 12*(q(2.01)*v + b) + 2
 star_p = Q(1, 6*leaves)
 assert star_p*u == 3250 and star_p*q(.96)*u == 3120
 assert 8*28*leaves <= u and 1/star_p > 24000
-assert 48*(Q(4+40000*f+102*leaves, u)+Q(1, 65)) < q(.992)
+assert 48*(Q(4+40000*d+102*leaves, u)+Q(1, 65)) < q(.992)
 
 # Independent edge thinning and row two. The base 2 is a lower bound for e.
 assert eps**2*d/3 > 1002 and q(.1)**2*gamma*d/3 > 2000
 assert 4*f < 2**999 and 4 < 2**10 and 2*f < 2**990
 nu2 = Q(10, K**3)
 r0 = 1000*K**3
-assert (1+eps)*d < r0 < f and nu2*r0 == 10**4
-assert p1 >= p2 and p1 < Q(1, 20000) and p2**2/8 >= 2*nu2
-assert 3+ceil(3/p1) <= 3+12*K
-assert Q(f0, 12000) >= 2*nu2*r0 and Q(1, 60000) > 2*nu2
-assert p2*(1-eps)*d/1200 > 2*nu2*r0+1
-assert 6*f < 2**2500
-assert 3999*4*f + 10000*f + 50*k*(1+eps)*d < 10**38
-assert 2*Q(1,2000)+Q(2,2000) == q(.002) < Q(1,400)
-assert Q(4,10000) < q(.0005)
-assert q(1.05)*(p1+p2)*(1+eps)*d + 2*ceil((1+eps)*d/(50*k)) <= q(1.549)*d/k
-assert q(.95)*p1*v > 2001 and q(.95)*p1*f > Q(f,8*k)
-assert f <= Q(f,8*k)**4
+assert r0 < (1-eps)*d and nu2*r0 == 10**4
+assert p1 == Q(1,2000) and p1**2/8 >= 2*nu2
+assert Q(f0,6000) >= 2*nu2*r0 and Q(1,6000) > 2*nu2
+assert 4*d < 2**2500 and (2+eps)*d < r0**4
+assert 7999*4*d + 4000*d + 10**5*(1+eps)*d < 3*10**32
+assert q(.002)+Q(2,4000) == Q(1,400)
+assert q(2.1)*p1 + Q(2,4000) < q(.002)
+assert q(2.1)*p1*(1+eps)*d + 2*ceil((1+eps)*d/10**5) < q(.0011)*d
+assert q(.95)*p1*v > 2001 and q(.998)*v > 2*f+4*b
 
 # Seven-sets for the remainder of the cores. The two rounds use different blocks.
 nu = q(.00004)
 p3 = q(.14)
 assert 7*p3 <= 1 and 7-1-2-2 == 2
-assert q(.95)**2*p3*p1*(1-eps) > q(.08)/k
+assert q(.95)**2*p3*p1*(1-eps) > q(.000063)
 rmin = q(.95)*p1*(1-eps)*d
 assert rmin > 10**7 and (1+eps)*d <= rmin**4
 assert (p3/1200-2*nu)*10**7 > 1
@@ -141,21 +138,20 @@ assert q(.00004)*10**7/4 > 4
 # Color probabilities and degree bounds.
 common = sum(map(q, [.304, .135, .03, .008, .172, .011, .002]))
 assert common + q(.329) == q(.991)
-assert common + 4*q(.041) + q(.102) + q(.05625) == q(.98425)
+assert common - q(.304) + q(.302) + 4*q(.041) + q(.102) + q(.05625) + q(.0015) == q(.98375)
 assert q(.995)*q(.98)*q(.03) > q(.02)
 assert q(.995)**2*q(.135) > q(.13)
 assert q(.995)**2*q(.329) > q(.236) and q(1.005)*q(.329) < q(.331)
 assert q(1.005)*q(.304) < q(.934)*q(.995)*q(.329)
 assert 1-q(.078)-q(.005) == q(.917)
 assert q(.995)*q(.917)*q(.172) > 2*q(.078)
-assert q(.90)*q(.995)*q(.002)*f > 2*b
+assert q(.90)*q(.995)*q(.002)*d > 2*b
 assert q(.98)*q(.995)*q(.011) > Q(2, 200)
 assert q(.98)*q(.995)*q(.008) > q(.0076)
-assert q(.0076)*f > 1400*25*10**6
+assert q(.0076)*d > 1400*25*10**6
 assert q(.98)*q(.041) > q(.04)
 assert q(.995)**2*q(.304) > q(.3) and q(1.005)*q(.304) < q(.306)
-assert q(.995)*q(.999)*q(.05625) > q(.05591)
-assert q(1.001)*q(.05625) < q(.05631)
+assert q(.04)*q(.98)*10**30 > 10**18
 assert q(1.14)*q(.88) > 1 and q(8.4)*q(.12) > 1
 for mean, error in [(q(.09), q(.005)), (q(.974)*q(.008), q(.02)), (q(.995)*q(.002), q(.1))]:
     assert (mean*error**2/3 - q(7.2e-7))*f0 > 1
@@ -178,13 +174,36 @@ bound = 4*((16 + q(.19)/q(.00015))/49999 + Q(1, 17)
 assert bound < q(.52)
 print(f"CFS (4.11) = {float(bound):.12g}")
 
-# Z degrees in H and the replacement for CFS Lemma 8.1.
+# Three color tests in the thinned graph.
 delta0 = 25*10**6
 Delta0 = q(1.025)*delta0
-assert q(.9995)*q(.05625)*(1-eps-q(1.549)/k) > q(.05591)
-assert q(1.0005)*q(.05625)*(1+eps) < q(.05631)
-assert q(.05591)/(12*10**6) > q(4e-9) + Q(1,d)
-assert q(.306)+q(.05631)+q(.0005) < q(.363)
+for prob, err, lo, hi in [(.302, .005, .3, .30355), (.05625,.0005,.05591,.05631),
+                          (.0015,.02,.0014,.0016)]:
+    base = (1-eps-q(.0011))*q(prob)
+    assert (1-q(err))*base > q(lo)
+    assert (1+q(err))*q(prob)*(1+eps) < q(hi)
+    assert q(err)**2*base/3 > q(4e-9) + Q(1,d)
+assert sum(map(q,[.30355,.05631,.0016,.0011])) < q(.363)
+
+# Tree arcs, CFS 3.8 with the small-set bound checked separately.
+g = 2*10**16
+lam = q(2.21)*g
+assert (q(.363)*d+1)*g < 10**45
+assert q(1.007)*lam < q(2.23)*g
+assert 2*g*q(1.1)*gamma/q(.3) < q(5e-5)
+assert 500*g/(q(.3)*d) < q(2e-8)
+assert q(4.2)*lam*(3*q(2e-8)/4)**10 < q(2e-61)
+assert q(4.2)*lam*(3*q(5e-5)/4)**4 < q(.4)
+assert (q(2e-61)+q(.4)**500)/q(.6) + 10**45*q(1e-130) < q(1e-59)
+assert 2*10**45*q(1e-59) < q(.01)
+
+# Primary marks and their two kinds of connectors.
+sample = q(3.75e-6)
+assert q(.99)*sample*q(.000063) > q(.08)/k
+assert q(1.01)*sample*q(.0011) < q(1.549)/k
+assert sample*q(.000063)*d*q(.01)**2/3 > 1001
+assert 3*(4*d**2+1) < 2**1000
+assert q(.0014) > q(.0011) and q(.0016)*k/q(.08) == 7*10**6
 assert q(.645)*q(1.549) < 1
 assert q(1.29)*k*q(.05591) == q(1.0097346)*delta0
 assert q(1.29)*k*q(.05631) == q(1.0169586)*delta0
@@ -200,7 +219,8 @@ assert (q(1e-37)+q(.4)**500)/q(.6) + 3*10**27*q(1e-130) < q(1e-35)
 assert 2*3*10**27*q(1e-35) < q(.01)
 assert q(.9355)*(q(1.06925)-Q(2,100000)) > q(1.00026)
 assert q(.00026)*1200000 > 9 and Delta0+1 < 10**9
-assert 2*(Delta0+1) <= 3*Delta0
-assert q_marks/(2*gamma*f) > 400000*3*Delta0+2
+assert 2*(2*Delta0+1) <= 5*Delta0 and 10**7 < Delta0
+assert (q(.3211)-q(1.0015)*(q(.3205)+Q(2,100000)))*1200000 > 8
+assert q_marks/(2*gamma*f) > 400000*5*Delta0+2
 assert q(.08)/(1+eps) > Q(1,25)
-print(f"Improvement factor = {float(Q(3*10**49,T)):.5f}. All arithmetic checks passed.")
+print(f"Improvement factor = {float(Q(3*10**45,T)):.5f}. All arithmetic checks passed.")

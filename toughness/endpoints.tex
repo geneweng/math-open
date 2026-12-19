@@ -1,0 +1,481 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Toughness and prescribed endpoints}
+\fancyhead[R]{\small\color{ink}Research note}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\hypersetup{pdftitle={A cut inequality for prescribed Hamilton path endpoints}}
+\setlength{\parskip}{2pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} A cut inequality for prescribed Hamilton path endpoints\par}
+\medskip
+{\large The candidate threshold $9/4$ and a reduction to two terminals\par}
+\end{center}
+\begin{abstract}
+We conjecture that toughness $9/4$ guarantees Hamilton-connectedness.
+Using the replication construction of Bauer, Broersma and Veldman, we
+prove equivalence to a cut inequality for a graph with two terminals,
+to an inequality for minimum path covers, and to traceability at
+toughness strictly greater than $9/4$. We prove the conjecture on
+two classes, including split graphs and the classical lower-bound
+family, and give a finite check of the terminal
+inequality through twelve vertices. The general case remains open.
+\end{abstract}
+
+\section{A candidate threshold}
+All graphs are finite and simple. Write $c(H)$ for the number of
+components, with $c(\varnothing)=0$. A graph $G$ is $t$-tough if
+$|S|\ge t\,c(G-S)$ whenever $c(G-S)\ge2$. Its toughness $\tau(G)$ is
+the supremum of such $t$, infinite for a complete graph. A graph
+is traceable if it has a Hamilton path and Hamilton-connected if
+there is one between every pair of distinct vertices.
+
+\begin{conjecture}\label{hc}
+Every $9/4$-tough graph on at least three vertices is Hamilton-connected.
+\end{conjecture}
+
+Bauer, Broersma and Veldman \cite{bbv} give nontraceable graphs
+of toughness tending to $9/4$ from below. Thus even a slightly
+smaller universal threshold is impossible. Section~\ref{family} proves
+an exact criterion with prescribed endpoints for their family.
+Chen, Folz and Shan \cite{cfs} give a general upper bound of $10^{52}$.
+Our companion note proposes $2.4\cdot10^{40}$ by modifying their
+proof. The arguments here are independent of that modification.
+
+\paragraph{Two quantities.}
+Let $p(H)$ be the fewest vertex-disjoint paths covering $V(H)$,
+allowing single vertices. Put
+\[
+ \D(H)=\max_{S\subseteq V(H)}\bigl(9c(H-S)-4|S|\bigr).
+\]
+Given terminals $x\ne y$ in $B$, write $b_B(S)$ for the number
+of components of $B-S$ containing neither terminal. A deleted terminal
+belongs to no component. Define
+\[
+ \psi(B;x,y)=\max_{S\subseteq V(B)}\bigl(9b_B(S)-4|S|\bigr).
+\]
+Both maxima include the empty deletion. Adding the edge $xy$ has
+no effect on $\psi$ or on the existence of a spanning $x,y$-path
+when $|B|\ge3$.
+
+\newpage
+\section{Equivalent formulations}
+\begin{theorem}\label{equiv}
+The following assertions are equivalent.
+\begin{enumerate}
+\item[(i)] Conjecture~\ref{hc} holds.
+\item[(ii)] For every nonempty graph $H$, $\D(H)\ge4p(H)+1$.
+\item[(iii)] For every graph $B$ of order at least three with
+terminals $x,y$, if $\psi(B;x,y)\le1$ then $B$ has a spanning
+$x,y$-path.
+\item[(iv)] Every graph of order at least three with toughness
+strictly greater than $9/4$ is traceable.
+\end{enumerate}
+\end{theorem}
+
+The strict inequality in (ii) accounts for equality in the toughness
+hypothesis. We first give the precise
+relation between a path cover and a clique of universal vertices.
+Write $K_\ell\vee H$ for their join.
+
+\begin{lemma}\label{join}
+For nonempty $H$ and $\ell\ge2$, the graph $K_\ell\vee H$ is
+Hamilton-connected if and only if $p(H)\le\ell-1$.
+\end{lemma}
+\begin{proof}
+Prescribing both ends in the clique leaves at most $\ell-1$ path
+segments in $H$ after removal of the clique. Conversely take a
+minimum path cover. For both ends in the clique place its paths
+between successive clique vertices, with the prescribed ones first
+and last. For just one end in $H$, cut at most one edge so it is
+an end of its path. Put this path first and separate the at most
+$\ell$ paths with clique vertices, ending at the prescribed clique
+vertex.
+
+For both ends in $H$, make them endpoints of distinct paths using
+at most two cuts. If on one path, cut immediately after the first
+on the way to the second and, if necessary, immediately after the
+second in the same direction. Put their two paths first and last.
+At most $\ell+1$ paths need to be joined. Insert surplus clique
+vertices consecutively in any used gap. This gives the required path.
+\end{proof}
+
+\paragraph{Replication.}
+For $m\ge2$, form $F_m$ from $m$ disjoint copies of $(B;x,y)$
+by making the $2m$ terminals a clique. If $B$ has no spanning
+$x,y$-path, then
+\begin{equation}\label{repeat}
+ p(F_m)\ge\lceil m/2\rceil,\qquad
+ \D(F_m)\le9+m\psi(B;x,y).
+\end{equation}
+Indeed each copy must contain an endpoint of the cover. Otherwise
+every interior vertex has degree two in its restriction to the copy.
+Acyclicity then forces a single spanning path with the two terminals
+as ends. Any added terminal edge cannot occur in such a path.
+For the second bound, after any deletion all surviving terminals
+are in one component, if any survive. All other components contribute
+to the sum of the $m$ local counts $b_B$. This is the replication
+argument of \cite{bbv} expressed for the two cut quantities.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{equiv}]
+Suppose (i) holds and (ii) fails. Write $p=p(H)$. Since
+$\D(H)\ge9$ we have $p\ge3$. Every disconnecting set of
+$K_p\vee H$ must delete its whole clique and then a set $S$ in
+$H$. But $9c(H-S)\le4p+4|S|$, so the join is $9/4$-tough.
+Lemma~\ref{join} contradicts (i).
+
+If (iii) fails, apply \eqref{repeat} with $m=9$. We get
+$\D(F_9)\le18$ and $4p(F_9)+1\ge21$, contradicting (ii).
+This proves (ii) implies (iii).
+
+To deduce (i) from (iii), fix any terminals in a $9/4$-tough graph.
+If a deletion leaves at least two components, the score
+$9b_B(S)-4|S|$ is at most zero. If just one survives, it contributes
+only if both terminals were deleted, giving score at most $9-8=1$.
+Thus (iii) applies. Clearly (i) implies (iv).
+
+Finally if (iii) fails, take $m=17$ and form $G=K_7\vee F_{17}$.
+The bound $\D(F_{17})\le26<28$ makes every disconnecting cut
+of $G$ satisfy the strict toughness inequality. Finiteness gives
+$\tau(G)>9/4$. Yet deleting the seven universal vertices from a
+Hamilton path would leave at most eight paths, and
+$p(F_{17})\ge9$. This contradicts (iv).
+\end{proof}
+
+\paragraph{Numerical consequence.}
+A single failure with $n$ vertices and prescribed endpoints would
+give a nontraceable graph on $17n+7$ vertices. More precisely, if
+$S$ disconnects the latter, $4|S|-9c(G-S)\ge2$. Since
+$c(G-S)\le17n$, the new graph has toughness at least
+$9/4+1/(34n)$. Thus even an upper bound of $9/4$ for the
+\emph{supremum} of the toughnesses of nontraceable graphs would
+settle the endpoint problem at equality.
+
+\begin{proposition}\label{amplify}
+If a $t$-tough graph $B$ of order $n\ge3$ fails Hamilton-connectedness
+and $2\le t<5/2$, there exists a nontraceable graph with toughness
+strictly greater than $t$.
+\end{proposition}
+\begin{proof}
+Choose a failed terminal pair. For every $S$ we have
+$t b_B(S)-|S|\le t-2$. Indeed the left side is nonpositive when
+$c(B-S)\ge2$, and otherwise a positive contribution requires deleting
+both terminals. Form $F_m$ on that pair, with $m$ odd, and choose
+$\ell=(m-3)/2$. Then $p(F_m)\ge(m+1)/2>\ell+1$, so
+$G=K_\ell\vee F_m$ is nontraceable. Any disconnecting deletion $U$
+has
+\[
+ t c(G-U)-|U|\le t +m(t-2)-\ell
+ =t+3/2-m(5/2-t)<0
+\]
+for $m>(t+3/2)/(5/2-t)$. Hence its toughness exceeds $t$.
+\end{proof}
+This gives the same equivalence between Hamilton-connectedness
+at $t$ and traceability strictly above $t$ throughout this interval.
+The proof stops at $5/2$ because each copy can cost half a universal
+vertex and deletion of its two terminals can already cost $t-2$.
+
+\newpage
+\section{A direct proof for graphs built around a clique}\label{clique}
+We prove the stronger terminal statement, Theorem~\ref{equiv}(iii),
+for a class that includes all split graphs. The terminals can lie
+anywhere.
+
+\begin{theorem}\label{cliqueproof}
+Let $K$ be a nonempty clique in $B$. Each component $L$ of $B-K$
+has a common external neighborhood $N_L\subseteq K$, meaning that
+each of its vertices is adjacent to exactly $N_L$ outside $L$.
+Suppose that each $L$ is Hamiltonian or has at most two vertices.
+If $|B|\ge3$ and $\psi(B;x,y)\le1$, then $B$ has a spanning
+$x,y$-path.
+\end{theorem}
+\begin{proof}
+Call components containing neither terminal ordinary. For any
+nonempty collection of $j$ ordinary components, delete the union
+$U$ of their external neighborhoods. At least $j$ components
+without terminals remain, so
+\begin{equation}\label{slots}
+ |U|\ge\lceil(9j-1)/4\rceil\ge
+ \begin{cases}2& j=1,\\ 2j+1& j\ge2.\end{cases}
+\end{equation}
+Thus every ordinary component can have two distinct representatives
+in $K$, with all representatives different across components.
+We shall use each pair as the two ends of a path through its component.
+
+For each terminal $z$ in $K$ put $A_z=\{z\}$. For $z$ in a component
+$L$ put $A_z=N_L$. These sets are nonempty. Indeed $B$ is connected.
+Otherwise every component contains a terminal, as seen by taking
+$S=\varnothing$. One of the two components has at least two vertices.
+Deleting its terminal leaves a terminal-free component at cost one,
+contrary to $\psi\le1$.
+
+A terminal in an outside component can be joined to any chosen
+representative in $A_z$ by a spanning path in that component followed
+by one edge. If both terminals are in a single component, partition
+it into two paths with one terminal an end of each. On a spanning
+cycle delete the outgoing edge at each terminal in a cyclic orientation.
+For a two-vertex component use two singletons.
+
+If distinct representatives $a\in A_x$, $b\in A_y$ are impossible,
+both sets equal $\{a\}$. Deleting $a$ would leave a terminal-free
+component if any vertex lay outside the terminal components and
+$\{a\}$. Thus the paths just described joined at $a$ already suffice,
+with the evident omission of a path if $a$ is itself a terminal.
+
+\newpage
+Suppose there is a distinct pair $a,b$ for which no ordinary component
+has neighborhood exactly $\{a,b\}$. Then we can choose the pairs in \eqref{slots} so that
+no component uses both $a$ and $b$. Forbid $b$ simultaneously
+for every component whose neighborhood contains both $a$ and $b$.
+Each affected component retains at least two choices.
+Hall holds for larger collections by the extra unit in
+\eqref{slots}, since each union loses at most one vertex. Contract the assigned paths
+temporarily, leaving the unused clique vertices as singletons.
+The pieces containing $a$ and $b$ are distinct. Order them first and
+last, orient them to start at $a$ and end at $b$, and join across
+clique edges. Adding the terminal paths finishes the construction.
+
+It remains to consider the case where every distinct pair of
+representatives is the entire neighborhood of an ordinary component.
+These two-element neighborhoods are pairwise disjoint by
+\eqref{slots}. The graph of feasible unordered pairs between $A_x$
+and $A_y$ is connected on their union whenever there is a distinct
+pair. Indeed, for a fixed feasible pair $a,b$, any other member of
+$A_x$ is joined to $b$, and any other member of $A_y$ to $a$.
+Consequently $A_x\cup A_y=\{a,b\}$. Let $L$ be the ordinary
+component with this neighborhood. Deleting $a,b$ leaves $L$ and
+cannot leave any other terminal-free component, as $18-8>1$.
+The terminal components have no remaining neighbors outside
+themselves. Hence there are no other vertices besides $a,b$, $L$
+and the terminal components. A spanning path through $L$ between
+$a$ and $b$, extended at its ends as before, suffices.
+\end{proof}
+
+\paragraph{A reduction for general graphs.}
+Suppose a smallest counterexample to (iii) has a set $M$ of
+at least two nonterminal vertices inducing a traceable graph.
+Suppose every vertex of $M$ has the same external neighborhood,
+a clique. Replace $M$ by a single vertex $v$ with those neighbors.
+If $v$ survives a deletion, the component count and terminal
+membership are unchanged upon expanding $v$. If it is deleted,
+restore $M$ in the original graph without charging for its removal.
+The surviving neighbors form a clique, so restoring $M$ merges no
+components and can only increase the terminal-free count. Thus the
+smaller graph has $\psi\le1$. A spanning terminal path in it expands
+through $M$, a contradiction. Such a set cannot occur.
+
+\newpage
+\section{The extremal construction and mixed pieces}\label{family}
+Take two-terminal graphs $B_1,\ldots,B_m$ of order at least three.
+Make all their terminals a clique to form $F$. Call a piece
+\emph{deficient} if it has no spanning path between its terminals.
+Assume every piece has a spanning path starting at some terminal.
+Let $r$ count the deficient pieces.
+
+\begin{theorem}\label{mixed}
+Write $G=K_\ell\vee F$. For $m\ge1$ one has $p(F)=\max\{1,\lceil r/2\rceil\}$.
+Consequently for $\ell\ge2$,
+\[
+ K_\ell\vee F\text{ is Hamilton-connected}
+ \quad\Longleftrightarrow\quad r\le 2(\ell-1).
+\]
+If every deficient piece has $\psi\ge2$, then $9/4$-toughness of
+this join implies Hamilton-connectedness.
+\end{theorem}
+\begin{proof}
+Each deficient piece requires an endpoint as in \eqref{repeat}.
+Pair off these pieces, using a path starting at a terminal in each
+and joining the two terminal ends by an edge. An unpaired piece uses
+a single path. Thread the pieces with spanning terminal-to-terminal
+paths through one of the joining edges, or append them at a free
+terminal if $r=1$. If $r=0$ concatenate all their paths directly.
+This proves the formula and Lemma~\ref{join} gives the equivalence.
+
+For the last claim suppose $r\ge2\ell-1$. Leave one deficient
+piece intact, and in each other deficient piece take a deletion
+attaining $\psi$. Delete the universal clique. The intact piece
+ensures a terminal component and at least one further component
+survives, since each selected deletion has positive score. Thus
+for this cut $S$ of the join,
+\[
+ 9c(G-S)-4|S|\ge9+2(r-1)-4\ell\ge5,
+\]
+contrary to $9/4$-toughness.
+\end{proof}
+
+\paragraph{The eight-vertex piece.}
+Let $L$ be the cycle $0,1,\ldots,7,0$ with a square on
+$1,3,5,7$ in cyclic order. The terminals are $0,4$. This is the
+piece in Figure 1 of \cite{bbv}. Its cycle gives a spanning path
+from a terminal. In a spanning $0,4$-path the edges incident to
+$2$ and $6$ are forced, producing chains $1,2,3$ and $5,6,7$.
+Each must meet one terminal, so the remaining odd vertices to be
+joined are either $3,7$ or $1,5$. Neither pair is adjacent.
+Deleting the odd vertices gives two terminal-free components and
+score $18-16=2$. Hence Theorem~\ref{mixed} applies to any number
+of copies.
+
+\newpage
+\paragraph{Exact boundary.}
+By Theorem 4 of \cite{bbv}, the join built from $m$ copies of $L$
+with $\ell\ge2$ has toughness $(\ell+4m)/(2m+1)$. In particular
+for $m=2\ell-1$ it fails Hamilton-connectedness and has toughness
+\[
+ \frac{9\ell-4}{4\ell-1}=\frac94-\frac7{4(4\ell-1)}.
+\]
+This family witnesses sharpness from below for the prescribed
+endpoint problem itself. Its members have Hamilton paths, by
+Theorem~\ref{mixed} and concatenation with the universal clique.
+
+\section{An attempted induction}
+For the rest of the note write $H=B-\{x,y\}$ and
+$A=N_B(x)\cap V(H)$, $C=N_B(y)\cap V(H)$. Assume $\psi\le1$.
+For $U\subseteq V(H)$ put
+\[
+ \sigma(U)=4|U|-9(c(H-U)-1).
+\]
+Deleting $U$ and both terminals shows $\sigma(U)\ge0$.
+In particular $H$ is connected. If $A\subseteq U$ or
+$C\subseteq U$, deleting $U$ and the opposite terminal shows
+$\sigma(U)\ge4$. If both inclusions hold then $\sigma(U)\ge8$
+by deleting $U$ alone. Thus $A,C$ are nonempty and for $|H|\ge2$
+there are distinct representatives. Indeed a common singleton
+would give $\sigma(U)\le4$ for its one-element set $U$.
+
+\begin{proposition}\label{minimal}
+In a smallest counterexample to Theorem~\ref{equiv}(iii), for
+every $a\in A$, $c\in C$ with $a\ne c$ there is a set
+$U\supseteq\{a,c\}$ such that $c(H-U)\ge2$ and
+$0\le\sigma(U)\le7$.
+\end{proposition}
+\begin{proof}
+Interiors of order one or two work directly by connectivity and
+the preceding neighborhood conditions. Otherwise a spanning
+$a,c$-path of $H$ would extend to the desired path. Minimality
+therefore gives $\psi(H;a,c)\ge2$. Take a witnessing deletion $U$.
+If either terminal survives, at most $c(H-U)-1$ components count,
+giving score at most $-\sigma(U)\le0$. So both are deleted,
+the score is $9-\sigma(U)$, and $|U|\ge2$ forces at least two
+components.
+\end{proof}
+
+The condition is stronger than the existence of one small separator.
+It requires a whole family of cuts covering the Cartesian product of
+the two endpoint neighborhoods off the diagonal.
+
+\newpage
+\paragraph{Why the induction can stall.}
+Take a clique on $a,b,c,d,e,f,g$. Add nonadjacent vertices $u,v$
+whose neighborhoods in the clique are respectively
+$\{a,b,d,e\}$ and $\{a,c,f,g\}$. Use this graph as $H$ and take
+$A=\{a\}$, $C=\{b,c\}$. Both candidate pairs in
+Proposition~\ref{minimal} lie in the indicated four-vertex
+neighborhoods, which have slack seven. Nevertheless a spanning
+path is
+\[
+ x,a,u,d,e,f,g,v,c,b,y.
+\]
+To check $\psi\le1$, if some clique vertex survives then at most
+one satellite can be isolated. Without an isolated satellite,
+a positive score requires the whole interior component to miss both
+terminals, costing at least two deletions. With one isolated satellite
+the cut costs at least four. For two counted components it must
+also delete the other of $b,c$ or delete $y$, costing at least five.
+If the clique is gone, at most two components count at cost at least
+seven. Thus the cuts alone cannot rule out all candidate pairs in
+a successful instance.
+
+\section{Finite verification of the terminal inequality}\label{finite}
+We tested Theorem~\ref{equiv}(iii) through $|V(B)|=12$ by enumerating
+interiors of orders $1$ to $10$. The C++ program \texttt{ports.cpp}
+is supplied with this note. The following reductions allow a search
+without generating two-terminal graphs explicitly.
+
+\paragraph{Deleting both terminals.}
+The test $\sigma(U)\ge0$ for all $U$ uses only $H$. A disconnected
+interior fails at $U=\varnothing$. For $n=|V(H)|\ge3$, a cut vertex
+gives $\sigma(U)\le4-9<0$ and in particular no vertex of degree
+one is possible. Thus the minimum-degree filter at order ten is safe.
+
+\paragraph{Enlarging one neighborhood.}
+For each nonempty $A$ let $E(A)$ consist of the possible last vertices
+of spanning paths in $H$ starting in $A$. For $n=1$ include the
+trivial path. Failure for a given $C$ requires $C\cap E(A)=\varnothing$.
+We may enlarge $C$ to $V(H)\setminus E(A)$, since adding edges
+to a terminal cannot increase any terminal-free component count.
+An empty complement cannot be a counterexample.
+
+\newpage
+\paragraph{Computing endpoints and testing cuts.}
+For a fixed start $a$, let $E_a(S)$ consist of the last vertices
+of paths from $a$ with vertex set exactly $S$. Initialize
+$E_a(\{a\})=\{a\}$. For $a\in S$, $|S|>1$, include $w\ne a$
+in $E_a(S)$ precisely when $w\in S$ and
+$N_H(w)\cap E_a(S\setminus\{w\})\ne\varnothing$. This recurrence
+removes the last edge of a path. Union the full-set answers over
+$a\in A$ to get $E(A)$. For each surviving pair of neighborhoods,
+test each remaining interior set $S$ and each choice of surviving
+terminals. If $M$ is the union of the neighborhoods of those terminals,
+the terminal-free components are exactly the components of $H[S]$
+disjoint from $M$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Interiors & Pass $\sigma\ge0$ & Pairs tested & Failures\\
+\midrule
+1&1&1&0&0\\
+2&1&1&2&0\\
+3&2&1&3&0\\
+4&6&1&4&0\\
+5&21&3&15&0\\
+6&112&13&78&0\\
+7&853&60&420&0\\
+8&11117&999&7992&0\\
+9&261080&39021&351189&0\\
+10&9808209&2087544&20875440&0\\
+\midrule
+Total&10081402&2127644&21235143&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each interior is taken up to isomorphism, with all subsets $A$
+considered on its chosen labeling. Using \texttt{geng} from nauty
+2.9.3 \cite{nauty}, the commands from the repository root are
+\begin{verbatim}
+c++ -O3 -std=c++17 toughness/ports.cpp -o /tmp/ports
+for n in 1 2 3 4 5 6 7 8 9; do geng -cq "$n" | /tmp/ports; done
+geng -cq -d2 10 | /tmp/ports
+\end{verbatim}
+An independent check in \texttt{audit\_ports.py} enumerates permutations
+and both neighborhoods through $n=6$ and verifies the two examples.
+This finite result also extends Theorem~\ref{mixed} to arbitrarily
+many pieces of order at most twelve, provided each has a spanning
+path starting at some terminal. The argument for larger arbitrary
+pieces, or for arbitrary graphs in Conjecture~\ref{hc}, remains open.
+
+\begin{thebibliography}{3}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman,
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}, Discrete Applied Mathematics
+\textbf{99} (2000), 317--321.
+\bibitem{cfs} G. Chen, F. Folz and S. Shan,
+\href{https://arxiv.org/abs/2612.22466v2}{A Proof of Chv\'atal's
+Toughness Conjecture}, arXiv:2612.22466v2 (2026).
+\bibitem{nauty} B. D. McKay and A. Piperno,
+\href{https://pallini.di.uniroma1.it/}{nauty and Traces}.
+\end{thebibliography}
+\end{document}
