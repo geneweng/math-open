@@ -1,0 +1,1297 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Path covers and toughness}
+\fancyhead[R]{\small\color{ink}Research note}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\operatorname{def}}
+\hypersetup{pdftitle={Path covers and the 9/4 toughness conjecture}}
+\setlength{\parskip}{2pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Path covers and the $9/4$ toughness conjecture\par}
+\medskip
+{\large Reduction to three paths and an exact matching formula\par}
+\end{center}
+\begin{abstract}
+We study the inequality $\max_S(9c(G-S)-4|S|)\ge4p(G)+1$,
+where $p$ is the minimum number of paths in a vertex-disjoint path
+cover. We show that if the inequality fails, it fails with exactly
+three paths, arbitrarily many universal vertices, and an arbitrarily
+large additive margin in every disconnecting cut. We study the
+structure of cycle covers in this reduction and give an equivalent
+inequality for endpoints outside an arbitrary designated set.
+For an extension of the classical toughness
+examples, we compute the minimum path cover by a bipartite matching
+and use the same matching deficiency to certify a cut. This rules out
+arbitrary links between the two internal degree-two vertices of
+different copies as a source of counterexamples. We also allow
+an arbitrary graph on the terminals in a separate construction.
+For two terminals the cut condition guarantees a path between them
+and disjoint cycles covering all other vertices. The general
+inequality and the conjectural threshold $9/4$ remain open.
+\end{abstract}
+
+\section{Endpoint costs}
+Throughout, $G$ is finite, simple and nonempty. Let $c(G)$ count
+components, with $c(\varnothing)=0$. A path cover is a spanning
+linear forest. A singleton counts as a path and carries two ends.
+Write $p(G)$ for the minimum number of paths, and set
+\[
+ \D(G)=\max_{S\subseteq V(G)}(9c(G-S)-4|S|).
+\]
+The question is whether $\D(G)\ge4p(G)+1$ for every $G$.
+The previous note \cite{previous} showed that this would be
+equivalent to Hamilton-connectedness of all $9/4$-tough graphs
+of order at least three. Here $t$-tough means $|S|\ge t\,c(G-S)$
+whenever $c(G-S)\ge2$. The target is best possible if true, by
+the nontraceable examples of Bauer, Broersma and Veldman \cite{bbv}.
+
+For $T\subseteq V(G)$ let $b_T(S)$ count components of $G-S$ that
+contain no vertex of $T$. Define
+\[
+ d_T(G)=\min_F\sum_{v\notin T}(2-\deg_F v),
+ \qquad
+ \psi_T(G)=\max_S (9b_T(S)-4|S|).
+\]
+The minimum ranges over path covers. Each end outside $T$ costs
+one unit. Edges within $T$ may be added or removed without changing
+either quantity. In a cover such edges may simply be discarded,
+and in a cut they join only components already meeting $T$.
+
+\newpage
+\begin{theorem}\label{general}
+The following universal assertions are equivalent.
+\begin{enumerate}
+\item[(a)] $\D(G)\ge4p(G)+1$ for every nonempty graph $G$.
+\item[(b)] $\psi_T(G)\ge 2d_T(G)$ for every $G$ and every $T$.
+\item[(c)] Every $9/4$-tough graph of order at least three is
+Hamilton-connected.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (a) implies (b), take ten disjoint copies of $(G,T)$ and make
+the union of their designated sets a clique, obtaining $J$. Every
+cover of $J$ has at least $10d_T(G)$ ends, since restricting it to
+the copies preserves all degrees outside $T$. Every deletion leaves
+at most one component meeting the clique. Thus
+\[
+ 20d_T(G)+1\le 4p(J)+1\le\D(J)\le9+10\psi_T(G).
+\]
+Integrality gives (b).
+
+For (b) implies (c), take $T=\{x,y\}$ for any distinct vertices of
+a $9/4$-tough graph. A deletion leaving two or more components has
+nonpositive score. With just one component a positive score requires
+both terminals deleted and is at most $9-8=1$. Thus $d_T=0$.
+A spanning linear forest with all ends at $x,y$ must be one path.
+Every nontrivial path would need both terminals as its ends,
+and an all-singleton cover would charge the nonterminals.
+
+For (c) implies (a), if $\D(G)\le4p(G)$ then $p(G)\ge3$ since
+$\D(G)\ge9$. Adjoin a clique of $p(G)$ universal vertices.
+Every disconnecting deletion must contain that clique, and the
+assumed inequality gives toughness at least $9/4$. A spanning path
+with both ends in the clique would leave at most $p(G)-1$ paths
+covering $G$ on removal of the clique, a contradiction.
+\end{proof}
+
+\paragraph{A test for constructions.}
+If a single pair $(G,T)$ violates (b), ten copies as in the proof
+give $\D(J)\le4p(J)-1$. The universal clique construction then
+gives a graph of toughness strictly greater than $9/4$ with two
+specified vertices that cannot be joined by a Hamilton path. This
+permits an arbitrary number of designated vertices in each piece.
+A small local violation would suffice.
+
+\newpage
+\section{A reduction to three paths}\label{reduction}
+For a graph $F$ and an integer $a\ge0$ write $K_a\vee F$ for
+the graph obtained by adding $a$ universal vertices. We have
+\[
+ p(K_a\vee F)=\max(1,p(F)-a).
+\]
+Indeed, deleting $a$ vertices from a path cover increases its
+size by at most $a$. Conversely we can join paths successively
+with the added vertices and append any surplus.
+
+\begin{theorem}\label{amplified}
+The following statements are equivalent.
+\begin{enumerate}
+\item[(i)] Some nonempty graph violates $\D(G)\ge4p(G)+1$.
+\item[(ii)] There is a graph $G$ with $p(G)=3$ and $\D(G)\le12$.
+\item[(iii)] For every positive integer $b$ there is a graph $G$
+with $p(G)=3$, at least $b$ universal vertices, and
+\[
+  4|S|-9c(G-S)\ge b \qquad\text{whenever } c(G-S)\ge2.
+\]
+\end{enumerate}
+In (iii) we have $\D(G)=9$. Each such graph has a 2-factor.
+\end{theorem}
+\begin{proof}
+For a counterexample $F$ in (i) we have $p(F)\ge3$. Adding
+$p(F)-3$ universal vertices gives (ii), since a disconnecting
+cut removes them all and every other cut scores at most nine.
+Also (iii) implies (ii), and (ii) implies (i) directly.
+
+To prove (i) implies (iii), take a violation $(H,T)$ of
+Theorem~\ref{general}(b) and write $d=d_T(H)\ge1$. Form $J$
+from $m$ copies by making all designated vertices a clique.
+As before $2p(J)\ge md$ and $\D(J)\le9+m(2d-1)$.
+Add $a=p(J)-3$ universal vertices to form $G$. For $m\ge
+2b+21$ we have $a\ge b$ and $p(G)=3$. On every disconnecting
+cut the score is at most
+\[
+ \D(J)-4a\le 9+2md-m-4p(J)+12\le21-m\le-b.
+\]
+The empty deletion gives score nine. The 2-factor assertion
+follows from Theorem~\ref{arbitrary} with $Z=\varnothing$.
+\end{proof}
+
+\newpage
+\begin{theorem}\label{asymptotic}
+The universal path-cover inequality is equivalent to the following
+asymptotic assertion. For every fixed $\epsilon>0$,
+\[
+ \max\{p(G): |G|=N,\ \tau(G)\ge9/4+\epsilon,\
+             G\text{ has at least }\epsilon N
+             \text{ universal vertices}\}=o(N).
+\]
+Here $\tau$ denotes toughness, and an empty maximum is zero.
+The same equivalence holds if $p(G)$ in the maximum is replaced
+by $N$ minus the length of a longest cycle, taking that length
+to be zero in forests.
+\end{theorem}
+\begin{proof}
+If the conjecture holds, Theorem~\ref{general}(c) supplies a
+spanning path and a spanning cycle for $N\ge3$. Conversely,
+fix $(H,T)$ as in Theorem~\ref{amplified}, let $n=|H|$, and
+take $m=8l$ copies, with $l\ge5$. Keep $J$ as in that proof
+but add only $a=p(J)-l$ universal vertices to get $G$. Then
+\[
+ a\ge3l,\qquad p(G)=l,\qquad N=|G|\le16ln.
+\]
+For every disconnecting cut $S$ in $G$ we have
+\[
+ 9c(G-S)-4|S|\le 9+2md-m-4p(J)+4l
+                    \le9-4l\le-2l.
+\]
+Since $c(G-S)\le N$, the toughness is at least
+$9/4+l/(2N)\ge9/4+1/(32n)$. Thus $\epsilon=1/(32n)$
+works for every $l$. Opening a longest cycle and using
+singletons off it shows that at least $l-1$ vertices lie
+outside that cycle. This contradicts either asymptotic bound.
+\end{proof}
+
+\paragraph{The size of the remaining problem.}
+The construction has even more structure. Its vertices split
+into a clique and disjoint sets of at most $n$ other vertices,
+with no edge between two such sets. The neighbors in the
+clique of vertices in a set consist only of universal vertices
+and designated vertices from their own copy. Thus it would
+suffice to establish either asymptotic bound for graphs whose
+components outside a clique have bounded order, for every fixed
+bound on that order. The dependence on the bound may be arbitrary.
+
+\newpage
+\begin{proposition}\label{robust}
+In Theorem~\ref{amplified}(iii), every deletion of $u\le b/4$
+vertices leaves a graph $H$ satisfying $\D(H)=9$, and
+Theorem~\ref{arbitrary} applies to every even set in $H$.
+If the deleted vertices were universal then $p(H)=u+3$.
+In this case every 2-factor of $H$ has at least $u+4$ cycles.
+\end{proposition}
+\begin{proof}
+Each disconnecting cut in $H$ extends to one in $G$ by adding
+the deleted vertices, so its score is at most $4u-b\le0$.
+The graph stays connected and has at least three vertices, since
+at least three vertices of $G$ were nonuniversal by the join
+formula and at least one universal vertex survives.
+For universal deletions use the join formula to obtain $p(H)=u+3$.
+There must be more than one cycle. Join any adjacent pair into
+one path and open all other cycles, as in
+Proposition~\ref{matchingcycles}.
+\end{proof}
+
+\begin{proposition}\label{central}
+Let $H$ be as in Proposition~\ref{robust} after universal
+deletions. Choose a 2-factor with fewest cycles and let $C$ be
+the cycle containing a specified remaining
+universal vertex. Let $W$ be the set
+of all remaining universal vertices.
+\begin{enumerate}
+\item All of $W$ lies on $C$, and $W$ has no two consecutive
+vertices on $C$.
+\item The $|W|$ paths of $C-W$ have no endpoints adjacent to
+another cycle. No two distinct paths have adjacent endpoints.
+\item The induced graph $H[V(C)\setminus W]$ has path-cover
+number exactly $|W|$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Two cycles each containing a universal vertex can be joined by
+opening one edge at each such vertex and crossing the pairs.
+An edge between universal vertices on $C$ would allow insertion
+of any other cycle. Similarly, if $wz$ is on $C$ with $w\in W$
+and $z$ adjacent to another cycle, open that cycle at a neighbor
+of $z$ and insert it between $w$ and $z$. Finally, a cover
+of the nonuniversal vertices of $C$ by fewer than $|W|$ paths
+would let us rebuild $C$ with consecutive universal vertices,
+already excluded. Joining any two paths by their ends would
+give such a cover.
+\end{proof}
+
+\newpage
+\section{An exact formula with arbitrary links}
+Let $L$ have the eight-cycle $0,1,2,3,4,5,6,7,0$ and the four
+edges of the square $1,3,5,7,1$, as in \cite[Fig.~1]{bbv}. Its
+terminals are $0,4$, and call $2,6$ its attachment vertices.
+Take $m\ge1$ disjoint copies $L_i$ and make the set $T$ of all
+terminals a clique. Allow an arbitrary set $E$ of edges between
+attachment vertices in distinct copies. Denote this graph by $J$.
+For $X\subseteq[m]$, let $N_E(X)$ be the set of individual
+attachment vertices adjacent along $E$ to an attachment vertex in
+a copy indexed by $X$. Put
+\[
+ h=\max_{X\subseteq[m]} (|X|-2|N_E(X)|).
+\]
+The empty set gives zero. In a bipartite graph with the copies on
+the left, two duplicates of every attachment vertex on the right,
+and adjacency given by $E$, Hall's theorem identifies $h$ with
+the minimum number of uncovered left vertices. This follows also
+by adjoining $h$ universal right vertices and matching all the left
+vertices.
+
+\begin{theorem}\label{links}
+For every such $J$, the following hold.
+\[
+ d_T(J)=h,\qquad p(J)=\max\{1,\lceil h/2\rceil\},
+ \qquad \D(J)\ge9+2h.
+\]
+In particular $\D(J)\ge4p(J)+1$. If $p(J)\ge2$ the stronger
+bound $\D(J)\ge4p(J)+7$ holds.
+\end{theorem}
+
+For example, if both attachment vertices of every peripheral copy
+are linked only to vertex $2$ in a single central copy and each has
+such a link, then $h=\max(0,m-3)$ for $m\ge2$. A matching on the
+copy indices alone would use just one edge of this star. The two
+available incidences at the central attachment vertex matter.
+
+\begin{lemma}\label{star}
+One can choose links meeting at least $m-h$ copies such that
+the graph of chosen links on the copy indices is a disjoint union
+of stars and isolated vertices, and each attachment vertex is
+used at most twice.
+\end{lemma}
+\begin{proof}
+Use a maximum matching in the bipartite graph. Each matched copy
+chooses a link witnessing its matched adjacency. Direct this link
+from the matched copy toward the copy containing the matched right
+vertex. At the level of copies, each vertex has outdegree at most
+one. At most two incoming links use any one attachment vertex.
+Opposite arcs are allowed at this intermediate step.
+
+\newpage
+Every weak component has either a sink with trees directed toward
+it, or one directed cycle with trees directed toward the cycle.
+In each tree process noncycle vertices from the leaves upward.
+Keep an outgoing arc precisely when it exists and the vertex
+has no retained incoming arc. This covers every matched noncycle
+vertex. If a cycle has a vertex with a retained incoming tree arc,
+discard its outgoing cycle arc and treat the resulting directed
+tree by the same rule. The new sink is already covered.
+If none has an incoming tree arc, cover the cycle vertices using
+disjoint consecutive pairs, with a consecutive triple in place of
+one pair and one leftover vertex for an odd cycle. Use the single
+edge on a two-cycle. In a triple use the two consecutive cycle arcs.
+Tree centers have only incoming links and a triple center has
+total degree two. This proves all claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{links}]
+In any spanning linear forest, a copy with no incident link must
+contribute an end outside $T$. Otherwise the six nonterminals have
+degree two inside the copy. Acyclicity forces a spanning $0,4$-path.
+Such a path cannot use the added $0,4$ edge. The two chains
+$1,2,3$ and $5,6,7$ are forced, and after joining them to the
+two terminals the two remaining odd vertices are opposite in the
+square. Thus such a path is impossible.
+
+Among the copies in $X$, at most $2|N_E(X)|$ can use a link, by
+charging one link per covered copy to its opposite incidence.
+This remains true for a link with both copies in $X$, since the
+two charges use different incidences. Consequently $d_T(J)\ge h$.
+
+Take the links of Lemma~\ref{star}. Exactly $h$ copies are untouched
+by the same counting bound. For a touched copy write $i,j$ for
+the link degrees at $2,6$. By reflection we may take $i\ge j$.
+Use the local paths below. Each string lists consecutive vertices,
+and a comma separates paths.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$i$&$j$&Local paths\\
+\midrule
+0&0&$21345670$\\
+1&0&$21345670$\\
+1&1&$23170,\ 654$\\
+2&0&$2,\ 0176534$\\
+2&1&$2,\ 6543170$\\
+2&2&$2,\ 6,\ 071354$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+Together with the links these paths give maximum degree two.
+A cycle using a link would project to a closed trail in the star
+forest on the copies, which is impossible. The only ends outside
+$T$ are one at each untouched copy. Each of these lies on a
+different path with its other end in $T$. Every other path has both
+ends in $T$. Pair the $h$ paths of the first kind by joining their
+terminal ends. Insert all paths of the second kind into any such
+join, or concatenate at a free terminal if $h=1$. When $h=0$
+concatenate all paths directly. This proves both equalities.
+
+To build the cut, take an $X$ maximizing $|X|-2|N_E(X)|$. Remove
+from $X$ all indices incident to a link internal to $X$. If $r$
+indices are removed, at least $r$ distinct attachment vertices
+disappear from its neighborhood. Indeed each removed copy has a
+neighbor within the removed set, and no retained copy has a link
+to any removed copy. Thus $r>0$ would strictly increase the
+objective. Hence $X$ has no internal link.
+
+Delete the four odd vertices in each copy of $X$ and all vertices
+of $N_E(X)$. The latter lie outside the copies of $X$. The $2|X|$
+attachment vertices in the copies of $X$ become isolated, and
+the terminal clique survives. Therefore
+\[
+ \D(J)\ge 9(1+2|X|)-4(4|X|+|N_E(X)|)=9+2h.
+\]
+For $h\ge1$, $4\lceil h/2\rceil\le2h+2$. For $h=0$ the one
+path costs only four in the unrooted inequality.
+\end{proof}
+
+\paragraph{Universal vertices.}
+For $\ell\ge2$, adjoining a clique of $\ell$ universal vertices
+to $J$ gives a Hamilton-connected graph exactly when
+$h\le 2(\ell-1)$. This follows from the path-cover formula and
+the join lemma of \cite{previous}. It also follows directly by
+splitting a cover at the two prescribed ends and using the
+universal vertices to join the pieces. When $h>2(\ell-1)$, the
+cut above with the clique deleted has at least two components and
+score at least $9+2h-4\ell\ge7$. Hence this entire family
+satisfies the $9/4$ conjecture.
+
+\paragraph{Finite check.}
+The accompanying \texttt{check\_links.py} verifies the local table
+against all $2^{12}$ internal edge sets. It compares the Hall
+deficiency with direct minimization over acyclic selections on
+all link graphs through three copies and additional families
+through six copies. The proof is independent of this computation.
+
+\newpage
+\section{Further edges and a limitation}
+Let $X$ maximize the deficiency in Theorem~\ref{links}. The
+proof gives a specific deletion, namely the odd vertices of $X$
+and the vertices of $N_E(X)$. Call its vertex set $S_X$, and
+write $A_X$ for the two attachment vertices of each copy in $X$,
+taken together.
+
+\begin{proposition}\label{extra}
+The path-cover inequality holds for every graph $J'$ obtained by
+adding edges to $J$ such that each new edge either avoids $A_X$
+or has an end in $S_X$. In particular, one may add arbitrary
+edges between odd vertices, and arbitrary edges between odd
+vertices and terminals. For $\ell\ge2$, if $K_\ell\vee J'$ is
+$9/4$-tough then it is Hamilton-connected.
+\end{proposition}
+\begin{proof}
+The $2|X|$ isolated vertices of $A_X$ remain isolated and
+the terminal clique remains, so $\D(J')\ge9+2h$ by the same
+cut. The path cover of $J$ still works in $J'$. If
+$h\le 2(\ell-1)$, the join lemma applies. Otherwise the same
+cut together with the universal vertices violates $9/4$-toughness.
+\end{proof}
+
+\paragraph{Where the cut proof stops.}
+An extra edge from $A_X$ to an odd vertex in a copy outside $X$
+can destroy the isolation. To see the issue take a star of five
+copies, with each peripheral vertex $2$ linked to the central
+vertex $2$. The four peripheral copies form a maximizing set $X$.
+Linking vertex $6$ of one of them to the central vertex $1$ joins
+that isolated vertex to the surviving terminal component. Counting
+it as isolated would overstate the cut score by nine. The modified graph therefore needs a fresh cut analysis.
+
+\paragraph{A change of perspective.}
+For a general graph, add edges within $T$ at will when studying
+$d_T$ and $\psi_T$. In particular a possible counterexample can be
+sought with all of $T$ in a clique. One might hope to assign two
+slots to every vertex as in Lemma~\ref{star}. In an arbitrary
+piece the local spanning forest may be unable to use a given
+pair of incidences. Even in $L$, if vertex $1$ takes two outside
+edges and no other nonterminal takes one, vertex $2$ has only
+one remaining available neighbor. It therefore contributes an
+end. The two slots at $1$ do not give the same freedom as those
+at $2$.
+
+\newpage
+\section{An arbitrary graph on the terminals}
+There is a second way to vary the example. We now allow the
+terminal clique to be replaced by any graph $R$ on the $2m$
+terminals, with no links between nonterminals of distinct pieces.
+We can even use different pieces. For each $i$ assume that
+$B_i$ with distinct terminals $x_i,y_i$ satisfies the following.
+\begin{enumerate}
+\item Either terminal can be an end of a spanning path of $B_i$.
+\item There is a deletion $S_i$ avoiding both terminals such that
+$9b_{\{x_i,y_i\}}(S_i)-4|S_i|\ge2$.
+\end{enumerate}
+The eight-vertex piece satisfies these conditions by its cycle
+and the odd-vertex deletion. Write $G$ for the union of the
+pieces and $R$. Define the simple graph $M$ on the indices by
+joining $i,j$ if $R$ has an edge between their terminals.
+
+\begin{theorem}\label{terminals}
+If $r=m-2\nu(M)$, where $\nu$ denotes maximum matching size, then
+\[
+ p(G)\le (m+r)/2,
+ \qquad \D(G)\ge 2m+\max\{9,9r\}.
+\]
+In particular $\D(G)\ge4p(G)+7$. The conclusion on $9/4$-tough
+joins with $\ell\ge2$ universal vertices holds as well.
+\end{theorem}
+\begin{proof}
+For each matched pair use a joining edge and two spanning paths
+ending at its endpoints. Use one path in each unmatched piece.
+This gives the path bound.
+
+By the Tutte--Berge formula \cite{berge}, choose $W\subseteq V(M)$
+such that $M-W$ has $r+|W|$ odd components. Delete every $S_i$
+and both terminals of every piece indexed by $W$. This preserves
+all the locally counted components. In addition, each component
+of $M-W$ gives at least one surviving component with a terminal.
+Indeed two terminals in distinct components of $M-W$ cannot be
+joined through a deleted pair of terminals. The score is at least
+\[
+ 2m+9(r+|W|)-8|W|=2m+9r+|W|.
+\]
+Using the empty set in place of $W$ also gives $2m+9$. These
+bounds imply the claimed gap. In a join failing Hamilton-connectedness
+one would have $p(G)\ge\ell$. The cut attaining $\D(G)$ must then
+disconnect $G$ as its score exceeds nine. Removing it together with
+the clique contradicts $9/4$-toughness.
+\end{proof}
+
+
+\newpage
+\section{A relaxation that allows cycles}\label{cycles}
+For an arbitrary designated set $T$, write $d_T^\circ$ for the
+minimum of the same endpoint cost over spanning subgraphs of maximum
+degree two, now allowing cycle components. For $a\ge0$ set
+$L_a=\max_{S\subseteq V(G)}(a b_T(S)-|S|)$.
+
+\begin{theorem}\label{relaxed}
+For any $G,T$ we have $d_T^\circ\le2L_2$. Consequently,
+$\psi_T(G)\ge2d_T^\circ+\lceil d_T^\circ/4\rceil$.
+\end{theorem}
+\begin{proof}
+Take $m$ copies as in Theorem~\ref{general}, with all designated
+vertices in one clique. Add a further $mL_2+2$ universal vertices,
+forming a clique as well. Any disconnecting cut must remove them
+all. If its further deletions in the copies are $S_i$, at most
+$1+\sum_i b_T(S_i)$ components survive. Twice this number is
+at most $2+mL_2+\sum_i |S_i|$, proving 2-toughness.
+The 2-factor theorem of Enomoto, Jackson, Katerinis and Saito
+\cite{ejks} applies. On restriction to the copies, each missing
+incidence at a nondesignated vertex uses an edge to a universal
+vertex. Thus $m d_T^\circ\le2(mL_2+2)$. Let $m$ tend to infinity.
+
+If $d_T^\circ>0$, a maximizing cut for $L_2$ has
+$b_T(S)\ge L_2/2\ge d_T^\circ/4$. Its score at coefficient nine
+is $4L_2+b_T(S)$. The zero case is immediate.
+\end{proof}
+
+\paragraph{The cost of removing cycles.}
+Among minimizing subgraphs take one with the fewest cycles, say $k$.
+Opening each cycle costs at most two further ends. In particular
+Theorem~\ref{general}(b) holds whenever
+$4k\le\lceil d_T^\circ/4\rceil$. For two terminals and
+$\psi_T\le1$ the relaxation gives $d_T^\circ=0$. However,
+this does not force either terminal to have degree one.
+
+\paragraph{A sharper endpoint question.}
+For $T=\{x,y\}$ we can impose degree one at the terminals and two
+elsewhere even with the score bound raised from one to four.
+We give a separate argument
+because a 2-factor from replication alone does not prescribe these
+degrees.
+
+\newpage
+\begin{theorem}\label{fixed}
+Let $|G|\ge3$, $T=\{x,y\}$ and $\psi_T(G)\le4$. There exists a
+spanning subgraph consisting of an $x,y$-path and disjoint cycles.
+The path can be required to have at least one internal vertex.
+\end{theorem}
+\begin{proof}
+Discard $xy$ if present. The score does not change. The graph
+is connected. Otherwise every component contains a terminal, and
+deleting the terminal in a nonsingleton component gives score at
+least five. Every nonterminal has degree at least two, since
+deleting its sole neighbor would give the same violation.
+
+Set $f(x)=f(y)=1$, and $f=2$ elsewhere. For a vertex set $A$,
+write $f(A)=\sum_{a\in A} f(a)$. If there is no $f$-factor, by
+Tutte's theorem \cite{tutte} there are disjoint sets $S,D$ with
+\[
+ \delta=f(S)-f(D)+\sum_{v\in D}\deg_{G-S}(v)-q\le-2.
+\]
+Here $q$ counts the components $C$ of $G-S-D$ for which
+$f(C)+e(C,D)$ is odd. The expression is even since $f(V(G))$
+is even. Choose such a pair minimizing $|D|$.
+
+Moving $v\in D$ out of $D$ raises $\delta$ by at least two by
+minimality. It raises it by at most
+$f(v)-\deg_{G-S}(v)+q_v$, where $q_v$ counts odd components
+adjacent to $v$. As $q_v\le\deg_{G-S}(v)$, equality is necessary
+throughout. In particular $D$ avoids the terminals, is independent,
+and every $v\in D$ meets only odd components, each by at most one
+edge. Write $s=|S|$, $t=|D|$, $z=|S\cap T|$, $e=e(D,V(G)\setminus
+(S\cup D))$. We have
+\[
+ 2s-z-2t+e-q\le-2.
+\]
+Each odd component not incident with $D$ contains a terminal, so
+$q\le e+2-z$ and $s\le t$. If $t=0$ then $s=0$ and connectedness
+gives $q=0$, impossible.
+
+In each component meeting $D$ delete all vertices adjacent to $D$,
+except that in each such component without terminals we spare
+one vertex if it has just one neighbor in $D$. If a single vertex
+has multiple neighbors in $D$, deleting it saves at least one
+relative to the number of edges. Thus in every terminal-free
+component meeting $D$ the cost is at most $e(C,D)-1$ and at most
+one edge to $D$ remains. In the components containing terminals
+the cost is at most $e(C,D)$. At least $q-(2-z)$ odd components
+are terminal-free and each of those meets $D$.
+
+\newpage
+Including $S$ in the deletion gives a set $U$ of order at most
+\[
+ s+e-q+2-z\le 2t-s.
+\]
+The vertices of $D$ now lie in distinct terminal-free components,
+since no component outside $D$ can join two of them or link them
+to a terminal. Hence $\psi_T(G)\ge9t-4(2t-s)=t+4s$.
+Thus $s=0$ and $1\le t\le4$. Saving a single vertex in the
+deletion would give score at least $t+4>4$.
+
+Now every component of $G-D$ meets $D$ by connectivity and is
+odd by minimality. If the terminals are together, we can save a
+vertex since at least $q-1$ components admit the discount of one
+in the preceding count. Hence they lie in distinct components
+$C_x,C_y$. Each has a positive even number of edges to $D$.
+The ends of these edges outside $D$ are all distinct, since a
+repeated end would again save a vertex. Neither terminal can
+be such an end. Indeed if $x$ is one, keep one of the other ends
+in $C_x$ while still deleting $x$. This leaves at most one
+edge from $C_x$ to $D$ and saves a vertex. The same applies to $y$.
+
+If some $v\in D$ meets both $C_x,C_y$, keep its two neighbors
+there and delete $v,x,y$ in addition to the other deletions.
+The cost is at most $2t+1$. There are at least $t-1$ components
+from $D-\{v\}$ and two further terminal-free components from
+the two restored vertices. This gives score at least $t+5$.
+
+Otherwise $t=4$ and each terminal component has exactly two
+edges to $D$. Put $r=q-2$. Since the deletion has size $2t$,
+we have $e-r=2t$. Each of the $r$ terminal-free components has
+odd edge count into $D$, at most three. Hence $8+r=e\le4+3r$,
+so $r\ge2$. Deleting $D\cup T$ leaves at least $r+2$ components
+since both terminal components have nonterminal vertices.
+The score is at least $36-24=12$, the final contradiction.
+The factor has the stated form since its only odd-degree vertices
+are $x,y$ and we discarded $xy$.
+\end{proof}
+
+\paragraph{Sharpness for factors.}
+On the three-vertex path take the middle vertex and one leaf as
+terminals. The other leaf cannot have degree two, and the maximum
+score is five, attained by deleting the middle vertex.
+
+\newpage
+\begin{theorem}\label{arbitrary}
+Suppose $\D(H)\le9$ and $|H|\ge3$. For every even set
+$Z\subseteq V(H)$ there is a spanning subgraph with degree one
+on $Z$ and degree two elsewhere.
+\end{theorem}
+\begin{proof}
+Set $f=2-\mathbf 1_Z$ and argue as in Theorem~\ref{fixed},
+again minimizing $t=|D|$. We obtain an independent set $D$
+disjoint from $Z$. Every edge from $D$ outside $S$ goes to an
+odd component, with at most one edge per vertex of $D$ to each
+such component. Let $z=|S\cap Z|$ and let $q_0$ count the odd
+components missing $D$ in their neighborhood. As before
+$2s-z-2t+e-q\le-2$.
+
+This time all surviving components count. Apply the deletion
+with a saving of one in \emph{every} component meeting $D$.
+Together with $S$ this costs at most $s+e-q+q_0$, leaving at
+least $t+q_0$ components. Consequently
+\[
+ 9\ge\D(H)\ge9(t+q_0)-4(s+e-q+q_0)
+ \ge t+4(s-z)+8+5q_0.
+\]
+Thus $q_0=0$, $s=z$ and $t\le1$. Since $q\le e$, we have
+$s+2\le2t$. This forces $s=0$ and $D=\{v\}$. The graph $H$
+is connected since $\D(H)\le9$. Every component of $H-v$
+is therefore adjacent to $v$, by just one edge. Deleting $v$
+cannot leave two components since $18-4>9$. So $v$ has just
+one neighbor, whose deletion disconnects $H$, again impossible.
+\end{proof}
+
+\paragraph{Prescribing the first and last edges.}
+If $\psi_{\{x,y\}}(G)\le1$ then $H=G-\{x,y\}$ has $\D(H)\le9$
+by deleting both terminals in addition to any interior cut.
+For any distinct $a,b$ in $H$ with $xa,yb\in E(G)$, take
+$Z=\{a,b\}$ and add $xa,yb$ to the factor. This gives a path
+from $x$ to $y$ with the specified edges, plus cycles. For
+$|H|=2$, connectivity gives the same conclusion directly.
+
+\paragraph{The missing step.}
+Choose a factor in Theorem~\ref{fixed} with the fewest cycles.
+For distinct components and any two edges $ab,cd$ on them, the
+edges $ac,bd$ cannot both exist. Otherwise deleting the first
+pair and inserting the second joins the components, preserving
+all degrees. The same holds for $ad,bc$. When one component is
+the path, the new component is an $x,y$-path. What is missing
+is a proof that a factor with at least one cycle and no improving
+sequence of exchanges forces a deletion of score at least two.
+The degree argument alone does not give this.
+
+\newpage
+\section{A cut bound for arbitrary path and cycle covers}
+Let $r$ be the minimum number of path components in a spanning
+subgraph of maximum degree two. Among subgraphs attaining $r$,
+let $k$ be the least number of cycles. The distinction between
+minimizing $r$ and minimizing $r+k$ matters. For instance, if
+$G$ has a 2-factor, then $r=0$ irrespective of $p(G)$.
+
+\begin{theorem}\label{gap}
+For every graph $G$ there are integers $s,j\ge0$ such that
+\[
+ \D(G)\ge9r+5s+j.
+\]
+Here $s$ is the size of the first set in a generalized
+Tutte--Berge certificate chosen as in the proof. If $G$ is
+connected and $r>0$, then either $s\ge1$ or $j\ge r-1$.
+In particular the path-cover inequality holds if
+$4k<5r+5s+j$ or $r+k\le2$.
+\end{theorem}
+\begin{proof}
+A spanning subgraph of maximum degree two with $r$ paths
+has $|G|-r$ edges. The generalized Tutte--Berge formula for
+degree-bounded subgraphs \cite{qw} says that the minimum of
+$\delta$ in Theorem~\ref{fixed} with constant $f=2$ is $-2r$.
+Choose a minimizing pair with $|D|$ least. By the same
+one-vertex argument $D$ is independent, each $v\in D$ meets only
+odd components of $G-S-D$ outside $S$, and each by at most one edge.
+All odd components have positive odd edge count to $D$. Hence
+\[
+ 2s-2t+e-q=-2r,\qquad j=(e-q)/2=t-s-r\ge0.
+\]
+Delete $S$ and use the discount of one in each odd component,
+as in Theorem~\ref{arbitrary}. The cost is at most $s+2j$.
+The $t$ vertices of $D$ now lie in distinct components, giving
+$\D(G)\ge 9t-4(s+2j)=9r+5s+j$.
+
+If $G$ is connected, $s=0$ and $r>0$, the incidence graph
+between $D$ and the components of $G-D$ is connected. All those
+components are odd, so $e\ge t+q-1$. Therefore
+$2j\ge t-1=r+j-1$. Finally $p(G)\le r+k$ by opening every
+cycle, and $\D(G)\ge9$ for nonempty $G$.
+\end{proof}
+
+\paragraph{Consequences.}
+For $r\ge1$ it suffices that $k\le\lfloor(5r-1)/4\rfloor$.
+In particular, a failure with $r=1$ must have at least two
+cycles, and a failure with $r=2$ must have at least three.
+When $r=0$ the elementary bound handles up to two cycles.
+
+\newpage
+\begin{proposition}\label{matchingcycles}
+For a cover attaining $(r,k)$, let $M$ be the graph on its
+cycles, joining two when some edge of $G$ connects them.
+Then $p(G)\le r+k-\nu(M)$. In particular a counterexample must
+satisfy
+\[
+ 4(k-\nu(M))\ge 5r+5s+j,\qquad k-\nu(M)\ge 3-r.
+\]
+If $G$ is connected and $r=0$, it must have $k\ge4$.
+\end{proposition}
+\begin{proof}
+For every matched pair, open each cycle at an endpoint of the
+connecting edge by deleting an edge incident to that endpoint.
+Use the connecting edge to concatenate the resulting paths.
+Open all unmatched cycles individually. Apply Theorem~\ref{gap}
+and $\D(G)\ge9$. For $r=0$ and $k\ge2$ the graph $M$ is
+connected when $G$ is, so at least one pair can be matched.
+\end{proof}
+
+\paragraph{Saturating a smallest counterexample.}
+Suppose the unrooted inequality fails. Among counterexamples take
+$G$ with fewest vertices and then most edges. Write $p=p(G)$.
+
+\begin{proposition}\label{saturated}
+$G$ is connected, has no universal vertex, and every nonedge
+$uv$ occurs as two endpoints of distinct paths in some minimum
+cover. In particular, $p-1\le p(G-v)\le p$ for every vertex.
+If $p(G-v)=p$ then $v$ belongs to a deletion $U$ with
+$9c(G-U)-4|U|\ge 4p-3$.
+\end{proposition}
+\begin{proof}
+Both $p$ and $\D$ add over components, giving connectivity by
+minimality. Since $p\ge3$, a universal vertex $v$ would have
+$p(G-v)=p+1$. Indeed it can join two paths and its removal
+can increase the number of paths by at most one. This contradicts
+$\D(G)\ge\D(G-v)-4\ge 4(p+1)+1-4$.
+
+Adding a nonedge does not increase $\D$, so it must decrease
+$p$. Cutting that edge in a minimum cover of $G+uv$ gives
+the desired cover of $G$. Every vertex has a nonneighbor and
+so is an endpoint in some minimum cover. Removing it there
+gives the upper bound. Adding it back as a singleton gives
+the lower bound. When $p(G-v)=p$, add $v$ to a maximizing
+deletion of $G-v$ and apply minimality.
+\end{proof}
+
+\newpage
+\begin{theorem}\label{three}
+If $|G|\ge3$ and $\D(G)\le12$, then either $G$ has a 2-factor
+or $p(G)\le2$. Consequently a counterexample with $p(G)=3$
+has a 2-factor and every 2-factor has at least four cycles.
+\end{theorem}
+\begin{proof}
+Suppose $G$ has no 2-factor. It is connected and has no cut
+vertex, since $18-4>12$. In particular its minimum degree is
+at least two. Theorem~\ref{gap} gives $r=1$, $s=0$, $j\le3$,
+and $t=|D|=1+j\le4$. By connectivity every component of $G-D$
+meets $D$ and hence has an odd number of edges to $D$. No two
+of these edges have the same end in $D$. One edge would be a
+bridge, so there are exactly three per component. Thus
+$3q=e=2j+q$, whence $q=j=t-1$. The minimum degree gives
+$3(t-1)\ge2t$, so $t$ is three or four.
+
+Each component $C$ of $G-D$ has either two or three vertices,
+all adjacent to $D$. Indeed the cut in Theorem~\ref{gap}
+deletes at most two vertices per component, for score at least
+$9+j$. If all three edges from $C$ to $D$ end at one vertex
+of $C$, deleting just that vertex saves one deletion, increasing
+the lower bound by four, which is impossible. If two or three
+vertices of $C$ receive the edges, delete all of them, keeping
+the usual cut elsewhere. Any remaining vertex of $C$ gives an
+additional component at a cost of at most one extra deletion,
+increasing the lower bound by at least five, also impossible.
+
+Take a spanning path in each $C$. Its ends have distinct
+neighbors in $D$, because every vertex of $D$ has at most one
+neighbor in $C$. Choose one such neighbor per end. Think of the
+result as a possible edge on $D$, realized by traversing $C$.
+For $t=3$ use the first edge and attach the second path at just
+one end. This leaves two paths, counting isolated vertices.
+
+For $t=4$, the three chosen pairs cannot all coincide. Otherwise
+the two vertices of $D$ outside the common pair have at most
+three incident edges in total, contradicting minimum degree two.
+Use two different pairs. They give a linear forest on four
+vertices with two components and at most one vertex of degree
+two. Attach the third path at one of its two chosen neighbors
+of degree at most one. This gives the desired cover.
+The last assertion follows from Proposition~\ref{matchingcycles}.
+\end{proof}
+
+\newpage
+\section{A sharper induction for prescribed endpoints}
+Return to $T=\{x,y\}$ and assume $\psi_T(G)\le1$. Write
+$H=G-T$, $A=N_G(x)\cap V(H)$ and $B=N_G(y)\cap V(H)$, and
+suppose $|H|\ge2$. For $U\subseteq V(H)$ define
+\[
+ \sigma(U)=4|U|-9(c(H-U)-1).
+\]
+We write $[P]=1$ for a true statement $P$, and zero otherwise.
+
+\begin{lemma}\label{slack}
+The condition $\psi_T(G)\le1$ is equivalent to
+\[
+ \sigma(U)\ge4[A\subseteq U]+4[B\subseteq U]
+ \qquad\text{for every }U\subseteq V(H).
+\]
+\end{lemma}
+\begin{proof}
+For necessity delete $U$ together with exactly those terminals
+whose neighborhood in $H$ is not contained in $U$. Every
+component of $H-U$ is now terminal-free. Substitution gives the
+bound. For sufficiency consider an arbitrary deletion with
+interior part $U$. If any surviving terminal has a neighbor in
+$H-U$, at most $c(H-U)-1$ components count and the score is at
+most $-\sigma(U)\le0$. Otherwise the deletion costs at least as
+much as in the necessity argument and leaves the same number
+of counted components.
+\end{proof}
+
+\begin{proposition}\label{step}
+Fix $a\in A$. In $G-x$ prescribe $a,y$ as terminals. Then
+$\psi_{\{a,y\}}(G-x)\le1$ if and only if every $U\ni a$
+satisfies
+\[
+ \sigma(U)\ge4+4[B\subseteq U].
+\]
+\end{proposition}
+\begin{proof}
+If the deletion misses $a$, at most $c(H-U)-1$ components
+are terminal-free, so the score is at most zero. If $a\in U$,
+one can delete $y$ as well, for score $5-\sigma(U)$, or leave
+$y$ present. In the latter case, when $B\subseteq U$ the score
+is $9-\sigma(U)$, and otherwise it is at most $-\sigma(U)$.
+These cases give exactly the stated criterion.
+\end{proof}
+
+Thus if $A=\{a\}$ the induction succeeds immediately, by
+Lemma~\ref{slack}. The same holds at $y$. This excludes the
+example in Section 5 of \cite{previous} from being a smallest
+counterexample, even though the simultaneous deletion of both
+terminals stalls on it.
+
+\newpage
+\begin{proposition}\label{obstruction}
+In a smallest counterexample to the two-terminal assertion,
+$|A|,|B|\ge2$. For each $a\in A$ there is a set $U\ni a$
+missing some vertex of $A$ such that either
+\begin{enumerate}
+\item $B\not\subseteq U$ and $0\le\sigma(U)\le3$, or
+\item $B\subseteq U$ and $4\le\sigma(U)\le7$.
+\end{enumerate}
+Moreover all these cuts leave at least two components of $H-U$.
+The symmetric statement holds at $B$.
+\end{proposition}
+\begin{proof}
+An interior of order one works directly by the cut condition.
+For larger interiors the terminal neighborhoods are nonempty
+by Lemma~\ref{slack} with $U=\varnothing$, which also gives
+connectivity. Any successful step of Proposition~\ref{step}
+yields a spanning $a,y$-path by minimality. Prefixing $xa$ gives
+a contradiction. A failed step gives one of the indicated sets
+by Lemma~\ref{slack}. Such a set cannot contain all of $A$, so
+$|A|\ge2$, and symmetrically $|B|\ge2$. In the first case
+$|U|\ge1$ and in the second $|U|\ge2$, so the upper bounds
+on $\sigma$ force $c(H-U)\ge2$.
+\end{proof}
+
+\paragraph{A remaining barrier to the induction.}
+Take a clique $K$ of size six, partitioned into triples $P,Q$.
+Add nonadjacent vertices $u,v$ with neighborhoods $P,Q$,
+respectively, to form $H$. Let $A=B=K$. For $U$ leaving a
+clique vertex, at most one of $u,v$ can be isolated. If either
+is isolated then $|U|\ge3$, so $\sigma(U)\ge3$. If neither
+is isolated $\sigma(U)\ge0$. When $K\subseteq U$ there are at
+most two components, so $\sigma(U)\ge24-9\ge8$. Thus the
+terminal condition holds. Each $a\in K$ belongs to a triple
+of slack three. Both one-sided steps fail at every choice. Yet
+if $P=\{p_1,p_2,p_3\}$ and $Q=\{q_1,q_2,q_3\}$,
+\[
+ x,p_1,u,p_2,p_3,q_1,v,q_2,q_3,y
+\]
+is a spanning path. The obstruction family in
+Proposition~\ref{obstruction} therefore does not suffice to
+establish nonexistence of a path.
+
+\newpage
+\section{Contacts with a separator}
+Consider a smallest counterexample $G$ to the two-terminal
+assertion with terminals $x,y$. For $S\subseteq V(G)$ let
+$\mathcal C$ consist of components $C$ of $G-S$ containing
+neither terminal, with $|C|<|G|-2$ and $\D(C)\le9$.
+For example, if $S$ maximizes $\psi_{\{x,y\}}$, the last
+condition holds automatically. Otherwise further deletions in
+$C$ would increase the score.
+
+For $R\subseteq S$ let $A_C(R)=N_G(R)\cap V(C)$. Define
+\[
+ \lambda_C(A)=\min_{U\supseteq A,\ U\subseteq V(C)}
+       \big(4|U|-9(c(C-U)-1)\big).
+\]
+This is nonnegative and nondecreasing. Attach two new terminals
+to $C$ with neighborhoods $A,B$. By minimality and
+Lemma~\ref{slack}, a spanning path with ends in $A,B$ exists if
+\[
+ \lambda_C(A)\ge4,\quad\lambda_C(B)\ge4,\quad
+ \lambda_C(A\cup B)\ge8.
+\]
+For a singleton component both ends may coincide and the assertion
+holds directly. In particular $C$ has a spanning path, by taking
+$A=B=V(C)$.
+
+\begin{theorem}\label{contact}
+Let $\mathcal I\subseteq\mathcal C$ have $j\ge1$ members and
+$R\subseteq S$. Then
+\[
+ 4|R|+1\ \ge\
+ \sum_{C\in\mathcal I}
+   \left(9-\lambda_C(A_C(S\setminus R))\right).
+\]
+Consequently at least $\lceil3j/2\rceil$ distinct vertices of
+$S$ have a neighbor that can start a spanning path of some
+$C\in\mathcal I$. If every $C\in\mathcal I$ lacks a spanning
+path with both ends in $A_C(S\setminus R)$, then
+$|R|\ge\lceil j/2\rceil$.
+\end{theorem}
+\begin{proof}
+For each $C$ take a minimizing set $U_C$ for the indicated
+$\lambda_C$. Delete $R$ and all these sets. Every component of
+each $C-U_C$ survives separately and has neither terminal.
+The score is at most one, proving the inequality. For the first
+consequence take $R$ to consist of all the stated vertices.
+Use $A=A_C(S\setminus R)$ and $B=V(C)$ in the preceding
+criterion. Each minimum is at most three. For the second
+take $A=B=A_C(S\setminus R)$, giving an upper bound of seven.
+Rounding proves both conclusions.
+\end{proof}
+
+\newpage
+\begin{proposition}\label{efficient}
+There is a nonempty $U\subseteq V(H)$ with $H=G-\{x,y\}$
+and $c(H-U)\ge2$, such that for $S=U\cup\{x,y\}$ every
+component of $G-S$ belongs to $\mathcal C$. Moreover,
+for every nonempty $R\subseteq U$,
+\[
+  \sum_{C\in\mathcal C}\lambda_C(A_C(R))
+     \ge 4|R|+9-\sigma(U).
+\]
+One may take $\sigma(U)\le7$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{obstruction} supplies a disconnecting cut of
+slack at most seven. Minimize the slack over all disconnecting
+cuts in $H$, breaking ties by largest cardinality. A component
+$C$ of $H-U$ with $\D(C)>9$ would admit a further deletion
+that increases its component count and strictly lowers the
+slack of the combined cut. Thus $\D(C)\le9$. All these
+components are smaller than $H$.
+
+For each component choose a minimizing $U_C$ for
+$\lambda_C(A_C(R))$. Delete $U\setminus R$ and all $U_C$
+from $H$. In addition to all the components of each $C-U_C$
+at least one component containing a vertex of $R$ survives.
+By Lemma~\ref{slack} the new slack is nonnegative, and by
+counting these components it is at most
+$\sigma(U)-4|R|+\sum_C\lambda_C(A_C(R))-9$.
+\end{proof}
+
+\paragraph{What this gives for the path construction.}
+Hall's theorem now assigns each component a distinct vertex of
+$S$ from which a spanning path of the component can be entered.
+The assigned edges and paths are disjoint. To obtain the single
+prescribed path one must still select compatible exits, include
+the rest of $S$ and the remaining components, and prevent
+closed cycles. The second estimate in Theorem~\ref{contact}
+is weaker than an assignment of two different representatives
+per component. Even when the two ends belong to the indicated
+neighborhood, they may be adjacent only to the same vertex
+of $S$. These issues leave the general conjecture unresolved.
+
+\newpage
+\begin{proposition}\label{contract}
+Let $\psi_T(G)\le1$, $T=\{x,y\}$, and let $C$ be a nonempty
+connected vertex set disjoint from $T$. Write $G/C$ for the
+simple graph obtained by contracting $C$ to one vertex. Then
+\[
+ \psi_T(G/C)\le1 \quad\Longleftrightarrow\quad
+ \psi_T(G-C)\le5 .
+\]
+Suppose moreover that $G$ is a smallest counterexample and
+$|C|\ge2$. If for every two distinct $u,v\in N_G(C)$ there
+is a spanning path of $G[C]$ with one end adjacent to $u$ and
+the other to $v$, then $\psi_T(G-C)\ge6$. Some deletion in
+$G-C$ attaining this score or higher must leave two distinct
+components meeting $N_G(C)$, at least one of them terminal-free.
+Here $N_G(C)$ denotes the external neighborhood.
+\end{proposition}
+\begin{proof}
+If the contracted vertex survives, expansion preserves the
+components and their terminal memberships, so the score is
+at most one. The maximum over deletions containing that vertex
+is exactly $\psi_T(G-C)-4$. This proves the equivalence.
+If contraction were allowed in the stated smallest counterexample,
+a spanning prescribed path of $G/C$ would expand through $C$
+by the assumed property. Thus $\psi_T(G-C)\ge6$. Take a
+maximizer and restore $C$ while leaving the same vertices
+deleted. The terminal-free count must fall, since the score in
+$G$ is at most one. Hence at least two components must be joined
+and at least one of them must have been terminal-free.
+\end{proof}
+
+\paragraph{A local application.}
+For any nontrivial component $C$ of
+Proposition~\ref{efficient}, the hypothesis on pairs is
+guaranteed if every distinct $u,v\in N_G(C)$ satisfies
+\[
+ \min\{\lambda_C(A_C(\{u\})),\lambda_C(A_C(\{v\}))\}\ge4,
+ \qquad \lambda_C(A_C(\{u,v\}))\ge8.
+\]
+This follows from the two-neighborhood criterion above.
+In particular, either some pair violates one of these inequalities
+or removing $C$ must expose the deletion of score at least six.
+
+\newpage
+\section{Simultaneous entry and exit through all components}
+We can enforce a stronger property of the components by changing
+the coefficient used to choose the separator. We continue to
+assume that $G$ is a smallest two-terminal counterexample.
+
+\begin{theorem}\label{routing}
+There is a set $U\subseteq V(H)$ with $k=c(H-U)\ge2$ and
+\[
+ 9(k-1)\le4|U|\le16(k-1)
+\]
+such that each nonsingleton component of $H-U$ has a spanning
+path between every two distinct vertices. Moreover there exist
+$k$ vertex-disjoint paths, each starting and ending in
+$U\cup\{x,y\}$ and having as its interior exactly one of the
+components. The paths may avoid either specified terminal.
+They may avoid both terminals whenever $|U|\ge2k$, in
+particular when $k\ge6$.
+\end{theorem}
+\begin{proof}
+Maximize $16(c(H-U)-1)-4|U|$, breaking ties by largest $|U|$.
+Proposition~\ref{obstruction} gives a nonempty disconnecting
+cut where $7(c(H-U)-1)-\sigma(U)$ is nonnegative. Hence
+the maximizer is nonempty, $k\ge2$ and the upper bound holds.
+The lower bound is Lemma~\ref{slack}.
+Within each component $C$, further deletion of nonempty $W$ gives
+\[
+ 4|W|>16(c(C-W)-1).
+\]
+Take $a,b$ distinct in $C$. A cut that leaves at least two
+components thus has unrooted score at most
+$8-7(c(C-W)-1)\le1$. A cut leaving one component can count
+it as terminal-free only after deleting both $a,b$. Hence
+$\psi_{\{a,b\}}(C)\le1$. For $|C|\ge3$ minimality gives the
+desired path, and order two is immediate.
+
+Let $P=U\cup\{x\}$, interchanging the terminals if necessary.
+For $|U|\ge2k$ we may instead use $P=U$. This holds for $k\ge6$
+since $9(k-1)>4(2k-1)$. We seek two distinct
+representatives in $P$ for each component, all representatives
+distinct, each adjacent to a different vertex of its component
+unless that component is a singleton.
+
+Use a flow network with arcs of capacity two from the source
+to each component node. From there use arcs to the vertices
+of that component of capacity one, or two for a singleton.
+From each such vertex send arcs of capacity $2k+1$ to its
+neighbors in $P$, and from each member of $P$ an arc of capacity
+one to the sink.
+
+\newpage
+Suppose a cut of capacity less than $2k$ exists. Let $\mathcal I$
+be the component nodes on the source side, with $j=|\mathcal I|$.
+Write $X$ for the vertices of their components on the sink side
+and $Y$ for members of $P$ on the source side. Let $w(X)$ be
+the sum of their incoming capacities from component nodes.
+Thus
+\[
+ w(X)+|Y|<2j,\qquad
+ N_G\left(\bigcup_{C\in\mathcal I}(V(C)\setminus X)\right)
+          \cap P\subseteq Y .
+\]
+Discard from $\mathcal I$ any component contained in $X$ and
+remove its vertices from $X$. This preserves the strict inequality
+since their total weight is at least two. Keep the notation for
+the resulting sets. We still have $j\ge1$ and now $w(X)=|X|$.
+
+If $j<k$ or $U\setminus Y\ne\varnothing$, delete
+$X\cup(Y\cap U)$ from $H$. The $j$ components
+have nonempty remainders separated from one another and from at
+least one other component. Hence $4(|X|+|Y|)\ge9j$, impossible.
+Thus $j=k$ and $U\subseteq Y$. This is impossible for $P=U$
+since we then have $|U|\ge2k$.
+For $P=U\cup\{x\}$, delete $X\cup Y\cup\{y\}$
+from $G$. At least $k$ terminal-free components remain. Thus
+\[
+ 4(|X|+|Y|)\ge9k-5>8k-4,
+\]
+since $k\ge2$. This contradicts $|X|+|Y|\le2k-1$.
+An integral flow of value $2k$ now supplies all representatives.
+Use the spanning paths proved above and extend each at both ends
+to its representatives.
+\end{proof}
+
+\paragraph{Remaining question.}
+These paths cover every vertex outside $U\cup\{x,y\}$ and use
+distinct ends. Their order and the placement of the other
+vertices of $U$ are still unrestricted by the matching. For
+example, if $U$ is independent, one visit to each component
+can be insufficient. A spanning path may have to split some
+components into several segments. The theorem does not establish
+that such a choice exists.
+
+\newpage
+\begin{proposition}\label{cliqueU}
+If the set $U$ in Theorem~\ref{routing} is a clique, then
+in a smallest counterexample all the neighbors in $H$ of both
+terminals lie in a single component of $H-U$.
+\end{proposition}
+\begin{proof}
+We show how to construct the prescribed path in the other cases.
+For a component $C$, a contact is an edge from $C$ to $U$.
+If we have two contacts with different ends in $U$ and different
+ends in $C$ (unless $|C|=1$), there is a path between the two
+clique vertices through all of $C$. We use two facts.
+
+\emph{First}, any proper subcollection of components admits
+disjoint pairs of contacts as above, even with one preassigned
+vertex of $U$ forbidden. Indeed, run the flow proof with this
+subcollection and the remaining clique vertices. In a deficient
+cut delete the forbidden vertex as well as $X\cup Y$. At least
+$j+1$ components remain, whereas the deletion costs at most
+$2j$. This contradicts $9j\le4(2j)$. The same proof works
+for all components if $|U|\ge2k+1$, since $U$ cannot then
+be exhausted by this deletion.
+
+\emph{Second}, if a terminal has a neighbor $a$ in $C$, it
+can traverse $C$ and emerge at any of at least two different
+clique vertices. For a nonsingleton $C$ delete $a$ and all
+clique neighbors of $C-a$. This leaves at least two components
+of $H$ after deletion, so at least three vertices must be
+deleted. For a singleton delete just its neighbors in $U$.
+
+Suppose the terminals can enter two different components.
+Choose distinct exits $u,v$ for these two terminal paths.
+Route the other components by the first fact with $u$ forbidden.
+At most one of their paths uses $v$. Join it to the terminal
+path at $v$ if necessary. We now have disjoint paths from
+the terminals ending at distinct clique vertices, and every
+other path has both ends in the clique. Count the unused
+clique vertices as singleton paths. Concatenation in the clique
+completes the construction.
+
+If one terminal enters a component and the other has a neighbor
+$u\in U$, choose an exit different from $u$ and use the same
+argument with $u$ forbidden. Thus only the case in which both
+terminals have all their neighbors in $H$ in the clique needs
+further consideration.
+
+\newpage
+In this last case the two neighborhoods $A,B\subseteq U$ both
+have size at least two by Proposition~\ref{obstruction}.
+Lemma~\ref{slack} gives $4|U|\ge9(k-1)+8$, so $|U|\ge2k+1$
+for $k\ge2$ except possibly $k=2$. In fact when $k=2$ this
+requires $|U|\ge5$, contrary to $|U|\le4$.
+Choose $u\in A$, $v\in B$ distinct. Route every component
+with $u$ forbidden. The edge $xu$ forms the first path, and
+$yv$ can be joined at $v$ to its assigned path if it has one.
+Concatenation as before gives the contradiction.
+\end{proof}
+
+\begin{proposition}\label{distinct}
+In the exceptional case of Proposition~\ref{cliqueU}, let
+$C$ contain $A\cup B$ and $Z=N_G(U)\cap V(C)$. There are
+two distinct vertices in $Z$ each having the same single
+neighbor in $U$. In particular, if every vertex of $Z$ has
+at least two neighbors in $U$, this case is impossible.
+\end{proposition}
+\begin{proof}
+Put $D=V(H)\setminus V(C)$. This is connected because $U$
+is a clique and all other components meet it by an edge.
+In $G-D$ a deletion that splits $C$ scores at most one by
+the strong internal bound from Theorem~\ref{routing}. If the
+remainder of $C$ stays connected, a positive score requires
+that each terminal was deleted or lost all its neighbors.
+This costs at least two vertices since $|A|,|B|\ge2$.
+Hence Proposition~\ref{contract} allows contraction of $D$
+to one vertex $z$. By minimality the resulting graph has a
+prescribed spanning path. Its two neighbors $a,b$ at $z$
+are distinct vertices of $Z$.
+
+If $a,b$ have distinct representatives $u,v$ in $U$, apply
+the first fact of Proposition~\ref{cliqueU} to all components
+other than $C$ with $u$ forbidden. Start with $u$, finish
+with the path containing $v$ oriented to end at $v$ (or the
+singleton $v$), and join all pieces by clique edges. This
+spans $D$ between $u,v$, so we can expand $z$ and obtain a
+contradiction. Thus the two neighborhoods are the same singleton.
+\end{proof}
+
+\newpage
+\paragraph{Restricting the contacts.}
+In the preceding proof, if only a subset $Z'\subseteq Z$ is
+kept as the neighborhood of $z$, Lemma~\ref{slack} gives an
+exact condition for the smaller graph to satisfy the terminal
+bound. Namely, for every $W\supseteq Z'$ in $V(C)$ we need
+\[
+ 4|W|-9(c(C-W)-1)
+   \ge 9+4[A\subseteq W]+4[B\subseteq W].
+\]
+Indeed when $z$ is deleted the score is bounded by the estimate
+on $G-D$. When $z$ remains adjacent to $C-W$ it cannot increase
+the component count. Otherwise it contributes one additional
+component in the interior of the contracted graph.
+
+Keep every contact with at least two neighbors in $U$ and one
+vertex from each group with the same single neighbor in $U$.
+For each such choice of $Z'$ the test must fail, since otherwise
+the expansion succeeds for every pair in $Z'$. Write $r=c(C-W)$
+and $i=[A\subseteq W]+[B\subseteq W]$. The possible witnesses
+are limited by the following table.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+&$i=0$&$i=1$&$i=2$\\
+\midrule
+$r=1$&$|W|\le2$&$|W|\le3$&$|W|\le4$\\
+$r=2$&impossible&$|W|=5$&$5\le|W|\le6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed failure means $4|W|<9r+4i$. For $r\ge2$ we also have
+$4|W|>16(r-1)$, hence $4|W|\ge16(r-1)+4$, which excludes
+$r\ge3$. If $r=0$ the cut is $W=V(C)$. In the exceptional
+case $|C|\ge2$, so $4|C|\ge8$ suffices. This proves the table.
+In particular $|Z'|\le6$. Thus seven independent edges from
+$C$ to $U$ would rule out this case.
+
+\paragraph{Status.}
+The table restricts the sizes of obstructions, not the size of
+$C$ itself. The argument for a general separator also leaves
+the ordering of the matched paths open. The full path-cover
+inequality remains unresolved.
+
+\begin{thebibliography}{6}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman,
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}, Discrete Applied Mathematics
+\textbf{99} (2000), 317--321.
+\bibitem{berge} \href{https://homepages.cwi.nl/~lex/files/tutteb.pdf}{The Tutte--Berge formula}, CWI lecture notes.
+\bibitem{ejks} H. Enomoto, B. Jackson, P. Katerinis and A. Saito,
+\href{https://doi.org/10.1002/jgt.3190090106}{Toughness and the existence of $k$-factors},
+Journal of Graph Theory \textbf{9} (1985), 87--95.
+\bibitem{qw} Z. Qu and D. B. West,
+\href{https://doi.org/10.1002/jgt.70019}{Another proof of the
+generalized Tutte--Berge formula for $f$-bounded subgraphs},
+Journal of Graph Theory \textbf{112} (2026), 145--150.
+\bibitem{tutte} W. T. Tutte,
+\href{https://doi.org/10.4153/CJM-1952-028-2}{The factors of graphs},
+Canadian Journal of Mathematics \textbf{4} (1952), 314--328.
+\bibitem{previous} \emph{A cut inequality for prescribed Hamilton
+path endpoints}, \href{https://github.com/geneweng/math-open/blob/c64118b/toughness/endpoints.tex}{revision c64118b}.
+\end{thebibliography}
+\end{document}
