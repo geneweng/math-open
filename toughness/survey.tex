@@ -1,0 +1,827 @@
+% Run twice from the repository root:
+% pdflatex -output-directory=output/pdf -jobname=toughness_survey toughness/survey.tex
+% Figures are vector drawings. No external image assets are required.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1in,bottom=1.02in,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=.91]{sourcesanspro}
+\usepackage{booktabs,array,tabularx,microtype,enumitem,fancyhdr,titlesec}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{calc,positioning}
+\definecolor{navy}{HTML}{17354C}
+\definecolor{teal}{HTML}{006C6A}
+\definecolor{muted}{HTML}{475F71}
+\definecolor{rulecolor}{HTML}{ABC2C7}
+\definecolor{sea}{HTML}{E2F3EF}
+\definecolor{light}{HTML}{EFF4F7}
+\definecolor{rust}{HTML}{A34321}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Toward the 9/4 toughness threshold},
+ pdfsubject={A synthesis of reductions, partial results and endpoint obstructions in graph theory},
+ pdfkeywords={toughness, Hamilton-connectedness, path cover, graph theory}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\setlist[enumerate]{leftmargin=1.9em,topsep=3pt,itemsep=2pt,parsep=0pt,label=\textcolor{teal}{\bfseries\sffamily(\roman*)}}
+\setlist[itemize]{leftmargin=1.35em,nosep}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}\bfseries Path covers and toughness}
+\fancyhead[R]{\sffamily\small\color{muted}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Graph theory \quad / \quad Research survey}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\sffamily\bfseries\color{navy}\fontsize{17}{20}\selectfont}{\color{teal}\thesection}{.68em}{}
+\titlespacing*{\section}{0pt}{9pt}{6pt}
+\titleformat{\subsection}{\sffamily\bfseries\color{navy}\large}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\newtheoremstyle{survey}{6pt}{5pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.48em}{}
+\theoremstyle{survey}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_{+}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\figcap}[2]{\par\vspace{2pt}\noindent\begingroup\small\sffamily\color{muted}\textbf{\color{teal}Figure #1.}\enspace #2\par\endgroup}
+\newcommand{\refpdf}[2]{\href{https://github.com/geneweng/math-open/blob/a78699a/output/pdf/toughness_#1.pdf}{#2}}
+\newcommand{\codefile}[1]{\href{https://github.com/geneweng/math-open/blob/a78699a/toughness/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\head}[1]{\textcolor{navy}{\sffamily\bfseries #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\thispagestyle{firstpage}
+\vspace*{-22pt}
+\noindent{\sffamily\bfseries\color{teal}\small GRAPH THEORY\quad /\quad RESEARCH SURVEY}
+\par\vspace{5pt}
+\noindent{\fontsize{23}{26}\selectfont\color{navy}\bfseries Toward the $9/4$ toughness threshold\par}
+\vspace{4pt}
+\noindent{\large\sffamily\color{muted}Path covers, prescribed ends and vertex capacities\par}
+\vspace{7pt}
+\noindent{\color{teal}\rule{\linewidth}{1.1pt}}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\small\head{Abstract.}
+How tough must a graph be for every pair of vertices to be joined by a
+spanning path? We survey eight notes on the proposed threshold $9/4$.
+An equivalent inequality compares the minimum number of paths covering
+a graph with the number of components exposed by a vertex deletion.
+A replication argument reduces the universal question to three paths
+and, separately, to the insertion of one vertex. We summarize a proof
+of the inequality for graphs that become pseudoforests after deletion
+of a clique. A connected graph on 33 vertices disproves an auxiliary
+endpoint construction while satisfying the inequality. We give an
+equivalent capacity test that avoids this obstruction. The unrestricted
+conjecture remains open.
+\end{minipage}
+
+\section{The threshold question}
+All graphs are finite and simple. Write $c(G)$ for the number of
+components, with $c(\varnothing)=0$. A graph is \emph{$t$-tough} if
+$|S|\ge t\,c(G-S)$ whenever $c(G-S)\ge2$. It is
+\emph{Hamilton-connected} if every two distinct vertices are the ends
+of a spanning path. A graph with some spanning path is \emph{traceable}.
+
+\panel{\head{Conjecture.}\enspace Every $9/4$-tough graph on at least three
+vertices is Hamilton-connected.}
+
+Bauer, Broersma and Veldman constructed nontraceable graphs whose
+toughness approaches $9/4$ from below \cite{bbv}. Thus any smaller
+universal threshold fails. Chen, Folz and Shan prove a sufficient
+threshold of $10^{52}$ in version 2 of their preprint \cite{cfs}.
+Their result answers Chv\'atal's question of whether some constant
+toughness forces a Hamilton cycle. The conjecture above asks whether
+the lower limit itself works even with both path ends prescribed.
+
+\subsection*{The proposed upper bound}
+The first line of work modifies the large-constant proof. The three
+successive estimates use the same underlying framework \cite{bound}.
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\head{Proposed threshold}&\head{Change to the construction}\\\midrule
+$3\cdot10^{49}$ & Select the reserve before assigning levels and use disjoint blocks.\\
+$3\cdot10^{45}$ & Bound the maximum degree of the patches and thin a regular factor.\\
+$2.4\cdot10^{40}$ & Build the auxiliary multigraph on a small subset of marked vertices. Attach the remaining marks as leaves.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+The final proposal reduces the preceding value by a factor of
+$125{,}000$. Its first sampling step alone needs expansion of about
+$2.357\cdot10^{40}$. The exact checks in \codefile{check.py} confirm the
+numerical substitutions. The modified graph arguments require separate
+validation. All subsequent results are independent of that proposal.
+
+\subsection*{Outline}
+Sections~2--5 reduce the global question and describe the classes
+where the path count is controlled. Sections~6--9 examine which
+endpoint choices can be certified by cuts. Section~10 records the
+finite ranges. Section~11 returns to the whole conjecture with a
+question about spanning paths that allows an arbitrary fixed margin
+in every disconnecting cut.
+
+\newpage
+\section{The path-cover inequality}\label{sec:cover}
+A \emph{path cover} is a collection of vertex-disjoint paths covering
+all vertices. A singleton counts as a path with two ends. Let $p(G)$
+be the minimum number of paths, and define the deletion score
+\[
+ \D(G)=\max_{S\subseteq V(G)}\{9c(G-S)-4|S|\}.
+\]
+The empty deletion is allowed, so $\D(G)\ge9$ for nonempty $G$.
+The toughness of $G$ is the infimum of $|S|/c(G-S)$ over disconnecting
+deletions, with value $+\infty$ when there are none.
+The conjectured inequality is
+\begin{equation}\label{goal}
+ \boxed{\quad\D(G)\ge4p(G)+1\quad}\qquad (G\ne\varnothing).
+\end{equation}
+Only $p(G)\ge3$ can cause a failure. The coefficient four is the
+cost of a vertex that can join two paths. Indeed, for a clique of
+$a$ new universal vertices, the join $K_a\vee G$ satisfies
+\begin{equation}\label{join}
+ p(K_a\vee G)=\max\{1,p(G)-a\},\qquad
+ \D(K_a\vee G)=\max\{9,\D(G)-4a\}.
+\end{equation}
+Each new vertex joins two paths while possible, and deleting it
+splits at most one. Any disconnecting deletion removes the whole clique.
+
+\begin{theorem}[Equivalent formulations {\cite{ends,paths}}]\label{eqv}
+The following statements are equivalent.
+\begin{enumerate}
+\item Every $9/4$-tough graph of order at least three is Hamilton-connected.
+\item Every nonempty graph satisfies \eqref{goal}.
+\item Every nonempty graph of toughness strictly greater than $9/4$ is traceable.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $F$ violates \eqref{goal}, put $q=p(F)\ge3$. Every disconnecting deletion
+of $K_q\vee F$ has score at most $\D(F)-4q\le0$, so the join is
+$9/4$-tough. A spanning path between two new vertices would leave at
+most $q-1$ paths after the clique was removed. This contradicts $p(F)=q$,
+proving (i) implies (ii).
+
+Suppose (i) fails on $B$ at $x,y$. Let $b(S)$ count components of
+$B-S$ containing neither terminal. Then $9b(S)-4|S|\le1$. Toughness
+handles disconnecting deletions, and a sole surviving component can
+count only after both terminals are deleted.
+
+Make the terminals of $m$ disjoint copies into one clique, obtaining
+$J_m$. On restricting a path cover to each original copy, degrees
+outside the terminals are preserved. A copy with no nonterminal end
+would therefore contain a spanning $x,y$-path, by acyclicity. After
+any deletion at most one component meets the terminal clique. Hence
+\begin{equation}\label{rep}
+ 2p(J_m)\ge m,\qquad \D(J_m)\le9+m.
+\end{equation}
+At $m=7$ this gives $p\ge4$ and $\D\le16$, contradicting (ii).
+At $m=17$ the join $K_7\vee J_{17}$ needs at least two paths and
+every disconnecting deletion scores at most $26-28=-2$, contradicting
+(iii). Finally (i) implies (iii) immediately, including the trivial
+small orders.
+\end{proof}
+
+\noindent\head{Amplification.}
+If \eqref{goal} ever fails, \eqref{rep} gives $4p(J_m)-\D(J_m)\ge m-9$.
+Consequently any absolute upper bound on $4p-\D$, however large,
+would settle the exact conjecture. There is even an extra unit to
+recover. If $\D(F)\le4p(F)+1$, the two new terminals in the first
+join still have terminal-free score at most one. Replication applies
+unchanged. Hence the universal assertions $\D\ge4p+1$ and
+$\D\ge4p+2$ are equivalent \cite{three}.
+
+\newpage
+\section{Three paths, six contacts and a single cut}\label{sec:three}
+The reduction to three paths costs no precision. From a failure on
+$F$ with $q=p(F)$, add $q-3$ universal vertices. Equation \eqref{join}
+gives $p=3$ and $\D\le12$. The following stronger reduction explains
+why the research moved to triangles and a small set of contacts.
+
+\begin{proposition}[Six contacts {\cite{three,center,six}}]\label{six}
+A failure of \eqref{goal} exists if and only if some graph $B$ satisfies
+\[
+                 p(B)=6,\qquad \D(B)=9.
+\]
+Given such a $B$, set $H=K_6\vee B$ and $G=K_6\vee(B\cup3K_3)$,
+using a disjoint union inside the parentheses. Then $H$ is Hamiltonian,
+$p(G)=3$ and $\D(G)=12$.
+\end{proposition}
+\begin{proof}
+A graph $B$ with the stated parameters is itself a violation.
+Conversely, take $J_m$ from \eqref{rep} with $m\ge24$, put $l=p(J_m)$
+and form $B=K_{l-6}\vee J_m$. Its path count is six, and
+$\D(J_m)-4(l-6)\le33-m\le9$.
+
+Alternate the six paths covering $B$ with the six new vertices to
+form a spanning cycle of $H$. These six vertices are the
+\emph{contacts}. Both $p$ and $\D$ add over disjoint unions.
+Each triangle contributes one path and score nine. Thus
+\[
+ p(G)=6+3-6=3,\qquad \D(G)=9+27-24=12.
+\]
+Deleting the six contacts attains the score, since $B$ is connected.
+\end{proof}
+
+\subsection*{What the cycle structure forces}
+A 2-factor is a spanning union of disjoint cycles. A connected
+three-path graph of score at most twelve has a 2-factor, and every
+such factor has at least four cycles \cite{paths}. Two cycles joined
+by an edge can be opened and combined into one path. With four cycles,
+two disjoint adjacent pairs would already give two paths. The connected
+graph recording adjacency between the four cycles must therefore be a
+star. The construction above realizes that star with three triangular
+leaves. Endpoint rotations and cuts through the successors of possible
+endpoints give the following bounds \cite{three,center,six}.
+
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule
+\head{Hypotheses on the graph being counted}&\head{Order at least}\\\midrule
+$p(G)=3$, $\D(G)\le12$ & 19\\
+The same, with a 2-factor consisting of four cycles & 26\\
+The same three-path obstruction with a Hamiltonian center and three triangles sharing one external neighborhood & 56\\
+$G$ as in Proposition~\ref{six}, with six contacts complete to $B$ & 62\\\midrule
+$p(B)=6$, $\D(B)=9$ & 47\\
+The same $B$ with a 2-factor consisting of seven cycles & 67\\
+The same factor with six triangular leaves & 75\\
+The same six triangular leaves with identical external neighborhoods & 124\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\noindent The last four rows count $B$ itself. Adding the six contacts
+and three triangles increases its order by fifteen. If a violation
+exists, one can arrange the hypotheses of the last row by a further
+construction \cite{six}. The bound of 124 then applies to that
+constructed graph. It need not apply to every violation.
+
+\newpage
+\section{From three marks to one missing vertex}\label{sec:insert}
+In a nonempty graph $H$ choose three sets $A_i\subseteq V(H)$ and add independent
+vertices $t_1,t_2,t_3$, called marks, with neighborhoods $A_i$.
+Write $K$ for the augmented graph. A spanning path of $K$ between
+marks is equivalent to a cover of $H$ by two nonempty paths oriented
+from $A_i$ to $A_j$ and from $A_j$ to $A_k$ for some permutation
+$(i,j,k)$. The middle mark joins the two paths.
+
+For $S\subseteq V(H)$ let $q_S$ count the neighborhoods contained in
+$S$. Let $g_S=1$ if $q_S=0$ and all remaining neighbors of all marks
+lie in a single component of $H-S$, and zero otherwise. The assertion
+that
+\begin{equation}\label{marks}
+ 9\big(c(H-S)+q_S\big)+3g_S\le13+4|S|\qquad(S\subseteq V(H))
+\end{equation}
+always suffices for the two paths is equivalent to \eqref{goal}
+\cite{six}. It suffices to consider Hamiltonian $H$ with disjoint
+pairs of universal vertices as the $A_i$. In the general case,
+the cut condition gives a spanning subgraph made of a path between
+any two prescribed marks and disjoint cycles. The third mark may be
+on a cycle. Merging the cycles is the unresolved step.
+
+To see how the six contacts enter, take $H=K_6\vee B$ from
+Proposition~\ref{six} and split the clique into three pairs. If $S$
+contains the clique, the left side of \eqref{marks} minus $4|S|$
+is at most $\D(B)+27-24=12$. Otherwise $H-S$ is connected and
+$|S|\ge2q_S$, which also suffices. But two paths with all four
+ends in the clique offer just $6-2=4$ gaps between successive contacts.
+The six paths needed in $B$ cannot fit. Moving one endpoint outside
+the clique creates room for a fifth path.
+
+\subsection*{The exact cost of insertion}
+Take a nonempty graph $Q$, an independent set $I$ of $r\ge2$ vertices
+and a clique $W$ of order $k\ge6$. Join $W$ to all of $Q\cup I$,
+with no edges between $Q$ and $I$. This gives $H$. For $v\in I$ and
+five distinct members of $W$ use the pairs
+\[
+ A_1=\{v,b_1\},\quad A_2=\{a_2,b_2\},\quad A_3=\{a_3,b_3\}.
+\]
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,marknode/.style={circle,draw=navy,fill=navy,text=white,font=\small,inner sep=2.6pt},
+contact/.style={circle,draw=teal,line width=.9pt,fill=white,inner sep=3.25pt},
+gap/.style={rounded corners=2pt,fill=sea,draw=teal,minimum width=1.13cm,minimum height=.43cm,font=\small}]
+\draw[navy,line width=1pt] (0,0)--(13.15,0);
+\node[marknode] at (0,0) {$t_1$};
+\node[circle,draw=rust,fill=white,text=rust,inner sep=2pt] at (.91,0) {$v$};
+\foreach \i/\x in {1/1.78,2/3.84,3/5.90,4/7.93,5/9.99,6/12.05}{
+\node[contact] at (\x,0){};
+\node[below=4pt,text=muted,font=\small] at (\x,0) {$w_{\i}$};}
+\foreach \i/\x in {1/2.81,2/4.87,3/8.96,4/11.02}
+\node[gap] at (\x,0) {$P_{\i}$};
+\node[marknode] at (6.92,0) {$t_2$};
+\node[marknode] at (13.15,0) {$t_3$};
+\end{tikzpicture}
+\figcap{1}{With $k=6$, order the clique so $w_3,w_4$ are the neighbors
+of $t_2$ and $w_6$ is a neighbor of $t_3$. Each gap can hold one path
+in $Q$ or a single vertex of $I$. The vertex $v$ uses no gap.}
+\end{minipage}
+
+\begin{proposition}[Insertion criterion {\cite{insert}}]\label{gap}
+For each $x\in I-\{v\}$, a spanning path between marks exists in
+$K-x$ exactly when $p(Q)\le k-r$. In $K$ the exact condition is
+$p(Q)\le k-r-1$. Any order of the marks can be prescribed.
+\end{proposition}
+\begin{proof}
+Deleting the marks leaves two paths meeting $W$, with at least
+three of their four ends in $W$. They have $k-2$ internal gaps and
+at most one outer segment, so $p(Q)+r\le k-1$. Conversely use $v$
+at one incidence of $t_1$ and clique vertices at the three other
+incidences. Arrange $W$ in two lists with these extremes and place
+the paths of $Q$ and the $r-1$ singletons in distinct gaps. Join
+empty gaps directly. Deleting $x$ decreases $r$ by one.
+\end{proof}
+
+\newpage
+\section{What a separator can guarantee}\label{sec:separator}
+Suppose $K-x$ has the required path and $K$ does not. By
+Proposition~\ref{gap}, $p(Q)=k-r$. Put $B=H-W_0$ for any six
+vertices $W_0\subseteq W$. Assume also $\D(B)=9$, as required by
+the six-contact reduction.
+Deleting the remaining clique and then an optimal set of $Q$ gives
+\[
+ 9\ge\D(Q)+9r-4(k-6),\qquad
+ \boxed{\ 4p(Q)-\D(Q)\ge5r+15.\ }
+\]
+Conversely, given any failure
+of \eqref{goal}, amplification supplies a $Q$ meeting this inequality
+for any fixed $r$. Set $k=p(Q)+r$. The join formula now gives
+$p(B)=6$ and $\D(B)=9$, and Proposition~\ref{gap} forces the
+insertion failure. All vertices in $I$ have the same open neighborhood
+in $H$. Changing which $x\ne v$ is omitted leaves the same deficit
+of one gap.
+
+A \emph{pseudoforest} is a graph with at most one cycle in each
+component. For a subset $X\subseteq V(Q)$ let $\alpha(Q[X])$ be
+the maximum number of pairwise nonadjacent vertices in $X$.
+
+\begin{theorem}[Separator bound {\cite[Theorem 25]{insert}}]\label{sep}
+If $Q-X$ is a pseudoforest, then
+\begin{equation}\label{sepbound}
+ p(Q)\le \left\lfloor\frac{\D(Q)-1}{4}\right\rfloor
+                 +\max\{0,\alpha(Q[X])-1\}.
+\end{equation}
+In particular the path-cover inequality holds when $X$ is a clique.
+Edges between $X$ and the remainder are arbitrary.
+\end{theorem}
+
+\noindent The same estimate permits components that are complete
+bipartite, Hamilton-connected, or obtained by subdividing every
+edge of a connected graph of minimum degree at least three. The
+following describes the mechanism of the proof. The local choices
+and the final rounding argument are given in \cite{insert}.
+
+\subsection*{Why two available incidences help}
+A vertex of $X$ has room for two incident cover edges. Treat them
+as two separate choices and reserve choices for all the components
+before attaching any paths. During assembly, two free choices may
+already lie at opposite ends of the same path. Attaching both ends
+of a new path there would close a cycle. Group free choices by the
+paths bearing them, and use distinct groups for the new ends.
+A group contains at most two choices. Doubling the local requests
+therefore preserves the required number of groups after rounding.
+A final exchange saves one path in the borderline case.
+
+\panel{\head{Consequence for two twins.} A failed insertion would require
+$4p(Q)-\D(Q)\ge25$. By \eqref{sepbound}, every $X$ whose deletion
+leaves a pseudoforest must then satisfy $\alpha(Q[X])\ge8$.
+Removing a union of at most seven cliques to obtain a pseudoforest
+therefore guarantees insertion.}
+
+For general $r$ the same substitution into \eqref{sepbound} gives
+$\alpha(Q[X])\ge1+\lceil(5r+16)/4\rceil$ whenever insertion fails.
+In particular, even the set of all vertices of degree at least three
+in $Q$ must contain that many independent vertices.
+
+The construction also gives a Hamilton cycle in every $9/4$-tough
+graph $J$ of order at least three that becomes a pseudoforest on deleting
+a clique $X$ \cite[Theorem 27]{insert}. Prescribing two ends in that clique
+is also possible subject to the triangle exception discussed in Section~9.
+
+\newpage
+\section{An exact test with endpoint capacities}\label{sec:capacity}
+A cover has $2-\deg_F(v)$ ends at vertex $v$. Assign each vertex a
+capacity $a_v\in\{0,1,\infty\}$. Capacity zero requires degree two,
+capacity one rules out a singleton, and infinity imposes no condition.
+Call $a$ \emph{bad} if no cover respects it. Maximality refers to
+coordinatewise order. Write $a(Y)=\sum_{v\in Y}a_v$ and let $N(Y)$
+be the external neighborhood of $Y$.
+
+\begin{theorem}[Capacity test {\cite[Theorem 9]{requests}}]\label{cap}
+For either fixed choice $\lambda=2$ or $\lambda=4$, the following
+universal statement is equivalent to \eqref{goal}. Every maximal bad
+vector on a connected graph admits a nonempty set $Y$ of finite-capacity
+vertices such that
+\begin{equation}\label{cut}
+ 9c(G[Y])\ge4|N(Y)|+\lambda a(Y)+2.
+\end{equation}
+A failure for $\lambda=4$ on $n$ vertices gives a counterexample to
+\eqref{goal} on at most $14n$ vertices.
+\end{theorem}
+\begin{proof}
+The test for $\lambda=4$ implies the test for $\lambda=2$. Either
+test applies to every bad vector by enlarging it to a maximal bad
+one and using the same witness. Now take a $9/4$-tough graph with
+two prescribed vertices $x,y$. Give these two infinite capacity and
+all other vertices capacity zero. No $Y$ can satisfy \eqref{cut}.
+If deleting $N(Y)$ disconnects the graph, use toughness. Otherwise
+only $Y$ remains and the deletion contains both $x,y$, leaving score
+at most $9-8=1$. A feasible cover has ends only at $x,y$, so for
+order at least three it is a spanning $x,y$-path. Apply Theorem~\ref{eqv}.
+
+For the reverse implication, suppose $a$ is bad but \eqref{cut}
+fails for every $Y$ at $\lambda=4$. Attach a private leaf to each
+capacity-one vertex. Designate the new leaves and all vertices of
+infinite capacity. Any cover with ends only at designated vertices
+would restrict to a cover respecting $a$. Every cover thus has at
+least one undesignated end.
+
+After a deletion $S$, let $Y$ be the union of all $b$ components
+missing the designated vertices. Then $S$ contains $N_G(Y)$ and
+the $a(Y)$ private leaves attached to $Y$. Hence
+\[
+ 9b-4|S|\le9c(G[Y])-4|N_G(Y)|-4a(Y)\le1.
+\]
+Replicate seven times as in \eqref{rep}, joining all designated
+vertices into a clique. The resulting graph has order at most $14n$,
+needs at least four paths and has score at most sixteen. This
+contradicts \eqref{goal}.
+\end{proof}
+
+\subsection*{Why the coefficient depends on the model}
+In the list version each vertex has a list of representatives.
+Each path end needs a distinct representative from its own list,
+so a singleton needs two. If $R(Y)$ counts representatives available somewhere
+in $Y$, the universal sufficiency of
+$9c(G[Y])\le4|N(Y)|+2R(Y)+1$ for all $Y$ is also equivalent
+to \eqref{goal} \cite[Theorem 2]{insert}. The private leaf in
+Theorem~\ref{cap} has degree one. A shared representative may see
+several vertices, so the proof for coefficient four does not transfer.
+
+More precisely, if $d$ is the minimum number of unassigned ends
+over all covers and partial assignments, the equivalent quantitative
+claim is
+\[
+ \max_{Y\subseteq V(G)}\bigl(9c(G[Y])-4|N(Y)|-2R(Y)\bigr)\ge2d.
+\]
+Indeed, for $d>0$ add $d-1$ representatives available everywhere.
+A full assignment is still impossible, so some nonempty set must
+violate the sufficiency condition. Subtracting the new representatives
+gives the displayed bound. The reverse implication follows by integrality.
+
+
+\newpage
+\section{Why independent endpoint requests fail}\label{sec:obstruction}
+An ordinary request $(B_i,t_i)$ asks us to choose $t_i$ distinct
+vertices of $B_i$. Different requests are independent, so a vertex
+can be chosen repeatedly. For a set $U$ the fewest choices forced
+inside it and the available budget are respectively
+\[
+ g(U)=\sum_i\pos{t_i-|B_i\setminus U|},\qquad
+ \B(U)=\max_{Y\subseteq U}\left\lfloor\frac{s(Y)}2\right\rfloor,
+ \qquad s(Y)=9c(G[Y])-4|N(Y)|.
+\]
+Here $u_+=\max(0,u)$. Call a family \emph{suitable} if $g\le\B$ and
+every selection contains all ends of some cover, with multiplicity.
+Let $e_F(U)$ count the ends in $U$ of a cover $F$. Taking a selection
+that minimizes its choices in $U$ gives
+\begin{equation}\label{sand}
+                    \min_F e_F(U)\le g(U)\le\B(U).
+\end{equation}
+For $U=V(G)$, deleting $N(Y)$ preserves all components of $G[Y]$,
+and taking $Y=V(G)\setminus S$ gives $N(Y)\subseteq S$. Thus
+$\B(V(G))=\lfloor\D(G)/2\rfloor$. A universal construction would
+give $4p\le\D$, enough by amplification. The difficulty is finding
+one family that works simultaneously for all $U$.
+
+\subsection*{Four copies and one universal vertex}
+Let $L$ be the octagon with the extra square shown below \cite{bbv}.
+Take four copies, make their eight terminals a clique and add a
+universal vertex $w$. Write $A_i$ for the six nonterminals of copy
+$i$, $P_i$ for its attachment pair $\{2,6\}$, and $A_X=\bigcup_{i\in X}A_i$.
+
+\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+dot/.style={circle,inner sep=0pt,minimum size=13pt,draw=navy,fill=white,text=navy,font=\sffamily\footnotesize\bfseries},
+term/.style={fill=navy,text=white},att/.style={fill=teal,draw=teal,text=white},
+block/.style={draw=navy,rounded corners=2pt,fill=light,minimum width=1.42cm,minimum height=.69cm,text=navy}]
+\foreach \i in {0,...,7} \coordinate (p\i) at ({180-45*\i}:1.23);
+\draw[navy,line width=.85pt] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--cycle;
+\draw[teal,line width=.9pt] (p1)--(p3)--(p5)--(p7)--cycle;
+\foreach \i in {1,3,5,7} \node[dot] at (p\i) {\i};
+\foreach \i in {0,4} \node[dot,term] at (p\i) {\i};
+\foreach \i in {2,6} \node[dot,att] at (p\i) {\i};
+\node[text=navy] at (0,0) {$L$};
+\begin{scope}[shift={(7.65,0)}]
+\node[above,text=navy,font=\sffamily\small\bfseries] at (0,.74) {A spanning path on all 33 vertices};
+\draw[navy,line width=1pt] (-4.1,0)--(4.1,0);
+\foreach \x/\i in {-4.1/1,1.58/3} \node[block] at (\x,0) {$R_{\i}$};
+\foreach \x/\i in {-1.58/2,4.1/4} \node[block] at (\x,0) {$\overleftarrow{R}_{\i}$};
+\node[circle,draw=rust,fill=white,text=rust,inner sep=3pt] at (0,0) {$w$};
+\foreach \x in {-2.84,2.84} \node[above,text=navy,font=\footnotesize] at (\x,.02) {$0\,0$};
+\foreach \x in {-.62,.62} \node[above,text=teal,font=\footnotesize] at (\x,.02) {$2$};
+\node[font=\small,text=muted] at (0,-.91) {$R=2\,1\,3\,4\,5\,6\,7\,0\qquad\overleftarrow{R}=0\,7\,6\,5\,4\,3\,1\,2$};
+\end{scope}
+\end{tikzpicture}
+\figcap{2}{Terminals $0,4$ are dark blue. Attachments $2,6$ are green.
+Each subscript specifies a copy. Two clique edges and the two edges
+at $w$ connect the four paths.}
+\end{minipage}
+
+\begin{proposition}[Four triples {\cite{requests}}]\label{failure}
+This traceable graph admits no suitable ordinary family.
+\end{proposition}
+\begin{proof}
+Every cover of $L$ has a nonterminal end. Otherwise a spanning
+$0,4$-path must use both chains $123$ and $567$, then join them
+by a missing diagonal of the square. Only two copies can lose a
+nonterminal end to $w$. Thus $\min_F e_F(A_X)\ge(|X|-2)_+$.
+
+For $Y\subseteq A_i$ the local score in $L_i$ is at most
+$|Y\cap P_i|$, with equality on subsets of $P_i$. The maxima for
+zero, one and two attachments are $0,1,2$ over $16,32,16$ subsets
+respectively \cite{requests}. For nonempty $Y\subseteq A_X$ the local
+scores add, less four for $w$. Thus $\B(A_X)=(|X|-2)_+$, and removing
+one attachment from any triple's union reduces its budget to zero.
+
+By \eqref{sand} each triple forces exactly one unit from one request.
+Its set must contain all six attachments, since removing any of them
+eliminates the unit. If two triples used the same request, it would
+contribute at least three on all four copies, exceeding the budget of
+two. Four distinct requests also exceed that budget.
+\end{proof}
+
+\newpage
+\section{Matching the attachments}\label{sec:matching}
+For $k\ge1$ and $m\ge2k+2$, form $G_{m,k}$ from $m$ copies of $L$
+with a clique on their terminals and $k$ new universal vertices.
+The proof of Proposition~\ref{failure} applies to every $(2k+1)$-set
+of copies. Two such sets differing by $d$ new indices would force
+$1+2d$ units from a common request on their union, against a budget of
+$1+d$. The $\binom{m}{2k+1}\ge m$ distinct requests exceed $m-2k$.
+
+Even an additive error independent of graph order cannot rescue
+the rule. Take $r$ copies of the 33-vertex graph, join all terminals
+into a clique and keep the hubs local. Any family meeting the cover
+condition overspends by one on some subset of the nonterminals in
+each block, excluding hubs. On their union demand is superadditive
+and the scores add before rounding. The excess is at least
+$r-\lfloor r/2\rfloor=\lceil r/2\rceil$ \cite{requests}.
+
+\subsection*{Choose copies first}
+Put $h=m-2k$. Choose $h$ distinct copies and one attachment in each.
+The resulting demand is
+\[
+             g_*(U)=\pos{|\{i:P_i\subseteq U\}|-2k}.
+\]
+It lies below $\B$ by the attachment calculation. It is also
+supermodular, meaning $g_*(U)+g_*(V)\le g_*(U\cup V)+g_*(U\cap V)$.
+Indeed adding a vertex to a larger set cannot decrease the increment.
+Completing a pair above the quota still adds one unit. In each chosen
+copy take a spanning path from its selected attachment to a terminal.
+In the remaining $2k$ copies pair the paths at their attachments
+through the $k$ universal vertices. These paired paths now run from
+terminal to terminal. Thread them through the terminal clique while
+pairing the $h$ chosen paths. When $h$ is odd one additional end
+lies in the clique. When $h$ is even every end is selected.
+
+Each cover needs at least $h$ nonterminal ends. Deleting all hubs
+and the odd vertices of each copy leaves $2m$ isolated attachments
+and the terminal clique. For the reverse score bound, any surviving
+hub keeps the graph connected. Otherwise count at most one component
+meeting the terminals and at most two units of local score per copy.
+It follows that
+\[
+ p(G_{m,k})=\lceil h/2\rceil,\quad
+ \D(G_{m,k})=9+2h,\quad
+ \D-(4p+1)=\begin{cases}8& h\text{ even},\\6& h\text{ odd}.\end{cases}
+\]
+At $m=2k+3$, $k\ge2$, the graphs are nontraceable. Their toughness
+is $(9k+12)/(4k+7)=9/4-15/(4(4k+7))$ \cite{bbv}. Thus the family
+giving the lower limit in Section~1 also tests the endpoint construction.
+
+\subsection*{Allowing edges between copies}
+Keep a clique on the hubs and terminals. Allow arbitrary edges from
+hubs to attachments and between attachments in distinct copies, with
+no other new edges. Let $D_i$ consist of all vertices outside copy $i$
+adjacent to its attachments. The matching formula \cite{paths,requests} is
+\[
+ h=\max_{X\subseteq[m]}\left(|X|-2\left|\bigcup_{i\in X}D_i\right|\right),
+ \qquad p=\max(1,\lceil h/2\rceil),\qquad \D\ge9+2h.
+\]
+Give each possible neighbor two slots. Hall's theorem leaves exactly
+$h$ copies unmatched in a maximum matching. The proof thins the chosen
+edges to a forest of stars before filling each copy with paths.
+For the cut, a maximizing $X$ contains no internal link. Removing all
+$r>0$ indices incident to such links would lose at least $r$ neighbors
+and improve the objective. Isolating the attachments of $X$ therefore
+gives the stated lower bound.
+
+\newpage
+\section{Building a cover from forced internal vertices}
+For a capacity vector $a$, write $Z$ for vertices of capacity zero,
+$W=V(G)\setminus Z$ and $B\subseteq W$ for vertices of capacity one.
+Vertices in $Z$ must be internal. A singleton in $B$ is the only
+remaining way to violate the capacities once that requirement is met.
+
+\begin{theorem}[Moving a singleton {\cite{requests}}]\label{zeros}
+Suppose no finite-capacity set satisfies \eqref{cut} with $\lambda=4$.
+If $G[Z]$ has maximum degree at most one, a cover respecting $a$ exists.
+\end{theorem}
+\begin{proof}
+Use the matching edges of $G[Z]$. For nonempty $U\subseteq Z$ let
+$r$ count isolated vertices of $G[Z]$ in $U$, $s$ count edges with
+one end in $U$ and $t$ count edges with both ends there. The absence
+of a witness gives
+\[
+ 4|N(U)\cap W|\ge9(r+s+t)-4s-1\ge4(2r+s+2t).
+\]
+The last parenthesis counts the ends in $U$ needing extensions.
+Hall's theorem gives a distinct neighbor in $W$ for each such end.
+Add unused vertices as singletons. Among covers retaining the matching,
+with every $z\in Z$ internal and each $w\in W$ incident to at most one
+edge to $Z$, minimize the number of singletons in $B$.
+
+Suppose $v\in B$ is a singleton. Move a current singleton $x$ to an
+endpoint $y\in B$ by replacing its only path edge $yu$ with $xu$,
+where $u$ is internal and adjacent to $x$. Such moves keep the
+restrictions and preserve the set of internal vertices. Let $X$ be
+all singleton positions reachable from $v$. Every neighbor of a
+reachable singleton is internal, since otherwise we could join it
+to that singleton and improve the cover. Consequently $X$ is independent.
+
+For $u\in N(X)$ choose a reachable cover with a singleton next to $u$.
+At most one path neighbor of $u$ lies in $Z$, whether $u$ belongs to
+$Z$ or $W$. Choose a path neighbor $y\in W$ and replace $uy$ with
+the edge to the singleton. If $y$ was internal or unrestricted, this
+improves the cover. Otherwise $y$ becomes a reachable singleton.
+
+Thus $u$ has a path neighbor in $X$ in that cover and also in the
+original cover, since exchanges at $u$ swap one such neighbor for
+another. Originally every vertex of $X$ had degree at most one and
+$v$ had degree zero. Hence $|N(X)|\le |X|-1$, contrary to the
+cut bound $4|N(X)|\ge5|X|-1$.
+\end{proof}
+
+\subsection*{Three distinct structural conclusions}
+By Theorem~\ref{zeros}, a failure of the stronger capacity test
+requires a three-vertex path inside $Z$. For $\lambda=2$ we also
+know that some component induced by the finite-capacity vertices
+must contain at least two cycles. Otherwise the construction with two
+slots per external vertex from Section~5 gives a cover \cite{requests}.
+
+For the clique $X$ in the Hamilton cycle result of Section~5, the
+exception to prescribing ends in $X$ is a component of $J-X$ whose
+unique cycle is a triangle. Each triangle vertex must have degree
+three and its off-cycle neighbor degree at most two in $J-X$.
+This limits the proof, and no failure of the conjecture follows.
+
+For a different class, endpoints can be anywhere. If every component
+outside a clique is Hamiltonian or has at most two vertices and all
+vertices of each component have the same neighbors in the clique,
+$9/4$-toughness implies Hamilton-connectedness \cite{ends}. This
+includes split graphs.
+
+\newpage
+\section{Finite evidence and its scope}
+For the two tests of Sections~6 and 7 we used \texttt{geng} to enumerate
+connected graphs up to isomorphism. Every graph in the table admits
+a suitable ordinary family. Every vector tested also has a witness
+for $\lambda=4$. The last three rows extend the search only for
+cubic graphs, whose vertices all have degree three. Smaller cubic
+graphs are already included in the first nine rows.
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\head{Graph class}&\head{Order}&\head{Graphs}&\head{Selections}&\head{Capacity vectors}\\\midrule
+Connected &1&1&1&1\\
+&2&1&1&2\\
+&3&2&4&5\\
+&4&6&32&17\\
+&5&21&104&75\\
+&6&112&599&464\\
+&7&853&7,150&4,100\\
+&8&11,117&142,917&61,999\\
+&9&261,080&3,711,415&1,733,587\\\midrule
+Connected cubic&10&19&175&151\\
+&12&85&1,120&826\\
+&14&509&5,625&5,831\\\bottomrule
+\end{tabularx}
+\par\smallskip
+\subsection*{What the computation certifies}
+For each vertex subset and starting vertex, dynamic programming
+records all possible last vertices of a spanning path by removing
+its last edge. Combining paths on disjoint subsets produces covers.
+Two sets record which vertices have one or more ends and which have
+two. After finding requests, the checker recomputes $g$ on every
+subset and replays every selection against the stored covers.
+
+The capacity check examines maximal vectors that contain no stored
+cover. The program may omit some valid covers, but every genuinely
+bad vector is below one it examines. For each examined vector it
+finds a set satisfying \eqref{cut}. The same witness works after
+lowering capacities. Both checks extend to arbitrary disjoint unions
+of the tested components. Budgets are superadditive across components,
+and a bad vector is bad on at least one component \cite{requests}.
+
+\subsection*{Earlier searches with different hypotheses}
+\noindent\head{Two prescribed ends.}
+For total order through twelve, the condition $9b(S)-4|S|\le1$
+of Theorem~\ref{eqv} suffices for a spanning path with the prescribed
+ends. The search tested $21{,}235{,}143$ neighborhood pairs after
+reductions \cite{ends}.
+
+\noindent\head{Three paths.}
+Extending small 2-factors excludes $p=3$, $\D\le12$ through order
+eighteen \cite{three}. By \eqref{join}, any violation $F$ of
+\eqref{goal} therefore has $|V(F)|+p(F)\ge22$.
+
+\noindent\head{Three marks.}
+Condition \eqref{marks} suffices for $|V(H)|\le10$ \cite{six}.
+At order ten there were $9{,}743{,}542$ candidate interiors. Of the
+triples of disjoint pairs on interiors passing the score filter,
+339 lacked the required paths. All failed the cut test, and enlarging
+any one neighborhood by one vertex restored the paths.
+
+\smallskip
+\noindent{\small\head{Reproduction.} The table comes from
+\codefile{check_requests.cpp} in default mode and with
+\texttt{CAPACITY=1}. The example uses \codefile{check_request_pieces.py}.
+Commands and the earlier search protocols appear in the cited notes.}
+
+\newpage
+\section{The remaining problem}
+The obstruction in Section~7 shows why assigning independent requests
+on every graph is too strong. Two precise alternatives remain.
+One can start from a maximal bad vector and try to find a single
+witness set as in Theorem~\ref{cap}. One can also retain ordinary
+requests on a smaller class where the cut condition is particularly
+strong.
+
+\begin{proposition}[Arbitrary fixed slack {\cite{requests}}]\label{slack}
+Fix any integer $b\ge0$. Equation \eqref{goal} holds universally if
+and only if every graph $G$ of order at least three with two universal
+vertices and
+\[
+ 9c(G-S)-4|S|\le-b\qquad\text{whenever }c(G-S)\ge2
+\]
+admits suitable ordinary requests. Equivalently, it suffices that
+some two universal vertices in each such graph be joined by a
+spanning path.
+\end{proposition}
+\begin{proof}
+If \eqref{goal} holds, Theorem~\ref{eqv} gives Hamilton-connectedness
+on this class. Request two distinct vertices of $V(G)$. The demand
+is two on $V(G)$ and one on each set omitting one vertex. Scores
+there are at least nine and five, so the budget suffices.
+
+Conversely, for distinct $x,y$ put $U=V(G)\setminus\{x,y\}$. Every
+nonempty $Y\subseteq U$ has $s(Y)\le1$ by the neighborhood argument
+in Theorem~\ref{cap}. Thus $\B(U)=0$. A suitable family permits a
+selection avoiding $U$, forcing a spanning $x,y$-path.
+
+If \eqref{goal} fails, take $J_m$ in \eqref{rep} with $m\ge21+b$.
+Adding $p(J_m)-3$ universal vertices leaves path count three. Every
+disconnecting deletion scores at most
+$9+m-4(p(J_m)-3)\le21-m\le-b$. This graph belongs to the class
+but has no spanning path.
+\end{proof}
+
+Write $G=K_2\vee F$. Its universal vertices are interchangeable,
+so we may ask for a path between the two new ones. Removing its ends
+leaves a spanning path in $F$, and the converse follows by appending
+the two new vertices. Every disconnecting deletion removes them
+both, reducing the score by eight relative to the deletion in $F$.
+
+\panel{\head{An equivalent question.} For fixed $b\ge0$, must a nonempty
+graph $F$ have a spanning path if $9c(F-S)-4|S|\le8-b$ for every
+disconnecting deletion? A proof for even one fixed $b$, or a
+counterexample at $b=0$, would settle the original conjecture.}
+
+\renewcommand{\refname}{References and companion notes}
+\begin{thebibliography}{10}
+\small\setlength{\itemsep}{1.6pt}\setlength{\parskip}{0pt}
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman.
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every 2-tough graph is Hamiltonian}.
+\emph{Discrete Applied Mathematics} \textbf{99} (2000), 317--321.
+\bibitem{cfs} G. Chen, F. Folz and S. Shan.
+\href{https://arxiv.org/abs/2612.22466v2}{A Proof of Chv\'atal's Toughness Conjecture}.
+arXiv:2612.22466v2 (2026).
+\bibitem{bound} \refpdf{bound}{A smaller toughness bound for Hamilton-connectedness}.
+Earlier drafts with thresholds
+\href{https://github.com/geneweng/math-open/blob/a3cb2f5/output/pdf/toughness_bound.pdf}{$3\cdot10^{49}$} and
+\href{https://github.com/geneweng/math-open/blob/0f76c4a/output/pdf/toughness_bound.pdf}{$3\cdot10^{45}$}.
+\bibitem{ends} \refpdf{endpoints}{A cut inequality for prescribed Hamilton path endpoints}.
+\bibitem{paths} \refpdf{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\bibitem{three} \refpdf{three_paths}{Three paths and the $9/4$ toughness conjecture}.
+\bibitem{center} \refpdf{triangle_center}{A Hamiltonian center and three triangles}.
+\bibitem{six} \refpdf{six_contacts}{Six contacts and three pairs}.
+\bibitem{insert} \refpdf{insertion}{Inserting one vertex in the $9/4$ toughness problem}.
+\bibitem{requests} \refpdf{requests}{Endpoint requests and the $9/4$ path-cover conjecture}.
+\end{thebibliography}
+\end{document}
