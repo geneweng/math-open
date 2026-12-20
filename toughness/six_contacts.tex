@@ -1,0 +1,1088 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Six contacts and three pairs}
+\fancyhead[R]{\small\color{ink}Path covers and toughness}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\hypersetup{pdftitle={Six contacts and three pairs in the 9/4 toughness conjecture}}
+\setlength{\parskip}{2pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Six contacts and three pairs\par}
+\medskip
+{\large A two-path formulation of the $9/4$ toughness conjecture\par}
+\end{center}
+\begin{abstract}
+We give a cut condition on a graph with three specified pairs of
+vertices. The assertion that it guarantees two spanning disjoint
+paths with a prescribed pattern of ends is equivalent to the
+$9/4$ conjecture. For the reverse reduction one may take a
+Hamiltonian graph with all six specified vertices universal.
+For arbitrary neighborhoods we obtain a path between any two
+marks and disjoint cycles covering the remaining vertices. We
+verify the two-path assertion for interiors through order ten.
+For the original six-path problem, we raise the minimum possible
+order from 45 to 47. A seven-cycle factor raises it to 67, and
+six triangular leaves with identical attachments raise it to 124.
+A final reduction provides paths missing just one prescribed
+vertex among arbitrarily many false twins. The conjecture remains open.
+\end{abstract}
+
+\section{The six contacts}
+All graphs are finite and simple. Write $p(F)$ for the minimum
+number of vertex-disjoint paths covering the vertices of $F$.
+A singleton is a path with two ends. Write $c$ for the component
+count, with $c(\varnothing)=0$, and put
+\[
+ \D(F)=\max_{S\subseteq V(F)}(9c(F-S)-4|S|).
+\]
+We study the conjecture
+\begin{equation}\label{goal}
+ \D(F)\ge4p(F)+1\qquad(F\ne\varnothing).
+\end{equation}
+This is equivalent to Hamilton-connectedness of every $9/4$-tough
+graph of order at least three \cite{paths}. Here toughness at
+least $9/4$ means $4|S|\ge9c(F-S)$ whenever $c(F-S)\ge2$.
+
+The six-contact reduction \cite{center} asks whether a graph $B$
+with $\D(B)=9$ can require exactly six paths. Add six vertices
+$A$ complete to $B$. A minimum cover of size six alternates with
+$A$ to give a Hamilton cycle of the resulting center. Add three
+disjoint triangles joined precisely to $A$. Deleting $A$ leaves
+nine paths necessary, so the enlarged graph needs at least three.
+We will use the same six vertices with a different attachment.
+
+\newpage
+\section{Three neighborhoods and a cut}
+Let $H$ be a nonempty graph and $A_1,A_2,A_3\subseteq V(H)$.
+Form $K$ by adding three independent vertices $t_1,t_2,t_3$
+with neighborhoods $A_1,A_2,A_3$. Write $M=\{t_1,t_2,t_3\}$.
+We call them marks and call $H$ the interior.
+
+For $S\subseteq V(H)$ let $c_S=c(H-S)$, and define
+\[
+ q_S=\#\{i:A_i\subseteq S\}.
+\]
+Put $g_S=1$ if $q_S=0$ and all three surviving neighborhoods
+together lie in a single component of $H-S$. Otherwise put
+$g_S=0$. Our condition is
+\begin{equation}\label{test}
+ \boxed{\quad 9(c_S+q_S)+3g_S\le13+4|S|
+         \quad\text{for every }S\subseteq V(H).\quad}
+\end{equation}
+The desired paths in $H$ cover all vertices, are disjoint and are
+oriented according to some permutation $(i,j,k)$ of $(1,2,3)$,
+\begin{equation}\label{pair}
+ A_i\longrightarrow A_j,\qquad A_j\longrightarrow A_k .
+\end{equation}
+Each path is nonempty. Overlap allows a singleton. In $K$ this
+is precisely a Hamilton path between two marks, obtained by
+inserting $t_j$ between the paths and adding $t_i,t_k$ at the ends.
+Equivalently, adding one more vertex adjacent precisely to $M$
+gives a Hamiltonian graph.
+
+\begin{lemma}\label{weight}
+For $U\subseteq V(K)$ write
+\[
+ w(U)=\sum_{C\text{ component of }K-U}
+       \max(0,9-4|M\cap V(C)|)-4|U|.
+\]
+Then $\max_U w(U)\le1$ if and only if \eqref{test} holds.
+\end{lemma}
+\begin{proof}
+Fix $U\cap V(H)=S$ and initially delete all three marks. This
+scores $9c_S-4|S|-12$. Restore each mark with no surviving
+neighbor, gaining $5+4=9$ per mark. Any other marks restored
+occur in groups according to their final component. A group of
+$d$ marks joining $r\ge1$ old components changes the score by
+\[
+ -9(r-1)+\max(0,4d-9).
+\]
+A gain is possible only with $d=3,r=1$, precisely the case
+$g_S=1$, and the gain is then three. The maximum with $S$ fixed
+is therefore $9(c_S+q_S)+3g_S-4|S|-12$.
+\end{proof}
+
+\newpage
+\section{Equivalence to the full conjecture}
+\begin{theorem}\label{equiv}
+The following universal assertions are equivalent.
+\begin{enumerate}
+\item The path-cover inequality \eqref{goal} holds.
+\item Condition \eqref{test} implies \eqref{pair}.
+\item The implication in (2) holds when $H$ is Hamiltonian
+and the three neighborhoods are disjoint pairs of universal
+vertices of $H$.
+\item There is no graph $B$ with $p(B)=6$ and $\D(B)=9$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose (2) fails. Attach one private leaf $x_i$ to each $t_i$
+in $K$, obtaining $L$, and put $T=\{x_1,x_2,x_3\}$. Let $b(W)$
+count components of $L-W$ missing $T$. With $W\cap V(K)=U$
+fixed, the maximum of $9b(W)-4|W|$ is $w(U)$. For each
+component of $K-U$ delete either all its attached leaves or
+none. A leaf whose parent was deleted can be left alone.
+Lemma~\ref{weight} gives $9b(W)-4|W|\le1$.
+
+Every path cover of $L$ has an end outside $T$. Otherwise
+every vertex of $K$ has degree two. The number of used leaf
+edges is positive and even by acyclicity and parity, hence
+exactly two. This forces a single path covering $K$ between
+two marks, contrary to assumption.
+
+Use the replication construction of \cite{bbv,paths}. Take
+$m$ copies of $L$ and make all their designated leaves into a
+clique, giving $J$. Restriction to each copy preserves degrees
+outside its designated set. At most one surviving component
+can meet the clique. Thus
+\[
+ 2p(J)\ge m,\qquad \D(J)\le9+m .
+\]
+With $m=10$ this violates (1). The implication (2) to (3)
+is immediate.
+
+Suppose (4) fails. Take $H=K_6\vee B$, adding a clique $A$ of
+six universal vertices. Alternate them with the six paths in
+$B$ to obtain a Hamilton cycle. Partition $A$ arbitrarily into
+three pairs $A_i$. When $A\subseteq S$, the left side of
+\eqref{test} minus $4|S|$ is at most $\D(B)+27-24=12$.
+When a contact survives, $c_S=1$, $q_S\le2$ and
+$|S|\ge2q_S$. This gives at most $12$ for $q_S=0$ and at
+most $9+q_S$ otherwise.
+
+\newpage
+In a cover as in \eqref{pair} all four ends belong to $A$.
+The two paths have at most $|A|-2=4$ gaps between successive
+contacts in which vertices of $B$ can occur. This contradicts
+$p(B)=6$, proving (3) implies (4).
+
+For completeness suppose (1) fails on $Q$, and set $k=p(Q)$.
+Since $\D(Q)\ge9$, we have $k\ge3$. In $K_k\vee Q$ designate
+two new vertices. No spanning path can have these two ends,
+as there are at most $k-1$ gaps. The maximum score counting
+only components missing both designated vertices is at most
+one. Indeed if any clique vertex survives the graph is
+connected and a counted component requires both designated
+vertices deleted. Otherwise use $\D(Q)-4k\le0$.
+
+Repeat the construction of $J$ with these two designated
+vertices per copy. A cover with all ends designated would
+be a spanning path between them, so the same two bounds hold.
+Take $m=24$, put $l=p(J)\ge12$, and form $B=K_{l-6}\vee J$.
+A universal vertex joins two paths and its removal splits
+at most one. Thus $p(B)=6$. Every disconnecting cut removes
+the entire added clique and has score at most
+$9+24-4(l-6)\le9$. Hence $\D(B)=9$, proving (4) implies (1).
+\end{proof}
+
+\paragraph{Why the number of gaps matters.}
+The new target on $K_6\vee B$ actually detects $p(B)>4$.
+If $1\le p(B)\le4$, write the three pairs as
+$\{a,a'\},\{b,b'\},\{c,c'\}$. Use the two orders
+$a,a',b$ and $b',c',c$ on the contacts, placing the paths of
+$B$ into distinct gaps and using clique edges in unused gaps.
+This gives \eqref{pair}. In the original construction with
+triangles even five paths in $B$ suffice. Thus the two tests
+have different thresholds on an individual center, although
+their universal assertions are equivalent.
+
+\paragraph{The role of the marks.}
+If $A_1,A_2,A_3$ are pairs, the graph obtained by adding a common
+neighbor of the three marks has four specified cubic vertices.
+A Hamilton cycle uses two edges at the common neighbor. The
+unused incident edge identifies the middle mark, which must
+use both edges to its pair. This explains why it matters how
+the four path ends are divided between the two paths.
+
+\newpage
+\section{A spanning factor for every pair of marks}
+We can prescribe the two path ends if extra cycles are allowed.
+We first record consequences of the cut test.
+
+\begin{lemma}\label{hall}
+Under \eqref{test}, $|H|\ge4$, both $H$ and $K$ are
+2-connected, and $|A_i|\ge2$ for each $i$. When $|H|\ge6$
+there are disjoint pairs $P_i\subseteq A_i$.
+\end{lemma}
+\begin{proof}
+Taking $S=V(H)$ gives $27\le13+4|H|$. Taking $|S|\le1$
+gives $c_S+q_S\le1$, so $H$ is 2-connected and every mark
+has at least two neighbors. Adding the marks preserves
+2-connectivity. For a union $S$ of $j$ neighborhoods with
+$H-S$ nonempty, $4|S|\ge9j-4$. For $j=1,2,3$ this gives
+$|S|\ge2,4,6$ respectively. The bounds also hold for
+$S=V(H)$ if $|H|\ge6$. Hall's theorem applied to two copies of
+each neighborhood gives the pairs.
+\end{proof}
+
+\begin{theorem}\label{factor}
+Assume \eqref{test}. For any two marks $x,y$ the graph $K$ has
+a spanning subgraph consisting of an $x,y$-path and disjoint
+cycles. The third mark may lie on a cycle.
+\end{theorem}
+\begin{proof}
+Set $f(x)=f(y)=1$ and $f=2$ elsewhere. Write $f(X)$ for the
+sum on a set $X$. Suppose the required factor does not exist.
+By Tutte's factor theorem \cite{tutte} there are disjoint sets
+$S,D\subseteq V(K)$ with
+\[
+ f(S)-f(D)+\sum_{v\in D}\deg_{K-S}(v)-q\le-2,
+\]
+where $q$ counts components $C$ of $K-S-D$ with $f(C)+e(C,D)$
+odd. Here $e(C,D)$ counts the edges between the sets. The
+left side is even. Choose such a pair minimizing $|D|$.
+
+Moving $v$ out of $D$ raises the left side by at least two,
+and by at most $f(v)-\deg_{K-S}(v)+q_v$, where $q_v$ counts
+the odd components adjacent to $v$. Since $q_v\le\deg_{K-S}(v)$,
+equality holds throughout. Thus $D$ avoids $x,y$, is independent,
+and every vertex of $D$ meets only odd components and has at
+most one edge to each.
+
+\newpage
+Put $s=|S|$, $t=|D|$, $z=|S\cap\{x,y\}|$, and $e=\sum_C e(C,D)$.
+Let $q_0$ count the odd components with no edge to $D$.
+The inequality gives
+\begin{equation}\label{tuttecut}
+ e-q\le 2t-2s+z-2,\qquad q_0\le2-z .
+\end{equation}
+Indeed an odd component missing $D$ must contain one of $x,y$.
+
+Delete $S$. Within each component meeting $D$, delete all
+vertices adjacent to $D$ except that if their ends in the
+component are distinct, spare one of them. This costs at most
+$e(C,D)-1$ there, and leaves at most one edge to $D$. The full
+deletion $U$ costs at most $s+e-q+q_0$. The $t$ vertices of
+$D$ lie in distinct components, separate also from the $q_0$
+untouched odd components. The surviving marks reduce the
+unweighted score by at most $4(3-z)$. Consequently
+\begin{align*}
+ 1\ \ge\ w(U)&\ge9(t+q_0)-4(s+e-q+q_0)-4(3-z)\\
+ &\ge t+4s+5q_0-4 .
+\end{align*}
+If $q_0>0$, necessarily $s=t=0$, impossible since $K$ is
+connected and $f(V(K))$ is even. Hence $q_0=0$ and $e\ge q$,
+so \eqref{tuttecut} implies $2t\ge2s-z+2\ge s+2$.
+For $s\ge1$ this gives $t\ge2$, contradicting $t+4s\le5$.
+Thus $s=0$. For $t=1$, the graph $K-D$ is connected and the
+single vertex in $D$ has at most one neighbor, impossible.
+We are left with $2\le t\le5$.
+
+Let $C$ contain $x$ in $K-D$. It has at least two edges to $D$,
+since $K$ is 2-connected and $t\ge2$. If $x$ is incident to
+one of these edges, we may ensure $x\in U$ at the same cost.
+When all ends in $C$ are distinct, spare a different vertex.
+This gains four in the bound on $w(U)$, giving $w(U)\ge t>1$.
+Otherwise delete all vertices in $C$ adjacent to $D$, at
+additional cost at most one. Now $x$ survives in a component
+separate from all $t$ vertices. This gains at least $9-4=5$,
+again impossible. The resulting factor has the stated form
+since $x,y$ are its only vertices of degree one.
+\end{proof}
+
+\newpage
+\section{Exactly seven cycles in the residual graph}
+We return to the original six-contact problem on $B$. A
+2-factor is a spanning collection of disjoint cycles. This time
+the cycles are in $B$ itself, before the six contacts are added.
+
+\begin{theorem}\label{seven}
+If \eqref{goal} fails, there exists a graph $B$ with $\D(B)=9$,
+$p(B)=6$ and a 2-factor of exactly seven cycles. Every such
+graph has at least 67 vertices. In particular the corresponding
+six-contact construction with three triangles has order at
+least 82 when its residual graph has this factor.
+\end{theorem}
+
+\begin{proof}[Proof of the reduction]
+Given a violation, repeat the construction of $J$ in the last
+part of Theorem~\ref{equiv} with $m=64$. Put $l=p(J)$.
+We have $4l-\D(J)\ge64-9=55$. Form
+\[
+ B=K_l\vee (J\cup 6K_3)
+\]
+with disjoint union inside the parentheses. Hence $p(B)=6$.
+Disconnecting cuts remove all $l$ universal vertices and score
+at most $\D(J)+54-4l\le-1$. This gives $\D(B)=9$.
+Alternate the $l$ paths of $J$ and the $l$ universal vertices
+to obtain one cycle, leaving the six triangles. Conversely
+such a $B$ directly violates \eqref{goal}.
+\end{proof}
+
+The rest of the proof allows any seven cycles. The graph $B$
+is 3-connected, since a separator of order at most two gives
+score at least $18-8=10$. Two adjacent cycles can be opened at
+the ends of a joining edge and combined into a path. Thus no
+2-factor has fewer than seven cycles. In a seven-cycle factor,
+two disjoint adjacent pairs would give five paths. The connected
+graph on the seven cycle indices is therefore a star. Indeed,
+in a graph with matching number one the edges share a vertex
+unless all belong to a triangle.
+
+Write $C$ for the central cycle and $L_1,\ldots,L_6$ for the
+leaves, using the same names for their vertex sets. Put
+$n_i=|L_i|$. For $R\subseteq V(B)$ define
+\[
+ \wt(R)=9c(B[R])+4|R|,\qquad \wt(R)\le4|B|+9 .
+\]
+Our aim is to retain a set of weight at least $6\cdot46=276$.
+This requires a second deletion, different from the one that
+defines $R$.
+
+\newpage
+\section{Two deletions on the star}
+Orient $C$. Call a vertex of $C$ with a neighbor in a leaf a
+contact on the cycle. An available choice at a contact is any
+one of its neighbors on a leaf. Choices are compatible if they
+lie on different leaves or if they are the two ends of a
+spanning path in the same induced leaf. In particular successive
+vertices on a leaf cycle are compatible.
+
+\begin{lemma}\label{rotate}
+Two distinct contacts having compatible choices cannot be
+the ends of a spanning path of $B[C]$. In particular they
+are nonconsecutive on $C$ and their successors are nonadjacent.
+\end{lemma}
+\begin{proof}
+For choices on different leaves append both leaves to the path
+and open the remaining four cycles. For choices on one leaf
+close the path through that leaf. This gives a 2-factor on six
+cycles, also impossible. Consecutive contacts can be exposed by
+opening the cycle there. An edge joining the two successors
+exposes the contacts by cutting the two successor edges and
+joining the successors.
+\end{proof}
+
+Group the vertices of each leaf into classes. Members of
+different classes on the same leaf must be compatible. Use
+distinct singleton classes for a triangle. For a four-cycle
+with no chord use the two opposite pairs. With one chord group
+its ends together and use two singleton classes for the other
+vertices. With both chords use four singletons. The rule follows
+by opening the cycle or using a chord. For $n_i\ge5$ use one
+class for the entire leaf.
+
+A contact seeing two or more classes is called multiple. Write
+$m$ for their number. The other contacts are ordinary. Maximal
+runs of consecutive contacts consist of a single multiple
+contact or ordinary contacts of the same class, by
+Lemma~\ref{rotate}. For each leaf let $f_i$ count its classes
+seen by ordinary contacts. Select each multiple contact and the
+last contact of one run per such class. All their successors
+are noncontacts. Any two selected contacts have compatible
+choices, so the successors form an independent set.
+
+On a leaf of order five with $f_i=1$, denote the selected
+ordinary contact by $u_i$. If some other ordinary contact has
+a choice on this leaf compatible with a choice at $u_i$, select
+one such additional contact and put $b_i=1$. Otherwise put
+$b_i=0$, also for all other orders.
+
+\newpage
+All selected contacts are still pairwise compatible in the
+sense of Lemma~\ref{rotate}. For a multiple contact compared
+with a new selection, a choice on a different leaf is available
+because each five-vertex leaf has just one class. No simultaneous
+assignment is needed for the pairwise nonadjacency conclusion.
+The additional successor may itself be a contact, but then all
+its choices lie on its own leaf by the run rule.
+
+For the first deletion retain all leaves and the successors of
+the selected contacts. Each additional successor contributes
+at least four since it can touch at most one leaf. Thus
+\begin{equation}\label{maincut}
+ 4|B|+9\ \ge\ \sum_i(4n_i+9+13f_i+4b_i)+13m.
+\end{equation}
+
+For the second deletion first remove all $m$ multiple contacts.
+For each leaf we may spend $d_i$ further deletions and count
+$h_i$ components, isolated from the rest. We may always spend
+nothing and count nothing. At least one central vertex will
+survive in addition to the counted components. In fact $C$ has
+a noncontact, since otherwise every contact on the cycle would
+see just one common class, contrary to connectivity. Only
+contacts and leaf vertices will be deleted. Hence
+\begin{equation}\label{othercut}
+ 4m\ge\sum_i(9h_i-4d_i).
+\end{equation}
+
+\begin{lemma}\label{pay}
+The choices in the second deletion can be made so that each
+leaf satisfies
+\[
+ 4n_i+9+13f_i+4b_i+\tfrac{13}{4}(9h_i-4d_i)\ge46.
+\]
+\end{lemma}
+\begin{proof}
+Drop the subscripts. If $f=0$ the whole leaf is isolated.
+The expression is at least $12+9+117/4>46$. For $n\ge6$
+and $f\ge1$ nothing more is needed.
+
+On a triangle delete the $f$ class vertices if $f<3$ and
+count one component. This gives $12+9+117/4$. For $f=3$
+the first deletion suffices. On a four-cycle $f\ge2$ also
+suffices directly. If $f=1$, delete the one active class.
+A singleton leaves a connected triple, giving $9h-4d=5$.
+A two-vertex class leaves two nonadjacent vertices by the
+class rule, giving $9h-4d=10$.
+
+\newpage
+It remains to consider $n=5$ and $f=1$. The first deletion
+gives $42+4b$. Suppose $b=0$. If $u$ is the sole ordinary
+contact of this leaf, delete $u$ to isolate the leaf, gaining
+$9h-4d=5$. Otherwise choose a neighbor $x$ of $u$ on the
+leaf, written cyclically as $x,a,b',c,d'$. No other ordinary
+contact of this leaf sees $a$ or $d'$, since those choices
+are compatible with $x$.
+
+If $a,d'$ are nonadjacent, delete $u$ and the three leaf
+vertices other than $a,d'$. This leaves two isolated vertices
+at cost four, so $9h-4d=2$. If $a,d'$ are adjacent, $x$ is
+compatible with every other leaf vertex. For the two vertices
+not consecutive to $x$, traverse $x,a,d',c,b'$ or its
+counterpart in the other direction starting at $x$. Every
+other ordinary contact thus sees only $x$ on this leaf. Since
+there is at least one such contact and $b=0$, the choices at
+$u$ must also be confined to $x$. Delete $x$ to isolate the
+remaining four vertices. This gives $9h-4d=5$ and finishes
+all cases.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{seven}]
+The deletions in Lemma~\ref{pay} are simultaneous. They affect
+only their own leaves and possibly an ordinary contact of that
+leaf. Substitute \eqref{othercut} into \eqref{maincut} and sum
+Lemma~\ref{pay}. We get $4|B|+9\ge276$, giving $|B|\ge67$.
+Adding six contacts and three triangles gives the order bound
+in the theorem.
+\end{proof}
+
+\begin{corollary}\label{tri}
+If the six leaves of the seven-cycle factor are triangles, then
+$|B|\ge75$. If moreover they have an identical neighborhood
+$W$ on $C$, then $|W|\ge14$.
+\end{corollary}
+\begin{proof}
+For triangles the proof gives $4|B|+9\ge6(21+117/4)$, so
+$|B|\ge74$. In fact $4|B|+9\ge126+13(m+\sum f_i)$.
+The second cut gives $4(m+\sum f_i)\ge54$, since even
+three active classes contribute twelve to this last bound.
+Thus $4|B|+9\ge308$. For a common neighborhood each contact
+is multiple, so $m=|W|$ and all $f_i$ vanish.
+\end{proof}
+
+\newpage
+\section{A common neighborhood on the central cycle}
+Suppose all vertices of the six triangular leaves have the same
+external neighborhood $W\subseteq C$. Put $w=|W|$, $h=|C|$,
+and $J=B[C\setminus W]$. We now use the earlier two cuts on
+segments of a cycle \cite{center}. The constants change because
+there are six triangular leaves and we are seeking five paths.
+
+\begin{theorem}\label{common}
+If $p(B)=6$ and $\D(B)=9$ in this common-neighborhood family,
+then $|B|\ge124$. If \eqref{goal} fails, a graph $B$ in this
+family exists.
+\end{theorem}
+\begin{proof}
+Existence follows from the construction in Theorem~\ref{seven}.
+By Corollary~\ref{tri}, $w\ge14$. The vertices of $W$ are
+nonconsecutive by Lemma~\ref{rotate}. Deleting them gives
+$w$ nonempty segments of $C$ spanning $J$. By deleting $W$
+and then any set of vertices in $J$ we have
+\[
+ \D(J)\le4w-45,\qquad
+ 4h\ge45+9c(J[R])+4|R|\quad(R\subseteq V(J)).
+\]
+
+We verify the exchange hypothesis for the two cuts. Replacing
+$d=2,3,4$ segments by $d-1$ paths on their union is impossible
+if at least $0,1,3$ of the new paths, respectively, have an
+original end of a replaced segment. Indeed use just three of
+the six triangles. The replacement argument in
+\cite[Lemma 2]{center} gives two paths on the center and these
+three triangles. The other three take one path each.
+
+For clarity, removing the $d$ segments leaves $d$ paths with
+both ends in $W$. For $d=2$ join the two with a triangle,
+append two more and leave the replacement path separate. For
+$d=3$ attach one replacement by an original edge. Join the
+three resulting paths with two triangles and append the third.
+For $d=4$ attach two replacements to distinct remaining paths,
+possible since each has only two available ends. Order the
+two extended paths at the extremes and join the four with
+three triangles. In each case one replacement path is left over.
+
+\newpage
+Use the segment counts $s,e,t,c,\ell,i$ of \cite[Sections 4--7]{center}.
+The first four count segments in which every vertex can be a
+spanning path end, of orders one, two, three and at least four.
+The last two count the remaining segments according as the possible
+ends induce two disjoint cliques or contain an independent triple.
+Their sum $\ell+i$ is positive, since otherwise the $w$ segments
+are pairwise nonadjacent and $\D(J)\ge9w$. Put
+\[
+ d=[\ell>0\text{ and }\ell+i\ge2],\qquad
+ X=4e+8t+12c,\quad Y=9s+8e+9t+4c+4(\ell+d).
+\]
+Here brackets indicate truth values. The two estimates become
+\begin{equation}\label{profiles}
+ 4h\ge13w+45+X+13Q,\quad
+ Q=\max\{\ell+2i,\ \lceil(54-4w+Y)/4\rceil\}.
+\end{equation}
+Indeed the endpoint cut retains all full segments and two or
+three independent possible ends on each remaining segment.
+The successor cut of \cite[Lemmas 4 and 5]{center} retains all
+full segments, one isolated vertex per remaining segment and
+$R$ more isolated vertices. Its counting argument deletes $m$
+multiple or singleton pivots and $u$ other vertices, isolating
+$j$ components with at least one other component left. Hence
+\[
+ 9(j+1)-4(m+u)\le4w-45,\qquad
+ 4R\ge54-4w+9j-4u+4f
+\]
+where $f=R-m$ counts active ordinary labels. The local counts
+$9j-4u+4f\ge Y$ are unchanged, giving \eqref{profiles}.
+
+Adding the two arguments of the maximum gives
+$2Q\ge w+13.5-c$. Thus
+\[
+ 4h\ge19.5w+132.75+4e+8t+5.5c.
+\]
+For $w\ge15$ this exceeds $420$. For $w=14$, $c\ge3$ suffices.
+For $c=1$ we have $Q\ge14$, giving $4h\ge421$. For
+$c=0,2$, suppose that $4h\le420$. Then $Q\le14-c/2$
+and $4e+8t\le11$. But the exact sum of the arguments is
+\[
+ 28-c+\lceil(s+t-2)/4\rceil+d .
+\]
+Thus $s+t\le2$ and $d=0$. Since $e\le2$ and $c\le2$,
+there are at least eight restricted segments. Therefore
+$\ell=0$, $i\ge8$ and $Q\ge16$, impossible. This proves
+$h\ge106$ and $|B|=h+18\ge124$.
+\end{proof}
+
+\newpage
+\section{An order bound without any factor hypothesis}
+We now work directly with the six paths. The following bound
+does not require a specified cycle decomposition.
+
+\begin{theorem}\label{general}
+If $\D(B)=9$ and $p(B)=6$, then $|B|\ge47$. Thus in the
+original six-contact construction with all six contacts complete
+to $B$ a counterexample has order at least 62.
+\end{theorem}
+
+The starting point is the lower bound 45 of
+\cite[Theorem 12]{center}. We first establish a local statement.
+For a traceable graph $J$, let $E$ consist of all possible
+ends of spanning paths of $J$. Define
+\[
+ W(J)=\max_{R\subseteq E}\{9c(J[R])+4|R|\}.
+\]
+As before $J$ is of type $I$ if $E$ is proper and contains
+an independent triple. A leaf in the next lemma means a vertex
+of degree one in $J$.
+
+\begin{lemma}\label{compression}
+Suppose $J$ is of type $I$.
+\begin{enumerate}
+\item If $W(J)\le42$, then either $J$ has a leaf or it has
+five vertices, three in $E$ and two outside. In the latter
+case $E$ is independent and complete to the two other vertices.
+\item If every vertex of $E$ has degree at least three in $J$,
+then $W(J)\ge45$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We give the small enumeration explicitly. Put $m=|E|$.
+Under either upper bound $W(J)\le42$ or $W(J)\le44$ we have
+$3\le m\le8$ by taking $R=E$. Call $x,y$ opposite if some
+spanning path has ends $x,y$. They are nonadjacent since
+otherwise a spanning cycle makes $E$ the whole graph.
+
+If $x=v_1,\ldots,v_n=y$ is a spanning ordering, each neighbor
+$v_j$ of $x$ gives the path
+\[
+ v_{j-1},\ldots,v_1,v_j,\ldots,v_n.
+\]
+The new end $v_{j-1}$ is in $E$ and opposite $y$. In particular
+$\deg_J x$ is at most the number of vertices opposite $y$.
+
+\newpage
+If $m=3$ and there is no leaf, write the order of the three
+independent ends on the path as $x,z,y$. Each end has degree
+two by rotation. Write $a,b$ for the predecessor and successor
+of $z$. The second neighbor of $x$ must be $b$, and that of
+$y$ must be $a$. Rotate $x$ at $b$. In the resulting path
+starting with $z,a$, the successor of $a$ must be in $E$ by
+rotating $y$ at $a$, so it is $x$. By symmetry $b$ immediately
+precedes $y$ in the original path. This proves the five-vertex
+description.
+
+For $4\le m\le8$ enumerate the complements $M$ of $J[E]$ using
+\texttt{geng}. Test $(d,w)=(1,42),(3,44)$, where $d$ is a
+lower bound for the degrees in $J$ of possible ends and $w$
+an upper bound on $W(J)$. Require a triangle in $M$ and
+$\delta(M)\ge d$. Write
+\[
+ h_x=\deg_M x,\quad l_x=\max(d,\deg_{J[E]}x),\quad
+ P_x=\{y\in N_M(x):h_y\ge l_x,\ h_x\ge l_y\}.
+\]
+Each $x$ has at least $d$ opposite ends in $P_x$ by rotation
+at the other end. Hence its degree in $J$ is at most the
+$d$th largest $h_y$ for $y\in P_x$. The sum of these upper
+bounds minus the sum of the degrees in $J[E]$ must be at
+least two, since a spanning path leaves $E$ and returns.
+Also test $W(J)\le w$ by all subsets of $E$.
+
+For each remaining pair $x,y$ with $y\in P_x$, try all orders
+of $E$ with these ends. Mark a nonempty subset of the gaps
+between consecutive vertices, including every gap corresponding
+to a nonedge of $J[E]$. Each mark stands for a nonempty block
+outside $E$. Close this sequence under rotations from either
+end using only edges of $J[E]$. Reject the sequence if a block
+becomes an end or if the two exposed vertices ever fail the
+test $y\in P_x$ for the new ends.
+
+This is necessary because a rotation either exposes a vertex
+outside $E$, which is impossible, or preserves every marked
+block up to reversal. Thus every sequence obtained from a
+genuine spanning path passes. Retain the pair if any sequence
+passes and require at least $d$ retained partners per vertex.
+
+\newpage
+The table gives counts after the degree and weight filters,
+then after rotations. The script \texttt{check\_six\_orders.py}
+reproduces the enumeration.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$d=1,\ w=42$}&\multicolumn{2}{c}{$d=3,\ w=44$}\\
+$m$&Filtered&Rotations&Filtered&Rotations\\\midrule
+4&1&0&0&0\\
+5&4&2&0&0\\
+6&9&2&4&0\\
+7&18&0&16&0\\
+8&27&0&63&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every surviving graph there is a single vertex $v$ that is
+the sole retained partner for all other vertices. Thus
+$\deg_J v\le1$ by rotating from $v$ on a spanning path.
+This proves both assertions.
+\end{proof}
+
+\section{Combining the endpoint and successor cuts}
+Choose a minimum cover whose sorted nondecreasing list of orders
+is lexicographically largest. By \cite[Proposition 7]{center}
+its six paths have order at least three. The induced graphs on
+these paths are our segments. Let $t,u,v$ count full segments
+of order three, four and at least five, denoted $T,U,V$. As
+before let $\ell,i$ count types $L,I$. Put $n=|B|$ and
+\[
+ F=78+8t+12u+16v,\qquad
+ P=F+13(\ell+2i),\qquad s=4n+9-P .
+\]
+The endpoint cut keeps all full segments, two independent
+ends on $L$ and three on $I$. Its weight is at least $P$.
+It can be improved by $W(J)-39$ on every $I$ segment $J$,
+simultaneously, because possible ends on different segments
+are nonadjacent. Thus $s\ge0$ and these improvements sum to
+at most $s$.
+
+We recall the second cut of \cite[Lemmas 4, 5, 8 and 9]{center}.
+Label the vertices of full segments as in Section 6, treating
+a full segment of order at least five as one class. A full
+segment of order four contains a four-cycle. Give the two
+end cliques of each $L$ segment distinct labels, omitting one
+initial clique if $i=0$. Put $b=\ell-[i=0]$.
+
+\newpage
+A pivot sees a label on a different segment. Select all pivots
+seeing multiple labels and one representative per label seen
+by ordinary pivots, always the last pivot of one run. Write
+$R=m+f$ for the number selected with $m$ multiple and $f$
+ordinary representatives. Then
+\[
+ 4R\ge Y=9t+8u+4v+4(\ell+b),\qquad
+ 4n+9\ge F+13R-9\lfloor b/2\rfloor .
+\]
+The latter cut uses the first vertex and selected successors
+on restricted segments. Only reciprocal choices of initial
+cliques can cause edges between the selected successors, and
+these edges occur on disjoint pairs of segments. The first
+inequality uses a separate deletion of all multiple pivots.
+An active label is seen by at least one ordinary pivot. Each
+active label contributes four to $4f$. For inactive end cliques
+delete their unique middle neighbor, gaining at least $9-4=5$
+each. For full segments use the counts in \cite{center}.
+
+\paragraph{Excess.}
+Only cases with $i>0$ survive these two initial bounds at
+$n=45,46$. Put $r=\lceil Y/4\rceil$. On a restricted segment
+let its allowance be one for $L$ and two for $I$. Use the
+successor cut only on segments with more selected pivots
+than their allowances, retaining the endpoint cut elsewhere.
+By \cite[Lemma 11]{center}, successors miss retained ends on
+other segments. Indeed if a successor sees an end of a third
+segment, cut at its pivot and attach the two donors to opposite
+sides, saving a path. All possible ends of the actual donor
+are labeled and the successor is a nonpivot.
+
+If total positive excess is $a$, at most $a$ segments have
+changed cuts and reciprocal pairs cost at most
+$9\lfloor a/2\rfloor$. The function $13a-9\lfloor a/2\rfloor$
+is increasing. Hence
+\begin{equation}\label{excess}
+ s\ge13z-9\lfloor z/2\rfloor,\qquad
+ z=\max(0,r-\ell-2i).
+\end{equation}
+In particular when $s<13$ no individual allowance can be exceeded,
+even if the representative choices are changed. We next introduce
+additional labels and use the same individual restriction.
+
+\newpage
+\paragraph{Extra labels.}
+Assume $s<13$. There are at least
+$j=\max(0,i-\lfloor s/4\rfloor)$ segments of type $I$ with
+$W(J)\le42$. Choose $j$ of them.
+In each selected segment give all possible ends one common
+label, different on different segments.
+
+The individual allowance argument works for this enlargement,
+indeed for any collection of segments of type $I$ so labeled.
+For a single receiving segment, distinct new labels come from
+different donors. Consecutive compatible pivots or an edge
+between selected successors in the segment would save a path
+by the same exchanges as before. Every selected successor
+misses all possible ends on other segments. Ends of donors are
+all labeled, and an edge to an unlabeled end on a third segment
+saves a path as in the proof of \eqref{excess}. Thus the new
+number of selections is at most $\ell+2i$.
+
+By Lemma~\ref{compression}, each selected segment has a leaf
+or has the five-vertex form.
+Each active new label contributes four. For an inactive
+leaf delete its unique neighbor to isolate it, gaining five.
+For an inactive five-vertex label delete the two middle
+vertices, gaining $27-8=19$. At least one extra vertex is
+available for the component count unless every $I$ segment is
+an inactive five-vertex case. Indeed, an unselected $I$ segment has
+surviving ends, a leaf has another possible end that survives,
+and an active five-vertex segment keeps its possible ends.
+In the exceptional case subtract nine for the missing extra
+component, covered by $19-4$ on one such segment. Thus
+\begin{equation}\label{extra}
+ 4(\ell+2i)\ge Y+4j .
+\end{equation}
+
+\paragraph{Equality in the count.}
+Suppose $t=u=0$, $i>0$, $s<13$ and $r=\ell+2i$.
+Here $Y=4v+8\ell=4r$. Revert to the original labels.
+Every label is active, since an inactive label would contribute
+at least five. The number of labels is $v+2\ell=r$.
+Hence $m=0$, all allowances are attained, and each label
+occurs in just one receiving segment. Otherwise moving its
+representative would exceed an allowance.
+
+Each label is seen at least twice. A full segment having only
+one outside neighbor would give a cut vertex. An end clique of
+type $L$ has a sole neighbor toward the middle, so at most one
+external neighbor would give a separator of size at most two.
+Both are precluded by $\D(B)=9$.
+
+\newpage
+Now give all possible ends of each $I$ segment a common
+label of their own. If any has an outside neighbor, the total
+number of selections increases. Indeed, at a position that was not previously
+a pivot this gives a new ordinary label or a
+new multiple pivot. If a new choice occurs instead at $a>0$
+of the $q\ge2$ old ordinary pivots of a label, those pivots
+and their fellows now contribute $a+[a<q]\ge2$ in place
+of one. No old label loses a contribution by this count.
+Either increase contradicts the individual allowances.
+
+Thus every possible end of every $I$ segment has all its
+neighbors in its own segment. As $\delta(B)\ge3$,
+Lemma~\ref{compression} now gives $W(J)\ge45$ in each.
+The endpoint cut yields $s\ge6i$.
+
+\paragraph{Final enumeration.}
+Enumerate the five counts with sum six and $\ell+i>0$.
+Apply $s\ge0$ and $4n+9\ge F+13r-9\lfloor b/2\rfloor$ first.
+Of the surviving profiles, the table counts the first test
+excluding each, in the indicated order.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$&Profiles&\eqref{excess}&\eqref{extra}&Equality&Length\\\midrule
+45&8&2&6&0&0\\
+46&17&4&10&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The one length test is $TTTIII$ at order 46. The three
+triangles can see only internal vertices of the other paths
+having at most three vertices on each side, by lexicographic
+maximality \cite[Proposition 14]{center}. Each such path offers
+at most three positions, and one has order at least thirteen
+and offers none. Deleting at most six positions leaves the
+three triangles separate and at least one other component,
+giving $36-24>9$. This completes Theorem~\ref{general}.
+
+\newpage
+\section{Finite verification for the three neighborhoods}
+\begin{proposition}\label{small}
+For $|H|\le10$, condition \eqref{test} implies \eqref{pair}
+for arbitrary neighborhoods.
+\end{proposition}
+\begin{proof}[Computational proof]
+Lemma~\ref{hall} allows just 2-connected interiors, starting
+at order four. Discard those with $\D(H)>13$. At orders four
+and five test every unordered triple of nonempty subsets,
+allowing repetitions. From order six on, first test all
+unordered triples of pairwise disjoint pairs. Call a triple
+a seed if it admits no paths of the form \eqref{pair}. No
+assumption on the cut test for the pairs is made at this step.
+
+Every counterexample must contain a seed by Lemma~\ref{hall}
+and monotonicity of path existence. For every seed test
+\eqref{test}, then add one vertex at a time to a neighborhood
+in all possible ways, pruning as soon as the paths exist.
+These additions need not preserve disjointness. The search
+finds that every seed fails \eqref{test} and every single
+addition gives paths.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$|H|$&Interiors&$\D(H)\le13$&Seeds&Extensions&Failures\\
+\midrule
+4&3&3&---&---&0\\
+5&10&8&---&---&0\\
+6&56&28&0&0&0\\
+7&468&223&0&0&0\\
+8&7,123&3,649&0&0&0\\
+9&194,066&86,795&15&0&0\\
+10&9,743,542&5,052,222&339&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Interiors are counted up to isomorphism. Seeds count triples
+on the given representative, with no further symmetry reduction.
+Extensions count additions still admitting no such paths.
+
+\newpage
+For each nonempty $R\subseteq V(H)$ and $x\in R$, compute the
+set $E_x(R)$ of ends of spanning paths of $H[R]$ starting at
+$x$. Initialize $E_x(\{x\})=\{x\}$. For $v\in R-\{x\}$ use
+\[
+ v\in E_x(R)\ \Longleftrightarrow\
+ N_H(v)\cap E_x(R-\{v\})\ne\varnothing .
+\]
+For each partition into two nonempty parts, take $x,y$ on
+opposite sides. Record all pairs $u,v$ attainable as the other
+ends of these paths, in both orders. Thus any two outer
+neighborhoods can be tested against a proposed middle one.
+When enumerating the third pair, discard a vertex if it already
+works as an outer end with the first or second pair in the
+middle. Discard a pair if it works as the middle itself.
+This tests all three possible middle choices.
+\end{proof}
+
+\paragraph{A direct check on the failures of the path test.}
+All 15 seeds of order nine and 269 of order ten have, for each
+pair, a vertex outside the six with neighborhood exactly that
+pair. The other 70 seeds have such vertices for two pairs.
+Deleting one such pair gives $c_S\ge2$ and $q_S\ge1$, hence
+$9(c_S+q_S)\ge27>21=13+4|S|$. No seed can pass the cut test.
+
+\paragraph{Reproduction.}
+Use a C++17 compiler and \texttt{geng} from nauty. The command
+\begin{verbatim}
+c++ -O3 -std=c++17 toughness/check_six_contacts.cpp -o /tmp/six
+for n in 4 5 6 7 8 9 10; do geng -qC "$n" | /tmp/six; done
+\end{verbatim}
+prints the six table columns and a histogram counting the pairs
+with the preceding neighborhood property. Set \texttt{LIST\_SEEDS=1}
+to print the seeds as graph6 strings and three integer masks.
+Setting \texttt{AUDIT=1} cross-checks the path test on seeds and
+their extensions by searching directly for a Hamilton path
+between marks in $K$. The order-ten run can be partitioned
+using \texttt{geng -qC 10 r/4} for $r=0,1,2,3$.
+
+\newpage
+\section{A path missing one interchangeable vertex}
+Return to the original center $H=K_6\vee B$ with its six added
+contacts $A$. Pair them as $\{a_j,b_j\}$ for $j=1,2,3$.
+Choose one nonuniversal vertex $v$ of $B$ and move just one
+marked position, using
+\begin{equation}\label{move}
+ A_1=\{v,b_1\},\quad A_2=\{a_2,b_2\},\quad A_3=\{a_3,b_3\}.
+\end{equation}
+The vertex $a_1$ stays in $H$. This change makes a single path
+saving in $B$ sufficient when $v$ is an available end.
+Vertices with the same open neighborhood are called false twins.
+
+\begin{theorem}\label{insert}
+Suppose \eqref{goal} fails. For any positive integers $a,b$ there
+exists $B$ with $p(B)=6$ and a set $\{v\}\cup X$ of $a+1$
+false twins satisfying the following.
+\begin{enumerate}
+\item Every deletion $S$ with $c(B-S)\ge2$ satisfies
+$9c(B-S)-4|S|\le-b$. Adding any missing edge to $B$ or
+deleting any $x\in X$ lowers $p(B)$ to five.
+\item The center $H=K_6\vee B$ has a Hamilton cycle.
+With the three disjoint pairs in \eqref{move}, condition
+\eqref{test} holds but \eqref{pair} fails.
+\item For any ordering of the three marks and any $x\in X$,
+the graph $K-x$ has a Hamilton path meeting the marks in this
+order with the first and last as ends. The same holds in $K$
+after adding any missing edge of $H$.
+\item Write $W$ for the set of all universal vertices of $H$.
+Enlarging any one pair by any vertex outside $W\cup\{v\}$
+suffices for \eqref{pair}. Adding arbitrary members of $W$
+to the pairs never suffices.
+\end{enumerate}
+Conversely the existence of $B$ in the first assertion for
+even one choice of the parameters contradicts \eqref{goal}.
+\end{theorem}
+
+In particular, for the original six-contact center and its
+three identically attached triangles, the path count is three
+and drops to two after any of the changes to $B$ in part 1.
+The proof below makes both reductions hold on the same center.
+
+\newpage
+\begin{proof}
+The replication in Theorem~\ref{equiv} gives a graph $J$ with
+$4p(J)-\D(J)\ge m-9$ for arbitrarily large $m$. Choose
+$m$ so this difference is at least $5(a+1)+24+b$. Add edges
+until every remaining nonedge lowers the minimum path count
+when added. This does not decrease the difference.
+
+Strip all universal vertices from this graph to obtain $Q$.
+The difference still cannot decrease. Indeed removing one
+universal vertex raises the path count by one since the
+current graph needs at least two paths, and raises the
+maximum score by at most four. The graph cannot become empty.
+Write $q=p(Q)$. Each nonedge of $Q$ lowers $q$ when added,
+by the join formula applied with all stripped vertices restored.
+Every vertex of $Q$ is therefore a possible end of a minimum
+cover. Choose any nonneighbor, add the edge and then cut that
+edge in a minimum cover of the augmented graph.
+
+Take $F=Q\cup(a+1)K_1$ with isolated set $\{v\}\cup X$,
+and put $k=q+a+1$. Now $p(F)=k$. Every new edge lowers
+$p(F)$ by exactly one. This follows inside $Q$ by construction
+and for edges meeting an isolate by joining two paths using the
+specified end. The decrease cannot exceed one because the new
+edge can be cut. Every vertex of $F$ is a possible end. Define
+\[
+ B=K_{k-6}\vee F,\qquad H=K_k\vee F.
+\]
+Here $q\ge6$ by the bound on $4q-\D(Q)$. The join formula
+proves all path counts in part 1. Each disconnecting cut
+in $B$ has score at most
+\[
+ \D(Q)+9(a+1)-4(k-6)=\D(Q)-4q+5(a+1)+24\le-b .
+\]
+In particular $\D(B)=9$. The $k$ new vertices of $H$ are
+exactly $W$, and $\{v\}\cup X$ consists of false twins.
+
+Alternate a minimum cover of $F$ with $W$ to form a Hamilton
+cycle. With some vertex of $W$ surviving a deletion $S$ in
+$H$, we have $c_S=1$ and $|S|\ge2q_S$ by disjointness.
+Thus $9(c_S+q_S)+3g_S-4|S|\le12$. With all of $W$ deleted,
+the same expression is at most $\D(F)+27-4k\le3-b$.
+This proves \eqref{test}.
+
+\newpage
+Only the first mark can use $v$. Thus even after arbitrary
+enlargements within $W$, at least three of the four ends
+in \eqref{pair} must belong to $W$. Both paths must meet
+$W$. There are at most $k-2$ gaps between successive vertices
+of $W$ on the two paths and at most one further path segment
+outside these gaps. This is too few for the $k$ paths of $F$.
+
+After deleting $x\in X$ or adding a missing edge of $H$, take
+a cover of the modified $F$ by $k-1$ paths with $v$ as an end.
+Indeed $v$ is still isolated unless the added edge meets $v$,
+in which case we can append it at the chosen end of the path
+through its new neighbor. For any ordering of the marks use
+$v$ for one incidence of the first pair $A_1$. If this pair
+is in the middle, use $b_1$ on the other path. Use the
+remaining pairs as specified, choosing distinct ends. This
+fixes three vertices of $W$ and one end at $v$. Arrange $W$
+in two nonempty lists respecting these ends. Place the path
+of $v$ at the designated extreme, and use the other $k-2$
+paths in the gaps. Inserting the marks gives part 3.
+
+Finally suppose a pair now also contains $u\notin W\cup\{v\}$.
+In the original $F$, take a minimum cover with one path
+starting at $u$ and the singleton $v$ separate. If $A_1$
+was enlarged, put it in the middle with $u,v$ on different
+paths. Otherwise use $A_1$ and the enlarged pair at the
+extremes. Place the two specified paths at the appropriate
+ends of separate lists of $W$, and the other $k-2$ paths in
+the gaps. This proves part 4. The converse is immediate from
+$9<4\cdot6+1$.
+
+For the triangle assertion, deleting $A$ leaves nine paths
+necessary before the change and eight afterwards. Inserting
+the six contacts between these paths attains both bounds.
+\end{proof}
+
+\paragraph{The insertion problem.}
+Each $x\in X$ has neighborhood exactly $W$ in $K$. Inserting
+$x$ directly into a spanning marked path of $K-x$ would require
+a consecutive pair in $W$. No such pair occurs, since every
+gap is needed. Thus even a choice of many possible omitted
+vertices leaves the problem of reorganizing the path.
+
+\newpage
+\section{What remains}
+Theorem~\ref{equiv} reduces the universal inequality to one
+path through three marks. Theorem~\ref{factor} allows additional
+cycles, and the proof does not show that those cycles can be
+merged. The finite check concerns the interior $H$ in this
+formulation. It does not exhaust the six-contact graphs of
+\cite{center}.
+
+In the original formulation, Theorems~\ref{seven} and
+\ref{common} allow us to concentrate on a graph built from a
+Hamiltonian center and six triangles with identical attachments,
+before adding the original six contacts. Even in this family
+there is no upper bound here on the order of the center.
+The stronger bounds 67, 75 and 124 use the stated factor
+hypotheses. For unrestricted residual graphs the bound proved
+here is 47. Run \texttt{python3 toughness/check\_six\_orders.py}
+from the repository root for the finite steps in that proof.
+
+\begin{thebibliography}{4}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman,
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}, Discrete Applied Mathematics
+\textbf{99} (2000), 317--321.
+\bibitem{tutte} W. T. Tutte,
+\href{https://doi.org/10.4153/CJM-1952-028-2}{The factors of graphs},
+Canadian Journal of Mathematics \textbf{4} (1952), 314--328.
+\bibitem{paths} \emph{Path covers and the $9/4$ toughness conjecture},
+\href{https://github.com/geneweng/math-open/blob/2ff1095/toughness/path_cover.tex}{revision 2ff1095}.
+\bibitem{center} \emph{A Hamiltonian center and three triangles},
+\href{https://github.com/geneweng/math-open/blob/85c6177/toughness/triangle_center.tex}{revision 85c6177}.
+\end{thebibliography}
+\end{document}
