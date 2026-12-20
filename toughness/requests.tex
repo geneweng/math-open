@@ -1,0 +1,1205 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Endpoint requests}
+\fancyhead[R]{\small\color{ink}Path covers and toughness}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\hypersetup{pdftitle={Endpoint requests and the 9/4 path-cover conjecture}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Endpoint requests and the $9/4$ path-cover conjecture\par}
+\medskip
+{\large A connected obstruction and a matching construction\par}
+\end{center}
+
+\begin{abstract}
+We show that independent endpoint requests for distinct
+vertices cannot certify the $9/4$ conjecture on every graph.
+A connected graph on 33 vertices admits no such requests, even
+though it has a spanning path. Repetition gives a linear lower
+bound on the additive error required in the cut budget. We
+give a replacement using a supermodular function. On a family
+built from the eight-vertex graph of Bauer, Broersma and Veldman,
+a matching determines which groups of endpoints to request.
+We prove a path-cover formula, exhibit a witnessing cut and
+construct requests for every graph with component orders at
+most nine. We give an equivalent test using endpoint capacities
+and construct a cover whenever the vertices required to be
+internal induce a matching and isolated vertices. We identify
+a restricted class where the existence of ordinary
+requests is equivalent to the original conjecture. The
+unrestricted conjecture remains open.
+\end{abstract}
+
+\section{The proposed construction}
+All graphs are finite and simple. Let $p(G)$ be the minimum
+number of paths in a spanning linear forest. A singleton has
+two ends. Write $c$ for the number of connected components,
+with $c(\varnothing)=0$. The conjecture under investigation is
+\begin{equation}\label{goal}
+ \D(G)=\max_{S\subseteq V(G)}\{9c(G-S)-4|S|\}
+ \ \ge\ 4p(G)+1 \qquad(G\ne\varnothing).
+\end{equation}
+As universal assertions, this and Hamilton-connectedness of
+every $9/4$-tough graph of order at least three are equivalent
+\cite{paths}. The previous note \cite[Section 19]{insertion}
+asked for a family of endpoint requests on every connected
+graph. Here we settle that auxiliary question. A graph is
+$9/4$-tough when $4|S|\ge9c(G-S)$ if $c(G-S)\ge2$.
+
+For $U\subseteq V=V(G)$ let $N(U)$ denote the external
+neighborhood of $U$ in $G$. Define
+\[
+ s(U)=9c(G[U])-4|N(U)|,\qquad
+ \B(U)=\max_{Y\subseteq U}\left\lfloor s(Y)/2\right\rfloor .
+\]
+In particular $\B(\varnothing)=0$ and $\B(V)=\lfloor\D(G)/2\rfloor$.
+Indeed deleting $N(Y)$ preserves the components of $G[Y]$,
+while taking $Y=V-S$ gives $N(Y)\subseteq S$.
+
+An ordinary request $(B,t)$ asks for $t$ distinct vertices of
+$B\subseteq V$, with $0\le t\le |B|$. Different requests are
+independent and repeated choices are counted with multiplicity.
+A family of requests has demand
+\begin{equation}\label{ordinary}
+ g(U)=\sum_i\pos{t_i-|B_i-U|}.
+\end{equation}
+This is the minimum number of choices in $U$. Call a family
+\emph{suitable} if both of the following hold.
+\begin{enumerate}
+\item Every selection contains, with multiplicities, all ends
+of some path cover of $G$.
+\item $g(U)\le\B(U)$ for every $U\subseteq V$.
+\end{enumerate}
+The first condition will be called the cover condition.
+Write $e_F(U)$ for the number of ends of a cover $F$ in $U$.
+A necessary consequence is
+\begin{equation}\label{sandwich}
+ \min_F e_F(U)\le g(U)\le\B(U).
+\end{equation}
+For the lower bound take a selection minimizing the number
+of choices in $U$ and then a cover it contains. The minimizing
+selection may depend on $U$.
+
+\section{The connected obstruction}
+Use the graph $L$ of Bauer, Broersma and Veldman \cite{bbv}.
+It consists of the cycle $0,1,\ldots,7,0$ and the four edges
+of the square $1,3,5,7,1$. Put
+\[
+ T=\{0,4\},\qquad A=V(L)-T,\qquad P=\{2,6\}.
+\]
+Call $T$ the terminals and $P$ the attachment vertices.
+\begin{lemma}\label{local}
+Every path cover of $L$ has an end in $A$. Either attachment
+vertex can be joined to either terminal by a spanning path.
+For $Y\subseteq A$,
+\[
+ 9c(L[Y])-4|N_L(Y)|\le |P\cap Y|,
+\]
+with equality on all subsets of $P$.
+\end{lemma}
+\begin{proof}
+A cover avoiding ends in $A$ must consist of a single
+$0,4$-path. This forces the two chains $123$ and $567$.
+For the terminals to attach to different chains, the unused
+ends of the chains would have to be joined across a diagonal
+of the square. Neither diagonal is present. A spanning path
+from $2$ to $0$ is $21345670$. Reflections give the other
+three paths.
+
+For the cut calculation the maxima, grouped by $|P\cap Y|$,
+are as follows.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$|P\cap Y|$ & Sets examined & Maximum score\\\midrule
+0 &16&0\\
+1 &32&1\\
+2 &16&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These 64 cases can be checked by choosing a subset of the
+four odd vertices for each subset of $P$ and counting
+components and external neighbors. The file
+\texttt{check\_request\_pieces.py} performs this enumeration.
+The two attachment vertices have disjoint neighborhoods of
+size two, giving the claimed equalities.
+\end{proof}
+
+Take $m$ disjoint copies $L_i$ and make all $2m$ terminals
+a clique. Add $k$ universal vertices to obtain $G_{m,k}$.
+Write $A_i,P_i$ for the copies of $A,P$, and put
+$A_X=\bigcup_{i\in X}A_i$ for $X\subseteq[m]$. We use
+$k\ge1$ and $m\ge2k+2$.
+
+\begin{lemma}\label{forced}
+For every $X\subseteq[m]$,
+\[
+ \min_F e_F(A_X)=\B(A_X)=\pos{|X|-2k}.
+\]
+If $|X|=2k+1$ and $z\in\bigcup_{i\in X}P_i$, then
+$\B(A_X-\{z\})=0$.
+\end{lemma}
+\begin{proof}
+On restriction of a cover to $L_i$, discard all edges added
+in the construction. Lemma~\ref{local} forces one end in $A_i$.
+Such an end is either an end of the original cover or an
+incidence with a universal vertex. The latter can occur in
+at most $2k$ copies. For equality, choose up to $2k$ indices
+in $X$, one path $21345670$ per copy, and attach the chosen
+paths at their $2$ ends to the universal vertices, at most
+two paths per vertex. Unused universal vertices are singletons.
+
+For nonempty $Y\subseteq A_X$ its score is the sum of the
+local scores minus $4k$. All $k$ universal vertices are
+in its boundary and no added terminal edge meets $Y$.
+Lemma~\ref{local} gives the exact formula
+\begin{equation}\label{partial}
+ \B(U)=\max\left(0,
+ \left\lfloor\frac{\sum_i |P_i\cap U|-4k}{2}\right\rfloor
+ \right)\quad(U\subseteq A_{[m]}),
+\end{equation}
+by using just the available attachment vertices. This proves
+both cut assertions.
+\end{proof}
+
+\begin{theorem}\label{impossible}
+For $k\ge1$ and $m\ge2k+2$ the connected graph $G_{m,k}$
+admits no suitable family of ordinary requests.
+\end{theorem}
+\begin{proof}
+Fix a set $X$ of $2k+1$ indices. By \eqref{sandwich} and
+Lemma~\ref{forced}, $g(A_X)=1$. Exactly one summand in
+\eqref{ordinary} is positive there. Its set $B$ must contain
+both attachment vertices of every copy indexed by $X$.
+Indeed removing any one of those vertices from $A_X$ must
+decrease the demand to zero.
+
+Two distinct such index sets $X,Y$ cannot use the same
+request. If they did, its contribution on $A_{X\cup Y}$
+would be at least $1+2|Y-X|$, since both attachment vertices
+of each new copy would enter $B\cap A_{X\cup Y}$. But
+$\B(A_{X\cup Y})=1+|Y-X|$.
+
+All these distinct summands are positive on $A_{[m]}$.
+It follows that
+\[
+ m-2k=g(A_{[m]})\ge\binom{m}{2k+1}\ge m,
+\]
+a contradiction.
+\end{proof}
+
+\paragraph{The first member of this family.}
+Take $m=4$, $k=1$. The four triples of copies would require
+four different requests where the budget is two. The graph
+has $4\cdot8+1=33$ vertices. It has a spanning path, obtained
+by concatenating the following strings, with $w$ the universal
+vertex and the subscript indicating the copy.
+\[
+ (21345670)_1\ (07654312)_2\ w\ (21345670)_3\ (07654312)_4 .
+\]
+The two joins away from $w$ use terminal edges.
+Thus this graph satisfies \eqref{goal}.
+
+\begin{corollary}\label{error}
+For each $r\ge1$ there is a connected graph of order $33r$
+on which every ordinary family satisfying the cover condition
+has
+\[
+ \max_U \big(g(U)-\B(U)\big)\ge\lceil r/2\rceil.
+\]
+\end{corollary}
+\begin{proof}
+Take $r$ disjoint copies of $G_{4,1}$ and join all their
+terminals into one clique. Each hub stays local. For block
+$i$ let $W_i$ denote its 24 nonterminals from the four copies
+of $L$, excluding the hub. On subsets of $W_i$ the cover
+lower bounds in Lemma~\ref{forced} still hold. The proof
+of Theorem~\ref{impossible} uses the budget only on such
+subsets and applies to requests on the entire graph.
+Thus in every block some $U_i\subseteq W_i$ has
+$g(U_i)\ge\B(U_i)+1$.
+
+Demand is superadditive on disjoint sets, since each
+selection meets all the individual lower bounds. For subsets
+of the union of the $W_i$, scores add across the blocks.
+The only possible gain on taking their union before rounding
+is at most $\lfloor r/2\rfloor$. Hence
+\[
+ g\Big(\bigcup_i U_i\Big)-\B\Big(\bigcup_i U_i\Big)
+ \ge r-\lfloor r/2\rfloor .
+\]
+\end{proof}
+
+\section{A request specified by a supermodular function}
+We generalize the choice rule while retaining its cut budget.
+Let $g$ be nondecreasing, integer-valued and supermodular,
+with $g(\varnothing)=0$. Thus
+\[
+ g(X)+g(Y)\le g(X\cap Y)+g(X\cup Y).
+\]
+Call $g$ suitable if $g\le\B$ and every nonnegative integral
+vector $z$ with $z(U)=\sum_{u\in U}z_u\ge g(U)$ for all $U$
+contains the end vector of some path cover. Each ordinary
+demand is supermodular, since its increment when a vertex is
+added is nondecreasing with the original set.
+
+\begin{lemma}\label{sand}
+Suppose $R$ is a nondecreasing integral submodular function,
+$R(\varnothing)=0$, and $R\ge g$. There exists a nonnegative
+integer vector $z$ satisfying $g(U)\le z(U)\le R(U)$ for all
+$U$, with $z(V)=g(V)$.
+\end{lemma}
+\begin{proof}
+Truncate $R$ at $g(V)$, preserving submodularity by
+monotonicity and the submodular inequality. It suffices to
+find a vector between the two functions, since equality on
+the full set then fixes its total. Induct on $|V|$. The
+empty case is immediate. Fix $v\in V$, write $W=V-\{v\}$
+and abbreviate $U\cup\{v\}$ by $Uv$. Choose an integer $x$
+in the interval
+\[
+ \max_{A\subseteq W}\{g(Av)-R(A)\}\le x\le
+ \min_{B\subseteq W}\{R(Bv)-g(B)\}.
+\]
+The interval is nonempty, since for each $A,B$,
+\begin{align*}
+ g(Av)+g(B)&\le g((A\cup B)v)+g(A\cap B)\\
+ &\le R((A\cup B)v)+R(A\cap B)\le R(A)+R(Bv).
+\end{align*}
+Take $z_v=x$. On $W$ use
+\[
+ g'(U)=\max\{g(U),g(Uv)-x\},\qquad
+ R'(U)=\min\{R(U),R(Uv)-x\}.
+\]
+Both are normalized and nondecreasing, and the choice of $x$
+gives $g'\le R'$. To check supermodularity of $g'$, choose
+maximizing lifts of two sets, with or without $v$. Intersect
+and unite the lifts. The charges for including $v$ add to
+the same amount. The argument with minimizers applies to
+$R'$. Induction now finishes the proof.
+\end{proof}
+
+For ordinary requests, every vector $z$ dominating their
+demand contains a selection. To see this, let a source send
+$t_i$ units to request $i$, let each request send at most
+one unit to each allowed vertex, and give each vertex capacity
+$z_v$ to the sink. For a fixed set $U$ of vertices on the
+source side of a cut, placing the requests optimally gives
+cut capacity
+\[
+ z(U)+\sum_i\min(t_i,|B_i-U|)=z(U)+\sum_i t_i-g(U).
+\]
+The integral max-flow theorem proves the assertion.
+Thus every suitable ordinary family gives a suitable
+supermodular function.
+
+\begin{proposition}\label{universal}
+If every connected graph admits a suitable supermodular
+function, then \eqref{goal} holds universally.
+\end{proposition}
+\begin{proof}
+For disjoint components sum the functions on their respective
+vertex sets. The cover property follows by taking the union
+of the covers, and the budget holds since scores add before
+rounding down. For a system of lists as in
+\cite[Theorem 2]{insertion}, let $R(U)$ count the distinct
+representatives available to at least one vertex of $U$.
+This function is normalized, nondecreasing and submodular.
+If $9c(G[U])\le4|N(U)|+2R(U)+1$ for every $U$, then
+$R\ge\B\ge g$. Apply Lemma~\ref{sand} and choose a cover
+whose ends are contained in $z$. Hall's theorem assigns
+distinct representatives to all its ends. The cited
+equivalence proves the proposition.
+\end{proof}
+
+\section{Matching determines the request}
+First allow ends at a designated set $C$ for free. A
+\emph{relative} request is a normalized nondecreasing integral
+supermodular function on subsets of $V-C$. It is suitable
+if it is bounded there by $\B$ and if every vector dominating
+it supports the ends outside $C$ of some path cover. The
+definition of $\B$ uses the whole graph, including neighbors
+in $C$. Edges within $C$ have no effect on this condition.
+
+For $G_{m,k}$ the following repair works relative to the
+clique of terminals and universal vertices. Choose $m-2k$
+\emph{distinct copies}, then one attachment vertex in each.
+The demand on $U$ is
+\begin{equation}\label{grouped}
+ g(U)=\pos{\left|\{i:P_i\subseteq U\}\right|-2k}.
+\end{equation}
+For $G_{4,1}$ the same rule works even without free ends.
+The next result treats arbitrary links and nonuniform
+attachments as well.
+
+Let $J$ consist of $m\ge1$ disjoint copies of $L$, a set
+$H$ of additional vertices and the following edges.
+Make $C=H\cup\bigcup_i T_i$ a clique. Allow arbitrary edges
+from $H$ to attachment vertices and arbitrary links
+joining attachment vertices in different copies. No other
+edges are added. Define $D_i$ to be the set of vertices
+outside $L_i$ adjacent to at least one vertex of $P_i$.
+Write $D(X)=\bigcup_{i\in X}D_i$ and
+\[
+ f(X)=|X|-2|D(X)|,\qquad
+ I(U)=\{i:P_i\subseteq U\},\qquad
+ g(U)=\max_{X\subseteq I(U)} f(X).
+\]
+We call the vertices in $H$ hubs. When each hub sees all
+attachment vertices and there are no links, this is
+\eqref{grouped}. The empty index set has value zero.
+
+\begin{theorem}\label{links}
+The function $g$ restricted to $V(J)-C$ is suitable
+relative to $C$. If $h=g(V(J))$ is positive and even, $g$
+is also suitable without free ends. In all cases
+\[
+ p(J)=\max(1,\lceil h/2\rceil),\qquad
+ \D(J)\ge 9+2h .
+\]
+Consequently $J$ satisfies \eqref{goal}.
+\end{theorem}
+\begin{proof}
+The function $f$ is supermodular because $|D(X)|$ is
+submodular. For two sets of vertices take maximizing index
+sets. Their intersection and union are eligible for the
+intersection and union of the vertex sets. This proves
+supermodularity of $g$. Normalization and monotonicity
+follow from the definition.
+
+Fix $U$ and take a maximizing $X\subseteq I(U)$. There is
+no link between copies indexed by $X$. Otherwise remove
+all indices incident with such an internal link. For $r>0$
+indices removed, at least $r$ individual attachment vertices
+disappear from $D(X)$, one in each removed copy, since no
+retained copy has a link to a removed one. The value would
+increase by at least $r$.
+
+Thus $Y=\bigcup_{i\in X}P_i$ consists of $2|X|$ independent
+vertices whose neighborhood consists of $4|X|$ odd vertices
+and the disjoint set $D(X)$. Hence
+\[
+ s(Y)=18|X|-16|X|-4|D(X)|=2g(U).
+\]
+This gives $g\le\B$. For $U=V(J)$, deleting this same
+neighborhood also leaves all terminals in a single component,
+giving the stated lower bound on $\D(J)$.
+
+\paragraph{Choosing the incidences.}
+Fix a nonnegative integral vector $z$ dominating $g$ on
+subsets outside $C$. Form a bipartite
+graph with one left vertex per copy, two slots on the right
+for each hub or attachment vertex, and $z_x$ private slots
+for each $x\in P_i$ available only to copy $i$. Copy $i$
+sees both slots of each member of $D_i$ in addition to
+its private slots. Hall's condition for $X$ follows from
+\[
+ \sum_{i\in X}z(P_i)\ge g\Big(\bigcup_{i\in X}P_i\Big)
+ \ge |X|-2|D(X)|.
+\]
+With the private slots removed, the minimum number of
+unmatched copies is $h$ by Hall's theorem, since
+$h=\max_X(|X|-2|D(X)|)$. We may use exactly $h$ private
+matches. Start from a full matching, retain its nonprivate
+part and augment that part to maximum size. Augmentation
+keeps every previously matched left vertex matched. The
+remaining copies retain their original private slots.
+
+A private match allows an end at its chosen attachment
+vertex. Each other match specifies an edge from an attachment
+vertex in its copy to the matched vertex.
+
+Direct the latter edges from their choosing copies toward
+a hub or another copy, keeping track of the actual endpoints.
+Each copy has outdegree at most one. Hubs have outdegree
+zero. At most two edges enter any individual attachment
+vertex or hub. We may discard edges so that all copies
+without private matches remain incident to an edge and the
+result on the copies and hubs is a star forest.
+
+Here are details of this last operation, extending
+\cite[Lemma on the chosen links]{paths}. In a tree directed
+towards its sink, process children before parents. Retain an
+outgoing edge precisely when the vertex has no retained
+incoming edge and has an outgoing edge. In a component
+containing a directed cycle process the trees off that cycle
+first. If a cycle vertex has a retained incoming tree edge,
+break the cycle by deleting its outgoing edge and use the
+tree rule for the remaining cycle vertices toward that sink.
+Otherwise cover the cycle by consecutive pairs with one
+consecutive triple if its length is odd. In a pair keep one
+edge, also for a directed two-cycle. In a triple keep the two
+consecutive edges. A center with only incoming edges respects
+the original slot bounds and a triple center has degree two.
+All other vertices have degree at most one.
+
+\paragraph{Realizing the selected edges.}
+For a touched copy let $(i,j)$ be the numbers of incidences
+at $2,6$ respectively. Exchange them by reflection if needed.
+The following strings are paths within the copy.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$(i,j)$&Paths\\\midrule
+$(1,0)$&$21345670$\\
+$(1,1)$&$23170,\ 654$\\
+$(2,0)$&$2,\ 0176534$\\
+$(2,1)$&$2,\ 6543170$\\
+$(2,2)$&$2,\ 6,\ 071354$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every touched copy each nonterminal now has degree two
+after adding the selected edges. For an untouched copy use the spanning path starting
+at its private choice and ending at a terminal. Include unused
+hubs as singletons. No cycle arises since a cycle using an
+external edge would project to a closed trail of positive
+length in a forest. Each path with an end outside $C$ has
+just one such end and it is an allowed choice in $z$.
+
+This proves relative suitability. We now show there are
+exactly $h$ ends outside $C$. For this particular cover,
+each touched copy has a chosen edge to a member of its
+$D_i$. Charging one such edge to its opposite incidence for
+each touched copy shows that at most $2|D(X)|$ copies of $X$
+are touched. An edge charged in both directions uses different
+incidences. Thus at least $h$ copies are untouched, and there
+are at most $h$ since every untouched copy had a private match.
+
+For $h\ge2$ pair the paths having an end outside $C$ by their
+clique ends, inserting all paths with both ends in $C$ into
+the first join. For odd $h$ leave one unpaired. For $h\le1$
+concatenate the paths directly at clique ends. This gives
+$p(J)\le\max(1,\lceil h/2\rceil)$. If $h$ is positive
+and even all remaining ends are among the allowed choices,
+proving absolute suitability.
+
+For a lower bound take any cover of $J$. In each copy
+without an external edge at a nonterminal, restriction
+forces an end in $A_i$ by Lemma~\ref{local}. Every external
+edge at a nonterminal goes from an attachment vertex to
+a member of $D_i$, so the same incidence count forces
+at least $h$ such ends. This proves equality. Since
+$4\lceil h/2\rceil\le2h+2$, the cut estimate proves
+\eqref{goal}.
+\end{proof}
+
+\paragraph{Additional edges.}
+One can add arbitrary edges from $H$ to odd vertices without
+altering the upper bound, suitability, or the lower bound
+on $\D(J)$. The construction still uses the same edges and
+the budget witnesses $Y$ consist only of attachment vertices.
+The incidence argument for a lower bound on $p(J)$ need
+no longer apply. It still applies if the hub of each new edge
+already belongs to the corresponding $D_i$. In particular
+all formulas hold on $G_{m,k}$. Here
+\[
+ p(G_{m,k})=\left\lceil\frac{m-2k}{2}\right\rceil,
+ \qquad \D(G_{m,k})= 9+2(m-2k).
+\]
+For the upper bound on $\D$, any deletion leaving a universal
+vertex scores at most nine. Otherwise charge $4k$ for deleting
+the universal vertices. At most one surviving component meets
+the terminal clique. The components missing the terminals
+are confined to individual copies. In each copy their union
+lies in $A_i$ and its local boundary has been deleted. Thus
+Lemma~\ref{local} bounds their score, including the local
+deletions, by two. The total is at most $9+2m-4k$, as claimed.
+In particular
+\[
+ \D(G_{m,k})-(4p(G_{m,k})+1)=
+ \begin{cases}
+ 8 & m\text{ even},\\
+ 6 & m\text{ odd}.
+ \end{cases}
+\]
+The additive gap stays bounded as $p$ grows.
+
+\paragraph{Parity.}
+When $h=0$ the vector zero dominates $g$, so $g$ itself
+cannot be absolutely suitable on a nonempty graph. When
+$h$ is odd a vector of total $h$ dominating $g$ exists
+by Lemma~\ref{sand} with $R$ a sufficiently large constant
+on nonempty sets. Such a vector cannot support the required
+even number of ends when the incidence lower bound holds.
+However, take two disjoint copies of $J$ and join their
+cliques into one clique. The deficiency doubles, since the
+two matching problems are disjoint. The theorem now gives
+an absolute request whenever $h>0$.
+
+\begin{corollary}\label{notordinary}
+On $G_{4,1}$ a suitable supermodular function exists but
+no sum of ordinary request demands can be suitable.
+On the unions $A_X$ every suitable supermodular function
+has value $\pos{|X|-2}$.
+\end{corollary}
+\begin{proof}
+The first claim follows from Theorems~\ref{impossible}
+and~\ref{links}. For the second, any normalized nondecreasing
+supermodular function has a dominating vector attaining
+its value on a prescribed set $U$. Order the vertices of
+$U$ first, and assign the successive increments along the
+resulting chain of prefixes. Increasing marginal increments
+ensure domination on every subset. Apply the cover property
+and Lemma~\ref{forced}.
+\end{proof}
+
+\section{An exact test using endpoint capacities}
+The supermodular construction is sufficient. We can avoid
+any assumption about a simultaneous choice of one demand
+function by testing each obstruction to a path cover separately.
+A capacity vector $a$ has entries in $\{0,1,\infty\}$. An
+end count at $v$ must be at most $a_v$. Say that $a$ is bad
+if no cover respects it. Equivalently, vertices of capacity
+zero must be internal, and vertices of capacity one cannot
+stand alone. Write $a(U)=\sum_{v\in U}a_v$.
+
+\begin{theorem}\label{capacity}
+The universal conjecture \eqref{goal} is equivalent to the
+following statement on connected graphs. For every maximal
+bad vector $a$ there is a set $Y$ of finite-capacity vertices
+such that
+\begin{equation}\label{badcut}
+ 9c(G[Y])\ge 4|N_G(Y)|+2a(Y)+2.
+\end{equation}
+The same equivalence holds for the stronger demand
+\begin{equation}\label{privatecut}
+ 9c(G[Y])\ge 4|N_G(Y)|+4a(Y)+2.
+\end{equation}
+A bad vector on an $n$-vertex graph with no such cut gives
+a graph of order at most $14n$ violating \eqref{goal}.
+\end{theorem}
+\begin{proof}
+Suppose first that the cut statement holds. It then applies
+also to nonmaximal bad vectors by extending to a maximal one.
+For a graph $J$ and a designated set $C$, let $a$ be infinite
+on $C$ and zero elsewhere. If $a$ is bad some component has
+a bad restriction, so the same cut works in $J$.
+In particular for any $9/4$-tough graph of order at least
+three and any two designated vertices such a cut is impossible.
+If deleting $N_J(Y)$ disconnects $J$, use toughness.
+Otherwise all survivors are in $Y$, so $c(J[Y])=1$ and
+both designated vertices were deleted. This gives score at
+most one. Therefore a cover exists with ends only at the two
+designated vertices. It must be a spanning path between them.
+Apply the equivalence of \cite[Theorem 1]{paths}.
+
+Conversely suppose a bad vector admits no cut
+\eqref{privatecut}. Append one private leaf at each vertex of
+capacity one. In the enlarged graph $J$ designate these new
+leaves and the original vertices of infinite capacity.
+Write $C$ for the designated set. A cover of $J$ with all
+ends in $C$ would restrict to a cover respecting $a$, since
+the only edges lost by finite-capacity vertices would be
+their own private leaf edges. Hence every cover of $J$ has
+an end outside $C$.
+
+For any deletion $S$ let $Y$ be the union of components of
+$J-S$ disjoint from $C$. All its vertices are original ones
+with finite capacity. The deletion contains $N_G(Y)$ and
+also the $a(Y)$ distinct leaves at vertices of $Y$. Thus if
+$b$ counts these components,
+\[
+ 9b-4|S|\le 9c(G[Y])-4|N_G(Y)|-4a(Y)\le1.
+\]
+Join all designated vertices of seven disjoint copies of $J$
+into a clique to get $F$. Restricting any cover preserves
+all degrees outside the designated vertices. Thus
+$2p(F)\ge7$, so $p(F)\ge4$. At most one surviving component
+meets the clique after any deletion. All others are counted
+within the individual copies, giving
+\[
+ \D(F)\le9+7=16<4p(F)+1,\qquad |F|\le14n.
+\]
+Since \eqref{privatecut} implies \eqref{badcut}, the implications
+prove both equivalences.
+\end{proof}
+
+\paragraph{The distinction between the two questions.}
+A single demand function must exclude all bad vectors at
+once. In Theorem~\ref{capacity} each vector may be excluded
+by its own set. Indeed for an ordinary family, the cut
+calculation following Lemma~\ref{sand} shows that the cover
+condition is equivalent to
+\[
+ \text{for each maximal bad }a\text{ there exists }U
+ \text{ with }g(U)>a(U).
+\]
+Here an infinite capacity can be replaced in the flow by
+the sum of the quotas. If a selection contains no cover,
+cap its entries at two and interpret two as infinity.
+This gives a bad vector. Conversely, a selection respecting a
+bad vector cannot contain a cover. These observations give
+the equivalence. Replacing $g(U)$ by $\B(U)$ in the display
+gives exactly Theorem~\ref{capacity}, since a maximizing
+$Y\subseteq U$ has $a(Y)\le a(U)$.
+The obstruction in Theorem~\ref{impossible} distinguishes
+these quantifiers for ordinary requests.
+
+The charge four in \eqref{privatecut} uses a private leaf.
+It cannot simply replace the charge two for an arbitrary
+shared list. A designated vertex with several neighbors may
+receive two incidences, whereas a leaf can receive only one.
+
+\section{Moving a singleton defect}\label{moves}
+The cut in Theorem~\ref{capacity} has a direct construction
+when the obstruction can be moved among vertices of capacity
+one. Write $Z=\{u:a_u=0\}$. A vertex outside $Z$ need
+not have any spare capacity in a given cover. In particular
+a capacity-one vertex at the end of a nonsingleton path is
+already saturated.
+
+\begin{theorem}\label{defect}
+Let $a$ be a maximal bad vector with at least one entry one.
+For each nonisolated $v$ with $a_v=1$ there exists an independent set $X$
+of capacity-one vertices containing $v$ such that
+\begin{equation}\label{restriction}
+ |N(X)|\le |X|+|Z|-2 .
+\end{equation}
+If $a$ admits no cut \eqref{badcut}, then
+\[
+ 7|X|-1\le4|N(X)|,\qquad 3|X|+7\le4|Z| .
+\]
+In particular, a violating maximal vector with a capacity-one
+vertex has at least three zero entries.
+\end{theorem}
+\begin{proof}
+By maximality, increasing $a_v$ to infinity gives a cover
+$F$ respecting every other capacity. The vertex $v$ must
+be a singleton, since otherwise $F$ would respect $a$.
+Call $v$ the defect. In any such cover with defect $x$,
+every graph neighbor $u$ of $x$ must be internal, since an
+edge to a path end repairs the defect. Two such neighbors
+cannot be consecutive on a path, since inserting $x$ in
+their edge would repair it as well.
+
+If $uy$ is a cover edge and $u$ sees $x$, replace $uy$ by
+$ux$. This operation attaches a singleton, so it cannot
+create a cycle. It reduces the end count of $x$ by one and
+increases that of $y$ by one. Thus $y$ must be saturated.
+It is either an internal vertex in $Z$ or a capacity-one
+endpoint. In the latter case $y$ becomes the new singleton
+defect. Allow all finite sequences of just these latter
+moves and let $X$ be the set of reachable defects, including
+the original $v$.
+
+Throughout these moves the set of internal vertices stays
+fixed. Each member of $X$ is noninternal and all members
+of $M=N(X)$ are internal. Hence $X$ is independent.
+For each $u\in M$ choose a reachable cover whose defect
+sees it. Its two path neighbors are in $Z\cup X$ by the
+preceding argument. This also holds in the original cover,
+since a changed edge at $u$ merely exchanges two neighbors
+in $X$.
+
+Take disjoint left and right copies of $M$ and
+$Z\cup(X-\{v\})$, respectively. For each $u$ on the left
+join it to its two neighbors in $F$ on the right. This
+bipartite graph is a forest even if $M$ meets $Z$. Indeed
+it lies in the bipartite double cover of $F$, which consists
+of two disjoint copies of each path by alternating the
+sides. For $M\ne\varnothing$, counting edges gives
+\[
+ 2|M|\le |M|+|Z|+|X|-2.
+\]
+An isolated capacity-one vertex by itself gives
+\eqref{badcut}. Finally, if no such cut exists, then
+$9|X|\le4|M|+2|X|+1$. Substitution proves the bounds.
+\end{proof}
+
+\begin{corollary}
+If $Z=\varnothing$ and $a$ is bad, there is an independent
+set $X$ of capacity-one vertices with $|X|>2|N(X)|$.
+\end{corollary}
+\begin{proof}
+Increase entries to make $a$ maximal bad. No zero entry can
+appear, and at least one entry is still one. Repeat the
+argument above, using $X=\{v\}$ if $v$ is isolated.
+Without $Z$ every right vertex has degree
+at most one, so $2|M|\le |X|-1$. The same set works for
+the original vector.
+\end{proof}
+
+\section{Building the cover from the zero-capacity vertices}
+Let $Z$ be the vertices of capacity zero, $W=V-Z$, and
+$B$ those of capacity one. For $U\subseteq Z$ put
+$A(U)=N_G(U)\cap W$. The following construction allows the
+vertices of $W$ to play different roles. Some must be on
+nonsingleton paths, and the others are unrestricted.
+
+\begin{theorem}\label{zeros}
+Suppose there is no cut \eqref{privatecut}. If $G[Z]$ has maximum
+degree at most one, there is a cover respecting $a$.
+More generally it suffices to have a spanning linear forest
+$F_0$ on $G[Z]$ such that
+\begin{enumerate}
+\item each $z\in Z$ with a neighbor in $B$ has
+$\deg_{F_0}(z)\le1$, and
+\item $e_{F_0}(U)\le |A(U)|$ for every $U\subseteq Z$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First suppose $G[Z]$ is a matching with isolated vertices
+and use all its edges for $F_0$. For $U\subseteq Z$ let $r$
+be the number of isolated vertices of $G[Z]$ in $U$, let
+$s$ count matching edges with one end in $U$ and let $t$
+count those with both ends in $U$. For $U\ne\varnothing$
+we have
+\[
+ 4|A(U)|\ge9(r+s+t)-4s-1
+ \ge4(2r+s+2t)=4e_{F_0}(U).
+\]
+Here the first inequality uses the absence of \eqref{privatecut}
+and the second uses $r+s+t\ge1$. This verifies both hypotheses.
+
+Under the two general hypotheses, use Hall's theorem to append
+a different vertex of $W$ at each end of $F_0$. Add unused
+vertices of $W$ as singletons. Consider all covers with
+exactly $F_0$ on $Z$, with every vertex of $Z$ internal
+and with at most one edge from each $w\in W$ to $Z$.
+Choose one minimizing the number of singleton vertices in $B$.
+
+Suppose $v\in B$ is a singleton. Allow the singleton moves
+of Section~\ref{moves} that exchange it with an endpoint in
+$B$. These moves preserve the restricted class of covers.
+Indeed the moving singleton has no edges, and the old endpoint
+loses its only edge. Let $X$ be the set reachable from $v$.
+As before every neighbor $u$ of a reachable singleton $x$
+is internal. If $u$ were an end, it would be in $W$, and
+joining $xu$ would improve the cover. Thus $X$ is independent.
+
+For each $u\in N(X)$ choose a reachable cover in which $u$
+sees the current singleton. If $u\in W$, at most one of
+its two path neighbors belongs to $Z$. If $u\in Z$, the
+first hypothesis gives the same conclusion. Hence $u$ has
+a path neighbor $y\in W$. Replace $uy$ by $ux$. If $y$
+was internal or had infinite capacity this decreases the
+number of singleton vertices in $B$. Otherwise it makes
+$y$ the new singleton, so $y\in X$. All such exchanges keep
+the restrictions on the cover, including the bound on edges
+from a vertex in $W$ to $Z$.
+
+Consequently every $u\in N(X)$ has a path neighbor in $X$
+in the original cover as well. Exchanges at $u$ merely
+swap one such neighbor for another. The vertices of $X$
+are noninternal and $v$ is isolated in that cover, so
+$|N(X)|\le |X|-1$. But absence of \eqref{privatecut} on $X$
+gives $5|X|-1\le4|N(X)|$, a contradiction.
+\end{proof}
+
+\paragraph{A necessary local configuration.}
+In any violation of Theorem~\ref{capacity}, the zero-capacity
+vertices contain a path on three vertices. In particular
+there must be a vertex required to be internal that sees at
+least two other vertices subject to the same requirement.
+No independence assumption on $W$ was used.
+
+\section{A reduction on the finite-capacity vertices}
+Let $D=\{u:a_u<\infty\}$ and $K=G[D]$. The following
+statement isolates a local property of a connected graph $A$.
+Assign two different formal slots at every external vertex.
+A slot has a list of vertices of $A$ to which it can attach.
+During the construction some of these slots may already
+be the two ends of the same path. To express this, allow
+an arbitrary partition of the available slots into groups
+of size at most two.
+
+\paragraph{Local property.}
+A component $A$ admits a list of ordinary reservations
+$(B_i,t_i)$ of total demand function at most $\B_A$, computed
+inside $A$. For every selection, regard the individual choices
+as distinct incidences. For every partition of these incidences
+into groups of size at most two, there must be a path cover
+of $A$ whose ends can be assigned to different groups. Each
+end must use a choice at its own vertex.
+
+\begin{theorem}\label{pair}
+If every component of $K$ has the local property, then
+every bad $a$ admits \eqref{badcut}. In particular this holds
+when $K$ is a pseudoforest, that is, each component has at
+most one cycle. It also holds if the additional components
+are complete bipartite or Hamilton-connected.
+\end{theorem}
+\begin{proof}
+Suppose \eqref{badcut} fails on every set. Give each vertex
+outside $D$ two slots available to its neighbors in $D$.
+Give each capacity-one vertex one private slot on a new
+leaf, available only at that vertex. For $U\subseteq D$
+the number $R(U)$ of available slots is
+\[
+ R(U)=2|N_G(U)-D|+a(U)
+ \ \ge\ \lfloor9c(K[U])/2\rfloor-2|N_K(U)|.
+\]
+Here we used $9c(K[U])\le4|N_G(U)|+2a(U)+1$. Thus
+$R\ge\B_K$. Sum the component reservations. Their demand
+is bounded by $\B_K$, so Lemma~\ref{sand} and the flow
+argument following it give a selection assignable to
+distinct slots by Hall's theorem.
+
+Start with the external vertices and private leaves as
+singletons. Process components one by one. Each existing
+path has at most two free slots. Group the slots reserved
+for this component according to the existing paths bearing
+them. The local property joins the component's paths to
+different existing paths, hence cannot create a cycle.
+All vertices in processed components are now internal.
+Remove the new leaves at the end. Each original vertex
+loses at most its own private incidence, giving a cover
+respecting $a$.
+
+For the specified classes use the reservations in the proof
+of \cite[Theorem 23]{insertion}. We recall why they imply
+the local property, including for arbitrary partitions.
+For trees, complete bipartite graphs, Hamilton-connected
+components and the ordinary cycle constructions there,
+one starts with requests of demand $g_0$ bounded by
+$\max_{Y\subseteq U}(2c(A[Y])-|N_A(Y)|)$ and doubles them.
+This costs at most $\B_A$. Every set $U$ then has at least
+$2g_0(U)$ choices, hence at least $g_0(U)$ groups.
+Apply Lemma~\ref{sand} with the number of incident groups
+as upper function and reselect the ordinary requests using
+distinct groups. The cover construction for the ordinary
+requests supplies the required paths.
+
+In the exceptional odd cycle construction there is also
+one undoubled request. When it has positive demand the
+witness $Y$ in the cited proof has at least three components,
+so $\lfloor9c(A[Y])/2\rfloor$ supplies the extra unit beyond
+$4c(A[Y])$. Set aside the group of this choice. At most one
+ordinary choice is lost, leaving at least
+$\lceil(2g_0(U)-1)/2\rceil=g_0(U)$ groups for the rest.
+For a five-cycle the four choices in the cited construction
+have two possible adjacent pairs sharing a choice, so at least
+one pair is in different groups. Open the cycle there.
+\end{proof}
+
+Thus a maximal bad vector violating the conjectured test has
+both a path on three zero-capacity vertices and a connected
+component with at least two cycles on its finite-capacity
+vertices.
+
+\begin{proposition}\label{cross}
+Suppose $A$ has two disjoint nonempty sets $P,Q$ such
+that a spanning path exists between every $p\in P$ and
+$q\in Q$. Suppose also
+\[
+ \B_A(P),\B_A(Q)\ge1,\qquad
+ \B_A(P\cup Q)\ge3.
+\]
+Then $A$ has the local property.
+\end{proposition}
+\begin{proof}
+Request one vertex from each of $P,Q,P\cup Q$. A set that
+contains both $P$ and $Q$ pays for all three. A set containing
+just one pays for one and all others owe nothing. Among any
+three choices there are two on one side and one on the other,
+counting repetitions. The latter can share a group with at
+most one of the other two choices. Use a cross pair from
+different groups as the ends of a spanning path.
+\end{proof}
+
+For $L$ take $P=\{2,6\}$ and $Q=\{0,4\}$. Both pairs
+have score two and their union has score twenty. The spanning
+paths exist by Lemma~\ref{local}. Even the third request may
+be reduced to $\{0,2\}$, since this pair has score six and
+can pay for all three requests by itself.
+
+\begin{corollary}\label{terminalL}
+Let $J$ be a $9/4$-tough graph of order at least three with
+two prescribed vertices $s,t$. If each component of
+$J-\{s,t\}$ belongs to a class in Theorem~\ref{pair} or
+satisfies Proposition~\ref{cross}, then a spanning
+$s,t$-path exists.
+More generally if the finite-capacity graph $K$ has such
+components, the conclusion of Theorem~\ref{pair} holds for
+arbitrary external attachments.
+\end{corollary}
+\begin{proof}
+Give $s,t$ infinite capacity and all other vertices zero.
+There is no cut \eqref{badcut} by toughness, as in
+Theorem~\ref{capacity}. Apply Theorem~\ref{pair}.
+The same local argument applies to the general case.
+\end{proof}
+
+\section{An exact request problem with two universal vertices}
+For a connected graph with $\D(G)=9$ the full budget is
+just four. The following observation concerns the local
+property of Section~8. On a selection of at most four
+incidences make a graph joining two choices if a spanning
+path can use them as its two ends. The selection works
+against every partition into groups of size at most two
+if and only if this graph has a vertex of degree at least
+two. Indeed, two edges sharing a choice cannot both be
+blocked by one partition. Conversely if the edges are a
+matching, group each matched pair together and pair any
+remaining choices where possible. At most two groups remain,
+so a cover using distinct groups must be a single path,
+and every possible endpoint pair has been blocked.
+
+For the original conjecture one may also retain ordinary
+requests and restrict the graphs. The relevant restricted
+family avoids the obstruction of Theorem~\ref{impossible}.
+
+\begin{theorem}\label{equiv}
+Fix an integer $b\ge0$. Let $\mathcal H_b$ consist of
+graphs with at least two universal vertices, order at least
+three and
+\[
+ 9c(G-S)-4|S|\le-b\qquad(c(G-S)\ge2).
+\]
+The following universal assertions are equivalent.
+\begin{enumerate}
+\item Equation \eqref{goal} holds.
+\item Every member of $\mathcal H_b$ admits suitable ordinary
+requests.
+\item Every member of $\mathcal H_b$ admits a suitable
+supermodular function.
+\item For every member of $\mathcal H_b$ there is a
+spanning path between two of its universal vertices.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \cite[Theorem 1]{paths}, (1) gives Hamilton-connectedness
+on this family. Request two distinct vertices of $V(G)$.
+The only positive demands are two on $V(G)$ and one on
+each set omitting a single vertex. The scores there are
+at least nine and five respectively, so the budget suffices.
+This proves (2), which implies (3).
+
+For (3) take any two distinct vertices $x,y$ and put
+$U=V(G)-\{x,y\}$. We have $\B(U)=0$. Indeed for nonempty
+$Y\subseteq U$, if deleting $N(Y)$ disconnects $G$, its
+score bounds $s(Y)$ from above by zero. Otherwise only $Y$
+remains and at least two vertices have been deleted, so
+$s(Y)\le1$. Take the successive increments of the proposed
+supermodular function along an order starting with $U$ as
+in Corollary~\ref{notordinary}. The resulting vector vanishes
+on $U$ and supports a cover. All ends must be at $x,y$,
+forcing a spanning path between them. This implies (4).
+
+If (1) fails, \cite[Theorem on the reduction to three
+paths]{paths} supplies a graph in $\mathcal H_b$ with
+$p(G)=3$, contradicting (4). For completeness, start from
+a violation $F$ and put $p=p(F)\ge3$. Join it to $p$
+universal vertices, designating two of them. The resulting
+graph has no spanning path between the designated vertices,
+since deleting the clique from such a path would cover $F$
+with at most $p-1$ paths. Any deletion counting only components
+missing the designated vertices has score at most one. This
+follows from $\D(F)\le4p$ when the clique disappears and
+from the cost of deleting the two designated vertices
+otherwise.
+
+Take $m$ copies and join all designated vertices into a
+clique, giving $J$. As in Theorem~\ref{capacity},
+$2p(J)\ge m$ and $\D(J)\le9+m$. Add $p(J)-3$ universal
+vertices to form $G$. Each universal vertex can join two
+paths and its removal splits at most one, giving $p(G)=3$.
+Every disconnecting deletion has score at most
+$9+m-4(p(J)-3)\le21-m$. Take $m\ge21+b$.
+\end{proof}
+
+\paragraph{After deleting the universal pair.}
+If $G=K_2\vee F$ with $F\ne\varnothing$, a path between
+the universal pair is equivalent to a spanning path of $F$.
+The cut restriction on $G$ is exactly
+\[
+ 9c(F-S)-4|S|\le8-b\qquad(c(F-S)\ge2).
+\]
+Thus one can work at any fixed slack $b$ in this last
+test. The reduction does not assert Hamilton-connectedness
+of all graphs with $\D=9$.
+
+\section{Finite construction and verification}
+\begin{theorem}\label{finite}
+Every connected graph on at most nine vertices admits a
+suitable ordinary family. So does every connected cubic
+graph on at most fourteen vertices. Any disjoint union of
+graphs from the two classes admits a suitable ordinary family,
+regardless of the number of components. Each graph in
+these classes also satisfies the stronger capacity test
+\eqref{privatecut}.
+\end{theorem}
+\begin{proof}[Computational proof]
+The program \texttt{check\_requests.cpp} reads graph6
+strings produced by \texttt{geng}. For each nonempty vertex
+set $S$ compute its component count by removing one component
+and using the previously computed value on the remainder.
+Compute $\B(S)$ as the maximum of $\lfloor s(S)/2\rfloor$
+and the values on all one-vertex deletions from $S$.
+
+For each first vertex and each vertex set containing it,
+compute all last vertices of spanning paths of the induced
+subgraph. Start with the singleton and use the possible
+penultimate vertices after deleting the proposed last vertex.
+Build covers by taking the path through the least vertex
+and combining with a cover of the complement. Store the two
+sets of vertices carrying at least one and at least two ends.
+It suffices to keep some genuine covers. The program skips
+a combination if its different paths have adjacent ends or
+if an earlier cover has no more ends at any vertex.
+
+To find candidate requests, start with the vector infinite
+everywhere. For each stored cover, replace any remaining vector
+containing it by the alternatives obtained by lowering the
+capacity at one of its ends to one less than the needed
+multiplicity. Retain only maximal vectors. This gives the
+maximal capacities containing no stored cover. Choose a
+vector that has not yet been excluded and try adding a
+request that raises demand on its finite coordinates.
+Reject any family exceeding $\B$ on any set. A limit on
+the search can only cause an unresolved report.
+
+The final check is independent of these branching choices.
+It recomputes the sum in \eqref{ordinary} on every subset
+and then enumerates the Cartesian product of all choices of
+the individual requests. Each resulting vector must contain
+a stored cover, with both incidences counted for singletons.
+The table gives the number of graphs and the number of
+selections checked over the returned families. All runs
+had zero unresolved graphs.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+\multicolumn{3}{c}{Connected graphs}&
+\multicolumn{3}{c}{Connected cubic graphs}\\
+Order & Graphs & Selections & Order & Graphs & Selections\\\midrule
+1&1&1&4&1&6\\
+2&1&1&6&2&13\\
+3&2&4&8&5&44\\
+4&6&32&10&19&175\\
+5&21&104&12&85&1,120\\
+6&112&599&14&509&5,625\\
+7&853&7,150&&&\\
+8&11,117&142,917&&&\\
+9&261,080&3,711,415&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the stronger capacity test we directly search all
+finite-coordinate subsets for a witness of \eqref{privatecut}
+for every maximal vector avoiding the stored covers. This
+suffices even if the program omits some covers. Every genuinely
+bad vector is dominated by one of the tested vectors, and
+the same witness works on decreasing capacities. In order
+nine the calculation tested 1,733,587 such vectors, and at
+order fourteen in the cubic class it tested 5,831. All had
+witnesses.
+
+For a disjoint union concatenate the request families.
+Selections give covers component by component, and summing
+the component budgets is valid since the rounding is down.
+A bad vector on a union has a bad restriction on some
+component, whose cut suffices on the union.
+\end{proof}
+
+In particular, any system of shared lists satisfying the
+cut condition in Proposition~\ref{universal} on such a
+disjoint union has an assignable cover. The finite part thus
+applies even when different components compete for the same
+representatives.
+
+\paragraph{Reproduction.}
+From the repository root run the following commands with
+Python 3, a C++17 compiler and \texttt{geng} from nauty.
+\begin{small}
+\begin{verbatim}
+python3 toughness/check_request_pieces.py
+c++ -O3 -std=c++17 toughness/check_requests.cpp -o /tmp/requests
+for n in 1 2 3 4 5 6 7 8 9; do
+    geng -cq "$n" | /tmp/requests
+done
+for n in 4 6 8 10 12 14; do
+    geng -cqd3D3 "$n" | /tmp/requests
+done
+\end{verbatim}
+\end{small}
+The six columns report order, input graphs, search nodes,
+selections checked, largest number of requests in a returned
+family and unresolved graphs. Set \texttt{SHOW=1} on the
+checker to print each certificate as a graph6 string and
+pairs of vertex mask and quota. Bit zero denotes the first
+vertex. The order-nine run can be split with
+\texttt{geng -cq 9 r/4} for $r=0,1,2,3$. Different tie
+orders can change the certificates and selection counts.
+Run the same loops with \texttt{CAPACITY=1 /tmp/requests}
+as the checker to verify \eqref{privatecut}. The columns are
+order, graphs, capacity vectors tested and unresolved cases.
+
+\newpage
+\section{What remains}
+Theorem~\ref{impossible} rules out a universal construction
+using sums of independent requests for distinct vertices.
+The difference between what is known and what is needed
+can be stated in terms of the two functions $g$ and $\B$.
+For fixed $G$ let $\mathcal M$ be its maximal bad vectors
+and write
+\[
+ E(f,a)=\max_{U:\,a(U)<\infty}\{f(U)-a(U)\}.
+\]
+The old construction asks for an ordinary $g\le\B$ with
+$E(g,a)\ge1$ for all $a\in\mathcal M$. The exact test asks
+only for $E(\B,a)\ge1$ for all $a\in\mathcal M$. The
+latter does not require $\B$ to be supermodular or to be
+the demand function of any family of requests.
+On $G_{4,1}$ these two statements have different truth values,
+by Theorem~\ref{impossible} and Corollary~\ref{notordinary}.
+For the latter implication apply Lemma~\ref{sand} to a
+supermodular request with upper function given by the
+capacities, replacing infinite entries by a sufficiently large
+integer. If $E(\B,a)=0$ this would produce a cover respecting
+$a$, a contradiction.
+
+
+
+There is a precise limitation on using supermodularity to
+choose endpoints. On a $9/4$-tough graph, every set missing
+two specified vertices has zero budget. Thus a suitable
+function, even one allowing arbitrary supermodular demands,
+must admit a vector concentrated on any specified pair.
+Theorem~\ref{equiv} shows that this is already the full
+problem on graphs with two universal vertices and any fixed
+amount of slack on disconnecting cuts.
+
+A different route is to work with the maximal bad vectors
+in Theorem~\ref{capacity} individually. Theorem~\ref{zeros}
+forces a path on three vertices of capacity zero.
+Under the test \eqref{badcut}, Theorem~\ref{pair} requires
+some component of the finite
+part to contain at least two cycles and fail the local
+property. Theorem~\ref{finite} provides a lower bound of
+ten vertices on a connected counterexample to the capacity
+test. None of these conditions bounds its order from above.
+
+It remains to prove \eqref{badcut} for every maximal bad
+vector on every connected graph, or to give a violating
+vector. A failure of the ordinary construction alone supplies
+neither. No proof or counterexample to \eqref{goal} in full
+generality is claimed.
+
+\begin{thebibliography}{3}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman,
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}, Discrete Applied Mathematics
+\textbf{99} (2000), 317--321.
+\bibitem{paths} \emph{Path covers and the $9/4$ toughness conjecture},
+\href{https://github.com/geneweng/math-open/blob/2ff1095/toughness/path_cover.tex}{revision 2ff1095}.
+\bibitem{insertion} \emph{Inserting one vertex in the $9/4$ toughness problem},
+\href{https://github.com/geneweng/math-open/blob/4bed033/toughness/insertion.tex}{revision 4bed033}.
+\end{thebibliography}
+\end{document}
