@@ -1,0 +1,1530 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1A455B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Inserting one vertex}
+\fancyhead[R]{\small\color{ink}Path covers and toughness}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\hypersetup{pdftitle={Inserting one vertex in the 9/4 toughness problem}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Inserting one vertex in the $9/4$ toughness problem\par}
+\medskip
+{\large Path covers with independently assigned ends\par}
+\end{center}
+\begin{abstract}
+We examine the obstruction to inserting a vertex whose neighbors
+are all universal in a Hamiltonian center. In this construction
+interchanging the omitted vertex with a false twin leaves an
+identical path-cover problem on a smaller graph. We give an
+equivalent formulation in which each end of each path is
+assigned to its own representative from a specified list. The
+coefficient of a representative in the cut inequality is exactly
+two. We prove the full path-cover inequality for every graph
+that becomes a pseudoforest upon deletion of a clique. This
+settles insertion for all such residual graphs $Q$.
+The proof reserves two incidences at each separator vertex
+and groups the available incidences by the paths already
+constructed. The argument also allows components obtained
+by subdividing every edge of a graph of minimum degree three.
+For $9/4$-tough graphs that become pseudoforests upon
+deletion of a clique, we obtain a Hamilton cycle. With a
+restriction on triangle components we can prescribe any
+two clique vertices as ends of a Hamilton path.
+The unrestricted conjecture remains open.
+\end{abstract}
+
+\section{What is required for insertion}
+For a finite simple graph $G$ let $p(G)$ be the minimum number of
+paths in a spanning linear forest. Singletons have two ends.
+Let $c$ count components, including $c(\varnothing)=0$, and put
+\[
+ \D(G)=\max_{S\subseteq V(G)} (9c(G-S)-4|S|).
+\]
+Our conjecture is
+\begin{equation}\label{goal}
+ \D(G)\ge 4p(G)+1\qquad (G\ne\varnothing).
+\end{equation}
+By \cite{paths}, this is equivalent to Hamilton-connectedness
+of every graph on at least three vertices satisfying
+$4|S|\ge9c(G-S)$ on every disconnecting deletion.
+We use the insertion problem of \cite[Theorem 13]{six}.
+
+Let $Q$ be nonempty, $I$ a set of $r\ge2$ additional independent
+vertices and $W$ a clique of size $k\ge6$. Form
+$H=K_k\vee(Q\cup rK_1)$ by joining $W$ to every vertex of
+$Q\cup I$. Fix $v\in I$ and choose five distinct vertices
+$b_1,a_2,b_2,a_3,b_3$ of $W$. Add three independent marks to $H$
+with neighborhoods $\{v,b_1\},\{a_2,b_2\},\{a_3,b_3\}$,
+respectively, obtaining $K$.
+
+\begin{proposition}\label{gap}
+There is a spanning path of $K$ between marks if and only if
+$p(Q)\le k-r-1$. If it exists, any order of the three marks
+can be prescribed, with the first and last as ends.
+A path with the same requirements missing just one prescribed
+$x\in I-\{v\}$ exists if and only if $p(Q)\le k-r$.
+\end{proposition}
+\begin{proof}
+Removing the three marks leaves two nonempty paths, each
+meeting $W$ and with at least three of the four ends in $W$.
+There are $k-2$ gaps between successive vertices of $W$ on
+these paths. At most one further segment can occur outside
+these gaps. Thus $p(Q)+r\le k-1$.
+
+Conversely use $v$ at one incidence of the first mark, using
+$b_1$ at the other if it is internal. Choose the required
+three distinct ends in $W$ at the other incidences. Order
+$W$ in two lists with these ends and with the remaining
+extreme facing $v$. Place the $r-1$ other singletons and a
+minimum cover of $Q$ in distinct gaps, using clique edges in
+empty gaps. Attach $v$ and the marks. The same argument works
+with $r-1$ after deleting $x$.
+\end{proof}
+
+Thus at equality $p(Q)=k-r$ all near-spanning paths use
+every gap. Inserting one twin amounts to saving a path in
+$Q$. The size of the twin class does not affect this difference.
+
+\paragraph{A sufficient reduction.}
+In the preceding six-contact construction $B$ is obtained by
+removing six members of $W$ from $H$. Deleting the remaining
+$k-6$ clique vertices and then an optimal set in $Q$ gives
+\[
+ \D(B)\ge\D(Q)+9r-4(k-6).
+\]
+Consequently $\D(B)=9$ and failure of insertion with a
+near-spanning path would imply
+\begin{equation}\label{deficit}
+ 4p(Q)-\D(Q)\ge5r+15 .
+\end{equation}
+Conversely \cite[Theorem 13]{six} shows that any failure of
+\eqref{goal} gives such instances for arbitrarily large $r$.
+An absolute upper bound on the left side, even a very large
+one, would therefore settle the insertion problem.
+
+\paragraph{Main result.}
+Theorem~\ref{sharp} proves that if $Q-X$ has at most one
+cycle per component, then
+\[
+ p(Q)\le \left\lfloor\frac{\D(Q)-1}{4}\right\rfloor+
+ \max\{0,\alpha(Q[X])-1\},
+\]
+where $\alpha$ denotes the independence number. In particular
+$X$ may be any clique, with arbitrary edges to the remainder,
+and then \eqref{goal} holds. In this case the missing vertex
+can always be inserted under the hypotheses above.
+Theorem~\ref{clicends} gives the Hamilton cycle application.
+The proof uses small local configurations in
+Lemmas~\ref{quota} and \ref{digit} and Theorem~\ref{double}.
+It is independent of the larger computer search in
+Theorem~\ref{finite}.
+
+\section{Assigning individual path ends}
+Let $G$ have vertex set $V$. Let $P$ be a finite set, disjoint
+from $V$, of representatives. Each $a\in P$ is available to
+the vertices in a specified set $L_a\subseteq V$. The lists
+may coincide. Let $d$ be the minimum number of unassigned ends
+of a path cover of $G$, where an end at $v$ may be assigned
+to any $a$ with $v\in L_a$, and assignments are injective.
+For $U\subseteq V$ let $N(U)$ be its external neighborhood in
+$G$ and $P(U)=\{a:L_a\cap U\ne\varnothing\}$. Define
+\[
+ f(U)=9c(G[U])-4|N(U)|-2|P(U)|,\qquad
+ \Phi=\max_{U\subseteq V}f(U).
+\]
+The empty set has score zero. We prove the following equivalence.
+
+\begin{theorem}\label{slots}
+The following universal statements are equivalent.
+\begin{enumerate}
+\item The inequality \eqref{goal} holds.
+\item For every graph and system of lists, $\Phi\ge2d$.
+\item For every graph and system of lists,
+\begin{equation}\label{condition}
+ 9c(G[U])\le4|N(U)|+2|P(U)|+1\qquad(U\subseteq V)
+\end{equation}
+guarantees a path cover with every end assigned.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[The elementary implications]
+Adding $j$ representatives available everywhere replaces $d$
+by $(d-j)_+$ and $\Phi$ by $(\Phi-2j)_+$. Thus if (2) fails,
+take $j=d-1$ to contradict (3). The converse is immediate.
+Starting with no representatives gives $d=2p(G)$ and
+$\Phi=\D(G)$ for nonempty $G$. Indeed deleting $N(U)$
+preserves all components of $G[U]$, and taking $U=V-S$
+gives $N(U)\subseteq S$.
+
+If (1) fails, the replication in \cite[Theorem 13]{six}
+gives a graph $Q$ satisfying \eqref{deficit}. With no
+representatives this contradicts (2), proving that (2)
+implies (1).
+\end{proof}
+
+\section{Why a representative costs two}
+For a graph $J$ with a designated set $T$ let $d_T(J)$
+be the minimum number of ends outside $T$ in a path cover.
+Let $\psi_T(J)$ be the maximum of $9b_T(S)-4|S|$, where
+$b_T(S)$ counts components of $J-S$ disjoint from $T$.
+Equation \eqref{goal} implies $\psi_T(J)\ge2d_T(J)$
+by \cite[Theorem 1]{paths}. In brief, make the designated
+vertices of ten copies into a clique. Restrictions preserve
+all degrees outside $T$, so there are at least $10d_T(J)$
+ends. The maximum deletion score is at most $9+10\psi_T(J)$.
+Apply \eqref{goal} and use integrality.
+
+Use the graph $L$ of Bauer, Broersma and Veldman \cite{bbv},
+the eight-cycle $0,1,\ldots,7,0$ with the four edges of the
+square $1,3,5,7,1$. Its designated vertices are $0,4$.
+\begin{lemma}\label{piece}
+Every path cover of $L$ has an end outside $\{0,4\}$, and
+there is a spanning path from $2$ to $0$. The maximum deletion
+score counting components missing $0,4$ is two. Counting
+only those missing $0,2,4,6$ gives maximum zero.
+\end{lemma}
+\begin{proof}
+A cover with all ends designated would be a spanning path
+between $0,4$. Both chains $1,2,3$ and $5,6,7$ are forced.
+The terminals would attach to different chains, leaving
+opposite vertices of the square to be joined. This is
+impossible. The ordering $2,1,3,4,5,6,7,0$ gives the stated
+path.
+
+For the cuts, enumerate the 256 deletion sets. The table
+lists the exact maxima of the number of
+counted components over the $\binom8s$ subsets, computed
+directly by the accompanying script.
+\begin{center}
+\begin{tabular}{@{}crrrrrrrrr@{}}
+\toprule
+$s$&0&1&2&3&4&5&6&7&8\\\midrule
+$\{0,4\}$&0&0&1&1&2&2&2&1&0\\
+$\{0,2,4,6\}$&0&0&0&0&1&1&2&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{slots}]
+For every $a\in P$ take a disjoint copy $L^a$ of $L$, a new
+vertex $z_a$ adjacent to every vertex of $L^a$, and a private
+leaf $t_a$ at $z_a$. Add edges from $z_a$ to $L_a$ in $G$.
+In this enlarged graph $J$ designate the two terminals in
+each copy and each $t_a$. We claim
+\[
+ d_T(J)=d,\qquad \psi_T(J)=\Phi .
+\]
+
+For a used representative, append $z_a$ and the spanning path
+from $2$ to $0$ at the assigned end. For an unused one, do
+the same starting from $t_a$. Unused designated leaves may
+stand alone. This proves $d_T(J)\le d$. Conversely restrict
+a cover of $J$ to $G$. Assign at most one of the ends formerly
+attached to each $z_a$ to $a$. If two were attached, the
+second unassigned end is paid for by an end in $L^a$ outside
+its terminals, since $z_a$ has no edge left for this copy.
+This proves the first equality.
+
+Fix a deletion in $J$ and let $U$ be the original vertices
+in components missing $T$. All of $N(U)$ was deleted.
+At most $c(G[U])$ counted components contain original vertices.
+A deleted $z_a$ contributes at most $2-4=-2$ including its
+copy, by Lemma~\ref{piece}. With $z_a$ surviving and in
+a component meeting $T$, no component inside the attachment
+counts. If its component misses $T$, then $t_a$ and both
+terminals have been deleted. Even crediting a new component
+this gives at most $9-12=-3$. Thus every member of $P(U)$
+costs at least two, and the score is at most $f(U)$.
+
+Conversely delete $N(U)$ and, for every $a\in P(U)$, delete
+$z_a$ and the four odd vertices of $L^a$. Each such attachment
+gives two isolated undesignated vertices. The score is at least
+$f(U)$. This proves the second equality. Applying the designated
+inequality proves (1) implies (2).
+\end{proof}
+
+\section{Deleting vertices and reinserting them}
+Call an instance feasible if all ends can be assigned, and
+admissible if it satisfies \eqref{condition}. For $X\subseteq V$
+replace each $x\in X$ by two new representatives with the
+same list $N_G(x)-X$, retaining the original representatives
+with lists restricted to $V-X$. Write $G_X$ for this instance
+on $G-X$.
+
+\begin{lemma}\label{delete}
+For $U\subseteq V-X$ its score in $G_X$ is exactly $f(U)$.
+Consequently admissibility is preserved by this operation.
+If (3) of Theorem~\ref{slots} fails, choose an admissible
+infeasible instance with $|V|$ minimum. Then $G_X$ is feasible
+for every nonempty $X$.
+\end{lemma}
+\begin{proof}
+For each removed vertex in $N_G(U)$ the cost four of a
+neighbor is replaced by the cost of two representatives.
+The induced graph on $U$ has not changed.
+\end{proof}
+
+Take such a smallest instance for the rest of this section.
+In any solution of $G_{\{x\}}$, identify the two added
+representatives with $x$, using an edge for each assignment to
+one of them. Call this operation restoring $x$. At most one
+cycle can be created. Two assignments to the same singleton
+produce a doubled edge, also treated as a cycle. There are
+three possibilities according to the number $j$ of new
+representatives used.
+\begin{itemize}
+\item If $j=2$ they must represent the two ends of the same
+path. Otherwise restoring $x$ joins different paths and
+finishes the cover.
+\item If $j=1$, restoring $x$ leaves one free end there.
+No unused representative from its original list of choices
+can take this end.
+\item If $j=0$, restoring $x$ as a singleton leaves two free
+ends. At most one unused representative can be available to it.
+\end{itemize}
+This is also an exact test. A successful cover before deletion
+restricts to one of the three successful restorations after
+deletion, since its edges at $x$ can be replaced by the two
+new representatives.
+
+\section{A vertex with two available representatives}
+We strengthen the deletion operation by assigning $x$ first.
+Write $\Gamma(x)=P(\{x\})$ and put
+\[
+ \sigma(U)=4|N(U)|+2|P(U)|+1-9c(G[U]).
+\]
+In an admissible instance $\sigma(U)\ge0$.
+Call $U$ tight if $\sigma(U)\le1$. We first record
+an exchange independent of minimality.
+
+\begin{lemma}\label{reserve}
+Let $A\subseteq\Gamma(x)$ have $|A|\le2$. Delete $x$,
+remove the representatives in $A$, and supply $2-|A|$
+new representatives on $N_G(x)$. The resulting instance is
+admissible if and only if for every $U\subseteq V-\{x\}$,
+\[
+ \sigma(U)\ge
+ 2\big(|A\cap P(U)|+|A|[x\in N(U)]\big).
+\]
+If $|A|=2$ a feasible cover there always lifts.
+\end{lemma}
+\begin{proof}
+Compare with Lemma~\ref{delete}. The representatives removed
+are precisely the indicated old ones and $|A|$ of the new
+ones. A reserved pair covers the singleton $x$.
+\end{proof}
+
+A better way to use two representatives is to postpone
+their choice. In a fixed cover after deletion make a bipartite
+graph from its ends to their allowed representatives, including
+the two added ones. Hall's theorem determines exactly when the
+singleton can be inserted.
+
+\begin{proposition}\label{hall}
+In the original lists let $e(U)$ be the number of ends of
+a fixed cover of $G-x$ at vertices in $U$. Inserting $x$
+as a singleton with reassignment is possible precisely when
+\[
+ e(U)\le |P(U)|,\qquad e(U)+2\le |P(U)\cup\Gamma(x)|
+ \qquad(U\subseteq V-\{x\}).
+\]
+\end{proposition}
+\begin{proof}
+Apply Hall's theorem to the end incidences including the two
+at $x$. When testing a set one can include all ends at each
+represented vertex without increasing the neighborhood.
+\end{proof}
+
+\section{A submodular form of insertion}
+An integer function $R$ on subsets of $V$ is a polymatroid
+rank function if $R(\varnothing)=0$, it is nondecreasing,
+and
+\[
+ R(A)+R(B)\ge R(A\cup B)+R(A\cap B).
+\]
+The number $R(U)=|P(U)|$ has these properties, by counting
+each representative separately. For any rank function call a
+cover $R$-feasible if $e(U)\le R(U)$ for all $U$, where
+$e(U)$ counts its ends in $U$. For lists this is exactly
+feasibility by Hall's theorem. The cut hypothesis becomes
+\begin{equation}\label{rank}
+ R(U)\ge\lfloor9c(G[U])/2\rfloor-2|N(U)|.
+\end{equation}
+The rounding is exact since $2R(U)$ is even. One may truncate
+$R$ at $5|V|$ without changing \eqref{rank} or the feasible
+covers. The truncation is submodular, as is immediate by
+considering whether zero, one or both left terms are truncated.
+
+The rank version has a useful elimination rule. Say that a
+nonempty vertex set $A$ has the following property. For
+$U\subseteq A$ put
+\[
+ b_A(U)=\lfloor9c(G[U])/2\rfloor-2|N_{G[A]}(U)|.
+\]
+Suppose the graph induced on $A$ has a path cover with end
+counts $e_A$ such that
+\begin{equation}\label{fixed}
+ e_A(U)\le\max_{Y\subseteq U} b_A(Y)
+ \quad\text{for every }U\subseteq A.
+\end{equation}
+We call this a fixed cover, since its choice is independent
+of the rank function. A singleton has this property. So does
+a complete graph on two vertices. In a clique of order at
+least three the right side on a singleton is zero, and no
+fixed cover exists. We will use a more general elimination
+argument to deal with cliques.
+
+\begin{lemma}\label{eliminate}
+Suppose $A$ is a union of components and $e_A$ satisfies
+\eqref{fixed}. There is a rank function $R'$ on $V-A$
+satisfying \eqref{rank} there such that any $R'$-feasible
+cover extends by this fixed cover.
+\end{lemma}
+\begin{proof}
+Put $R'(Z)=\min_{U\subseteq A}(R(Z\cup U)-e_A(U))$.
+It is nondecreasing and normalized by \eqref{fixed}.
+Using two minimizing sets, intersecting and uniting them
+and using modularity of $e_A$ proves submodularity. For
+each $U$ choose $Y\subseteq U$ witnessing \eqref{fixed}.
+Then $R(Z\cup U)\ge R(Z\cup Y)\ge b_{V-A}(Z)+b_A(Y)$
+by additivity before rounding. This proves \eqref{rank}
+and the definition gives the extension.
+\end{proof}
+
+\section{Removing all complete components}
+\begin{theorem}\label{clique}
+Suppose $G$ satisfies \eqref{rank} with $R$. If $C$ is a
+complete component, there exists a rank function $R'$ on
+$V-C$ satisfying \eqref{rank} there, with the property that
+every $R'$-feasible cover extends by a spanning path of $C$.
+\end{theorem}
+\begin{proof}
+A singleton is handled by Lemma~\ref{eliminate}. For a
+larger clique use the rank function of the uniform matroid
+of rank two on $C$, writing
+\[
+ R'(Z)=\min_{U\subseteq C}
+ \big\{R(Z\cup U)+\min(2,|C-U|)-2\big\}.
+\]
+It is nondecreasing and submodular, by the same uncrossing
+as before since $U\mapsto\min(2,|C-U|)$ is submodular.
+If $|C-U|\ge2$, use $R(Z\cup U)\ge R(Z)$. If
+$|C-U|=1$ use $b_C(U)=2$, and if $U=C$ use $b_C(U)=4$.
+These estimates give \eqref{rank} and $R'(\varnothing)=0$.
+
+Let $e$ be the end counts of an $R'$-feasible cover. The
+rank function on $C$ defined by
+\[
+ T(U)=\min_{Z\subseteq V-C}\{R(Z\cup U)-e(Z)\}
+\]
+is normalized, since $R'(Z)\le R(Z)$, and submodular by
+uncrossing. By definition $T(C)\ge2$ and
+$T(C-\{x\})\ge1$ for every $x\in C$. There exist two
+distinct vertices of $C$ with positive singleton ranks and
+pair rank at least two. Indeed choose $x$ with $T(\{x\})>0$,
+which exists by subadditivity. If $T(\{x\})\ge2$ choose any
+positive singleton outside it. Otherwise $T(C)>T(\{x\})$
+forces a positive increment from some $y$ when added to $x$,
+by submodularity. These are valid ends of a spanning path
+in $C$, and the definition of $T$ certifies the extension.
+\end{proof}
+
+\begin{corollary}
+The same conclusion holds for a Hamilton-connected component
+of order at least two. In particular these components may all
+be removed before testing any remaining rank instance.
+\end{corollary}
+\begin{proof}
+Only $b_C(C)$ and $b_C(C-\{x\})$ were used. They are at least
+four and two respectively, and every chosen pair can be used.
+\end{proof}
+
+\section{Eliminating arbitrary forests}
+The next result applies even when the trees share their
+representatives with the rest of the graph. We will need the
+following three possible cut bounds, where $c=c(G[U])$ and
+$n=|N_G(U)|$.
+\begin{align}
+ R(U)&\ge\lfloor9c/2\rfloor-2n, &&\text{as in \eqref{rank}},\notag\\
+ R(U)&\ge\lceil(9c-1)/4\rceil-n,\label{strong}\\
+ R(U)&\ge 2c-n.\label{weak}
+\end{align}
+These are in order of decreasing strength for nonnegative
+integer ranks. For the first comparison write $s=9c-4n$.
+If $s\le1$ the middle bound is automatic. Otherwise
+$\lfloor s/2\rfloor\ge\lceil(s-1)/4\rceil$.
+The middle bound will be used with one representative per
+clique vertex. A simple observation is common to all three.
+For $Z,Y$ in disjoint unions of components, adding $Y$ to
+$Z$ increases the required lower bound by at least
+\[
+ h(Y)=2c(G[Y])-|N_G(Y)|
+\]
+whenever $h(Y)\ge0$. For the first bound the increase is at
+least $2h(Y)$. For the second, adding a component increases
+the rounded term by at least two.
+
+\begin{lemma}\label{quota}
+Let $A$ be a union of components. Consider a finite list
+of pairs $(B_i,t_i)$ with $B_i\subseteq A$ and
+$0\le t_i\le |B_i|$ integral. Each pair requests $t_i$
+distinct vertices of $B_i$. Choices for different pairs can
+overlap and are counted with multiplicity. Put
+\[
+ g(U)=\sum_i\big(t_i-|B_i-U|\big)_+\qquad(U\subseteq A).
+\]
+Suppose every selection contains the ends of some path cover
+of $G[A]$, with multiplicities. Suppose also that for each
+$U\subseteq A$ there is $Y\subseteq U$ with $h(Y)\ge g(U)$.
+Then $A$ can be removed under any of the three bounds,
+preserving that bound on a rank function on $V-A$ and
+allowing every feasible cover there to extend.
+Under \eqref{rank} alone it suffices that $2h(Y)\ge g(U)$.
+\end{lemma}
+
+\begin{proof}
+Each summand in $g$ is supermodular, since the marginal
+increase on adding a vertex can only grow as the set grows.
+Put
+\[
+ R'(Z)=\min_{U\subseteq A}\{R(Z\cup U)-g(U)\}.
+\]
+Uncrossing as in Lemma~\ref{eliminate} proves submodularity.
+Monotonicity and the observation applied to $Y$ give the
+required cut bound and normalization. For a feasible cover
+on $V-A$ with end counts $e$ put
+\[
+ T(U)=\min_{Z\subseteq V-A}\{R(Z\cup U)-e(Z)\}.
+\]
+This is a rank function as in Theorem~\ref{clique}, and
+$T(U)\ge g(U)$ for every $U\subseteq A$.
+
+We prove directly that all requests can be met with counts
+bounded by $T$. Fix a positive request $(B,t)$. A set is
+tight here if $T(U)=g(U)$. Tight sets are closed under union
+and intersection by submodularity of $T$ and supermodularity
+of $g$. Each summand of $g$ satisfies its supermodular
+inequality with equality on a pair of tight sets. Thus the
+union $W$ of all tight sets on which the chosen summand is
+zero still has that summand zero. The empty set is one such
+set. Since $t>0$, choose $x\in B-W$.
+
+Record $x$, replace $(B,t)$ by $(B-\{x\},t-1)$ and
+subtract $[x\in U]$ from $T(U)$. The new function dominates
+the new demand. Indeed, on sets containing $x$ the summand
+either decreases by one or was zero, in which case integrality
+gave a spare unit. Other sets are unchanged. The new function
+is submodular and normalized. To restore monotonicity take
+its minimum over supersets of each set. This preserves
+submodularity by uncrossing and still dominates the
+nondecreasing demand. Repeat until all requests have been met.
+The recorded counts are bounded by the original $T$, so the
+promised cover on $A$ gives the required extension.
+\end{proof}
+
+\begin{theorem}\label{tree}
+Every union of tree components can be removed under any
+of the three cut bounds, with extension of every feasible
+cover on the remaining graph.
+\end{theorem}
+\begin{proof}
+Let $A$ be this union. Call a vertex high if its degree is at
+least three, and low otherwise. Retain every edge between low
+vertices. We first decide which edges joining two high vertices
+to retain. Root each tree of the forest on the high vertices.
+Process vertices in order from parents to children. Let
+$\ell_v$ be the number of low neighbors of a high vertex $v$.
+Choose edges to its high children so that the total number
+$r_v$ of retained edges to high neighbors, including the
+parent edge if retained, satisfies
+\[
+ r_v=2\quad(\ell_v=0),\qquad
+ r_v=1\quad(\ell_v=1),\qquad
+ r_v\in\{0,1\}\quad(\ell_v\ge2).
+\]
+There are enough children since $\deg v\ge3$. In the last
+case retain no child edge.
+
+For each low vertex $u$ request $2-\deg u$ copies of $u$
+using separate singleton requests. For each high vertex $v$
+with $\ell_v>0$, request $t_v=\ell_v+r_v-2$ distinct
+vertices from its set $B_v$ of low neighbors. Here
+$0\le t_v\le\ell_v-1$. Omit exactly the edges from $v$
+to these chosen neighbors and keep its other low edges.
+Every high vertex now has degree two. Each low vertex carries
+precisely the requested number of ends, including any repeated
+choices. The retained graph is a forest of maximum degree two.
+
+For $U\subseteq A$ take $Y$ to be its low vertices. Counting
+edges of the forest induced by $Y$ gives
+\[
+ h(Y)=\sum_{u\in Y}(2-\deg u)
+       +\sum_{w\in N_G(Y)}\big(|N_G(w)\cap Y|-1\big).
+\]
+Each request at $v$ contributes at most
+$(|B_v\cap Y|-1)_+$, covered by the second sum.
+Lemma~\ref{quota} applies.
+\end{proof}
+
+\section{Components with cycles}
+\begin{proposition}\label{bip}
+Under any of the three bounds, Hamilton-connected components
+and complete bipartite components can be removed with extension.
+\end{proposition}
+\begin{proof}
+For a Hamilton-connected component $A$ of order at least two take the request
+$(A,2)$. Its positive requirements on $A$ and on each
+$A-\{x\}$ are covered by $h$. For $K_{b,b}$ request one
+vertex from each side. A whole side has $h=b$, and the
+whole component has $h=2$. Every cross pair works as ends.
+
+For $K_{a,b}$ with $a>b\ge1$ let $B$ be the larger side and
+$q=a-b$. Make two requests on $B$ of sizes $q+1$ and $q-1$.
+For $s=|U\cap B|$ the required lower bound is
+\[
+ (s-b+1)_++(s-b-1)_+\le \max(0,2s-b).
+\]
+Use the empty set or $U\cap B$ as witness. If $d$ vertices
+are selected twice then $d\le q-1$. Make these singletons.
+Pair the remaining $2(q-d)$ selected vertices arbitrarily.
+For each pair use one vertex of the smaller side between its
+ends. This is possible since $q-d\le b$, by counting the
+$2q-d$ distinct selected vertices in $B$. The remaining
+vertices come in equal numbers on the two sides. Insert them
+in alternating order on any one of the paths.
+\end{proof}
+
+\section{An exchange that opens cycles}\label{exchange}
+The requests used in a tree have some spare capacity.
+If a high vertex $v$ retains no high neighbor and has
+$\ell_v\ge3$, we can request $\ell_v-1$ of its low neighbors
+instead of $\ell_v-2$. There will be a choice of which one
+of these requests to leave unused.
+
+\begin{theorem}\label{free}
+Consider a connected component $A$ with at least one vertex
+of degree at least three. Suppose the high vertices admit a
+linear forest $F$ on their induced graph, with
+$r_v=\deg_F(v)$ satisfying
+\[
+ r_v=2\quad(\ell_v=0),\qquad
+ r_v=1\quad(\ell_v=1),\qquad
+ r_v\le1\quad(\ell_v\ge2).
+\]
+Keep all edges with at least one low end and the edges of $F$.
+If every cycle in this graph contains a vertex $v$ with
+$r_v=0$ and $\ell_v\ge3$, the component can be removed under
+any of the three bounds.
+\end{theorem}
+\begin{proof}
+Use the singleton requests at low vertices from
+Theorem~\ref{tree}. At each high vertex with $\ell_v>0$ request
+$\ell_v-1$ distinct low neighbors. The subgraph on low
+vertices is a forest by connectedness, so the same formula
+for $h(Y)$ pays for these requests. Retain all low-low edges,
+all of $F$, and the edge to each unchosen low neighbor.
+Vertices with $r_v=0$ still need one edge. At each such
+vertex restore any one of the requested edges, leaving the
+corresponding choice unused. The degrees are correct and all
+ends are covered, but cycles may occur.
+
+On a cycle choose $v$ as in the hypothesis. Remove its restored
+edge and restore a different requested edge $vu$. Such an edge
+exists since $\ell_v\ge3$. Before the exchange $u$ had degree
+at most one since its degree in $G$ is at most two. Thus $u$
+is outside the cycle, in a path component. The exchange joins
+the opened cycle to that path. It creates no cycle and only
+changes which request at $v$ is unused. Iterate to finish.
+\end{proof}
+
+\begin{corollary}\label{subdivide}
+A connected component containing a high vertex, with no two
+high vertices adjacent, can be removed under any of the three
+bounds. This includes every graph obtained by subdividing
+each edge of a connected graph of minimum degree three at
+least once.
+\end{corollary}
+\begin{proof}
+Use the empty forest on the high vertices. Every cycle needs
+a high vertex since a cycle entirely on low vertices would
+be a component by itself.
+\end{proof}
+
+\paragraph{A second sufficient condition.}
+In Theorem~\ref{free} the cycle hypothesis may be verified
+after deleting the vertices with $r_v=0$ and $\ell_v\ge3$.
+For instance suppose the high vertices induce a matching and
+every high vertex has at least three low neighbors. We can
+discard the entire matching and use the empty forest. In
+fact the same holds with any graph on the high vertices as
+long as each high vertex has three low neighbors.
+
+\paragraph{An example with adjacent high vertices.}
+Let $D$ be any connected graph of minimum degree at least
+three, with all edges subdivided once. Add arbitrary edges
+among its original vertices. Attach this graph by arbitrary
+edges to a clique. Theorem~\ref{bounds} below shows that
+the resulting $Q$ satisfies \eqref{goal}. In particular the
+subgraphs on the two parts need not have any compatibility
+with the attachment lists.
+
+\paragraph{Why one choice must remain unused.}
+For $r_v=1$ the high edge and the single unchosen low edge
+already give degree two. All requested low edges can be
+needed to account for the ends. Dropping the unchosen edge
+would require an end at a vertex for which no request was
+made. The exchange thus requires the stated extra freedom.
+
+\section{Opening long paths of degree-two vertices}
+The following gives a second way of breaking a cycle, including
+a cycle with no high vertex. Index consecutive vertices of
+degree two starting at zero. Each set of digits in a row of
+the table below requests one vertex, so that $024$ would mean
+one choice from $\{0,2,4\}$. In the cyclic rows the entire
+component is a cycle and the indices are read modulo its order.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Segment&Requests&Applicable bounds\\\midrule
+5 vertices&$02,13,24$&\eqref{rank}\\
+8 vertices&$24,025,57,136$&\eqref{rank}, \eqref{strong}\\
+9 vertices&$35,146,028,247$&all three\\
+7-cycle&$13,46,025$&all three\\
+8-cycle&$13,46,17,025$&all three\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a whole eight-cycle use the cyclic row. For a whole
+cycle of length at least nine the nine-vertex row suffices.
+
+\begin{lemma}\label{digit}
+Every selection in each row contains two consecutive vertices.
+For any subcollection of $m$ requests let $U$ be the union of
+the sets in it. Call a center an internal index whose immediate
+neighbors are both in $U$, allowing all indices in the cyclic
+rows. One can choose $m$ pairwise nonconsecutive centers,
+with the following exceptions.
+\begin{itemize}
+\item For the first row, $\lceil m/2\rceil$ centers suffice
+and are always possible.
+\item For all four requests in the second row, use $1,3,5$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For the first row the middle choice is next to either the
+first or the last. For clarity, a complete enumeration for
+all rows is given in \texttt{check\_insertion\_piece.py}.
+Take the Cartesian product of the sets in each row and test
+whether some pair differs by one, also allowing the wraparound
+in cyclic rows. There are at most 54 selections per row.
+For each of at most 16 subcollections enumerate subsets of
+the centers, discarding those with a consecutive pair.
+\end{proof}
+
+\begin{theorem}\label{runs}
+Suppose every cycle of a component contains at least $s$
+consecutive degree-two vertices. The component can be removed
+under \eqref{rank} for $s=5$, under \eqref{strong} for $s=8$,
+and under \eqref{weak} for $s=9$. Cycle components of orders
+seven and eight can be removed under all three bounds.
+\end{theorem}
+\begin{proof}
+The high vertices induce a forest. Use the construction of
+Theorem~\ref{tree} and add one row of Lemma~\ref{digit} on
+each maximal run of at least $s$ low vertices on a cycle. Use just
+one row on an entire cycle of low vertices. Every selection
+now permits cutting one edge of each such run, since the
+requests provide both incident ends. Any cycle using a vertex
+in a run must traverse that run. Thus the result is acyclic.
+
+Fix $U$ and take $Y$ to be its low vertices. For each row
+use the subcollection of requests contained in $U$. Remove
+the centers supplied by Lemma~\ref{digit} from $Y$ if present.
+All removed centers have both neighbors still in $Y$ and
+these neighbors are low. Thus the removal affects no high
+vertex request and no singleton request. The graph on $Y$
+is a forest even if the component is an entire cycle, since
+in that case having all vertices in $U$ forces omissions.
+In the formula for $h(Y)$ from Theorem~\ref{tree}, each
+center contributes one in the boundary sum, whether originally
+present in $U$ or absent. These terms are separate from
+those used for the high vertices. This pays for all requests
+under the indicated bounds by Lemma~\ref{quota}, except
+possibly for the second row under \eqref{strong}.
+
+For this last case, let $b$ count rows with all four
+requests included. Each such row has the four nonempty parts
+$\{0\},\{2\},\{4\},\{6,7\}$ after the three centers are
+omitted. They are in separate components of $G[Y]$, since
+the exterior neighbors of a maximal run are high. Here we
+use the eight indices starting at one end of the run.
+For a whole cycle of order eight use the cyclic row instead.
+Use the nine-vertex row on a longer whole cycle.
+We then have $c(G[Y])\ge4b$.
+The rounded term in \eqref{strong} increases by at least
+$2c(G[Y])+\lfloor c(G[Y])/4\rfloor$ when $Y$ is added to
+a set in other components. This supplies the missing $b$
+units in the proof of Lemma~\ref{quota}.
+\end{proof}
+
+\section{Components with exactly one cycle}
+There is a short rule for the six-cycle. On one bipartition
+class $B$ request two distinct vertices, and on the other
+class $D$ request one. Each vertex of $D$ sees two vertices
+of $B$, so every selection supplies adjacent ends. If a set
+contains all of either class, that class alone has $h=3$,
+enough for all requests. Otherwise the only possible positive
+demand is one for a pair in $B$, which has $h=1$. Thus
+Lemma~\ref{quota} applies under all three bounds.
+
+\begin{theorem}\label{onecycle}
+Under \eqref{strong}, a connected component with exactly one
+cycle can be removed with extension except possibly in the
+following cases.
+\begin{enumerate}
+\item The component is a five-cycle.
+\item The cycle is a triangle, and each of its vertices has
+degree three with its sole off-cycle neighbor of degree at
+most two.
+\end{enumerate}
+Under \eqref{rank} no exceptions are needed.
+\end{theorem}
+\begin{proof}
+For a cycle without branches use Proposition~\ref{bip},
+Theorem~\ref{runs} and the preceding six-cycle rule.
+Otherwise the cycle has a high vertex. We use the construction
+of Theorem~\ref{tree}, with the degrees and the sets of low
+neighbors taken in the original component.
+
+Suppose the cycle has both high and low vertices. If two
+successive vertices are high, discard that edge. The high
+vertices now induce a forest with the two affected vertices
+in different trees. Root these trees at the affected vertices.
+The two roots have remaining degree at least two, sufficient
+for the same child choices. No cycle can remain.
+
+If no two successive vertices are high, root the high
+vertex trees at their cycle vertices when present. Pick one
+such vertex $v$. If $\ell_v\ge3$, use Theorem~\ref{free}
+with $r_v=0$. If $\ell_v=2$, retain one edge to a high
+child of $v$. This forces omission of one of its two low
+edges, both on the cycle. The tree requests thus suffice.
+
+Finally suppose every cycle vertex is high. If the cycle
+has even length keep a perfect matching of it and discard the
+other cycle edges. Each cycle vertex needs one further edge.
+Choose one high child edge if it has no low neighbors, and
+otherwise keep one low edge using the usual requests.
+Continue in the high trees off the cycle using the prescribed
+status of the parent edge.
+
+For odd length, if some cycle vertex has no low neighbors,
+keep both cycle edges at this vertex and pair off the remaining
+vertices outside this triple by a matching along the cycle.
+If some vertex has at least two off-cycle neighbors, we can
+instead keep neither cycle edge there and pair off the other
+vertices. At this vertex choose two high children if it has
+no low neighbor, one high child if it has one low neighbor,
+and use the low neighbors alone otherwise. In either construction
+all other cycle vertices retain one cycle edge each, as before.
+The retained cycle edges form a forest.
+
+It remains to consider an odd cycle of length $m$ with exactly
+one off-cycle neighbor $u_v$ at each cycle vertex $v$, all
+$u_v$ low. Make the usual requests off the cycle and one extra
+request for a single vertex of $B=\{u_v\}$. Given the choice
+$u_v$, retain both cycle edges at $v$ and match the vertices
+outside this triple. Omit $vu_v$ and retain all other edges
+from the cycle to $B$. The extra request accounts for the
+new end at $u_v$.
+
+In the proof of Theorem~\ref{tree}, the only extra demand is
+when $B\subseteq U$. In this case $Y$ contains at least $m$
+components, since distinct branches are disjoint once the high
+vertices are excluded. For $m\ge5$, the rounded increase in
+\eqref{strong} has at least one unit beyond $h(Y)$. For
+\eqref{rank} the increase is at least
+$2h(Y)+\lfloor c(G[Y])/2\rfloor$, sufficient even for $m=3$.
+This verifies the extension by the proof of Lemma~\ref{quota}.
+\end{proof}
+
+\section{Avoiding cycles during insertion}
+Suppose $Q$ is the union of a clique $C$ and a graph $G$,
+with arbitrary edges between them. Give each $z\in C$ two
+representatives, each available on $N_Q(z)\cap V(G)$.
+Assign ends of a cover of $G$ to these representatives,
+leaving some ends unassigned. Identify each representative
+with its clique vertex. This can create cycles, with a
+doubled edge treated as a cycle. It is tempting to require one spare representative in Hall's
+inequality for every nonempty set of ends. The following
+example rules out that approach.
+
+\begin{proposition}\label{star}
+For every $m\ge3$ there are $m$ paths for which every
+nonempty set of ends reaches at least two more representatives
+than its size, yet at least $m-2$ ends must be left unassigned
+to avoid cycles.
+\end{proposition}
+\begin{proof}
+Use singletons $x_i$ and take $C=\{z,z_1,\ldots,z_m\}$.
+Let $x_i$ see just $z,z_i$. Ends touching $j$ singletons
+reach $2j+2$ representatives. But a fully used singleton
+needs $z$, and at most two can use it. The bound is attained
+by using the edges of $z_1x_1zx_2z_2$ and each $x_i z_i$
+for $i>2$. This example does not contradict \eqref{goal}.
+Deleting $C$ gives score $9m-4(m+1)=5m-4$.
+\end{proof}
+
+\begin{proposition}\label{two}
+The bound \eqref{strong} can fail to guarantee a feasible
+cover even with ordinary lists on twelve vertices.
+\end{proposition}
+\begin{proof}
+Take two copies of $L-\{0,4\}$, with $L$ as in
+Lemma~\ref{piece}. In each copy give two private representatives
+called $0,4$ the lists $\{1,7\},\{3,5\}$ respectively.
+Add one common representative $w$ available everywhere.
+On any set $U_i$ of one copy the score
+$9c-4|N|-4|P_{\rm private}(U_i)|$ is at most two, since
+deleting this boundary in $L$ leaves the chosen components
+missing both terminals. Equality holds for $\{2,6\}$.
+Thus for a nonempty set across the copies the combined score
+$9c-4|N|-4|P(U)|$ is at most $2+2-4=0$, as required.
+
+A copy using only its two private representatives would
+give a spanning $0,4$-path in $L$. Both copies therefore
+require $w$. The original condition \eqref{condition} fails
+already on the full set, where $18>2\cdot5+1$.
+If the five representatives form a clique in $Q$, the path
+$0,7,6,5,4,3,1,2$ in one copy can be joined via $w$ to
+the reverse path in the other. This is a spanning path.
+\end{proof}
+
+\section{Insertion across a separator}
+Let $X\subseteq V(Q)$ be arbitrary, possibly empty, and put
+$G=Q-X$. Write $a=\alpha(Q[X])$ for the independence number
+of the induced graph on $X$. For $U\subseteq V(G)$ write
+$A(U)=N_Q(U)\cap X$. Use one representative for each member
+of $X$, available to its neighbors in $G$.
+
+\begin{lemma}\label{extension}
+If some path cover of $G$ has all but $d$ ends assigned to
+distinct such representatives then
+\[
+ p(Q)\le \lfloor d/2\rfloor+a.
+\]
+\end{lemma}
+\begin{proof}
+Append each used representative at its assigned end and
+add unused vertices of $X$ as singletons. Whenever two
+different paths have adjacent ends in $X$, join those paths.
+At termination choose one end in $X$ from every path having
+such an end. The chosen vertices form an independent set, so
+there are at most $a$ such paths. Each remaining path uses
+two of the $d$ ends.
+\end{proof}
+
+\begin{theorem}\label{bounds}
+The following estimates hold for every nonempty $Q$.
+\begin{enumerate}
+\item Suppose that after removing any number of components
+of $G$ permitted under \eqref{strong} by Theorems~\ref{tree},
+\ref{free}, \ref{runs}, \ref{onecycle} and Proposition~\ref{bip}, there are
+at most eight vertices left. Then
+\begin{equation}\label{wide}
+ p(Q)\le a+\left\lfloor
+ \tfrac12\left\lceil(\D(Q)-1)/4\right\rceil\right\rfloor ,
+ \qquad 4p(Q)\le4a+\D(Q)/2+1.
+\end{equation}
+If all vertices are removed under \eqref{weak}, the inner
+ceiling may be replaced by a floor.
+\item If we use the removals permitted under \eqref{rank}
+and at most nine vertices are left, then
+\begin{equation}\label{generalbound}
+ 4p(Q)\le4a+M,\qquad
+ M=\max_{U\subseteq V(G)}
+ \big(9c(G[U])-4|N_G(U)|-2|A(U)|\big)
+ \le \D(Q)+2|X|.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use the finite calculation of Theorem~\ref{finite} after
+the indicated removals. The rank required for the eight-vertex
+calculation is \eqref{strong}. Give the vertices in $G$
+another $j=\lceil(\D(Q)-1)/4\rceil$ representatives available
+everywhere. For nonempty $U$ the rank is $|A(U)|+j$.
+Deleting $N_G(U)\cup A(U)$ in $Q$ gives
+\[
+ 9c(G[U])\le\D(Q)+4|N_G(U)|+4|A(U)|.
+\]
+This proves \eqref{strong}. If all removals are possible under \eqref{weak}
+and no vertices are left, \eqref{weak} suffices, and
+$8c(G[U])\le9c(G[U])-1$ allows rounding $j$ down.
+Assign all ends and then discard the extra representatives.
+Lemma~\ref{extension} gives the first estimate, using
+$2\lceil(\D(Q)-1)/4\rceil\le\D(Q)/2+1$.
+
+For the second estimate the same argument with
+$j=\lfloor M/2\rfloor$ gives \eqref{rank}, since $M-2j\le1$.
+Now apply Lemma~\ref{extension} again. The same deletion in
+$Q$ proves the bound on $M$.
+\end{proof}
+
+\begin{corollary}\label{reinsert}
+Under the first hypothesis of Theorem~\ref{bounds}, if $X$
+is a clique or empty then \eqref{goal} holds for $Q$.
+More generally, in Proposition~\ref{gap} with $\D(B)=9$
+and a path missing $x$, a failure to insert $x$ requires
+\[
+ 4a\ge 5r+14+\D(Q)/2 .
+\]
+Under the second hypothesis a failure requires
+$4a+2|X|\ge5r+15$.
+\end{corollary}
+\begin{proof}
+For $a\le1$ and $\D(Q)\ge12$, \eqref{wide} gives
+$4p(Q)\le\D(Q)-1$. For $9\le\D(Q)\le11$ its first
+bound gives $p(Q)\le2$. The other assertions follow by
+substitution into \eqref{deficit}. In each successful
+insertion any prescribed order of the marks is possible.
+\end{proof}
+
+\section{Using both slots without closing a cycle}
+We now allow two assignments at every vertex of $X$. This
+removes both exceptions in Theorem~\ref{onecycle} for the
+insertion problem. A pseudoforest is a graph in which every
+component has at most one cycle.
+
+\begin{theorem}\label{double}
+Let $X\subseteq V(Q)$ and $a=\alpha(Q[X])$. Suppose every
+component of $G=Q-X$ is a tree, has exactly one cycle, is
+Hamilton-connected, complete bipartite, or satisfies
+Theorem~\ref{free}. Put
+\[
+ D_X=\max_{U\subseteq V(G)}
+ \{9c(G[U])-4|N_G(U)|-4|A(U)|\}.
+\]
+Then
+\[
+ p(Q)\le a+\lfloor D_X/4\rfloor .
+\]
+In particular, for $X$ a clique or empty and $G$ a pseudoforest
+we have $4p(Q)-\D(Q)\le4$. The bound on this difference
+alone suffices for the insertion of Proposition~\ref{gap}
+when $\D(B)=9$.
+\end{theorem}
+\begin{proof}
+For every $z\in X$ give two distinct representatives, called
+slots, on its neighbors in $G$. Give $j=\lfloor D_X/2\rfloor$
+additional slots available everywhere. Realize each additional
+slot by its own temporary vertex. These lists satisfy
+\eqref{rank} since $D_X-2j\le1$.
+
+We will request more slots than are ultimately used.
+A request $(B,t)$ means that $t$ different vertices of $B$
+are chosen, each with one slot. All slots for all choices
+must be different. The proof of Lemma~\ref{quota} and Hall's
+theorem give this simultaneous choice if the demand $g(U)$
+is bounded by $\max_{Y\subseteq U} b_G(Y)$, with
+$b_G(Y)=\lfloor9c(G[Y])/2\rfloor-2|N_G(Y)|$.
+It suffices to verify this separately in each component,
+since the lower bounds add before rounding down.
+
+\paragraph{Reservations.}
+Call the requests in a construction under \eqref{weak}
+ordinary. Make two copies of each ordinary request. The
+two selections need not agree. If $g_0$ denotes the ordinary
+demand, the doubled demand is $2g_0(U)\le 2h(Y)\le b_G(Y)$
+for the witness $Y$ used in that construction.
+This applies to trees, the components of Proposition~\ref{bip}
+and Theorem~\ref{free}, and entire cycles of length at least
+six by the six-cycle rule and the last three rows of the
+table in Lemma~\ref{digit}. For a cycle of length three or
+four use Proposition~\ref{bip}.
+
+For a component with a single cycle and a branch, use the
+proof of Theorem~\ref{onecycle}. All its constructions use
+ordinary requests except for the final odd cycle case.
+There double the ordinary requests and reserve just one extra
+slot for a choice from $B$. When $B\subseteq U$ we have
+$c(G[Y])\ge3$, so $b_G(Y)\ge 2h(Y)+1$ as required.
+This calculation includes the exceptional triangle.
+
+For a five-cycle $0,1,2,3,4,0$ reserve two choices from
+$\{0,2\}$ as separate requests of size one, and one each
+from $\{1,3\}$ and $\{1,4\}$. A nonadjacent pair has
+$b_G=3$. If $U$ contains $\{0,2\}$ and either further
+pair, it contains a triple inducing two components with
+boundary two, so the lower bound is at least five.
+These observations verify every demand.
+
+\paragraph{Processing one component.}
+Start with all vertices of $X$ and all temporary vertices
+as singletons. Process the components of $G$ in any order.
+All reserved slots of an unprocessed component are still free.
+A path already built has at most two free slots, one per
+end, including the two ends of a singleton. Temporaries
+supply only one.
+
+First consider a component other than a five-cycle. If there
+is a single extra slot, fix its chosen vertex and set aside
+the existing path bearing that slot. Among this component's
+ordinary reservations this loses at most one slot. Regard
+each remaining existing path as a single representative on
+the vertices having ordinary slots of this component on it.
+For each set $U$ the doubled selections reserved at least
+$2g_0(U)$ slots there. Hence at least
+\[
+ \left\lceil(2g_0(U)-1)/2\right\rceil=g_0(U)
+\]
+different paths are available. By the selection argument
+of Lemma~\ref{quota} and Hall's theorem the ordinary requests
+can now be made afresh, using a different existing path
+for every choice. They may use either copy's reservations.
+In the odd cycle case the extra choice determines the
+matching on the cycle independently of the ordinary requests.
+
+Take the resulting cover and join every end to its allocated
+slot. This creates no cycle. Indeed every existing path,
+including the one set aside, is used at most once during this
+step. The Hall matching chooses an existing path for each end.
+On that path use a slot reserved at the chosen vertex.
+
+For a five-cycle make a graph on its four reserved slots,
+joining two if the chosen vertices are adjacent on the cycle.
+This graph has a vertex of degree at least two. It also has
+an edge across every partition into two pairs. Indeed the
+two choices from $\{0,2\}$ and the choices from $\{1,3\}$
+and $\{1,4\}$ give just sixteen cases, checked in
+\texttt{check\_insertion\_piece.py}. The first property also
+implies the second since any part of size two containing the
+vertex of degree at least two must have a crossing edge.
+At most one of the edges at that vertex can lead to a slot on
+the same existing path. Use an edge joining different paths,
+cutting the corresponding edge of the five-cycle and attaching
+the exposed ends to the two slots.
+
+Finally remove the temporary vertices. Each had degree
+at most one. At most $j$ ends outside $X$ are exposed.
+Join paths with adjacent ends in $X$ as in
+Lemma~\ref{extension}, leaving at most
+$a+\lfloor j/2\rfloor$ paths. This proves the theorem since
+$D_X\le\D(Q)$ by deleting the entire boundary of $U$ in $Q$.
+\end{proof}
+
+\begin{corollary}\label{twinfinal}
+In the setting of Proposition~\ref{gap} assume $\D(B)=9$
+and suppose $K-x$ has the required spanning path. If $Q-X$
+has the components in Theorem~\ref{double} and
+\[
+ 4\alpha(Q[X])<5r+15 ,
+\]
+then $K$ has a spanning path for every prescribed order of the
+marks. In particular this holds if $X$ is a clique and $Q-X$
+is a pseudoforest, with no bound on either order.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{double} gives $4p(Q)-\D(Q)\le4\alpha(Q[X])$.
+This contradicts \eqref{deficit} if insertion fails.
+\end{proof}
+
+The same proof allows a component built by any ordinary
+requests satisfying Lemma~\ref{quota} with $h(Y)\ge g(U)$.
+The decisive distinction is that before processing a component
+we have reserved individual slots. Only during that step are
+they grouped according to the paths then present.
+
+\section{Saving the final path}\label{sharpsec}
+The two-slot argument actually gives the strict unit of
+\eqref{goal} for the entire class when $X$ is a clique. We
+first bound the number of temporary vertices more carefully.
+
+\begin{theorem}\label{sharp}
+Let $Q$ be a nonempty graph, $X\subseteq V(Q)$ and
+$a=\alpha(Q[X])$. Suppose each component of $Q-X$ is a tree,
+has exactly one cycle, is Hamilton-connected, is complete
+bipartite, or satisfies Theorem~\ref{free}. Put
+$q=\lfloor(\D(Q)-1)/4\rfloor$. Then
+\[
+ p(Q)\le q+\max(0,\alpha(Q[X])-1).
+\]
+In particular \eqref{goal} holds whenever $Q$ can be made
+a pseudoforest by deleting a clique.
+\end{theorem}
+\begin{proof}
+Use the reservations in Theorem~\ref{double}, with the
+four requests for each five-cycle. Write $g$ for their total
+demand and choose the number of temporary vertices to be
+\[
+ j=\max_{U\subseteq V(G)}\big(g(U)-2|A(U)|\big).
+\]
+The empty set gives zero. The proof of Lemma~\ref{quota}
+applied to the slot lists gives simultaneous reservations.
+If $j=0$, Theorem~\ref{double}'s construction uses no
+temporaries and gives $p(Q)\le a$, sufficient since $q\ge2$.
+Otherwise fix a maximizing $U$. All $j$ temporary slots
+must have been reserved at vertices of $U$, since the
+$2|A(U)|$ other slots cannot meet the demand there alone.
+In fact the number of reservations at vertices of $U$ in each
+component is exactly its demand there. Any excess would
+require more than $2|A(U)|+j$ slots.
+
+For each component with positive demand choose a nonempty
+witness $Y_i$ within its part of $U$ as in Theorem~\ref{double}.
+Let $Y$ be their union and $c=c(G[Y])$. Let $b$ count the
+single extra requests whose entire choice set is in $U$.
+Each such request needs at least three components in its
+witness. Thus
+\[
+ g(U)\le 2h(Y)+b,\qquad c\ge3b .
+\]
+For a five-cycle choose a disconnected triple with $h=2$
+if the demand is three or four, or a nonadjacent pair with
+$h=1$ for demand one or two. Thus every five-cycle with
+positive demand contributes at least two to $c$.
+
+Deleting $N_G(Y)\cup A(Y)$ in $Q$ gives
+$4(h(Y)-|A(Y)|)\le\D(Q)-c$. By $A(Y)\subseteq A(U)$,
+\begin{equation}\label{temporary}
+ j\le 2\left\lfloor\frac{\D(Q)-c}{4}\right\rfloor+b
+ \le 2q+2-c/6 .
+\end{equation}
+Thus $j\le2q+1$. If $j=2q+1$, the last inequality forces
+$c\le6$. Substituting $1\le c\le6$ in the first bound
+with $\D(Q)\le4q+4$ gives $c=3$ or $4$ and $b=1$.
+Consequently at most two components have positive demand,
+and neither can be a five-cycle with positive demand, as
+that would require two more components in $G[Y]$.
+
+\paragraph{Reducing the use of temporaries.}
+Process one component as in Theorem~\ref{double}. Suppose
+it has $t$ temporary reservations. In an ordinary construction
+with a possible single extra request, at most
+$\lceil t/2\rceil$ temporary vertices need actually be used.
+Indeed, if the extra slot is real, set aside its path as
+before. After ignoring all temporaries, every set $Z$ has
+at least
+\[
+ \left\lceil(2g_0(Z)-t-1)/2\right\rceil
+ =g_0(Z)-\lceil t/2\rceil
+\]
+available paths. Restore $\lceil t/2\rceil$ of the temporary
+vertices as unrestricted choices for this component and
+apply Lemma~\ref{quota}. Without an extra request the loss
+is at most $\lfloor t/2\rfloor$. With an extra temporary
+slot, use it and apply this latter bound to $t-1$, giving
+$1+\lfloor(t-1)/2\rfloor=\lceil t/2\rceil$.
+
+If $j=2q+1$, at most two components have temporaries. Their
+combined use is at most $q+1$, since the total is odd.
+As $q\ge2$, this is at most $2q-1$. If $j=2q$, any
+ordinary construction with $t\ge2$ saves at least one.
+A five-cycle with $t\ge3$ does so as well since it uses
+only two slots. With $t=2$ use a pair crossing between
+the two temporary and the two other slots, by the five-cycle check in Theorem~\ref{double}.
+
+\paragraph{The last temporary vertex.}
+If fewer than $2q$ temporaries are used, the joining argument
+gives $p(Q)\le a+q-1$. For $X=\varnothing$ the preliminary
+bound $j\le2q+1$ already suffices. We need only consider
+$j=2q$ with the temporary reservations in different components.
+
+Process components without temporaries first, then the others.
+Just before the last component, either a temporary has been
+saved or $2q-1$ have been used. In the latter case some path
+has one temporary end and one end in $X$, by parity.
+Call this path $P$. We claim we can avoid either $P$ or the
+last temporary vertex $w$ in the final step.
+
+For an ordinary construction with no extra request we can
+omit $w$ by the preceding calculation. If $w$ is the extra
+choice, ignore $P$ in the ordinary choices. It has at most
+one free slot, so the doubled demand still suffices after
+rounding. If the extra choice is on $P$, set $P$ aside for
+it. This loses no ordinary slot, so we may omit $w$.
+
+Otherwise set aside the real path of the extra choice.
+Use the ordinary reservations, including $w$, exactly as
+in Theorem~\ref{double}. Write $T(Z)$ for the number of
+available paths meeting $Z$. Thus $T\ge g_0$. If $P$ and
+$w$ were both indispensable, each would meet a tight set
+$Z$ with $T(Z)=g_0(Z)$, since removing it would otherwise
+preserve all the inequalities. The union of the two sets is
+tight by submodularity of $T$ and supermodularity of $g_0$.
+But on that union the paths $P,w$ each supply at most one
+slot. Even including the one possible lost slot on the
+set-aside path gives at most $2T(Z)-1$ slots, writing $Z$
+for the union. This contradicts the $2g_0(Z)$ reservations.
+
+For a five-cycle, if $P$ has no reservation the claim is
+immediate. Otherwise choose a pair crossing between the two
+slots on $P,w$ and the remaining two slots. Its slots lie on
+distinct paths since $P,w$ each have only one free slot.
+
+In every case we either save a temporary vertex or leave
+$P$ untouched. In the latter case deleting the temporaries
+leaves at least one path with just one end outside $X$.
+Join paths with adjacent ends in $X$ as before. Joining two paths with one end each in $X$ can turn them
+into a path with both ends outside $X$. The order of joins
+therefore matters.
+
+First join only pairs for which at least one path has both
+ends in $X$, until this is impossible. A path with one end in
+$X$ is still present. Next join the remaining paths with a
+single end in $X$ in pairs whenever possible. If any such
+path remains, at most $q-1$ paths have both ends outside
+$X$, and the others give an independent set of size at most
+$a$. Otherwise, take one of the single ends used in the last
+pairing. It is nonadjacent to the ends of all remaining paths
+with both ends in $X$, by the stopping condition of the first stage.
+There are then at most $a-1$ of those paths and at most $q$
+others. This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{necessary}
+Suppose $K-x$ has the required path and $\D(B)=9$. If
+insertion fails then every $X$ as in Theorem~\ref{sharp}
+satisfies
+\[
+ \alpha(Q[X])\ge 1+\left\lceil\frac{5r+16}{4}\right\rceil .
+\]
+For $r=2$, every set whose removal leaves at most one cycle
+per component must contain eight independent vertices.
+\end{corollary}
+\begin{proof}
+By \eqref{deficit} and Theorem~\ref{sharp},
+$5r+15\le4p(Q)-\D(Q)\le4\max(0,\alpha(Q[X])-1)-1$.
+\end{proof}
+
+Taking $X$ to be a set meeting every cycle is allowed.
+So is taking all the vertices of degree at least three.
+For example, if one can remove a union of at most seven
+cliques to obtain a pseudoforest, the missing vertex can
+always be inserted in the two-twin construction.
+
+\section{Prescribed ends in a clique}\label{prescribed}
+A direct application to Hamilton paths uses the two slots
+at a separator vertex differently. In this section let $J$
+be a $9/4$-tough graph of order at least three, let $X$ be
+a clique and let $G=J-X$. All degrees used to describe a
+component of $G$ are taken within $G$.
+
+\begin{theorem}\label{clicends}
+Suppose that $G$ is a pseudoforest. Then $J$ has a Hamilton
+cycle. Moreover, if $G$ has no component of the second
+exceptional type in Theorem~\ref{onecycle}, any two distinct
+vertices of $X$ are the ends of a Hamilton path in $J$.
+\end{theorem}
+\begin{proof}
+If $J$ is complete both assertions hold. Otherwise it has
+minimum degree at least five, since deleting the neighbors
+of any nonuniversal vertex separates it from a nonneighbor.
+The order is then at least seven. A nonempty pseudoforest
+has a vertex of degree at most two, so $|X|\ge3$.
+
+For nonempty $Y\subseteq V(G)$ put $c=c(G[Y])$ and
+$A(Y)=N_J(Y)\cap X$. We have
+\[
+ |A(Y)|\ge h(Y)+\lceil c/4\rceil .
+\]
+Indeed if deleting $N_G(Y)\cup A(Y)$ disconnects $J$, apply
+toughness and round up. Otherwise only $Y$ survives, so
+$c=1$ and the entire clique of size at least three was deleted.
+
+Use the reservations in Theorem~\ref{sharp}. For any set of
+positive demand $g(U)$ its witness $Y$ gives
+\[
+ 2|A(U)|\ge g(U)+2\lceil c/4\rceil-b ,
+\]
+where $b$ is the number of extra requests counted there.
+Since $3b\le c$ this suffices for all reservations without
+temporary vertices. Processing the components leaves a
+linear forest with every end in the clique. Arrange these
+paths cyclically and join by clique edges. A single path
+has distinct ends and can be closed. With two paths at least
+one is nonsingleton because the graph has order at least three.
+This gives a Hamilton cycle.
+
+For the second assertion let $s,t$ be the prescribed vertices.
+Each extra request counted now requires at least five components
+of its witness, so $5b\le c$. Consequently
+$2\lceil c/4\rceil-b\ge2$. For $b=0,1$ this follows from
+$c\ge1,5$ respectively, and for $b\ge2$ use $c\ge5b$.
+Reserve one slot at $s$ and one at $t$ for the edge $st$.
+The remaining slots still suffice on every set. Start
+processing with the path $st$ and the other clique vertices
+as singletons. The argument of Theorem~\ref{double} applies
+unchanged, since each existing path has at most two free
+slots. The resulting Hamilton cycle contains $st$.
+Deleting this edge yields the required path.
+\end{proof}
+
+The extra two units used here protect the specified edge
+throughout the construction. Without a restriction on the
+triangle components the displayed lower bound can fall to
+one for $b=1$ and $c=3$ or $4$. This explains the restriction
+in the second assertion. It does not affect
+Theorems~\ref{double} and \ref{sharp}.
+
+\section{Verifying all ranks through small orders}
+\begin{theorem}\label{finite}
+Every graph of order at most nine with a rank function
+satisfying \eqref{rank} has an $R$-feasible cover.
+Under \eqref{strong} the conclusion holds through order eight.
+\end{theorem}
+\begin{proof}[Computational proof]
+The certificate is a finite branching calculation in
+\texttt{check\_insertion.cpp}. It suffices to generate any
+family of genuine covers such that no rank function can
+reject them all. For every nonempty set $S$ and $v\in S$,
+compute all last vertices of paths on $S$ starting at $v$.
+Initialize with the singleton and extend at the last vertex.
+Partition $S$ into the path through its least vertex and a
+cover on the complement. Store the set of ends and the subset
+of double ends. The algorithm omits a cover if distinct
+paths have adjacent ends or if an earlier cover has no more
+ends at any vertex. These omissions affect only the size of
+the family used as a certificate.
+
+For each stored cover the assertion of failure is the
+disjunction of
+\[
+ R(A)\le e(A)-1
+\]
+over nonempty subsets of its end support. This suffices by
+monotonicity. We branch on a disjunction with few alternatives.
+
+Maintain lower and upper bounds $l(S),u(S)$ for all ranks.
+Start with the cut lower bounds increased by monotonicity
+and with upper bound 999, valid by truncation. Both bounds
+at the empty set are zero. When imposing $R(A)\le k$ use
+\begin{align*}
+ l'(S)&=\max(l(S), l(S\cup A)+l(S\cap A)-k),\\
+ u'(S)&=\min(u(S),u(S-A)+k).
+\end{align*}
+These follow from submodularity and subadditivity respectively.
+An inconsistent interval closes a branch. So does a cover for
+which every failure alternative is impossible. A cover with
+a failure already forced needs no further branching.
+
+After all failures are forced, propagate monotonicity,
+subadditivity and the elementary submodular inequalities
+\[
+ R(S)+R(S-\{a,b\})\le R(S-\{a\})+R(S-\{b\})
+ \qquad(a,b\in S,\ a\ne b).
+\]
+An undetermined singleton rank with a reduced upper bound
+can be split at its current lower bound. Every split exhausts
+all integral possibilities. Any unclosed branch is reported
+as unresolved. There were none in the following runs.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Branching nodes}&\\
+Order&Graphs&\eqref{rank}&\eqref{strong}&Unresolved\\\midrule
+1&1&0&0&0\\
+2&2&0&0&0\\
+3&4&3&0&0\\
+4&11&24&15&0\\
+5&34&111&50&0\\
+6&156&841&368&0\\
+7&1,044&20,821&7,653&0\\
+8&12,346&1,476,397&512,513&0\\
+9&274,668&344,607,564&---&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second run, Proposition~\ref{bip}, Theorem~\ref{tree}
+and induction on order allow us to skip graphs with singleton
+or Hamilton-connected components. The counts are
+for unlabeled graphs including disconnected graphs. Branching
+node counts can depend on the order of tied alternatives.
+\end{proof}
+
+\paragraph{Reproduction.}
+Use a C++17 compiler and \texttt{geng} from nauty, starting
+in the repository root. The final command checks Lemmas~\ref{piece} and
+\ref{digit} and the calculations in Proposition~\ref{two} and Theorem~\ref{double}.
+\begin{small}
+\begin{verbatim}
+c++ -O3 -std=c++17 toughness/check_insertion.cpp -o /tmp/assign
+for n in 1 2 3 4 5 6 7 8 9; do
+    geng -q "$n" | /tmp/assign
+done
+for n in 1 2 3 4 5 6 7 8; do
+    geng -q "$n" | CLIQUE_TEST=1 /tmp/assign
+done
+python3 toughness/check_insertion_piece.py
+\end{verbatim}
+\end{small}
+Each summary line gives order, graphs, graphs decided before
+branching, graphs sent to branching, nodes, maximum array
+depth and unresolved graphs. Order nine may be divided into
+four parts using \texttt{geng -q 9 r/4} for $r=0,1,2,3$.
+
+\newpage
+\section{The remaining obstruction}
+Any counterexample to the list assertion in Theorem~\ref{slots}
+has at least ten vertices. For a stronger structural statement
+choose a smallest failure among all rank functions satisfying
+\eqref{rank}, if one exists. Every component then has
+at least two cycles, a cycle without five consecutive
+degree-two vertices and two adjacent high vertices.
+Otherwise the elimination theorems would give a smaller
+failure. This minimality argument changes the class of ranks.
+A failure for an arbitrary rank function would still have
+to be converted to ordinary lists or another graph obstruction
+to disprove \eqref{goal}.
+
+For the interchangeable vertex, Proposition~\ref{gap} requires
+a saving of one path in $Q$. Proposition~\ref{two} explains
+why the strategy of restricting every vertex of a separator
+to one attachment loses valid solutions. Theorem~\ref{double}
+allows two attachments even when a cycle might form. Its
+reservation argument still needs suitable requests for
+arbitrary components. The two examples in Section~13 refute auxiliary
+assertions only.
+
+\paragraph{A concrete sufficient condition for further progress.}
+For a connected graph $A$, consider requests as in
+Lemma~\ref{quota}. Suppose that for every $U$ their demand
+is at most $\max_{Y\subseteq U} b_A(Y)$ and that every
+selection admits a path cover using only selected ends.
+The proof of that lemma still works for \eqref{rank}, since
+adding $Y$ increases its right side by at least $b_A(Y)$.
+If such requests existed for every connected graph, we
+could eliminate all components and prove \eqref{goal}.
+For any proposed family of requests, a way to disprove the
+selection property is to give a set of vertices meeting each
+request in at least its requested size but supporting no set
+of ends of a path cover. This test can be applied before
+computing any ranks. The existence of suitable requests in
+general remains unresolved here.
+
+\begin{thebibliography}{3}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman,
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}, Discrete Applied Mathematics
+\textbf{99} (2000), 317--321.
+\bibitem{paths} \emph{Path covers and the $9/4$ toughness conjecture},
+\href{https://github.com/geneweng/math-open/blob/2ff1095/toughness/path_cover.tex}{revision 2ff1095}.
+\bibitem{six} \emph{Six contacts and three pairs},
+\href{https://github.com/geneweng/math-open/blob/2da329f/toughness/six_contacts.tex}{revision 2da329f}.
+\end{thebibliography}
+\end{document}
