@@ -1,0 +1,1365 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_joining toughness/joining.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz,needspace}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Joining paths across a constrained boundary}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Joining paths across a constrained boundary}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/6569c95/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Joining paths across a constrained boundary\par}
+\medskip
+{\large Cycle avoidance in the $9/4$ toughness conjecture\par}
+\end{center}
+\begin{abstract}
+We study the step of joining paths across a constrained boundary
+in the $9/4$ toughness conjecture. For a smallest failure we
+construct a spanning linear forest with a positive even number
+of paths crossing between the two sides. All constrained vertices
+outside the boundary are internal, and at most two boundary vertices
+are internal. We bound the degree sum at a missing edge and the vertex
+connectivity of the boundary. A separate sufficient condition uses Hall's theorem
+and keeps every intermediate graph acyclic. We also prove the
+capacity inequality when every constrained component has independence
+number at most two. For complete adjacency across the cut we
+determine an exact number of visits under an endpoint condition.
+The general conjecture remains open.
+\end{abstract}
+
+\section{The boundary problem}
+All graphs are finite and simple. Write $c$ for the number of
+components, $N$ for the external neighborhood and $p$ for the
+minimum number of paths in a spanning linear forest. Singletons
+are paths. The conjecture is
+\[
+ \max_{S\subseteq V(G)}\{9c(G-S)-4|S|\}\ge4p(G)+1
+ \qquad(G\ne\varnothing).
+\]
+This is equivalent to Hamilton-connectedness of every $9/4$-tough
+graph of order at least three \cite{paths}. A graph is $9/4$-tough
+if $4|S|\ge9c(G-S)$ whenever $c(G-S)\ge2$. The equivalent
+capacity problem \cite{capacity} partitions the vertices into
+constrained vertices $D$ and unrestricted vertices $L$. Suppose
+\begin{equation}\label{cut}
+ \rho(U)=9c(G[U])-4|N_G(U)|\le1\qquad(U\subseteq D).
+\end{equation}
+Must a spanning linear forest exist in which every vertex of $D$
+has degree two? Call such a forest feasible. We may complete $L$
+to a clique, as removing its internal edges preserves feasibility.
+
+Assume a failure and minimize $|D|$, then $|L|$, then maximize
+the number of edges between the sets. Sections 4--13 concern this minimum.
+We use one fact from \cite[Theorem 15]{capacity}. Every
+nonempty proper subset of $D$ has at least three neighbors, except
+possibly one singleton with two neighbors in $D$. Sections 2 and 3
+are independent of this minimality assumption.
+
+\paragraph{Where the construction stops.}
+In Section~4 we write $D=Y\cup B$ with $G[Y]$ a union of
+cliques. Theorem~\ref{cliqueb} makes every vertex of $Y$
+internal. Its paths ending in $B$ still need to be joined.
+Theorems~\ref{density} and~\ref{connectivity} give conditions
+under which this last step succeeds. Sections~14--15 show how
+compression can fail. Section~16 solves the joining problem for
+the chosen cut when every vertex of $B$ sees all of $Y$. Section~17
+allows missing edges as well.
+
+\Needspace{13\baselineskip}
+\section{Protecting two paths}
+This section is independent of minimality. Take a set $T$ of
+available vertices. An item must use two distinct vertices of
+its list $T_i\subseteq T$, from different classes of a partition
+of $T_i$. Represent the choice by an edge between those vertices.
+For example, for a Hamilton-connected component on at least two
+vertices, list all exterior neighbors. Group neighbors having
+the same unique contact vertex and leave all others in separate
+classes. A permissible pair gives a path through the component.
+For a singleton use singleton classes.
+
+\begin{theorem}\label{protect}
+Suppose the items can be assigned pairwise disjoint permissible
+pairs avoiding any one specified vertex of $T$, and an assignment
+exists. Fix up to two vertex-disjoint paths with distinct ends in
+$T$ and interiors outside $T$. There are permissible choices that
+together with the fixed paths form a linear forest. A vertex of
+$T$ outside the fixed paths may be used twice.
+\end{theorem}
+\begin{proof}
+Contract the interiors of the fixed paths to obtain a matching.
+Keep parallel edges, counting two as a cycle. With no fixed
+edge take any disjoint assignment. With one fixed edge avoid
+one end. With two, write them as $ab,cd$ and avoid $b$.
+An alternating cycle can only be a parallel pair at $cd$.
+Let $i$ be the item using $cd$ in such a pair.
+
+If $T_i$ contains $z\notin\{a,c,d\}$, replace one of $c,d$ by
+$z$ while retaining an end of a different class from $z$.
+The vertex $z$ currently has degree at most one. The replacement
+joins the opened cycle to a different path. Otherwise
+$T_i=\{a,c,d\}$, since the item must be able to avoid $c$.
+Take a new disjoint assignment avoiding $a$. It necessarily
+assigns $cd$ to $i$, and the only cycle is again the parallel
+pair. This time $a$ is free for the same exchange.
+\end{proof}
+
+\begin{proposition}\label{three}
+Three fixed paths can defeat the conclusion even with singleton
+classes and lists of size three.
+\end{proposition}
+\begin{proof}
+Use fixed edges $01,23,45$ and lists $\{0,1,2\}$ and $\{2,4,5\}$.
+Avoiding $2$ or $3$ use $01,45$. Avoiding $0$ or $1$ give
+the first item the other vertex and $2$, using $45$ for the
+second. The symmetric choices avoid $4$ or $5$. But avoiding
+parallel pairs forces both items to use $2$, already incident
+to $23$. This gives degree three.
+\end{proof}
+The example concerns prescribed paths. It places no restriction
+on reconstructions that change those paths.
+
+\Needspace{13\baselineskip}
+\section{Components of independence number two}
+A second way to avoid cycles is to reserve incidences for each
+component before constructing the paths. Write $K=G[D]$. For any
+component $A$ of $K$, define the budget
+\[
+ b_A(U)=\max_{W\subseteq U}
+ \left\lfloor\frac{9c(A[W])-4|N_A(W)|}{2}\right\rfloor .
+\]
+A reservation is a nondecreasing supermodular integer function
+$h_A$ with $h_A(\varnothing)=0$ and $h_A\le b_A$. It must also
+have the following property. Place incidences on the vertices of
+$A$ so each $U$ receives at least $h_A(U)$ in total. Partition
+them arbitrarily into groups of size at most two. Some path cover of
+$A$ must be able to assign each end to an incidence at its vertex,
+all in different groups. A singleton needs two assignments.
+
+\begin{lemma}[{\cite[Theorem 6]{capacity}}]\label{reserve}
+If every component has a reservation, \eqref{cut} gives a feasible
+forest.
+\end{lemma}
+\begin{proof}
+Give each vertex of $L$ two slots. Let $R(U)=2|N_G(U)\cap L|$
+for $U\subseteq D$. This is a submodular function counting slots.
+For each component $A$ take a maximizing $W_A$ in $U\cap A$.
+By \eqref{cut} applied to their union $W$,
+\[
+ \sum_A h_A(U\cap A)\le\sum_A b_A(U\cap A)
+ \le\left\lfloor\frac{9c(K[W])-4|N_K(W)|}{2}\right\rfloor
+ \le R(W)\le R(U).
+\]
+The integral sandwich lemma \cite[Lemma 4]{capacity} gives
+nonnegative integer multiplicities with sum on each $U$ between
+the left and right bounds. Hall's theorem matches these incidences
+to distinct neighboring slots. Start with $L$ as singletons.
+When processing $A$, group its reserved incidences by the current
+path bearing their slots. Each path has at most two free slots.
+Attach a cover of $A$ as in the definition. Each new path joins two
+different old paths and no old path participates twice. The result
+remains a linear forest and all processed vertices are internal.
+\end{proof}
+
+\begin{lemma}\label{pairs}
+In a two-connected graph $A$ with independence number at most
+two, the pairs that cannot be ends of a spanning path are precisely
+the separating pairs. No three vertices have all three pairs separating.
+\end{lemma}
+
+\begin{proof}
+For $p,q$ take a longest $p,q$-path oriented toward $q$.
+If some component $C$ lies outside it, $C$ has at least two
+neighbors on the path. No two are consecutive. Take the successor
+of each such neighbor except $q$. These successors are independent
+and miss $C$. Indeed if two successors were adjacent, for the two
+neighbors in path order take a detour through $C$ from the first
+to the second, reverse the intervening segment up to the first
+successor, then use their edge and finish the path. Thus at most
+one successor exists. Applying this also in reverse shows that
+$C$ sees exactly $p,q$ on the path. The path has an interior
+vertex by two-connectivity, so deleting $p,q$ disconnects $A$.
+The converse follows by deleting the ends of a spanning path.
+
+The graph has a Hamilton cycle. For example take a longest cycle.
+If a component lies outside, at least two cycle vertices see it
+and exactly the same successor argument, now in cyclic order,
+gives an independent triple. Suppose all pairs among $p,q,r$
+separate. On the cycle each of the three open arcs between
+successive marked vertices is nonempty. Deleting the ends of any
+one arc leaves its interior with no edge to the complementary open
+arc, since each arc is connected. One vertex in each of the three
+interiors gives an independent triple.
+\end{proof}
+
+\begin{theorem}\label{alpha}
+Every connected graph $A$ of independence number at most two
+has a reservation. In particular, \eqref{cut} suffices whenever
+every component of $G[D]$ has independence number at most two.
+\end{theorem}
+\begin{proof}
+Write $V=V(A)$ and $(t)_+=\max(0,t)$. Each function of the form
+$(d-\sum_{v\in V-U}m_v)_+$ below is supermodular for nonnegative
+weights, since its marginal increments are nondecreasing.
+
+For a singleton reserve three incidences there. For a graph of
+order at least two in which every pair is possible, reserve
+$(3-2|V-U|)_+$. These demands fit the budget by taking $W=U$
+when positive. In the second case the incidences meet at least
+two vertices and at least two groups, so two from distinct
+vertices and groups can be used. This includes the single edge.
+
+If $v$ is a cut vertex, $A-v$ consists of two cliques $C_1,C_2$.
+From each $C_i$ delete the unique neighbor of $v$ if there is
+just one and the clique has order at least two. Denote the resulting
+nonempty sets by $P_1,P_2$. Any pair across the two sets gives
+a spanning path through $v$. Reserve one incidence in each set
+and one in their union. In other words $h_A(U)$ counts how many
+of $P_1,P_2,P_1\cup P_2$ are contained in $U$. Each set $P_i$
+has at most one neighbor outside it, and the union has two
+components with at most two exterior neighbors, paying for the
+demands. Of the three incidences one can always choose two across
+the sets in different groups.
+
+It remains to consider a two-connected graph with a separating
+pair. Set $m_v=2$ on every vertex belonging to a separating pair,
+$m_v=3$ elsewhere, and put
+\[
+                 h_A(U)=\left(5-\sum_{v\in V-U}m_v\right)_+ .
+\]
+Omitting both vertices of any separating pair gives budget at
+least five. Thus $b_A(V)\ge5$ and $b_A(V-v)\ge5$ whenever
+$m_v=2$. Otherwise $b_A(V-v)\ge2$ by taking $W=V-v$.
+Omitting two vertices leaves a demand of at most one and
+$W=U$ pays it. All remaining demands vanish.
+
+Select five incidences with at most $m_v$ at $v$. This is
+possible since, writing $z_v$ for the available multiplicities,
+\[
+ \sum_{v\in V}\min(z_v,m_v)=
+ \min_{U\subseteq V}\left(\sum_{v\in U}z_v+\sum_{v\notin U}m_v\right)
+ \ge5.
+\]
+Suppose no pair on distinct vertices in distinct groups gives a
+spanning path. Any repeated vertex must then form a separating
+pair with every other represented vertex. Indeed a group containing
+an incidence elsewhere cannot contain both repetitions. There is
+another represented vertex, so every repeated vertex occurs only
+twice. Two repeated vertices and a third would contradict
+Lemma~\ref{pairs}. With at most one repetition, take one incidence
+at the repeated vertex if present and two single occurrences in
+different groups. With no repetition take three different groups.
+In either case the three vertices form three separating pairs,
+again impossible. In the one-repetition case use the property
+of the repeated vertex directly for its two pairs.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{A cut with clique components}
+Choose $Y\subseteq D$ by the following priorities, in order.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Maximize $c(G[Y])$.
+\item Minimize $|N_G(Y)|$.
+\item Maximize $|Y|$.
+\end{enumerate}
+Write $\F$ for the components of $G[Y]$ and $j=|\F|$.
+Set $S=N_G(Y)$, $B=S\cap D$, $T=S\cap L$. A component is
+active if it sees $B$. For $z\in B$ let $\F_z$ consist of the
+components seen by $z$, and put $E_z=N_G(z)\cap(L-T)$.
+
+\begin{lemma}\label{cutlem}
+We have $j=\alpha(K)\ge3$, all components of $G[Y]$ are cliques,
+and $D=Y\cup B$. Each $z\in B$ is complete to some component.
+If $|\F_z|=1$, then $|E_z|\ge2$. The cliques admit pairwise
+disjoint permissible pairs in $S$ as in Section~2. The inactive
+cliques alone admit such pairs in $T$ avoiding any one vertex of $T$.
+\end{lemma}
+\begin{proof}
+One vertex per component is independent, and an independent set
+achieves its own order in components. Theorem~\ref{alpha}
+forces $j\ge3$. A nonedge in a component
+would extend the independent set obtained from all other components
+by two. An omitted constrained vertex with no neighbor in $Y$
+increases the count. If $z$ has a nonneighbor in every clique,
+choose them together with $z$, again impossible. If $|\F_z|=1$,
+adding $z$ leaves the count unchanged, loses $z$ from the boundary
+and adds only $E_z$. Both tie breaks imply $|E_z|\ge2$.
+
+For the disjoint pairs, send two units to each component and
+then through its vertices to their neighbors in $S$. Use unit
+vertex capacities, except two for the sole vertex of a singleton.
+Each vertex in $S$ accepts one unit. The arcs into $S$ have
+unbounded capacity. A deficient cut gives $k\ge1$ components and a set
+$X$ of vertices in them such that their remaining union $U$
+meets each component and
+\[
+                  |X|+|N_G(U)\cap S|\le2k-1.
+\]
+Indeed take the component nodes on the source side and their
+vertices on the sink side for $X$. Omit any component wholly
+in $X$, which saves at least two units. This contradicts
+$4|N_G(U)|\ge9k-1$. For inactive components, forbidding one
+vertex gives instead $|N_G(U)|\le2k$. This forces $k=1$ and a
+boundary of size two containing the forbidden unrestricted vertex.
+The set is proper in $D$ since $j\ge2$, a contradiction.
+Integrality gives the pairs.
+\end{proof}
+
+
+\Needspace{13\baselineskip}
+\section{A joining rule for arbitrary boundaries}
+\begin{theorem}\label{many}
+Suppose the components have pairwise disjoint permissible pairs
+in $S$, and any new incident vertex can replace at least one end
+of a pair. For $U\subseteq B$ write $\F(U)=\bigcup_{z\in U}\F_z$
+and $E(U)=\bigcup_{z\in U}E_z$. If
+\begin{equation}\label{hall}
+                 |\F(U)|+|E(U)|\ge2|U|\qquad(U\subseteq B),
+\end{equation}
+the pairs can be changed to give a feasible linear forest.
+\end{theorem}
+
+\begin{proof}
+Use Hall's theorem to allocate two objects to each $z\in B$ from
+$\F_z\cup E_z$, all objects distinct. Represent a path through a
+component by an edge on its two ends. Initially these edges are
+a matching. In particular each vertex has at most one original
+incidence. Repeatedly choose any $z\in B$ of degree less than two.
+It can use an unused allocated object as follows.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item For a vertex $t\in E_z$, add the edge $zt$.
+\item For a component whose original edge does not contain $z$,
+replace one of its ends by $z$, keeping a permissible pair.
+\end{itemize}
+Mark the object used. The new incidence at $z$ is permanent.
+An original incidence at some other vertex may be lost, making
+that vertex eligible for a later turn. No degree can exceed two.
+
+We show that some choice always preserves acyclicity. Even before
+we impose acyclicity, any cycle after an operation would have
+to consist entirely of changed edges, with exactly one retained
+original incidence at every cycle vertex. Indeed each edge there
+retains at least one original incidence, since an exterior vertex
+cannot lie on a cycle. There are at most as many original
+incidences as cycle vertices. Equality follows and excludes every
+unchanged edge, including in a cycle of length two.
+
+If $z$ has already acted, it has used exactly one object and has
+lost its original incidence if it had one. Its other object can
+be used safely by the count above. If $z$ has never acted and
+one allocated edge contains $z$, that edge will remain unchanged
+when using the other object. Thus this choice too is safe.
+Otherwise both objects are available. To close a cycle the retained
+end must lie on the current path starting at $z$, possibly
+in its interior. Thus the unchanged edge to be modified must
+also lie there. A path with $k$ edges has at most $k+1$ original
+incidences. Each edge accounts for at least one, counting the
+exterior end of an added exterior edge as its own incidence.
+Hence at most one edge is unchanged. At most one object can
+therefore be unsafe. At most $2|B|$ operations suffice. Expand
+the component edges and add unused vertices as singletons.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{Two constrained boundary vertices}
+\begin{theorem}\label{two}
+In a minimum failure, the cut of Section~4 has $|B|\ge3$.
+If $|B|=3$, some two vertices of $B$ see at most three cliques
+between them, or altogether the three see at most five cliques.
+\end{theorem}
+\begin{proof}
+For a single boundary vertex \eqref{hall} holds by
+Lemma~\ref{cutlem}. Thus Theorem~\ref{many} proves the last
+assertion and excludes $|B|\le1$. If $B=\{x,y\}$ then
+\[
+       |\F_x\cup\F_y|+|E_x\cup E_y|\le3 .
+\]
+If one vertex sees only one clique it has at least two exterior
+neighbors. Thus both see just that clique. Then $K$ has only
+clique components, since the active component has independence
+number one by the choice of $Y$. This contradicts
+Theorem~\ref{alpha}. If there are two active cliques, each
+component of $K$ has independence number at most two. Indeed
+three independent vertices in the active part, together with one
+from every inactive clique, would contradict $j=\alpha(K)$.
+Again Theorem~\ref{alpha} applies. Thus there are three active
+cliques, $E_x=E_y=\varnothing$ and each vertex sees at least
+two cliques.
+
+In the assignment of Lemma~\ref{cutlem}
+we can insist on using both vertices. Insert a missing vertex,
+say $x$. Choose a clique seeing $x$ that does not already use
+$y$. There is such a clique since $y$ occurs at most once.
+The same argument works for $y$.
+
+Call a clique shared if it sees both vertices, and compatible if
+it admits the pair $x,y$. Every shared incompatible clique has
+a unique vertex seeing $\{x,y\}$ and has order at least two.
+On such a clique one can exchange $x$ for $y$ or conversely
+while retaining the assigned unrestricted end. If a single
+clique is initially assigned both $x,y$, take two other distinct
+cliques, one seeing each. They exist because each vertex still
+sees at least one and their union has size at least two.
+Reassign one end in each to finish. The only path between $x$
+and $y$ is the first one.
+
+Suppose now that $x$ is assigned to $F$, $y$ to $J\ne F$.
+All other cliques initially use only unrestricted ends.
+We use just the following operations, each preserving distinctness
+of the unrestricted ends still used.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Current assignment & Permitted change \\ \midrule
+Two unrestricted ends & Insert either incident boundary vertex\\
+Any, on a compatible clique & Use both $x,y$\\
+One constrained end, shared incompatible clique & Exchange $x,y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call the third clique $Q$. If $Q$ is compatible,
+use it for $x,y$. If $Q$ sees only $x$, the clique $F$ must see
+$y$. When $F$ is compatible use it for $x,y$, and insert $x$
+on $Q$. When $F$ is incompatible and $J$ is compatible, switch
+$F$ to $y$, use $J$ for $x,y$ and insert $x$ on $Q$.
+The vertex $y$ cannot see just two incompatible shared cliques
+since it must be complete to some clique. Thus the only remaining
+possibility here has $J$ seeing only $y$ and $F$ shared
+incompatible. Interchange the names for the case when $Q$ sees
+only $y$. Finally, if $Q$ is shared incompatible, any compatible
+one of $F,J$ can use both ends with $Q$ replacing the lost arm.
+In the absence of such a clique, completeness forces $F,J$
+to be one-sided, one for each vertex.
+
+The remaining pattern has a shared incompatible clique with
+unique contact $u$ and two one-sided cliques. If $xy$ is
+present, use the edge $xy$ to join the two initially assigned
+paths. If $xy$ is absent, replace $u$ in $Y$ by $x,y$. The
+shared clique remains nonempty, and the two one-sided cliques
+stay separate. The count is unchanged and the boundary loses
+$x,y$ while gaining at most $u$, contrary to the second priority.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{Using both ends of a reserved path}
+One may keep selected initial paths, especially those with two
+ends in $B$. This changes the count in Theorem~\ref{many}.
+For $\mathcal P\subseteq\F$ let $M$ be the set of their assigned
+ends in $B$.
+
+\begin{corollary}\label{fixed}
+A feasible forest exists if for all $U\subseteq B$,
+\[
+        |\F(U)-\mathcal P|+|E(U)|\ge2|U|-|U\cap M|.
+\]
+\end{corollary}
+\begin{proof}
+Allocate one object instead of two to each vertex of $M$, never
+allocating a component in $\mathcal P$. At such a vertex the
+original edge remains unchanged. It already gives one incidence
+and precludes a cycle containing the vertex by the count in
+Theorem~\ref{many}. The other vertices use the original argument.
+\end{proof}
+
+\paragraph{An example where preserving a path helps.}
+Take $B=\{x,y\}$ and three cliques $F,J,Q$. Suppose the
+initial paths have ends $x,y$ through $F$ and four distinct
+unrestricted ends through $J,Q$. Suppose $x$ sees $J$, $y$
+sees $Q$, and $E_x=E_y=\varnothing$. Then \eqref{hall} fails
+on $B$, but reserving the first path suffices. A separate pair
+of cliques for each vertex would require four cliques.
+
+\paragraph{A necessary shortage.}
+In a minimum failure, choose any initial assignment and any
+$\mathcal P$. Let $U$ be inclusion-minimal violating the last
+display. Write $d(z)=2-[z\in M]$ and let $m(U)$ denote the
+number of objects on the left. The deficit $d(U)-m(U)$, with
+$d(U)=\sum_{z\in U}d(z)$, is one or two. Indeed, for each
+$z\in U$, minimality gives
+\[
+ 0\le m(U)-m(U-z)\le d(z)-(d(U)-m(U)).
+\]
+If the deficit is two, all vertices in $U$ lie outside $M$
+and every available object in their union is seen at least
+twice. If it is one, a vertex outside $M$ has at most one
+object private to it inside $U$, and a vertex of $M$ has none.
+
+\Needspace{13\baselineskip}
+\section{Joining vertices inside the boundary}
+There is another way to save two choices at a time. The edges
+of a path forest on unused boundary vertices are themselves
+available for joining. They can be contracted before applying
+the incidence count.
+
+\begin{theorem}\label{internal}
+Let $A$ be the vertices of $B$ not used in the initial disjoint
+assignment. Take a linear forest $J$ in $G[A]$, with isolated
+vertices allowed. Define $d(z)=2-\deg_J(z)$ on $A$ and $d(z)=2$
+on $B-A$. If for every $U\subseteq B$
+\[
+           |\F(U)|+|E(U)|\ge\sum_{z\in U}d(z),
+\]
+a feasible forest exists. One may also reserve paths as in
+Corollary~\ref{fixed}, subtracting one from $d$ on $M$ and
+deleting the reserved cliques from $\F(U)$.
+\end{theorem}
+\begin{proof}
+Use Hall's theorem for these multiplicities. Contract each
+nontrivial path of $J$ to a vertex. It has no original incidence,
+since the initial assignment avoided $A$. Every contracted
+vertex has two allocated objects, one at each actual end.
+Use both, directing the new incidences to the prescribed ends.
+No cycle at such a vertex is possible by the count in
+Theorem~\ref{many}, which requires an original incidence at
+each cycle vertex. The other vertices act as before, using the
+same count on the contracted graph. Expanding each path of $J$
+preserves acyclicity and gives degree two to all its vertices.
+\end{proof}
+
+\begin{corollary}\label{unused}
+In a minimum failure, if all cliques admit disjoint pairs
+entirely in $T$, then $G[B]$ has no spanning path.
+\end{corollary}
+\begin{proof}
+If $B$ is missed entirely and admits a spanning path, take it
+for $J$. Only its ends have positive demand. Every single vertex
+has at least two choices by Lemma~\ref{cutlem}, so the displayed
+condition holds.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{An even number of paths across the boundary}
+Call a path with one end in $B$ and one in $L$ an \emph{arm}.
+We seek a spanning linear forest with ends in $B\cup L$, a
+positive even number of arms and at most two internal vertices
+in $B$. Call this the target of Sections~9--11. Include unused
+vertices of $B\cup L$ as singleton paths. No edge inside $B$
+will be needed. Start with a disjoint assignment as in
+Lemma~\ref{cutlem}. A positive even arm count already suffices.
+
+\begin{lemma}\label{parity}
+If a disjoint assignment has at least three arms, the target
+is attainable.
+\end{lemma}
+\begin{proof}
+Consider an odd number $m\ge3$ of arms. If the clique of an
+arm permits two ends in $B$, replace its unrestricted
+end by a different vertex of $B$, keeping the original constrained
+end. This is possible by the partition rule. If the new vertex
+is used already, it is the end of a different path. The change
+thus joins two paths and leaves $m-1$ arms in total. Indeed the
+modified path with both ends in $B$ just extends the other path.
+At most one vertex in $B$ becomes internal in this operation.
+
+If the clique admits two ends in $T$, we can instead replace
+its constrained end by a different vertex of $T$. Should that
+vertex already be an end of another path, the modified path
+merely extends the latter, so again $m-1$ arms remain.
+
+Now suppose neither change is possible for any arm. For its
+clique $F$ the two sets $N_G(F)\cap B$ and $N_G(F)\cap T$
+are each contained in a single class of the contact partition.
+A singleton $F$ would have two neighbors including a member of
+$T$, impossible. For a nonsingleton, a side having at least two
+neighbors uses a unique contact in $F$. The other side, if it
+has a single neighbor, may have multiple contacts. If the $B$ side
+has at least two neighbors, delete the unique contact there.
+The remainder has at most two boundary vertices if the $T$
+side has one neighbor, impossible by Section~1. If only the $T$
+side has at least two neighbors, deleting its unique contact
+leaves at most two neighbors. Hence this can occur for at most
+one arm, by the unique exception in Section~1. Both sides
+having only one neighbor is excluded directly.
+
+Suppose both sides have at least two neighbors. They use distinct
+unique contacts $b,t$ in $F$. Deleting these leaves at most two
+boundary vertices for the remainder. Except for at most one arm
+over all cases, $F$ therefore consists just of $b,t$. Replace
+its path by two paths, each through one of $b,t$, using two ends
+on its own side. Retain the two original ends and choose one
+additional end in $B$ and one in $T$. Each new path has a private original
+end and so cannot be in a cycle. Each extends another path at
+most, preserving its end types, even when both extend opposite
+ends of the same path. Only one vertex in $B$ can become
+internal. Thus $m-1$ arms remain, as required.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{The last arm}
+\begin{lemma}\label{last}
+If a disjoint assignment has just one arm, the target is attainable.
+\end{lemma}
+\begin{proof}
+Assume the target is impossible. In all cases below each of
+the two arms uses at most one previously assigned end of a
+$B$-path internally. All unused ends become singletons.
+Write $b,t$ for the ends of the unique arm through $F$. Any
+edge between $B-b$ and $L-t$ would join two paths to make
+a second arm, using singleton paths for unused vertices.
+Thus there is no such edge. Any other clique using two ends in
+$B$ can have no neighbor in $T-t$. Otherwise introducing it
+in place of one end creates the second arm, possibly extended
+by a path with both ends in $T$. Similarly all other cliques
+using two ends in $T$ have no neighbor in $B-b$.
+
+Let $X$ consist of $B-b$ and all cliques assigned two ends
+in $B$. Then $|X|\ge2$ by Theorem~\ref{two}. Call an edge
+from $b$ to $L-t$ or to a clique assigned two unrestricted
+ends a left alternative. Call an edge from $t$ to $B-b$ or to
+a clique assigned two constrained ends a right alternative.
+
+If a left alternative exists, $F$ cannot have a permissible pair
+$b',t$ for $b'\in B-b$. Otherwise move the arm to that pair
+and use the alternative to create a second arm at $b$.
+The first arm may extend a path on the $B$ side, and the
+second may extend or reroute one on the $L$ side. The sides are
+disjoint. Since $N_G(X)$ is contained in $\{b,t\}$ together
+with its contacts in $F$, it has at least one such contact.
+Thus $t$ and all neighbors of $F$ in $B-b$ have the same unique
+contact $u$ in $F$. A right alternative is necessary, since
+otherwise $N_G(X)\subseteq\{b,u\}$.
+
+With a right alternative, the same exchange precludes every
+permissible pair $b,t'$ with $t'\in T-t$. Such a neighbor $t'$
+exists, since $X\cup F$ has at least three neighbors and sees
+only $b,t$ and these other unrestricted neighbors. Thus $b$
+and all of them use a single contact $w$. A left alternative
+must exist, since otherwise $(X\cup F\cup\{b\})-w$ has at most
+the neighbors $t,w$.
+
+If either alternative exists we now have both, with $u\ne w$
+since $b,t$ are compatible. Any remainder $F-\{u,w\}$ is
+nonadjacent to $X$. Its union with $X$ has at least two
+components and at most the four neighbors $b,t,u,w$, violating
+\eqref{cut}. Thus $F=\{u,w\}$. Use $b'ut$ and $bwt'$,
+extending the old paths at $b',t'$ if necessary. These arms
+are disjoint, a contradiction.
+
+Suppose neither alternative exists. If $bt$ is present, use it
+as one arm. There are at least two contacts in $F$ from $B-b$
+by the boundary of $X$, and at least one neighbor $t'\in T-t$
+by the boundary of $X\cup F$. Thus one can span $F$ from
+some $b'\in B-b$ to $t'$, giving the other arm.
+
+In the remaining case put $Z=X\cup\{b\}$. All neighbors of
+$Z$ are in $F$. Thus $B$ has at least three distinct contacts
+in $F$, and $B-b$ at least two by considering $X$. The vertices
+$t$ and $T-t$ have distinct representatives $p,q$ in $F$, one
+each. Indeed both have neighbors there by the boundary of
+$X\cup F$. If their only contact were the same vertex $v$,
+then $(Z\cup F)-v$ would have at most one neighbor.
+
+Select distinct representatives of $b$ and $B-b$ in $F$, with
+at least one outside $\{p,q\}$. If $b$ sees such a vertex,
+take it and use the two choices for $B-b$. Otherwise choose
+an outside contact for $B-b$ and any contact for $b$.
+There are now two entrance contacts and two exit contacts in
+$F$ with at most one coincidence. Pair equal contacts if present,
+using that vertex as a singleton. Between two distinct contacts
+include all unassigned vertices of the clique. These two paths
+give disjoint arms, since $b,t$ were freed and the other two
+ends extend paths on different sides.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{Releasing ends in a disjoint assignment}
+\begin{theorem}\label{cliqueb}
+In a minimum failure there exists a spanning linear forest with
+all ends in $B\cup L$, a positive even number of arms and at most
+two internal vertices in $B$. It uses no edge inside $B$.
+\end{theorem}
+\begin{proof}
+Suppose the target is impossible. By Lemmas~\ref{parity} and~\ref{last}
+every disjoint assignment has zero arms. Fix one assignment.
+Color each clique according to the side, $B$ or $L$, of its
+two ends.
+
+\paragraph{Releasing an end.}
+If a vertex of $S$ is avoidable by some assignment, it can
+be avoided without changing any colors. To see this, use the
+integral network of Lemma~\ref{cutlem}, taking a starting flow
+realizing the fixed assignment. If the vertex is used, subtract
+the starting flow from a flow avoiding it. The signed difference
+decomposes into directed cycles of residual arcs, reversing
+negative arcs. On a simple cycle through the reversed arc from
+the sink to the vertex, omit the sink. The remaining directed
+path goes from the vertex to an unused end. Read it backwards.
+At each step from one boundary vertex to the preceding one, a
+single clique exchanges one end for the currently unused vertex.
+Indeed, between consecutive boundary vertices the path stays
+in one clique's network, since every arc out of the source is
+saturated in both flows. Pushing a unit along this segment and
+adjusting the two sink arcs is feasible. The segments are
+arc-disjoint and the unused position moves back along the path.
+No exchange can change sides since the first such step would
+produce exactly one arm. This proves the assertion.
+
+By the flow proof of Lemma~\ref{cutlem}, every vertex of $S$
+can be avoided except possibly members of the neighborhood of
+the exceptional singleton of Section~1. In particular every
+member of $T$ is avoidable. A clique colored $B$ thus has
+no neighbor in $L$. Otherwise free that neighbor and introduce
+it on the clique, giving one arm. Likewise every $B$ neighbor
+of a clique colored $L$ must be unavoidable.
+
+Let $Z$ be $B$ together with all cliques colored $B$. Every
+contact from $Z$ to its complement is at a vertex of $B$.
+At least three distinct vertices of $B$ have such contacts.
+Otherwise delete the at most two vertices with contacts from
+$Z$. The remainder contains a vertex of $B$ by Theorem~\ref{two}
+and has at most two neighbors. It can only be the exceptional
+singleton. But this would require $|B|=3$ and no clique colored
+$B$, so the remaining vertex sees a clique colored $L$, contrary
+to its retention.
+
+Include unused vertices as singleton paths. Form a bipartite
+graph on the paths on the two sides using the contacts just
+described. Two independent edges suffice. Indeed a contact at
+a member of $L$ directly joins two paths to make an arm. A
+contact to the interior of a clique colored $L$ introduces the
+vertex of $B$ as one of its ends, releasing the displaced
+unrestricted vertex as a singleton. This too gives an arm.
+The two operations concern disjoint paths, so they give two
+arms, with at most two vertices of $B$ becoming internal.
+
+If there are no two independent edges, all edges have a common
+path. It must be a path on the $L$ side since three vertices
+of $B$ have contacts and at most two belong to a single path.
+At least one contact is a direct edge $bt$ to a vertex $t\in L$,
+since only the two exceptional neighbors can see the interior
+of a clique colored $L$.
+
+Release $t$ without changing the colors, using the first
+paragraph if $t\in T$. Now $t$ is a singleton. Again all
+contacts must have a common path on the $L$ side. The edge
+$bt$ forces this to be the singleton $t$, giving
+$N_G(Z)=\{t\}$. This contradicts \eqref{cut}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{corollary}\label{complete}
+In a minimum failure $B$ cannot be a clique.
+\end{corollary}
+\begin{proof}
+Take the forest of Theorem~\ref{cliqueb}. If $B$ is a clique,
+join all paths with both ends in $B$, including singleton
+paths, between the first two arms in any order. Pair the
+other arms and join the $B$ ends in each pair. Only ends
+in $L$ remain and each join merges two different paths.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{A degree condition inside the boundary}
+Write $b=|B|$ and let $r(v)=b-1-\deg_{G[B]}(v)$ count the
+other vertices of $B$ missed by $v$. We give a degree
+condition that suffices for the last step of Corollary~\ref{complete}.
+
+\begin{lemma}\label{circle}
+Suppose a spanning linear forest with ends in $B\cup L$ has a
+positive even number of arms. Pair the arms arbitrarily and
+temporarily join the unrestricted ends within each pair.
+Together with the paths having both ends in $B$ this gives $k$
+paths with both ends in $B$, counting singletons. If $k\ge2$ and
+\[
+          r(x)+r(y)\le k-2
+          \qquad(x,y\in B,\ x\ne y,\ xy\notin E(G)),
+\]
+then a feasible forest exists.
+\end{lemma}
+\begin{proof}
+Arrange the $k$ paths on a circle in either orientation,
+minimizing the number of missing joins between successive paths.
+Suppose $xy$ is missing, directed from $x$ to $y$ in this order.
+Consider any other join $uv$ in its cyclic direction. If
+$xu$ and $yv$ both exist, reverse the whole sequence from $y$
+through $u$, including the orientations of those paths.
+The joins $xy,uv$ are replaced by $xu,yv$, an improvement.
+
+The $k-1$ candidate vertices $u$ are distinct and exclude $x$.
+At most $r(x)$ fail the first adjacency. The $k-1$ candidates
+$v$ are also distinct and exclude $y$, so at most $r(y)$ fail
+the second. Thus some reversal succeeds. This argument also
+allows singleton paths, for which the incoming and outgoing
+ends coincide.
+
+The resulting circle uses only actual edges for its joins.
+Since some path contains a temporary edge it has at least two
+vertices, and with $k\ge2$ the circle is a simple cycle.
+Deleting all temporary edges opens it into paths whose ends
+are in $L$. Restore the paths with both ends in $L$ that
+were set aside at the start.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={font=\small}, dot/.style={circle,fill=ink,inner sep=2pt},
+ terminal/.style={circle,draw=teal,fill=white,line width=1pt,inner sep=2.35pt}]
+\foreach \ox in {0,6.45}{
+\begin{scope}[xshift=\ox cm]
+\draw[ink,very thick] (0,1.8)--(1.3,1.8) (3.3,1.8)--(4.6,1.8)
+(0,0)--(4.6,0);
+\foreach \x/\y in {0/0,0/1.8,4.6/0,4.6/1.8}{
+\node[dot] at (\x,\y) {};
+}
+\foreach \x in {1.3,3.3}{\node[terminal] at (\x,1.8) {};}
+\node[above,teal] at (1.3,1.9) {$s$};
+\node[above,teal] at (3.3,1.9) {$t$};
+\node[left] at (-.03,1.8) {$x$};
+\node[right] at (4.63,1.8) {$y$};
+\node[left] at (-.03,0) {$u$};
+\node[right] at (4.63,0) {$v$};
+\end{scope}}
+\draw[teal,dashed,thick] (1.4,1.8)--(3.2,1.8);
+\draw[teal,very thick] (0,0)--(0,1.8) (4.6,0)--(4.6,1.8)
+(6.45,0)--(6.45,1.8) (11.05,0)--(11.05,1.8);
+\node at (2.3,.9) {Temporary edge $st$};
+\node at (8.75,.9) {Open at $s,t$};
+\end{tikzpicture}
+
+\begin{minipage}{.93\linewidth}\small
+\textbf{Figure 1.} The dark segments represent two arms and
+one path with both ends in $B$. The actual joins $xu,yv$
+and the temporary edge $st$ give a cycle. Removing $st$ gives
+a path with unrestricted ends. With several temporary edges
+the same deletion yields a linear forest.
+\end{minipage}
+\end{center}
+
+\Needspace{9\baselineskip}
+\begin{theorem}\label{density}
+In a minimum failure there are nonadjacent $x,y\in B$ with
+\[
+             r(x)+r(y)\ge \max\{2,\lceil b/2\rceil-1\}.
+\]
+In particular $\delta(G[B])\ge\lceil3b/4\rceil$ is impossible.
+\end{theorem}
+\begin{proof}
+For $b\le6$ the nonedge in Corollary~\ref{complete} suffices.
+Suppose $b\ge7$. Apply Theorem~\ref{cliqueb} and arrange the $k$
+paths as in Lemma~\ref{circle}, minimizing missing joins. Write
+$s$ for the number of singleton paths in this circle. Counting
+distinct vertices of $B$ appearing as ends gives
+\[
+              2k-s\ge b-2,\qquad k\ge3 .
+\]
+Some join $xy$ is missing, since otherwise the construction
+of Lemma~\ref{circle} succeeds. Let $h$ of $x,y$ be on singleton
+paths. The $k-1$ candidate joins must all fail at least one
+adjacency test. If $y$ is not a singleton it cannot occur as
+a candidate $u$, since it is the first vertex of its path and
+only last vertices are candidates. Thus at most $r(x)-1$
+candidates then fail at $x$. There is the same saving at $y$
+when $x$ is not a singleton. Consequently
+\[
+    r(x)+r(y)\ge k+1-h
+       \ge \left\lceil\frac{b-2+h}{2}\right\rceil+1-h
+       \ge \lceil b/2\rceil-1,
+\]
+using $s\ge h$ and $h\le2$. The stated minimum degree would give
+$r(x)+r(y)\le2\lfloor b/4\rfloor-2$, a contradiction.
+\end{proof}
+
+For example, if $b\ge7$, the missing edges within $B$ cannot
+form a matching. The same count gives more information when
+boundary vertices greatly outnumber cut components. With $s$
+singleton paths, the bound is at least
+$\lceil(b+s)/2\rceil-2$ by the first inequality above.
+In particular for any assignment already having a positive
+even arm count, every unused boundary vertex contributes a
+singleton without requiring an exchange.
+
+\Needspace{13\baselineskip}
+\section{A connectivity condition}
+Let $Q=G[B]$. Write $\kappa$ for vertex connectivity, with
+$\kappa(K_n)=n-1$. Another sufficient condition uses a matching
+of prescribed edges. We include the longest-cycle argument to
+specify exactly how the matching affects the count.
+
+\begin{lemma}\label{through}
+Let $H$ have a matching $M$ of size $m\ge1$. If
+$\kappa(H)\ge m+\alpha(H)$, then a Hamilton cycle contains $M$.
+\end{lemma}
+\begin{proof}
+Since $\kappa(H)\ge m+1$, the theorem of H\"aggkvist and
+Thomassen \cite{ht} supplies a cycle containing $M$. Take a
+longest such cycle $C$ and orient it. If a component $W$ remains
+outside, its set of neighbors on $C$ has size at least $\kappa(H)$.
+Indeed this follows by separation unless every vertex of $C$
+is a neighbor. In that case, since at least one edge of $C$
+is outside $M$, a detour through $W$ would extend $C$.
+
+At least $\kappa(H)-m$ neighbors of $W$ on $C$ have an
+outgoing edge outside $M$. Their successors miss $W$, since
+a detour could replace such an edge. These successors are
+independent. Otherwise replace the two outgoing edges by a path
+through $W$ between their tails and an edge between the two
+successors, reversing one intervening segment of $C$. This
+gives a longer cycle retaining $M$. Adding one vertex of $W$
+to the independent set contradicts $\alpha(H)$.
+\end{proof}
+
+\begin{theorem}\label{connectivity}
+In a minimum failure, with $j=\alpha(K)$ as in Section~4,
+\[
+                 \kappa(Q)\le \alpha(Q)+j\le 2j .
+\]
+More precisely, if $i$ vertices of $B$ are internal in the forest
+constructed in Theorem~\ref{cliqueb} and $m$ of the paired paths
+in Lemma~\ref{circle} are nonsingletons, then
+$\kappa(Q)\le\alpha(Q)+m+i-1$.
+\end{theorem}
+
+\begin{proof}
+Delete those $i$ internal vertices of $B$ from $Q$. For each
+nonsingleton path in the circle construction add an edge between
+its ends if absent. Mark all $m$ such edges, including those
+already present. The marks form a matching $M$ with $m\ge1$
+since there is a positive even number of arms. The resulting
+graph $H$ has
+\[
+        \kappa(H)\ge \kappa(Q)-i,\qquad
+        \alpha(H)\le\alpha(Q).
+\]
+If $\kappa(Q)\ge\alpha(Q)+m+i$, Lemma~\ref{through}
+applies. Expand all marked edges back into their paths and
+delete the temporary joins between arms. This gives the required
+forest after restoring the paths with both ends in $L$, a
+contradiction.
+
+For the numerical bound, the sum of the degrees at $B$ in the
+constructed forest is $2m+2i$. Pairing arms adds no degree at
+$B$, and the $m$ paths have $2m$ distinct ends there. Each
+clique in $Y$ uses at most two edges to $B$. In the split in
+Lemma~\ref{parity} one piece uses two and the other none.
+In Lemma~\ref{last} a split gives two pieces using one each.
+The construction uses at most two direct edges from $B$ to $L$,
+one per new arm. Hence $2m+2i\le2j+2$. The asserted inequalities
+follow.
+\end{proof}
+
+\paragraph{A refinement.}
+Let $j_B$ be the number of active cliques. Inactive cliques
+contribute no edge to $B$. Also $\alpha(Q)\le j_B$ since an
+independent set in $B$ extends by a vertex from every inactive
+clique. Thus
+\[
+          \kappa(Q)\le \alpha(Q)+j_B\le2j_B.
+\]
+If the construction uses at most one direct edge from $B$ to
+$L$, the bound improves by one since $2m+2i$ is even. In
+particular this improvement holds whenever the initial assignment
+has a positive even number of arms.
+
+\section{When a clique must be split}
+\begin{proposition}\label{split}
+There are arbitrarily large instances satisfying \eqref{cut}
+in which taking one path through each clique of the chosen cut
+cannot give a feasible forest, even with unrestricted ends reused.
+\end{proposition}
+\begin{proof}
+Use two disjoint cliques $F,J$ of orders $f,g\ge3$ with no
+edge between them. Take nonadjacent $x,y$ complete to both
+cliques. Let $D=F\cup J\cup\{x,y\}$, identifying cliques with
+their vertex sets. Let $L=\{s,t,r\}$ be complete to $F\cup J$
+with no edges to $x,y$.
+
+A nonempty tested set contained in $F\cup J$ has at most two
+components and at least five neighbors. A set meeting both
+$\{x,y\}$ and $F\cup J$ is connected and sees $L$. A nonempty
+subset of $\{x,y\}$ has at least six neighbors. These verify
+\eqref{cut}. The maximum component count is two. Among sets
+with this count, $F\cup J$ uniquely minimizes the boundary, with
+five neighbors compared with at least six for every other choice.
+
+\Needspace{9\baselineskip}
+Using a single traversal of each clique leaves only four end
+incidences. All four must go to $x,y$, since these vertices have
+no other neighbors. Each traversal must join $x$ to $y$, giving
+a cycle. Instead write $F=\{u_1,\ldots,u_f\}$ and
+$J=\{v_1,\ldots,v_g\}$ and take
+\[
+             s\,u_1\,x\,v_1\cdots v_g\,y\,u_2\cdots u_f\,t
+\]
+together with the singleton $r$.
+\end{proof}
+
+The example rules out a universal construction using one
+visit per clique. It satisfies the conjectured capacity test.
+Theorem~\ref{alpha} in fact handles its entire class of constrained
+components of independence number two.
+
+\paragraph{The remaining joining problem.}
+For the forest of Theorem~\ref{cliqueb}, delete its internal
+boundary vertices from $G[B]$. Mark the pairs joined by nonsingleton
+paths between two boundary ends. These pairs form a matching. The
+arms each terminate at a further vertex. An extension using
+only boundary edges exists exactly when the matching extends
+to a spanning linear forest with the arm vertices of degree one
+and all other vertices of degree two. Indeed compress each nonsingleton
+path between two boundary ends, remove the arms except for those
+ends, and set aside the paths with no boundary ends. Conversely
+expand each matching edge and restore those paths and arms.
+In this description a marked pair is a required edge even if
+the original graph lacks that edge. A second copy cannot be used.
+A failure for one particular choice of the forest still allows
+a different choice of paths through the cut.
+
+\Needspace{12\baselineskip}
+\section{A cut test with prescribed pairs}
+The matching in Section~14 cannot simply be replaced by paths
+of length two and then submitted to \eqref{cut}. Two new middle
+vertices alone would have score two, as observed in
+\cite[Section 14]{capacity}. Instead use their actual degree
+requirements to obtain a different necessary cut.
+
+Let $H$ be the remaining boundary graph, $A$ the set of arm
+ends in $H$ and $M$ the marked matching on vertices outside
+$A$. For $U\subseteq V(H)$ delete $V(H)-U$ from a proposed
+extension. The number of remaining paths is bounded above by
+$|A|/2+|V(H)-U|$. Every edge of $M$ with both ends deleted
+saves one in this upper bound, as does every deleted arm vertex.
+\begin{proposition}\label{necessary}
+If an extension exists, writing $J=H+M$, for every nonempty
+$U\subseteq V(H)$ and $W=V(H)-U$ one has
+\[
+         c(J[U])+|M[W]|+|A\cap W|\le |W|+|A|/2 ,
+\]
+where $M[W]$ counts marked edges internal to $W$.
+\end{proposition}
+\begin{proof}
+The number of paths remaining after deletion equals the number
+of remaining vertices minus the number of remaining edges.
+The deleted vertices had degree sum $2|W|-|A\cap W|$, and
+each internal edge was counted twice. Thus at most
+$2|W|-|A\cap W|-|M[W]|$ edges disappear. The initial
+path count was $|A|/2$, proving the result.
+\end{proof}
+
+\paragraph{Unbounded loss even at the minimum cut size.}
+Take any even $b\ge4$. Let $B=\{x_1,\ldots,x_b\}$ be independent
+and let $Y$ consist of $b$ mutually nonadjacent cliques
+$F_1,\ldots,F_b$ of order four. Take
+\[
+           |L|=\left\lceil(9b-1)/4\right\rceil-b .
+\]
+Join every vertex of $Y$ to every vertex of $B\cup L$, with
+no edges from $B$ to $L$. Set $D=Y\cup B$.
+A nonempty subset of $Y$ has at most $b$ components and at
+least $b+|L|$ neighbors. A nonempty subset of $B$ has $4b$
+neighbors, and a set meeting both parts is connected and sees
+$L$. Thus \eqref{cut} holds. The cut of Section~4 uniquely
+chooses $Y$, since competing sets with $b$ components have
+strictly more neighbors. Its boundary has the smallest size
+allowed by \eqref{cut} for this component count.
+
+With one traversal per clique the $2b$ end incidences must
+all go to $B$. This leaves no unrestricted end and forces a
+cycle. Nevertheless, since $|L|\ge b$, a disjoint assignment
+with $b$ arms exists by using $x_i$ and a different member of
+$L$ for each $F_i$. The compressed graph then has $b$ isolated
+vertices, $A=B$ and no marks. Taking $U=B$ violates
+Proposition~\ref{necessary} by $b/2$. Indeed the simpler test
+on $U$ already fails for every assignment with one visit per
+clique and distinct ends. If it gives $a>0$ arms and $m$ marks,
+then $a+2m\le b$ and
+\[
+              c(J[B])-a/2=b-m-a/2\ge b/2 .
+\]
+Here one uses even $a$ for the extension problem.
+
+A single split suffices. Partition $F_1$ into two
+nonempty paths $P,Q$ and write $F_i$ also for a spanning path
+in that clique. For distinct $s,t\in L$ take
+\[
+           s\,P\,x_1\,F_2\,x_2\,F_3\,x_3\cdots F_b\,x_b\,Q\,t .
+\]
+Add unused unrestricted vertices as singletons. This family
+disproves preservation of even a necessary cut under the proposed
+compression. It does not violate the $9/4$ conjecture.
+
+\Needspace{12\baselineskip}
+\section{An exact count for complete adjacency across the cut}
+We finish with a case in which the splitting problem has an
+exact solution. We need no minimality assumption for the formula.
+
+\begin{theorem}\label{fulljoin}
+Suppose $D=B\cup Y$ is a disjoint union with $B,Y$ nonempty.
+Let $G[Y]$ consist of $j$ disjoint cliques and let every vertex
+of $B$ see every vertex of $Y$. Assume \eqref{cut}. Put
+$n=|Y|$, $b=|B|$ and $p=p(G[B])$. If $p<n$ and there is no
+edge between $B$ and $L$, a feasible forest exists. The least
+possible number of path components on restricting such a
+forest to $Y$ is, with $e=1$ if all edges from $L$ to $Y$
+meet just one clique and $e=0$ otherwise,
+\[
+                       \max\{j+e,p+1\}.
+\]
+This allows arbitrary edges inside $B$ and from $Y$ to $L$.
+\end{theorem}
+\begin{proof}
+Every maximal path segment in $B$ must be flanked by segments
+in $Y$. On each path meeting $B$ there is at least one more segment
+of $Y$ than of $B$. Thus at least $p+1$ segments are needed.
+At least $j$ are needed, and when $e=1$ both outer segments on
+any path meeting $B$ lie in the same clique, forcing a split.
+In particular $p<n$ is also necessary under the assumption
+that there are no edges from $B$ to $L$.
+
+First let $b<j$. Use the flow proof of Lemma~\ref{cutlem}
+for the $j$ cliques, which needs only \eqref{cut} when no
+vertex is forbidden. At most $b$ cliques have a chosen end in
+$B$. Select $b+1$ cliques including all these. At most
+$\lfloor b/2\rfloor$ of the selected cliques have both ends
+in $B$, so at least two have an assigned end in $L$.
+Use those two cliques at the extremes of a chain of all $b+1$
+cliques, retaining one such end at each extreme. Insert the $b$
+vertices of $B$ between successive cliques, one per gap. All
+other cliques keep their two distinct ends in $L$. This uses
+exactly $j$ segments of $Y$. Here $e=0$ and $p\le b<j$.
+
+Now suppose $b\ge j$. There are two independent edges from
+$L$ to $Y$. Otherwise, since $D$ has at least two neighbors,
+every such edge has a common end $v\in Y$. The set $D-v$
+has at most one neighbor, impossible. Let $u,v$ be distinct
+contacts in $Y$ of two distinct unrestricted vertices.
+If $p\ge j$, split the cliques into $p+1$ nonempty paths with
+$u,v$ at ends of different paths. This is possible since
+$j+1\le p+1\le n$. Split their own clique first if they share
+one, and keep cutting paths as necessary. Alternate these paths
+with a minimum cover of $B$, placing $u,v$ at the outer ends
+and appending the two unrestricted vertices.
+
+If $p<j$ and two independent edges can be chosen on different
+cliques, use the same construction with $j$ whole cliques and
+$j-1$ paths of $B$. A minimum cover of $B$ can be cut to any
+size from $p$ to $b$. If no such choice exists, all edges from
+$L$ to $Y$ meet just one clique, say $F$. Indeed an edge to
+another clique would avoid one of the two different unrestricted
+ends. In this case $e=1$. Split $F$ into two paths
+with $u,v$ at opposite extremes of the chain. Insert $j$
+paths of $B$ in the gaps, possible since $p<j\le b$.
+This gives the required $j+1$ segments.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{theorem}\label{universal}
+In the cut of Section~4 in a minimum failure there must be a
+missing edge between $B$ and $Y$, even with arbitrary edges
+from $B$ to $L$.
+\end{theorem}
+\begin{proof}
+Suppose all these edges exist. We have $j\ge3$ and
+$p\le\alpha(G[B])\le j\le n$, with notation as above.
+The bound on $p$ follows by choosing one end from each
+path in a minimum cover. If $b<j$, the first construction of
+Theorem~\ref{fulljoin} works verbatim. Assume $b\ge j$.
+
+First suppose $p<n$. If both $B$ and $Y$ see $L$, select
+one edge from each to different vertices of $L$, possible
+since $D$ has at least two neighbors. Write $u\in B$ and
+$v\in Y$ for their contacts. Cut a minimum cover of $B$
+to make $u$ an end, costing at most one extra path, and
+cut further if needed to obtain at least $j$ paths. Their
+number $q$ is at most $n$ since $p+1\le n$. Split $Y$ into
+$q$ paths with $v$ an end of one. Alternate the two covers
+from $u$ to $v$ and append the selected edges. If only $Y$
+sees $L$, Theorem~\ref{fulljoin} applies.
+
+If only $B$ sees $L$, applying \eqref{cut} on $Y$ gives
+$b\ge j+1$. Choose two independent edges from $B$ to $L$,
+as in Theorem~\ref{fulljoin}. Make their contacts in $B$ ends
+of distinct paths by cutting at most two edges of a minimum
+cover. If they lie on one path, cut immediately after the
+first and immediately before the second in path order, counting
+a shared cut only once. If already on different paths, cut at
+most once at each. Increase the number of paths to at least
+$j+1$ by further cuts if needed. The resulting count $q$ is
+at most $n+1$. Insert $q-1$ paths of $Y$ in the gaps, using
+the selected edges at the extremes.
+
+Finally suppose $p=n$. Then $p=\alpha(G[B])=j=n$, so
+$Y$ is independent and $G[B]$ consists of $j$ cliques.
+Indeed every nonsingleton path of a minimum cover must have
+adjacent ends. Otherwise its two ends and one from each other
+path give an independent set larger than $p$. Thus every
+path can expose any of its vertices as an end by a cyclic
+shift, including trivially a path of order two. An edge between
+paths would let us merge them. Each path induces a clique
+by the equality with the independence number.
+
+By \eqref{cut} applied to $B$, at least $j+1$ vertices in
+$L$ see $B$. These edges have at least two distinct contacts
+in $B$, since deleting a sole contact would leave $j-1$ or
+more components with at most $j+1$ neighbors, impossible for
+$j\ge3$. If $Y$ sees $L$, take a mixed pair of edges as above.
+Every vertex of $B$ can already be made an end in its clique,
+so $q=j$ works. Otherwise $b\ge j+1$ as before. Choose two
+independent edges to $L$ from $B$. If the contacts are in the
+same clique, split it into two paths with these ends on separate
+paths. If they are in different cliques, make them ends and
+split any nonsingleton path once. We now have $j+1$ paths in
+$B$ with the required ends. Alternate with the $j$ singleton
+paths of $Y$ and append the edges to $L$. This completes
+the proof.
+\end{proof}
+
+\paragraph{An unbounded number of necessary splits.}
+Let $h\ge1$, take $4h$ cliques of order four in $Y$, and make
+$B$ independent of order $6h$. Join $Y$ completely to $B$ and
+to $3h$ unrestricted vertices. There are no edges from $B$ to
+$L$. The test \eqref{cut} holds. A nonempty subset of $Y$ has
+at most $4h$ components and at least $9h$ neighbors, and a
+nonempty subset of $B$ has at most $6h$ components and $16h$
+neighbors. Mixed sets are connected with at least $3h$ neighbors.
+For this specified partition Theorem~\ref{fulljoin} gives exactly
+$6h+1$ visits, an excess of $2h+1$ over the clique count.
+This partition differs from Section~4, where the independent
+set $B$ would give more components. The family in Section~15 retains
+the cut priorities of Section~4 and needs just one extra visit.
+
+\Needspace{14\baselineskip}
+\section{Allowing missing edges across the cut}
+The freedom to order the paths strengthens Theorem~\ref{universal}.
+
+\begin{lemma}\label{gaps}
+Suppose a chain alternates paths from two sides. On each side
+the paths are mutually disjoint. Fix the two outer paths and
+the orientation of every path. Assume the chain has either
+$r+1$ paths on one side and $r$ on the other, or $r+1$ paths
+on each side. If at most $r-2$ edges are missing across the
+two sides, then the chain can be realized by permuting paths
+within the two sides while preserving the fixed extremes.
+\end{lemma}
+\begin{proof}
+Call the sides $P,Q$. In the unequal case let $P$ have $r+1$
+paths. In the equal case the order is
+$Q_0,P_1,Q_1,\ldots,P_r,Q_r,P_{r+1}$, with $Q_0,P_{r+1}$
+fixed. We order the $P$ paths first. In the equal case ensure
+that $P_1$ can follow $Q_0$, possible since there are $r$
+choices and fewer than $r$ missing edges.
+
+Assign the $r$ free $Q$ paths to the $r$ gaps between successive
+$P$ paths. A missing edge forbids at most two positions in a
+single row of the assignment matrix, since one vertex of $P$
+can border at most two gaps. A Hall obstruction on $k$ rows
+requires at least $k(r-k+1)$ forbidden entries. For
+$2\le k\le r-1$, this is at least $2(r-1)$, exceeding the available $2(r-2)$ entries.
+For $k=r$ at least $r$ missing edges would be needed, one
+per row.
+
+A row can be forbidden everywhere only if at least
+$\lceil r/2\rceil$ missing edges touch its path. Hence there
+is at most one such candidate, regardless of the $P$ order.
+Ensure that this candidate has a gap by placing two entirely
+allowed $P$ paths consecutively. In the unequal case, at least
+three are allowed, at most two of them fixed at the extremes,
+so this is possible. In the equal case choose $P_1$ first
+as above. At least two allowed paths remain among the $r$
+others, only the last of which is fixed. Again put two allowed
+paths together. The remaining Hall obstruction is eliminated.
+\end{proof}
+
+\begin{theorem}\label{average}
+In the cut of Section~4 of a minimum failure the number $d$
+of absent edges between $B$ and $Y$ satisfies
+\[
+               d\ge \min\{b-1,j-2\},\qquad b=|B|.
+\]
+\end{theorem}
+\begin{proof}
+Add all $d$ edges. This preserves \eqref{cut}, since adding
+edges can only decrease the number of components of a tested
+set or increase its boundary. The construction of
+Theorem~\ref{universal} for the given partition used only
+\eqref{cut}, $j\ge3$ and $\alpha(G[B])\le j$, which persist.
+Its only edges between $B$ and $Y$ occur in an alternating
+chain. When $b<j$ the $b$ singleton paths of $B$ fill $b$
+gaps. When $b\ge j$ and both outer paths lie on the same
+side there are at least $j-1$ gaps on that side. When the
+outer paths lie on opposite sides there are at least $j$
+paths on each side. In all cases $r\ge\min\{b,j-1\}$ in
+Lemma~\ref{gaps}. If the bound failed, that lemma would
+avoid every missing edge, preserving the two attachments
+to $L$. This contradicts failure.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\paragraph{Sharpness for fixed outer paths.}
+For $r\ge2$ take $r+1$ singleton $P$ paths and $r$ singleton
+$Q$ paths. Fix the two extreme $P$ vertices. Let a single
+$Q$ vertex miss just the $r-1$ interior $P$ vertices and
+supply all other cross edges. Its two neighbors can never
+bound a common gap. This shows sharpness for the ordering
+lemma, leaving open whether the choice of the initial cover
+allows a stronger bound in the graph problem.
+
+\Needspace{17\baselineskip}
+\paragraph{Combined restrictions.}
+Let $j_B$ count the cliques meeting the neighborhood of $B$.
+With $Q=G[B]$ and $b=|B|$, the results give
+\[
+  b\ge3,\qquad \delta(Q)<\lceil3b/4\rceil,\qquad
+  \kappa(Q)\le\alpha(Q)+j_B,\qquad
+  b|Y|-|E(B,Y)|\ge\min\{b-1,j-2\},
+\]
+where $E(B,Y)$ denotes the set of edges across the indicated
+partition. In addition, some $U\subseteq B$ of order at least
+two violates \eqref{hall}. All restrictions refer to the same
+choice of $Y$.
+
+\paragraph{What remains.}
+In the minimum failure the boundary has a missing internal edge
+and a missing edge to the cut components. Neither missing edge
+alone determines which components to split. The distinction
+between the two examples is important. The loss on compressing
+fixed paths can be arbitrarily large even when one split suffices.
+For a prescribed partition, a large number of splits can also be
+unavoidable. A general argument would have to control the choice
+of paths as well as how to join them.
+
+\paragraph{Checks.}
+The accompanying \texttt{toughness/check\_joining.py} checks
+Lemma~\ref{pairs} on all $5{,}207$ labelled two-connected graphs
+of independence number at most two through order six. It also
+tests $2{,}626$ grouped selections, $63{,}865$ intermediate
+forests from a matching of size four, and all $256$ tested sets
+in the $f=g=3$ example. For Lemma~\ref{last} it checks
+$775{,}217$ choices of the four contact sets on cliques of
+orders three to five in the final case. For Theorem~\ref{density}
+it tests $174{,}250$ patterns blocking all reversals with two
+to nine paths. An independent subset dynamic program minimizes
+visits to $Y$ over spanning paths with both ends in the unrestricted
+clique. Concatenation in $L$ preserves the visit count. The
+program checks Theorem~\ref{fulljoin} on $1{,}145$ instances
+from nine size choices, including $597$ with $e=1$.
+For Lemma~\ref{gaps} the program tests $368{,}742$ alternating
+chains of singleton paths with $2\le r\le6$, including both
+choices of side sizes. It also confirms the five corresponding
+sharpness examples. Run
+\texttt{python3 -B toughness/check\_joining.py} from the repository
+root. The proofs do not rely on these checks.
+
+\Needspace{9\baselineskip}
+\begin{thebibliography}{3}\small
+\bibitem{ht} R. H\"aggkvist and C. Thomassen.
+\href{https://doi.org/10.1016/0012-365X(82)90078-4}{Circuits through specified edges}.
+\emph{Discrete Mathematics} \textbf{41} (1982), 29--34.
+\bibitem{capacity} \repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture}.
+\bibitem{paths} \repo{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\end{thebibliography}
+\end{document}
