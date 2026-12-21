@@ -1,0 +1,1177 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_capacity toughness/capacity.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Maximal bad vectors and the 9/4 toughness conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maximal bad vectors}
+\fancyhead[R]{\small\color{ink}Path covers and toughness}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/64decea/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Maximal bad vectors and the $9/4$ toughness conjecture\par}
+\medskip
+{\large A componentwise bound for assigning path ends\par}
+\end{center}
+\begin{abstract}
+We study the cut required when vertex capacities exclude the ends of
+every path cover. We prove the coefficient-four test for arbitrary
+graphs in which each component induced by finite capacities has at
+most nine vertices, is cubic of order at most fourteen, or belongs
+to one of several infinite classes including pseudoforests. The
+components can compete for the same unrestricted vertices. The
+proof converts a local requirement of $g$ distinct paths to a
+reservation of $2g-1$ incidences whenever $g>0$. The saving of one
+absorbs a rounding discrepancy separately in every component.
+An example of order sixteen forces reuse of a path. We handle
+its entire family. In a smallest failure we find a cut whose
+components admit simultaneous vertex-disjoint paths between
+boundary vertices. At least two boundary vertices must themselves
+be constrained.
+The general conjecture remains open.
+\end{abstract}
+
+\section{The capacity problem}
+All graphs are finite and simple. Let $c$ count components, including
+$c(\varnothing)=0$, and let $N_G(Y)$ be the external neighborhood
+of $Y$. A path cover $F$ is a spanning linear forest. Its end
+multiplicity at $v$ is $e_F(v)=2-\deg_F(v)$, so a singleton counts
+twice. A vector $a\in\{0,1,\infty\}^{V(G)}$ is \emph{bad} if no cover
+satisfies $e_F\le a$. It is maximal bad if every strict coordinatewise
+increase makes it feasible. Put
+\[
+ Z=\{v:a_v=0\},\quad B=\{v:a_v=1\},\quad D=Z\cup B,\quad
+ T=V(G)\setminus D,\quad K=G[D].
+\]
+The strong capacity test asks whether every maximal bad vector has
+a nonempty witness $Y\subseteq D$ with
+\begin{equation}\label{test}
+ 9c(K[Y])\ \ge\ 4|N_G(Y)|+4|Y\cap B|+2 .
+\end{equation}
+This suffices for every bad vector by increasing to a maximal one.
+Failure on a disconnected graph restricts to some connected component.
+
+\begin{theorem}\label{main}
+Every bad vector has a witness \eqref{test} if each component $A$
+of $K$ satisfies at least one of the following conditions.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item $A$ has at most nine vertices, or is cubic on at most fourteen vertices.
+\item $A$ has at most one cycle, is complete bipartite or is Hamilton-connected.
+\item Every vertex of degree at least three in $A$ has at least three
+neighbors of degree at most two in $A$.
+\item Every cycle in $A$ contains at least eight consecutive vertices
+of degree two in $A$.
+\end{enumerate}
+There is no bound on $|G|$, $|T|$ or the number of components of $K$.
+\end{theorem}
+The order claims in part 1 use a computer calculation. The other
+parts use explicit constructions. The earlier component result
+\cite[Theorem 13]{requests} charged two per vertex of $B$.
+Here we obtain the larger right hand side of \eqref{test}.
+
+\newpage
+\section{What maximality supplies}
+Write $p(G)$ for the minimum number of paths in a cover and
+$\D(G)=\max_S(9c(G-S)-4|S|)$. The universal test \eqref{test} is
+equivalent to the conjecture
+\begin{equation}\label{goal}
+                  \D(G)\ge4p(G)+1\qquad(G\ne\varnothing).
+\end{equation}
+This in turn is equivalent to Hamilton-connectedness of every
+$9/4$-tough graph on at least three vertices \cite{paths,requests}.
+Here toughness requires $4|S|\ge9c(G-S)$ whenever $c(G-S)\ge2$.
+We record a reduction that preserves the individual relaxations
+certifying maximality.
+
+\begin{lemma}\label{leaf}
+For every $b\in B$, attach a new leaf $t_b$ at $b$. Give $b$
+capacity zero and $t_b$ infinite capacity. This preserves feasibility,
+badness, maximal badness in both directions, and the score
+$9c(K[Y])-4|N_G(Y)|-4|Y\cap B|$ on every $Y\subseteq D$.
+\end{lemma}
+\begin{proof}
+More generally choose any subset of the coordinates in $D$ and raise
+each by one step in the respective problems. A cover in the original
+problem extends by adding a leaf edge precisely where the new degree
+requirement at $b$ is unmet. A vertex originally of capacity one
+needs degree at least one before the change and two afterwards.
+A relaxed vertex of that type needs zero and then one. Thus one leaf
+always suffices and no cycle is created. In the reverse direction
+deleting the leaves loses at most one incidence at each $b$.
+This proves equivalence for no relaxations and for every individual
+relaxation, which decides maximality. Each $b\in Y$ contributes exactly
+one new neighbor, and $K$ is unchanged.
+\end{proof}
+
+\begin{proposition}\label{paths}
+After Lemma~\ref{leaf}, make the unrestricted vertices a clique $L$.
+For $D\ne\varnothing$ the vector is maximal bad exactly when
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item there is no spanning path with both ends in $L$, and
+\item for each $z\in D$ there is a spanning path from $z$ to $L$.
+\end{enumerate}
+Equivalently, adjoining a vertex $u$ with neighborhood exactly $L$
+gives a non-Hamiltonian graph in which every missing edge at $u$
+creates a Hamilton cycle when added, provided the enlarged graph
+has order at least three and $L\ne\varnothing$.
+\end{proposition}
+\begin{proof}
+Edges inside $L$ have no effect on feasibility, since deleting any
+such edge changes degrees only in $L$. Join paths of a feasible
+cover successively at ends in $L$. With one relaxation, the single
+end outside $L$ must occur at the relaxed vertex, or the original
+vector was feasible. Start with its path and append all others.
+The converse follows by taking the spanning paths themselves.
+Deleting $u$ from a spanning cycle proves the last equivalence.
+\end{proof}
+
+For clarity, the transfer to \eqref{goal} uses seven copies
+\cite[Theorem 9]{requests}. Join all unrestricted vertices into one
+clique. Each copy forces at least one end in $D$. A deletion leaves
+at most one component meeting the clique. In each copy the union of
+the remaining components has its entire local boundary deleted, and
+therefore contributes at most one to the score if \eqref{test} fails.
+Thus $p\ge4$ and $\D\le16$, contradicting \eqref{goal}.
+
+\newpage
+\section{Reserving incidences before constructing paths}
+For a component $A$ of $K$ and $U\subseteq V(A)$ define
+\[
+ s_A(U)=9c(A[U])-4|N_A(U)|,\qquad
+ \C_A(U)=\max_{Y\subseteq U}\left\lceil\frac{s_A(Y)-1}{4}\right\rceil,
+ \qquad \B_A(U)=\max_{Y\subseteq U}\left\lfloor\frac{s_A(Y)}2\right\rfloor .
+\]
+The empty subset ensures nonnegativity. Call a nondecreasing
+integer function $g$ a demand if $g(\varnothing)=0$ and it is
+supermodular, that is,
+$g(U)+g(V)\le g(U\cup V)+g(U\cap V)$.
+A nonnegative integer vector $z$ dominates $g$ if
+$z(U)=\sum_{v\in U}z_v\ge g(U)$ for every $U$.
+
+\begin{lemma}[Integral sandwich {\cite[Lemma 5]{requests}}]\label{sand}
+If $R$ is nondecreasing, integral and submodular, $R(\varnothing)=0$
+and $g\le R$, then there exists an integer vector $z\ge0$ with
+$g(U)\le z(U)\le R(U)$ for every $U$.
+\end{lemma}
+\begin{proof}
+For a vertex $v$ choose an integer $x$ between
+$\max_U(g(U+v)-R(U))$ and $\min_V(R(V+v)-g(V))$, over sets
+omitting $v$. This is possible because
+\[
+ g(U+v)+g(V)\le g(U\cup V+v)+g(U\cap V)
+ \le R(U\cup V+v)+R(U\cap V)\le R(U)+R(V+v).
+\]
+Here $U+v$ denotes adjoining $v$. Set $z_v=x$. For remaining sets
+replace $g(U)$ by $\max(g(U),g(U+v)-x)$ and $R(U)$ by
+$\min(R(U),R(U+v)-x)$. The bounds on $x$ give normalization,
+nonnegativity and the required ordering. Monotonicity is immediate.
+For supermodularity take the maximizing lifts of two sets and use
+their union and intersection as candidates. The subtracted charges
+add to the same amount. The minimizing lifts work for submodularity.
+Induction on the number of vertices finishes the proof.
+\end{proof}
+
+\begin{lemma}\label{round}
+Suppose $g\le\C_A$ is a demand and every vector dominating $g$
+supports the ends of a cover of $A$. Then
+\[
+                    h(U)=\max(0,2g(U)-1)
+\]
+is a demand bounded by $\B_A$. If incidences at vertices dominate
+$h$, every partition of those incidences into groups of at most two
+allows a cover of $A$ whose ends use incidences at their own vertices
+from pairwise distinct groups.
+\end{lemma}
+\begin{proof}
+The map $j\mapsto(2j-1)_+$ is nondecreasing and has nondecreasing
+first differences. Thus marginal increments remain nondecreasing
+under composition. For integer $s$,
+$2\lceil(s-1)/4\rceil-1\le\lfloor s/2\rfloor$, giving the bound.
+If $g(U)>0$, the $2g(U)-1$ incidences guaranteed in $U$ meet
+at least $g(U)$ groups. The number of groups meeting a set is
+a submodular function $R$. Lemma~\ref{sand} gives a vector between
+$g$ and $R$. Its units can be matched to distinct incident groups
+by Hall's theorem. Take a cover supported by this vector.
+\end{proof}
+The subtraction of one is necessary for this calculation when
+$s\equiv2,3\pmod4$. Simply doubling $g$ can exceed $\B_A$.
+
+\newpage
+\section{Combining components}
+Call $h_A$ a reservation if it is a demand bounded by $\B_A$ and
+has the conclusion about groups in Lemma~\ref{round}. We use the
+strong test even when many capacity-one vertices occur.
+
+\begin{theorem}\label{combine}
+If each component $A$ of $K$ admits a reservation, every bad vector
+has a witness \eqref{test}.
+\end{theorem}
+\begin{proof}
+Suppose there is no witness. Apply Lemma~\ref{leaf} and denote the
+new graph by $J$. Write $L$ for its unrestricted vertices. Give each
+member of $L$ two distinct slots available at all of its neighbors in
+$D$. For $U\subseteq D$ write $R(U)$ for the number of available slots.
+By the absence of a witness,
+\[
+ R(U)=2|N_J(U)\cap L|\ge
+ \left\lfloor 9c(K[U])/2\right\rfloor-2|N_K(U)|.
+\]
+The left hand side is nondecreasing, so it dominates $\B_K$.
+The sum of the local demands $h_A$ is at most $\B_K$. Indeed,
+choose maximizing subsets independently in the components and take
+their union. The scores add, and rounding down their sum loses no
+more than rounding down separately.
+
+Apply Lemma~\ref{sand} to this sum and $R$. By Hall's theorem we
+can assign the resulting incidences to distinct slots at neighboring
+vertices of $L$. Make these reservations simultaneously, before
+joining any paths. Start with all of $L$ as singleton paths.
+
+Process components of $K$ in any order. Group incidences assigned
+to the current component by the existing path that bears their slots.
+Each such path has at most two free slots, since a used incidence
+consumes one unit of its endpoint's degree. Apply the reservation
+property. Append every path of the new cover at both ends to the
+assigned slots. All the existing paths used in this step are distinct,
+so the result is again a linear forest, and all processed vertices
+of $D$ are internal. Discard the unused reservations of this component.
+
+In particular two slots of the same private leaf can never both
+be used. They are available only at its parent and belong to the
+same group when that parent is processed. Thus even a singleton
+cannot use both. Deleting the leaves gives the required cover.
+\end{proof}
+
+\paragraph{Infinite families.}
+The two-slot constructions in \cite[Theorem 13]{requests} give
+reservations for pseudoforests, Hamilton-connected components and
+complete bipartite components. Each ordinary request $(P,t)$ selects
+$t$ distinct vertices of $P$. The demand of a family is
+\[
+ g(U)=\sum_{(P,t)}(t-|P\setminus U|)_+ .
+\]
+It is supermodular, and every dominating vector contains a selection.
+Indeed use a flow from requests to their allowed vertices, with unit
+capacity per request--vertex edge and the vector as vertex capacities.
+For each set $U$ of vertices on the source side of a cut, placing the
+request nodes optimally gives cut capacity $z(U)+\sum t-g(U)$.
+Integral flow proves the claim. Thus the constructions apply to
+any dominating vector. For parts 3 and 4 of Theorem~\ref{main}, the
+constructions of \cite[Theorems 13 and 16]{insertion} give $g\le\C_A$.
+In part 3 take the empty forest on the high-degree vertices. In part 4
+use the eight-vertex rule. Apply Lemma~\ref{round} and Theorem~\ref{combine}.
+
+\newpage
+\section{Finite certificates and their scope}
+\begin{proof}[Computational proof of Theorem~\ref{main}, part 1]
+On each connected graph $A$ in the indicated ranges,
+\texttt{check\_requests.cpp} in \texttt{GROUPED} mode produces requests
+with demand $g\le\C_A$ for which every selection supports all ends
+of some cover. For the empty set initialize the budget to zero.
+For nonempty $U$ take the maximum of its one-vertex deletions'
+budgets and
+\[
+ \left\lfloor\frac{9c(A[U])+2}{4}\right\rfloor-|N_A(U)|.
+\]
+This computes exactly $\C_A$. The checker computes possible last
+vertices of a path on each subset for each first vertex by deleting
+the last edge. It joins disjoint vertex sets at the level of covers,
+recording the sets with at least one and at least two ends.
+
+The search uses maximal vectors avoiding the stored covers to guide
+branching. Acceptance is independent of this heuristic. The checker
+recomputes demand on all subsets and enumerates every selection of
+the proposed requests. For each it must find a stored cover whose
+ends fit the selection. Omitting some covers could prevent certification
+but cannot invalidate a certificate. The flow argument in Section~4
+then gives the hypothesis of Lemma~\ref{round}. Apply
+Theorem~\ref{combine} to the resulting reservations.
+\end{proof}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class & Order & Graphs & Selections checked & Unresolved\\\midrule
+Connected &1&1&1&0\\
+&2&1&1&0\\
+&3&2&4&0\\
+&4&6&34&0\\
+&5&21&194&0\\
+&6&112&1,268&0\\
+&7&853&8,848&0\\
+&8&11,117&128,520&0\\
+&9&261,080&3,726,424&0\\\midrule
+Connected cubic &10&19&181&0\\
+&12&85&1,008&0\\
+&14&509&5,988&0\\\bottomrule
+\end{tabular}
+\end{center}
+The graphs are unlabeled. The smaller cubic graphs occur in the
+first nine rows. To reproduce the table use nauty's \texttt{geng}
+and a C++17 compiler from the repository root.
+\begin{small}
+\begin{verbatim}
+c++ -O3 -std=c++17 toughness/check_requests.cpp -o /tmp/groups
+for n in 1 2 3 4 5 6 7 8 9; do
+    geng -cq "$n" | GROUPED=1 /tmp/groups
+done
+for n in 10 12 14; do
+    geng -cqd3D3 "$n" | GROUPED=1 /tmp/groups
+done
+\end{verbatim}
+\end{small}
+The output columns are order, inputs, search nodes, selections,
+largest request count and unresolved inputs. Tie ordering can change
+the certificates and hence the selection counts.
+
+\newpage
+\section{When two ends must share a path}
+We next disprove the universal existence of reservations, even with
+arbitrary supermodular demands. The obstruction already occurs with
+two copies of the classical eight-vertex piece. A weaker condition
+allows an existing path to join two new ones. It handles arbitrarily
+many copies of this obstruction.
+
+Let $L$ consist of the octagon $012345670$ and the square $13571$,
+as in \cite{bbv}. Write $P=\{2,6\}$, $T_0=\{0,4\}$ and
+$A_0=V(L)\setminus T_0$. Two properties of $L$ will suffice.
+Every cover has an end in $A_0$, and
+\begin{equation}\label{piece}
+           s_L(Y)\le |P\cap Y|\quad (Y\subseteq A_0).
+\end{equation}
+Indeed a spanning path between $0$ and $4$ would force both
+$123$ and $567$ and then require a missing diagonal of the square.
+The score maxima according to $|P\cap Y|=0,1,2$ are $0,1,2$,
+respectively, over $16,32,16$ subsets \cite[Lemma 1]{requests}.
+
+Take $m\ge2$ disjoint copies of $L$. Join all their terminals
+$0,4$ into a clique $C$ to obtain $J_m$. Let $A$ be the union of
+their nonterminals, so $V(J_m)=A\cup C$.
+
+\begin{proposition}\label{limit}
+No $J_m$ admits a reservation as defined in Section~4.
+In particular the restriction to distinct groups fails on a connected
+graph of order sixteen. These graphs satisfy \eqref{goal}.
+\end{proposition}
+\begin{proof}
+By \eqref{piece} and additivity on subsets of $A$,
+$\B_{J_m}(A)\le m$. Equality follows by taking all $m$ attachment
+pairs $P_i$. Any cover must use at least one end in each $A_i$,
+since restriction to the original copy preserves nonterminal degrees.
+
+For a proposed reservation $h$, order the vertices of $A$ first,
+then the others. Give successive vertices the increments of $h$
+along this order. The vector dominates $h$ on every subset, since
+omitting earlier vertices can only lower each increment.
+There are $h(A)\le m$ incidences on $A$. Combine these into groups
+of two, with one singleton if needed. There are only $\lceil m/2\rceil<m$
+groups available to the $m$ required ends, a contradiction.
+
+The path $21345670$ allows pairing copies at their $0$ ends. Thus
+$p(J_m)=\lceil m/2\rceil$. Deleting the four odd vertices per copy
+isolates $2m$ vertices and leaves the terminal clique. Hence
+$\D(J_m)\ge9+2m\ge4p(J_m)+1$.
+\end{proof}
+
+The same argument gives a necessary inequality for every component
+with a reservation. If $d(U)$ is the fewest ends in $U$ over all
+covers, then $2d(U)-1\le\B(U)$ for every nonempty $U$. Pairing the
+incidences is allowed even if their vertices differ. The next
+construction explains exactly why this restriction costs too much.
+
+\newpage
+\section{Reusing a group without closing a cycle}
+Replace the distinct-group condition by the following rule. Regard
+the groups as vertices and each new path as an edge joining the groups
+used at its ends. The resulting multigraph must be a forest. A loop
+or a pair of parallel edges counts as a cycle. This rule suffices in
+Theorem~\ref{combine}, since contracting each existing path identifies
+its two slots and preserves the obstruction of forming a cycle.
+
+\begin{theorem}\label{reuse}
+Let $H$ be $J_m$, with any number of extra vertices in the terminal
+clique $C$ having no other neighbors. For every $m\ge2$, $H$ has
+a demand bounded by $\B_H$ satisfying the forest rule. Such
+components can be included freely in Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+Write $V=V(H)$, $P^*=\bigcup_i P_i$, $W=C\cup P^*$, and put
+$f(U)=|\{i:P_i\subseteq U\}|$. The union of these complete pairs
+has score $2f(U)$. Also $s_H(W)=2m+9$, since deleting the four
+odd vertices in every copy leaves $2m$ isolated vertices and $C$.
+
+\paragraph{The demand.}
+Let $q(U)=1$ if either $U$ contains $C$ and meets each $P_i$,
+or $U$ contains all but at most one vertex of $W$. Otherwise put
+$q(U)=0$. Use the function
+\[
+               h(U)=f(U)+q(U)+2[W\subseteq U].
+\]
+It is normalized, nondecreasing and supermodular. Indeed $f$
+and the last term are supermodular. A loss from $q$ is possible
+only if two qualifying sets have a nonqualifying intersection.
+If one contains all but one vertex of $W$, their union must
+contain $W$ and the last term more than pays. Otherwise both
+contain $C$ and their intersection misses some pair. The two
+sets contain different members of that pair and $f$ gains a unit.
+
+To see $h(U)\le\B_H(U)$, the score of $W$ pays for $h(W)=m+3$,
+and $2f(U)$ suffices as a score when $q(U)=0$. If only a clique
+vertex is missing from $W$, the rest scores $2m+5$. In the remaining
+case $C\subseteq U$ and $r=m-f(U)\ge1$ pairs have just one
+member present. For $r=1$ take $W$ less the missing attachment.
+Its score is at least $2m$, paying for $f(U)+1=m$. For $r\ge2$
+use $P^*\cap U$ alone. Its vertices have disjoint two-element
+neighborhoods, so its score is $2m-r\ge2(m-r+1)$.
+
+\paragraph{What is available.}
+A vector dominating $h$ supplies a primary choice in every $P_i$
+and three spare incidences in $W$. At least $m+1$ distinct vertices
+of $W$ are occupied. Otherwise just one vertex of each pair is
+occupied and the set of unoccupied vertices of $W$ has $q=1$.
+Also, if all incidences except the $m$ primary ones are in $C$,
+they occupy at least two clique vertices, since $h(W-\{t\})=m+1$
+for every $t\in C$. We can therefore keep just three spares,
+preserving both assertions. If an unchosen attachment vertex is
+occupied, keep one of its incidences. If there is any spare at an
+attachment, keep one such spare.
+
+\newpage
+\paragraph{Joining the paths.}
+Use one selected attachment per copy, possibly both in one copy,
+or one per copy and one selected clique vertex. The path $21345670$
+and its reflections work for a single attachment. For both use
+$210$ and $67534$. For a selected clique vertex use a singleton,
+detaching it from its copy if necessary. With attachment $2$ the
+paths omitting $0$ and $4$ are $2176534$ and $2135670$, respectively.
+Reflection gives the paths for attachment $6$. Extra clique vertices
+are initially singletons.
+
+Each selected incidence now has a separate path to a free end in
+$C$. Join those paths in pairs whenever their selected incidences
+are in the same group, thinking of the group as an intervening
+vertex. This yields paths with two free clique ends, and paths from
+unpaired incidences to free clique ends. If the latter paths are
+positive and even in number, pair them by clique edges, placing all
+paths with two free ends in the first join. The result is a forest.
+Here and below, pairing refers only to incidences currently selected.
+
+\paragraph{Even $m$.}
+Start with the $m$ primary choices. Unless they are all paired,
+the join finishes. If all are paired and a spare incidence is at
+an attachment, substitute it for the primary choice in its copy.
+The spare and the previous partner are now unpaired.
+
+Otherwise take two spare incidences in $C$ at distinct vertices in
+distinct groups. Such a pair exists since there are three spares,
+at least two vertices and groups of size at most two. For vertices
+in different copies or extra clique vertices, use two singletons
+as above. They give the two unpaired ends for the join. If the
+two vertices are terminals of the same copy, detach one as a
+singleton and use the other as the terminal end of the path
+starting at the primary choice. After joining at the paired primary
+choices, that terminal is at one end of a path with its other end
+free in $C$. Join this free end to the singleton through all
+remaining paths, leaving both chosen terminals exposed.
+
+\paragraph{Odd $m$.}
+Select $m+1$ distinct vertices by adding one spare choice to the
+primaries. The additional vertex is in $C$ or gives both attachments
+of a copy. If some selected incidence is unpaired, the join applies.
+If every one is paired, substitute any remaining spare incidence
+for one choice. For a spare in $C$ replace the additional choice.
+For a spare at a single-choice copy replace that copy's choice.
+For a spare at a double-choice copy replace the incidence at the
+same vertex. The selection still uses $m+1$ distinct vertices
+and meets every pair. The two unpaired incidences allow the join.
+\end{proof}
+
+In both cases a repeated choice at a vertex may change the outside
+pairing while leaving the paths inside the copy unchanged.
+
+\newpage
+\section{A smallest failure with maximal capacities}
+Suppose the strong test fails. By Lemma~\ref{leaf} we may consider
+only failures with $B=\varnothing$. Make $L=T$ a clique, minimize
+$|D|$, then $|L|$, and finally maximize the number of edges joining
+$D$ to $L$. Call the resulting graph $G$ and put
+$\rho(Y)=9c(G[Y])-4|N_G(Y)|$ for $Y\subseteq D$.
+Thus $\rho(Y)\le1$ for all such sets, but there is no cover with
+all ends in $L$. Theorem~\ref{main} gives $|D|\ge10$, and
+$\rho(D)\le1$ gives $|L|\ge2$.
+
+\begin{theorem}\label{minimal}
+This vector is maximal bad. For every missing edge $zt$ from
+$D$ to $L$, there is a spanning $z,t$-path containing an edge
+within $L$. Every pair $s,t\in L$ of distinct vertices belongs
+to the boundary of some $Y\subseteq D$ with
+\[
+   -2\le\rho(Y)\le1,\qquad
+   |N_G(Y)|=\left\lceil(9c(G[Y])-1)/4\right\rceil.
+\]
+If $|L|>2$, every such $Y$ has at least two components.
+\end{theorem}
+\begin{proof}
+Adding $zt$ leaves all component counts on $D$ unchanged and
+cannot increase any score. By the last tie break there is now
+a cover with ends in $L$. It uses $zt$. Cutting there leaves
+a path starting at $z$ and another ending at $t$, possibly
+the singleton $t$. Their other ends and all ends of remaining
+paths lie in $L$. Concatenate in this order, putting the other
+paths between them. The result includes a join inside $L$.
+
+If $z$ sees all of $L$, change its capacity directly to infinity.
+This restricts the collection of tested sets and decreases $|D|$,
+so there is a cover with ends in $L\cup\{z\}$. If $z$ is a
+singleton attach it to an end in $L$ on another path. A cover
+without an end at $z$ was impossible. Hence in every case raising
+the capacity of $z$ just to one suffices.
+
+Now identify $s,t$ into a single unrestricted vertex. A feasible
+cover would lift. Delete edges within the unrestricted set and
+realize each remaining edge at the identified vertex by its original
+edge at $s$ or $t$. Splitting a path vertex cannot create a cycle,
+and no degree in $D$ changes. The smaller graph is therefore bad.
+By minimality it has a witness. Its score could only have increased
+by four, and only on a set seeing both $s$ and $t$. The interval
+and rounding formula follow.
+
+If $Y$ is connected the boundary would be exactly $\{s,t\}$ and
+$\rho(Y)=1$. For $U\subseteq D\setminus Y$ the score after removing
+$Y,s,t$ equals $\rho(Y\cup U)-1\le0$. Both the graph on
+$Y\cup\{s,t\}$ and the remainder would then admit covers by
+minimality if $D\setminus Y$ were nonempty. Their union is
+impossible. If $D=Y$, all other unrestricted vertices could
+be dropped. Thus $|L|=2$.
+\end{proof}
+
+\begin{corollary}\label{twoedge}
+No nonempty $U\subseteq D$ has $N_G(U)=\{t,x\}$ with
+$t\in L$ and $x\in D$.
+\end{corollary}
+\begin{proof}
+Such $U$ is connected by $\rho(U)\le1$. On $U\cup\{t,x\}$
+designate $t,x$ unrestricted. The scores on $U$ do not change.
+By minimality there is a spanning $t,x$-path. Remove $U$ and
+$t$ from $G$ and set the capacity at $x$ to one. For a tested
+set $W$ containing $x$, its new score, including the charge four
+at $x$, is at most $\rho(W\cup U)$, since adding $U$ does not
+change its component count and adds at most $t$ to its boundary
+relative to the reduced graph. If $x\notin W$, the new score is
+at most $\rho(W\cup U)-1$, since $U$ contributes a component
+and adds at most two boundary vertices.
+By Lemma~\ref{leaf} and minimality the reduced cover exists.
+Append the path at $x$ to finish.
+\end{proof}
+
+\newpage
+\section{The pieces of a cut for an unrestricted pair}
+The minimality in Section~8 concerns a graph with arbitrary
+unrestricted neighborhoods. It nevertheless gives an unrooted
+inequality for all smaller graphs.
+
+\begin{lemma}\label{small}
+Every nonempty graph $F$ of order less than $|D|$ satisfies
+$\D(F)\ge4p(F)+2$. Moreover either $p(K)<|L|$ or $p(K)=|L|$
+and all edges between $D$ and $L$ are present.
+\end{lemma}
+\begin{proof}
+Write $p=p(F)$. If $\D(F)\le4p+1$, add $p$ universal unrestricted
+vertices to $F$ and give all original vertices capacity zero.
+For each nonempty $U\subseteq V(F)$ its score is at most
+$\D(F)-4p\le1$, as one sees by deleting $N_F(U)$ in $F$.
+A feasible cover would concatenate to a spanning path with
+unrestricted ends. Removing the $p$ vertices leaves at most
+$p-1$ paths. Hence this is a smaller failure, a contradiction.
+
+If $p(K)\ge|L|$, completing the edges from $L$ to $D$ still
+cannot give a feasible cover, by the same path count. Maximality
+of the edge count forces completeness there. A spanning path
+from $D$ to $L$ exists by Theorem~\ref{minimal}. Removing $L$
+from it gives $p(K)\le|L|$.
+\end{proof}
+
+\begin{theorem}\label{pieces}
+Fix distinct $s,t\in L$ and maximize $\rho(Y)$ over $Y\subseteq D$
+with $s,t\in N_G(Y)$. Break ties by least cardinality. If $G[Y]$
+has at least two components, every component $F$ has a spanning
+path and satisfies $\D(F)=9$. Every nonempty deletion $S$ in
+$F$ satisfies $4|S|>9(c(F-S)-1)$.
+\end{theorem}
+\begin{proof}
+Let $S\subseteq Y$ be nonempty and $Y'=Y-S$. Lost boundary
+vertices give an extra four units each. More precisely, putting
+$b=|N_G(Y)\setminus N_G(Y')|$ gives
+\[
+ 1\ge\rho(Y')\ge\rho(Y)+9(c(G[Y'])-c(G[Y]))-4|S|+4b .
+\]
+If the component gain times nine were at least $4|S|$, then
+$b=0$ since $\rho(Y)\ge-2$ by Theorem~\ref{minimal}. But then
+$Y'$ still sees $s,t$ and has score at least $\rho(Y)$, contrary
+to the choice of $Y$. Apply the resulting strict inequality to
+deletions within a single component. Thus $\D(F)=9$ and
+Lemma~\ref{small} gives $4p(F)+2\le9$, since each component
+is smaller than $D$.
+\end{proof}
+
+For $|L|>2$ the disconnectedness hypothesis always holds by
+Theorem~\ref{minimal}. If $|L|=2$ and $Y$ is connected, its
+boundary is exactly $L$, so minimality forces $Y=D$. In that case
+$\D(K)=9$ by the same deletion argument. Lemma~\ref{small}
+gives $p(K)\le2$, with equality requiring both terminals to be
+universal.
+
+\newpage
+\section{Routing all components at once}
+The last cut made the components traceable. A different maximization
+allows us to prescribe both ends inside each component and to
+choose their exterior neighbors simultaneously. The argument
+extends the two-terminal construction of \cite[Section on simultaneous
+entry and exit]{paths}.
+
+\begin{theorem}\label{routing}
+There is $Y\subseteq D$ with $j=c(G[Y])\ge2$ and
+\[
+     9j-1\le4|N_G(Y)|\le16j-8
+\]
+such that every nonsingleton component of $G[Y]$ is
+Hamilton-connected. There are $j$ vertex-disjoint paths, one
+through each component, having exactly its vertices as interior
+and both ends in $N_G(Y)$. The paths can be chosen to avoid
+any one specified vertex $t\in L$.
+\end{theorem}
+\begin{proof}
+Maximize $16c(G[Y])-4|N_G(Y)|$ over subsets of $D$, breaking
+ties first by most components and then by least order. A connected
+set has value at most eight. For $|L|>2$, Theorem~\ref{minimal}
+supplies a set with at least two components and value at least
+$7\cdot2-2=12$.
+
+For $L=\{s,t\}$ choose distinct neighbors $a,b$ in $D$ of $s,t$,
+respectively. Both have neighbors by the cut on $D$, and if only
+one vertex were available, removing it from $D$ would expose a
+set with boundary at most one. A spanning $a,b$-path in $K$
+is impossible. Regard $a,b$ as the only unrestricted vertices of
+$K$. Minimality gives a witness $U\subseteq D-\{a,b\}$ with
+$9c(K[U])-4|N_K(U)|\ge2$. Its component count $k$ is at least
+two. Indeed $K$ is connected without a cut vertex, since removing
+at most one constrained vertex and both terminals cannot expose
+two components. Thus a connected $U$ omitting $a,b$ has at
+least two neighbors in $K$. In $G$ this witness gives value at
+least $7k+2-8\ge8$. This proves the required choice of $Y$
+and both numerical bounds.
+
+For a component $F$ of $G[Y]$, any nonempty deletion $S$ in $F$
+satisfies $4|S|>16(c(F-S)-1)$, by comparing with $Y-S$.
+If $c(F-S)\ge2$, this implies $9c(F-S)-4|S|\le1$.
+Give any two distinct vertices of $F$ infinite capacity. A witness
+cannot be disconnected by this inequality, taking $S$ to be its
+boundary. A connected witness would have boundary at most one
+and could not leave a single component after boundary deletion
+since it omits both designated vertices. Minimality now gives a
+spanning path between the designated vertices.
+
+\newpage
+\paragraph{A matching with one vertex forbidden.}
+Use a flow network. Send two units to each component, then to
+its individual vertices with capacity one each, or two at a
+singleton. Each such vertex can send its units to its neighbors
+in the boundary, where each vertex accepts one unit in total.
+For optional avoidance omit one boundary vertex $t\in L$.
+
+If a full flow is impossible, the minimum cut supplies $k\ge1$
+components, a set $X$ of vertices in them and a set $Q$ of
+allowed boundary vertices such that
+\[
+       |X|+|Q|\le2k-1,\qquad
+       N_G(U)\subseteq X\cup Q\cup\{t\},
+\]
+where $U$ is the union of the $k$ components less $X$, with
+each component still represented. Indeed give the arcs to boundary
+vertices capacity $2j+1$. Take the component nodes on the source
+side, their vertices on the sink side and the boundary nodes on
+the source side, respectively. Drop any component wholly in $X$,
+saving at least two in the cut, counting the weight of a singleton
+as two. The strict shortage remains and no singleton is left in
+$X$. With no forbidden vertex omit $\{t\}$ in the display.
+
+The cut condition gives $9k-1\le4|N_G(U)|\le8k$, so $k=1$ and
+the forbidden vertex is essential. Thus $|N_G(U)|=2$, $U$ is
+connected, and for one component $F$ we have $U=V(F)$ or
+$U=V(F)-\{x\}$. Moreover $t$ belongs to its boundary.
+
+The second boundary vertex cannot be in $D$ by
+Corollary~\ref{twoedge}. If it is in $L$, Theorem~\ref{minimal}
+and its proof imply $U=D$, which is impossible since a second
+component of $G[Y]$ is disjoint from $U$. Thus the asserted
+flow exists. Integral flow gives the two contacts per component,
+and the spanning paths above realize them simultaneously.
+\end{proof}
+
+\begin{corollary}\label{inside}
+For every nonempty proper subset $U$ of $D$, putting $k=c(G[U])$,
+\[
+ |N_G(U)|\ \ge\ 2k+1
+ \quad\text{if } N_G(U)\cap L\ne\varnothing .
+\]
+In the construction of Theorem~\ref{routing}, any specified
+boundary vertex, even a constrained one, may be avoided unless
+it belongs to a two-vertex boundary wholly in $D$.
+\end{corollary}
+\begin{proof}
+For $k\ge2$ this follows from $4|N_G(U)|\ge9k-1$.
+For $k=1$ it follows from the exclusion of both kinds of
+two-vertex boundary in the flow proof. The same shortage
+argument applies after forbidding a constrained vertex.
+\end{proof}
+
+The paths need not cover the entire boundary. Even a boundary
+vertex that is used has only degree one at this stage. Thus the
+cut gives a partial construction, with a remaining problem on
+the boundary and on vertices outside $Y\cup N_G(Y)$.
+
+\newpage
+\section{A unique possible vertex of degree two}
+We can now determine all the exceptions in Corollary~\ref{inside}.
+The key is that a feasible cover would have to traverse an entire
+region having only two neighbors.
+
+\begin{theorem}\label{nested}
+Every nonempty proper $U\subset D$ has at least three neighbors
+except possibly a single set $\{v\}$ with $N_G(v)=\{a,b\}\subset D$.
+Thus $G$ has at most one constrained vertex of degree two. When
+it exists, we may assume $ab$ is present. Furthermore the paths of
+Theorem~\ref{routing} can be chosen avoiding any one prescribed
+boundary vertex outside $\{a,b\}$. If the exception does not occur, any one
+vertex of the boundary can be avoided.
+\end{theorem}
+\begin{proof}
+Suppose $|N_G(U)|=2$, with boundary $\{a,b\}$. The set is
+connected by $\rho(U)\le1$, and both neighbors belong to $D$
+by Corollary~\ref{inside}. Apply minimality to the graph on
+$U\cup\{a,b\}$ with only $a,b$ unrestricted. The scores on
+subsets of $U$ are unchanged. Thus there is a spanning $a,b$-path
+in this graph.
+
+Add $ab$ if absent. This cannot increase any score. The vector
+remains bad, since in a feasible cover the maximal path segment
+through any vertex of $U$ staying inside $U$ must be flanked by
+$a,b$ in some order. These are the only possible exterior
+vertices, and the path is simple. It cannot also use $ab$, which
+would close a cycle. Thus adding this edge does not help.
+
+In the augmented graph replace $U$ by one constrained vertex $v$
+adjacent to $a,b$. A cover of the smaller graph would use $avb$,
+which expands through the spanning path just constructed. It could
+not use the added edge either. For every tested set containing
+$v$, replacing $v$ by $U$ preserves component count and boundary
+size. For a set omitting $v$, its component count stays unchanged.
+If such a set meets
+$\{a,b\}$, adjoin $U$ to it. The component count is unchanged
+because $ab$ is present, and the new boundary gains at most the
+other member of $\{a,b\}$ in place of $v$. If it meets neither
+vertex the scores agree directly. Hence the smaller graph has no
+witness. Minimality forces $|U|=1$.
+
+Two such vertices cannot be adjacent, since their union would
+have at most two neighbors. If nonadjacent, their union scores at
+least $18-16=2$. The avoidance assertion follows from
+Corollary~\ref{inside}.
+\end{proof}
+
+\newpage
+\section{The region beyond the boundary}
+Use the maximizing $Y$ of Theorem~\ref{routing}. Write $S=N_G(Y)$,
+$H=G-(Y\cup S)$, $R=D\cap V(H)$ and $P=L\cap V(H)$.
+Then $P$ is a clique and $R$ consists of all constrained vertices
+outside the routed components and their boundary.
+
+\begin{theorem}\label{beyond}
+Every nonempty $U\subseteq R$ satisfies
+\[
+                 |N_H(U)|\ge4c(H[U])+1.
+\]
+For any $Q\subseteq V(H)$ with $|Q|\le3$, $H-Q$ has a cover
+with ends only in $P-Q$. In particular either $R$ is empty or
+$|P|\ge5$. If $R$ is nonempty and $|P|\le |Y|+|S\cap D|+1$,
+then $H$ is Hamilton-connected.
+\end{theorem}
+\begin{proof}
+Adding $U$ to $Y$ creates exactly $c(H[U])$ new components and
+adds exactly $|N_H(U)|$ boundary vertices. Equality in the
+maximization would favor the larger number of components. This
+proves the strict expansion and gives $|P|\ge5$ by taking $U=R$
+when nonempty. After removing $Q$, the score of any nonempty
+$U\subseteq R-Q$ is at most $8-7c(H[U])\le1$. The finite set is
+smaller than $D$, so minimality gives the desired cover.
+
+For the last claim designate any two distinct vertices $a,b$ of
+$H$. The number of other vertices is at most $|D|-1$ by the
+size bound. Consider a nonempty set $Z$ avoiding $a,b$.
+If $Z\subseteq R$ its score is negative. Otherwise let $U$ be
+the union of components of $H[Z]$ missing $P$. Exactly one
+component meets $P$. If $U$ is nonempty, $N_H(U)\subseteq N_H(Z)$,
+so the score of $Z$ is at most $5-7c(H[U])\le1$. If $U$ is
+empty, the score is at most one unless $Z$ has fewer than two
+neighbors. In that case deleting its boundary leaves $Z$ and at
+least one of $a,b$ outside it. Any surviving component disjoint
+from $Z$ lies entirely in $R$, contradicting expansion. Thus
+minimality gives the spanning $a,b$-path.
+\end{proof}
+
+\begin{corollary}
+The induced graph on $Y\cup S$ has a nonempty set
+$W\subseteq (Y\cup S)\cap D$ with score at least two there,
+meeting $S$ and having a neighbor in $H$, whenever $R\ne\varnothing$.
+\end{corollary}
+\begin{proof}
+Otherwise minimality would give a cover on $Y\cup S$, which
+could be combined with the cover on $H$. A witness must lose a
+neighbor upon deletion of $H$, so meets $S$.
+\end{proof}
+
+\newpage
+\section{Paying for the remaining degrees}
+Retain the notation of Section~12 and put $B_S=S\cap D$.
+The following observation allows a prescribed boundary vertex
+to be used, even when a previous choice avoided it.
+
+\begin{lemma}\label{force}
+A component of $G[Y]$ with two distinct representatives in $S$
+can replace one of them by any unused boundary neighbor $z$
+of the component, leaving the other representative unchanged.
+\end{lemma}
+\begin{proof}
+Choose a vertex $u$ of the component adjacent to $z$. In a
+nonsingleton component retain a contact different from $u$ and
+use Hamilton-connectedness. For a singleton either contact may
+be retained.
+\end{proof}
+
+\begin{theorem}\label{many}
+Every maximizing set $Y$ chosen as in Theorem~\ref{routing}
+has $|B_S|\ge2$. If $L$ has exactly two vertices, this bound
+can be sharpened to $|B_S|\ge3$.
+\end{theorem}
+\begin{proof}
+The second assertion follows from $j\ge2$ and
+$4|S|\ge9j-1\ge17$. For the first assertion, recall that
+each nonempty $U\subseteq R$ has score at most
+$9c(H[U])-4(4c(H[U])+1)\le-11$ in $H$.
+
+If $B_S$ is empty the paths through $Y$ and a cover of $H$ as
+in Theorem~\ref{beyond}, with remaining vertices as singletons,
+suffice. Suppose $B_S=\{z\}$. Use Lemma~\ref{force} if necessary
+to make $z$ a representative of one component. Every other end
+is unrestricted.
+
+If $z$ sees $H$, fix one neighbor $x$ there. If $x\in P$,
+append it to the path ending at $z$ and use a cover of $H-x$
+by Theorem~\ref{beyond}. If $x\in R$ we need a cover with
+precisely one free end at $x$. Choose $p\in P$, available by
+the expansion on $R$. Adjoin a temporary constrained vertex
+$w$ to $H$ with exactly the neighbors $x,p$. The singleton
+$\{w\}$ scores one. Sets meeting $R$ have score at most
+$-11+9<2$ since including $w$ can add at most one component
+and cannot lose old exterior neighbors in $H$. The finite
+set has size $|R|+1<|D|$, so minimality gives a cover. It must
+use $xwp$. Delete $w$ and append the path at $z$ via $zx$.
+The vertex $x$ is internal again and all other ends are in $L$.
+
+If $z$ has no neighbor in $H$, it must see two components of
+$G[Y]$. Otherwise adding $z$ to $Y$ would not decrease the
+component count and would decrease the boundary size. Apply
+Lemma~\ref{force} to the second component in isolation, assigning
+one end to $z$ and retaining its other representative. The two paths join
+at $z$ and no cycle is created. This too contradicts badness.
+\end{proof}
+
+\newpage
+\section{Testing a single prescribed traversal}
+Contracting two routed paths to separate constrained vertices
+of degree two would immediately give a witness. The two new
+vertices alone score at least $18-16=2$. For one traversal this
+loss can be measured exactly.
+
+Let $F$ be any nonsingleton component of $G[Y]$, and fix distinct
+$x,y\in S$ for which a spanning path through $F$ between $x,y$
+exists, with $x,y$ as the only vertices outside $F$. Put $J=G-F$,
+$A=D-V(F)$ and $P_0=\{x,y\}$. For $U\subseteq A$ put
+\[
+ q(U)=9c(J[U])-4|N_J(U)|,\qquad
+ d(U)=|P_0\setminus (U\cup N_J(U))|.
+\]
+Call $U$ separated if it contains $x,y$ in different components
+of $J[U]$.
+
+\begin{theorem}\label{traverse}
+For every such traversal one of the following occurs.
+\begin{enumerate}
+\item Some $U\subseteq A$ avoids $P_0$ and satisfies
+$q(U)>4d(U)-8$.
+\item Some $U\subseteq A$ meets $P_0$ and satisfies
+$q(U)>1+4d(U)$ if not separated, or $q(U)>5$ if separated.
+\end{enumerate}
+In both cases $q(U)\le1+4|N_G(U)\cap V(F)|$. In the second
+case $U$ necessarily sees a vertex of $F$.
+\end{theorem}
+\begin{proof}
+Add to $J$ a single constrained vertex $w$ adjacent just to
+$x,y$. The smaller instance must be bad, since a cover would
+use $xwy$ and expand to the prescribed traversal. Thus it has a
+witness. For fixed $U$ take the better score of $U$ and
+$U\cup\{w\}$. Omitting $w$ gives
+$q(U)-4[U\cap P_0\ne\varnothing]$. Including it costs $4d(U)$
+in new boundary and changes the number of components by $+1$
+if $U$ avoids $P_0$, by $-1$ if separated and by zero otherwise.
+The maximum is therefore
+\[
+ \begin{cases}
+ q(U)+9-4d(U)&(U\cap P_0=\varnothing),\\
+ q(U)-4d(U)&(U\cap P_0\ne\varnothing,\ U\text{ not separated}),\\
+ q(U)-4 &(U\text{ separated}).
+ \end{cases}
+\]
+Requiring a score above one proves the alternatives. The upper
+bound follows by evaluating $U$ in $G$.
+\end{proof}
+
+In the first alternative, $U$ need not see $F$. For example
+$d(U)=0$ makes the lower bound $-8$ even when $q(U)\le1$.
+Thus a set can prevent a prescribed traversal solely through
+its contacts with the two chosen ends.
+
+\newpage
+\section{Retaining all contacts of a component}
+Instead of specifying one pair in advance, consider a nonsingleton
+component $F$ of $G[Y]$. Write $T_F=N_G(F)$ and
+$A_t=N_G(t)\cap V(F)$ for $t\in T_F$. Retain $J,A,q$ from
+Section~14. The component is Hamilton-connected, so the only
+incompatible pairs are two contacts having the same singleton
+neighborhood in $F$.
+
+\begin{theorem}\label{flex}
+Suppose $|A_x\cup A_y|\ge2$ for every two distinct $x,y\in T_F$.
+There exists $U\subseteq A$ meeting $T_F$ with $q(U)\ge6$,
+and $U$ sees at least two vertices of $F$. If $k$ is the number
+of components of $J[U]$ meeting $T_F$, then
+\[
+ 6\le q(U)\le1+9(k-1)+4|T_F\setminus (U\cup N_J(U))|.
+\]
+Thus either two components of $J[U]$ meet $T_F$ or at least two
+members of $T_F$ lie outside the closed neighborhood of $U$ in $J$.
+\end{theorem}
+\begin{proof}
+Replace $F$ by one constrained vertex $w$ with neighbors $T_F$.
+A feasible cover expands, since it uses distinct neighbors of
+$w$ and the hypothesis allows distinct contacts in $F$.
+The smaller instance must therefore have a witness. It omits
+$w$, since a set containing it has the same score after expanding
+$w$ to $F$. The witness $U$ must see $w$, or it has the same
+score in $G$. Hence $q(U)\ge6$. The score in $G$ is
+$q(U)-4|N_G(U)\cap V(F)|\le1$, giving the contact count.
+Finally the score of $U\cup V(F)$ is
+\[
+      q(U)+9(1-k)-4|T_F\setminus (U\cup N_J(U))|\le1.
+\]
+This proves the upper bound and the two alternatives.
+\end{proof}
+
+\begin{corollary}
+Every nonsingleton component $F$ of $G[Y]$ either has two
+exterior neighbors whose only contact in $F$ is the same vertex,
+or has at least two vertices adjacent to constrained boundary
+vertices. In particular an entirely unrestricted boundary forces
+the first alternative.
+\end{corollary}
+\begin{proof}
+In the absence of the first alternative apply
+Theorem~\ref{flex}. Its witness lies in $D-V(F)$ and has at
+least two distinct neighbors in $F$.
+\end{proof}
+
+The inequality of Theorem~\ref{flex} uses every contact of $F$.
+When one of the pairs is incompatible, the more restrictive
+test of Section~14 still applies separately to each compatible
+pair. Neither argument requires the contacts to be universal
+vertices of their component.
+
+\newpage
+\section{How concentrated can the unrestricted neighborhoods be?}
+For $X\subseteq D$ let
+\[
+ R_X=\{t\in L:N_G(t)\cap D\subseteq X\},\qquad r(X)=|R_X|.
+\]
+In the preceding minimum, $r(\varnothing)=0$, since such vertices
+could be dropped. For any nonempty $X$, remove $R_X$ and give $X$
+infinite capacity. The remaining tests, on subsets of $D-X$, are
+unchanged. Since the finite set shrinks, a cover now exists. This
+observation leads to a second restriction on the same example.
+
+Write $\chi(X)$ for the chromatic number of $G[X]$, with
+$\chi(\varnothing)=0$, and let $\delta(X)=3|X|-2r(X)$.
+\begin{theorem}\label{exclusive}
+For every $X\subseteq D$ one has
+\[
+             2r(X)\le3|X|-\chi(X).
+\]
+If $\delta(X)=\chi(X)$ and $X\ne\varnothing$, every relaxed
+cover, after all possible joins at ends in $X$, has a nonempty
+set $U$ of singletons in $X$ such that
+$\delta(X-U)=\chi(X-U)=\chi(X)-1$.
+\end{theorem}
+\begin{proof}
+Induct on $|X|$, starting with the empty set. Choose a relaxed
+cover and repeatedly join different paths at adjacent ends in
+$X$. With $d_x$ the resulting degrees, request $3,2,0$ slots
+from $R_X$ at vertices of degree $0,1,2$, respectively. Denote
+the saving from three by $s_x$, so $s_x=0,1,3$, respectively.
+
+A simultaneous assignment would lift the cover. Restore $R_X$
+as singletons and process $X$ in any order. At a singleton use
+two of its three slots on distinct current paths, joining them
+through that vertex. At a degree-one vertex use a slot outside
+its path. There is one since its current path has at most one
+free slot at the other end. Slots assigned to unprocessed vertices
+stay available and no cycle is created.
+
+Hence Hall's theorem gives a nonempty $U\subseteq X$ with
+\[
+  2(r(X)-r(X-U))<3|U|-s(U),\qquad
+  \delta(X)\ge\delta(X-U)+1+s(U).
+\]
+Here $s(U)=\sum_{x\in U}s_x$. Singletons are independent, so
+$\chi(U)\le1+s(U)$, coloring the other vertices separately. Thus
+\[
+ \delta(X)\ge\chi(X-U)+1+s(U)\ge\chi(X-U)+\chi(U)\ge\chi(X).
+\]
+Equality requires $\chi(U)=1+s(U)$. An internal vertex would
+give strict inequality, as would the absence of singletons.
+A degree-one vertex cannot see a singleton after the joins, so
+could share its color. Only singletons remain, as claimed.
+\end{proof}
+
+\newpage
+\section{Rotating a spanning path}
+We retain the same minimal failure. Write $N_D(t)=N_G(t)\cap D$.
+
+\begin{theorem}\label{rotate}
+For each $z\in D$ one has $\deg_G(z)\le |D|$. For every missing
+edge $zt$ with $t\in L$, there exist distinct $a,b\in L$ such that
+\[
+ \deg_G(z)+|N_D(t)\cup(N_D(a)\cap N_D(b))|\le |D|.
+\]
+In particular $\deg_G(z)+|N_D(t)|\le |D|$ on every such nonedge.
+If $G$ is Hamiltonian, then $9|L|\le4|D|+1$.
+\end{theorem}
+\begin{proof}
+Take a spanning path from $z$ to a vertex of $L$. For each
+neighbor $w$ of $z$ its predecessor $v$ on this path can
+replace $z$ as the initial endpoint. Reverse the initial segment
+through $v$ and continue along $zw$ and the original suffix.
+The new endpoint must belong to $D$. All predecessors are distinct,
+proving the first inequality.
+
+In the case of a missing $zt$, take the path from
+Theorem~\ref{minimal} and choose a consecutive pair $a,b\in L$
+in that order. No rotation breaks this edge since its first
+vertex is unrestricted and cannot be a predecessor. On the
+rotated path, $v$ cannot see the second vertex of this pair in
+its new order. A further rotation there would give an unrestricted
+initial endpoint. Also $v$ cannot see $t$, since closing the
+path and deleting $ab$ would give a spanning path with ends in
+$L$. Thus all predecessors avoid the stated union.
+
+Finally, orient a Hamilton cycle. No edge of it lies in $L$,
+since cutting there would solve the problem. The successors of
+the members of $L$ form an independent set $I$ in $D$. Indeed
+if two successors were adjacent, cut both successor edges and
+join the successors, leaving a spanning path between their two
+predecessors. Since $|I|=|L|$, the absence of a witness gives
+$9|L|\le4|N_G(I)|+1\le4|D|+1$.
+\end{proof}
+
+\begin{corollary}
+If $9|L|>4|D|+1$, every constrained vertex misses some member
+of $L$. Writing $k=\min_{t\in L}|N_D(t)|$, we have
+$\deg_G(z)\le |D|-k$ for all $z\in D$.
+\end{corollary}
+\begin{proof}
+If $z$ sees all of $L$, close a spanning path from $z$ to $L$
+to get a Hamilton cycle. Theorem~\ref{rotate} excludes it.
+Use the missing-edge bound at every vertex of $D$.
+\end{proof}
+
+\newpage
+\section{Consequences for the search}
+\paragraph{Returning to capacities one.}
+Each $t\in L$ having just one neighbor in $D$ can be absorbed
+by increasing that neighbor's capacity to one. Theorem~\ref{exclusive}
+with $|X|=1$ shows that the neighbors are different. Deleting
+clique edges first, Lemma~\ref{leaf} ensures that the resulting
+vector is still maximal bad with the same scores. Each remaining
+unrestricted vertex sees at least two finite vertices. If $b(X)$
+counts the absorbed vertices whose neighbor lies in $X$, the
+bound on the remaining exclusive neighbors is $\lfloor(3|X|-\chi(X))/2\rfloor-b(X)$.
+
+\paragraph{A lower bound.}
+The minimum also satisfies $|D|+|L|\ge13$. Otherwise
+$|D|=10$ and $|L|=2$. That is precisely the two-terminal test
+verified through total order twelve in \cite[Section 6]{ends}.
+In the original notation the corresponding order is $|G|+|B|$,
+since absorption removes one vertex per unit capacity.
+
+
+\paragraph{Finite checks of the construction.}
+The file \texttt{check\_capacity.py} checks the paths in
+Theorem~\ref{reuse}. For $m=2,3$ it also checks monotonicity,
+supermodularity and the budget on every subset of $W$, using
+only witnesses in $W$. It enumerates the possible primary choices
+and three spares subject to the occupancy conditions, then all
+partitions into singles and pairs. It checks that a selection
+of ends of the prescribed form with an unpaired incidence exists.
+The two runs examine $11{,}648$ and $211{,}584$ grouped selections,
+respectively. Run \texttt{python3 toughness/check\_capacity.py}
+from the repository root. The proof for arbitrary $m$ does
+not rely on this calculation.
+
+\paragraph{Remaining question.}
+Theorem~\ref{minimal} forces a boundary of minimum possible size
+for every unrestricted pair. Theorem~\ref{routing} gives simultaneous paths through the components of another cut. Its boundary can include constrained vertices. They still need degree two, and connections between the paths must avoid cycles. Theorem~\ref{beyond} covers the vertices beyond the boundary separately.
+Theorem~\ref{many} forces at least two constrained boundary vertices. Theorem~\ref{exclusive} limits how
+many unrestricted vertices can have all their constrained neighbors
+in any one set, and Theorem~\ref{rotate} limits their common
+neighborhoods. None of these statements shows that some
+$Y\subseteq D$ has $\rho(Y)\ge2$. The graph of order sixteen
+in Proposition~\ref{limit} rules out one way of choosing ends.
+Theorem~\ref{reuse} verifies the strong test for that whole family.
+The unrestricted conjecture remains open.
+
+\begin{thebibliography}{5}\small
+\bibitem{bbv} D. Bauer, H. J. Broersma and H. J. Veldman.
+\href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every
+2-tough graph is Hamiltonian}. \emph{Discrete Applied Mathematics}
+\textbf{99} (2000), 317--321.
+\bibitem{ends} \repo{endpoints}{A cut inequality for prescribed Hamilton path endpoints}.
+\bibitem{paths} \repo{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\bibitem{insertion} \repo{insertion}{Inserting one vertex in the $9/4$ toughness problem}.
+\bibitem{requests} \repo{requests}{Endpoint requests and the $9/4$ path-cover conjecture}.
+\end{thebibliography}
+\end{document}

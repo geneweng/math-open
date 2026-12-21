@@ -4,6 +4,8 @@
 // SHOW=1 prints the certificate for each graph as mask/quota pairs.
 // Failure to find a certificate is reported as unresolved.
 // CAPACITY=1 instead tests the private-leaf inequality on maximal bad vectors.
+// GROUPED=1 searches for ordinary requests with budget ceil((score-1)/4).
+// The grouped construction in capacity.tex uses this tighter local bound.
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
@@ -17,6 +19,8 @@ int n, count[Size], bound[Size], spare[Depth][Size];
 Mask full, adj[N], neighbors[Size], reach[N][Size];
 long long graphs, nodes, failures, selections, capacity_tests;
 const bool capacity_mode = std::getenv("CAPACITY") != nullptr;
+const bool grouped_mode = std::getenv("GROUPED") != nullptr;
+const int node_limit = grouped_mode ? 2000000 : 10000;
 int max_requests, explored;
 Mask low(Mask x) { return x & -x; }
 int index_of(Mask x) { return __builtin_ctz(x); }
@@ -125,7 +129,7 @@ bool use(int depth, Request r) {
     return true;
 }
 bool branch(int depth) {
-    if (++explored > 10000) return false;
+    if (++explored > node_limit) return false;
     ++nodes;
     int best = -1;
     for (int i = 0; i < static_cast<int>(bad.size()); ++i) {
@@ -140,7 +144,7 @@ bool branch(int depth) {
         chosen.push_back(r);
         if (branch(depth+1)) return true;
         chosen.pop_back();
-        if (explored > 10000) return false;
+        if (explored > node_limit) return false;
     }
     return false;
 }
@@ -183,7 +187,9 @@ void run(const std::string &graph) {
     for (Mask a = 1; a <= full; ++a) {
         neighbors[a] = neighbors[a ^ low(a)] | adj[index_of(a)];
         count[a] = 1 + count[a ^ component(a)];
-        int h = 9*count[a]/2 - 2*size_of(neighbors[a] & ~a);
+        int boundary = size_of(neighbors[a] & ~a);
+        int h = grouped_mode ? (9*count[a]+2)/4 - boundary
+                             : 9*count[a]/2 - 2*boundary;
         for (Mask t = a; t; t &= t-1) h = std::max(h, bound[a ^ low(t)]);
         spare[0][a] = bound[a] = h;
     }
@@ -266,6 +272,7 @@ void run(const std::string &graph) {
 } // namespace
 
 int main() {
+    if (capacity_mode && grouped_mode) return 2;
     std::string graph;
     while (std::cin >> graph) {
         int m = graph[0]-63;
