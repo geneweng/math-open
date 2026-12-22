@@ -1,0 +1,1018 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_contacts toughness/contacts.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz,needspace}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Small cliques on an arbitrary boundary}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Small cliques on an arbitrary boundary}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/87f44fa/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Small cliques on an arbitrary boundary\par}
+\medskip
+{\large Terminal slots, odd components and the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+We study the endpoint formulation of the $9/4$ toughness
+conjecture. Suppose the constrained vertices consist of
+an arbitrary graph with one or more private cliques at
+each vertex. We prove sufficiency of the cut inequality,
+allowing singleton cliques, partial attachments and
+arbitrary sharing of terminals. A matching selects the
+boundary edges to use, while a single flow reserves both
+terminal slots and places for odd components. We also solve the
+mixed problem when the vertices required to be internal
+induce a disjoint union of cliques. Vertices required only
+to have positive degree may have arbitrary edges between
+them and arbitrary contacts in those cliques. A new exchange
+through a spare contact accounts for the full coefficient
+four in the mixed cut test. By rotating a matching of
+terminals we can also require degree two on the boundary
+when the matched terminals avoid the cliques. The general
+conjecture remains open.
+\end{abstract}
+
+\section{The setting}
+Write $p(G)$ for the fewest paths in a spanning linear forest,
+counting a singleton as one path. Write $c$ for component count
+and $N$ for external neighborhood. The question is whether
+every nonempty finite simple graph satisfies
+\[
+ \max_{S\subseteq V(G)}\{9c(G-S)-4|S|\}\ge4p(G)+1 .
+\]
+As a universal assertion this is equivalent to
+Hamilton-connectedness of every $9/4$-tough graph of order
+at least three \cite{paths}, and to sufficiency of the following
+test \cite{capacity}. Partition the vertices into constrained
+vertices $D$ and terminals $L$. Suppose
+\begin{equation}\label{test}
+ 9c(G[U])-4|N_G(U)|\le1\qquad(U\subseteq D).
+\end{equation}
+Must a spanning linear forest exist with every vertex of $D$
+of degree two? Call such a forest feasible. Edges within $L$
+may be discarded.
+
+Write $K=G[D]$. A private clique at $b$ is a nonempty clique
+$F\subseteq D-b$ with $N_K(F)=\{b\}$. Its set
+$A_F=N(b)\cap F$ of entrances can be any nonempty subset.
+Privacy concerns only the constrained graph. Terminals
+may be shared between any cliques and boundary vertices.
+
+\begin{theorem}\label{main}
+Suppose $D$ is partitioned into a boundary $B$ and a family
+of private cliques at its members, at least one at each.
+There is no restriction on $G[B]$, on the sizes or entrances
+of the cliques, or on edges between $D$ and $L$.
+Then \eqref{test} implies feasibility.
+\end{theorem}
+
+For example, replace each vertex of any graph by a triangle
+with one of its vertices retaining all the old edges. The
+other two vertices form a private clique. We may also attach
+arbitrarily many leaves, restrict the two-vertex attachment
+to one entrance, and choose the terminal lists independently.
+The theorem checks the original cut inequality on the
+resulting graph. In particular it makes no assumption that
+deleting edges of the boundary preserves that inequality.
+
+\section{Local traversals}
+Let $b$ be the attachment of $F$ and put
+\[
+ P_F=\begin{cases}
+ F-\{a\}& |F|\ge2,\ A_F=\{a\},\\
+ F&\text{otherwise}.
+ \end{cases}
+\]
+A path from $b$ through all of $F$ can end at any member of
+$P_F$. Every clique will receive two ordinary slots at
+vertices of $P_F$. A slot is one of two available incidences
+at a terminal, reserved to be joined by an edge to the
+specified vertex. Two slots may be at the same terminal,
+or assigned to the same vertex, or both.
+
+\begin{lemma}\label{slots}
+During construction, group unused slots by the current path
+of their terminals. Each group has size at most two. The
+following operations join distinct paths.
+\begin{enumerate}
+\item Two cliques with two ordinary slots each can be joined
+through their common boundary vertex, or across an edge
+of their two distinct boundary vertices.
+\item A clique with three slots, at most two per vertex if
+nonsingleton, can be covered separately between two slots.
+\item Suppose a clique must cover its boundary vertex too.
+A third slot at $b$ suffices. Alternatively, if $|A_F|\ge2$,
+three slots on $F$ suffice with at most two in each of
+the following classes. Use singleton classes, except that
+when $|A_F|=2<|F|$ put the two entrances together in one class.
+\end{enumerate}
+In parts 2 and 3 the three slots include the two ordinary ones.
+\end{lemma}
+\begin{proof}
+Start with isolated terminals. Since slots are consumed
+when used, each current path has at most two free slots,
+including a singleton counted twice. For part 1, of the
+four slots choose one from each clique in different groups.
+Otherwise all four slots would be in the same group.
+Traverse the cliques using their sets $P_F$.
+
+For part 2 a singleton needs only different groups. Otherwise
+choose two slots at different vertices and in different groups.
+Indeed among three slots with at most two per class and
+at most two per group we can meet both requirements. Take
+two in different classes. If they are in one group, the third
+is in another group and differs in class from at least one
+of the two. Use a spanning path between the selected vertices.
+
+If the third slot is at $b$, one ordinary slot is in a different
+group. For three slots on $F$ use the class rule. For
+the selected ends $x,y$ we can order $F$ between them with
+two entrances consecutive. This is automatic at order two.
+Otherwise choose a pair of entrances different from $\{x,y\}$
+and place them consecutively. Subdivide the edge between them
+by $b$. This is precisely the case where we split $F$.
+\end{proof}
+
+\section{How the boundary matching uses the slots}
+Let $M$ be the vertices of $B$ with at least two private
+cliques. Put $Q=G[B-M]$. Apply the Gallai--Edmonds
+decomposition \cite[Theorem 5]{west} to $Q$. It gives a set
+$S\subseteq V(Q)$ such that $Q-S$ consists of components with
+perfect matchings and a family $\mathcal H$ of factor-critical
+components. Here a factor-critical graph admits a perfect
+matching after deleting any one vertex. The members of
+$\mathcal H$ are odd and include the singletons of $Q-S$.
+There is a matching of $S$ to distinct members of
+$\mathcal H$, adjacency meaning that some edge exists.
+Use the empty decomposition if $Q$ is empty.
+
+In addition to the two ordinary slots per clique, make
+the following requests, called extra requests.
+\begin{enumerate}
+\item At each $b\in M$ ask for one extra slot per private
+clique on that clique. At most one of these requests may
+be skipped. For each clique of order at least two require
+at most two slots per vertex, counting ordinary and extra
+slots together.
+\item For each $H\in\mathcal H$ ask for one of the following.
+\begin{itemize}
+\item A distinct neighbor in $S\cup M$ of $H$.
+\item An extra terminal slot at some $b\in H$.
+\item An extra slot on the clique of some $b\in H$.
+If $|H|\ge3$, apply the capacity rule of part 1.
+If $H=\{b\}$, this option is available only for
+$|A_F|\ge2$, with the classes of Lemma~\ref{slots}(3).
+\end{itemize}
+\end{enumerate}
+The skipped request at a member of $M$ is independent of its
+possible use as a neighbor of $H$. No terminal slot may be
+assigned twice.
+
+\begin{lemma}\label{assemble}
+Any simultaneous assignment meeting these requests gives
+a feasible forest.
+\end{lemma}
+\begin{proof}
+Retain the neighbor choices of the second request as a
+matching between $S\cup M$ and $\mathcal H$. Augment its
+restriction to $S$ until $S$ is saturated, allowing use
+of any member of $\mathcal H$. This preserves all members
+matched to $S$ before augmentation. When a newly used
+component previously had a neighbor in $M$ or an extra slot,
+release that neighbor or discard the extra slot. Thus each
+odd component still has a neighbor or an extra slot.
+
+For each component matched to a neighbor, choose an actual
+edge to it and take a perfect matching of the component
+minus the endpoint. In even components take perfect matchings.
+For each remaining odd component designate the vertex $b$
+receiving the extra slot itself or on its clique $F$.
+If the slot is at $b$, or the component is a singleton,
+take a perfect matching off $b$ and use Lemma~\ref{slots}(3)
+at $b$.
+
+Otherwise $|H|\ge3$ and $F$ can be covered separately by
+Lemma~\ref{slots}(2). The boundary vertex $b$ becomes the
+middle of a path of length two. Indeed choose a neighbor
+$u$ of $b$ in $H$ and take a perfect matching of $H-u$.
+If $bv$ is the edge at $b$, use $ubv$ and keep the other
+matching edges. Join the private cliques of $u$ and $v$
+through this path as in Lemma~\ref{slots}(1). This works
+even when $F$ is a singleton.
+
+At a member of $M$ used as a neighbor, use one private
+clique for its matching edge. At an unused member use two
+cliques and join them through that member. In either case
+include any clique whose extra request was skipped.
+Every other clique there can be covered separately. Each
+matching edge now joins two cliques by Lemma~\ref{slots}(1).
+Process all the indicated joins in any order with the current
+groups of slots. They use disjoint constrained interiors
+and each merges two distinct paths. This proves feasibility.
+\end{proof}
+
+\section{One flow for the entire construction}
+\begin{lemma}\label{network}
+Under \eqref{test}, all the requests of Section~3 can be
+met simultaneously.
+\end{lemma}
+\begin{proof}
+Create a source arc of capacity two to each ordinary request
+and of capacity one to each extra request. Every terminal
+has an arc of capacity two to the sink. Each neighbor option
+in $S\cup M$ has one unit to the sink, and each member of
+$M$ has a separate unit for skipping one extra request.
+
+At each clique make a node for each singleton class,
+combining the two entrances into one class only when the
+special rule for a singleton $H$ applies. Split each class
+node by an arc of capacity two, increased to three for a
+clique of order one. Ordinary requests see the classes in
+$P_F$. Extra requests see all classes of each clique on
+which they can take a slot. A class gives access to every
+terminal adjacent to a member. Extra requests also see the
+skip or neighbor options specified above and, in the case
+of $H$, all terminals adjacent to $H$. All access arcs
+have unrestricted capacity. No class mixes eligible and
+ineligible ordinary contacts. A full integral flow therefore
+gives exactly the assignment required.
+
+\paragraph{A certificate for each network cut.}
+Consider a finite cut. Call a request active when its node
+is on the source side. Call a class available if it is
+accessible directly from an active request. Each available
+class either pays its capacity across the cut or has its
+output on the source side. In the latter case call it open.
+Write $p_F$ for the total capacity paid at $F$. Write $Z$
+for the set of terminals on the source side. In particular
+all terminals adjacent to an open class belong to $Z$.
+
+We construct $W\subseteq D$ seeing only terminals of $Z$.
+For the calculation give every component of $K[W]$ a credit
+of $9/2$, and charge two per vertex of $N_K(W)$. Thus
+\[
+       \beta(W)=\tfrac92c(K[W])-2|N_K(W)|
+           \le 2|Z|+\tfrac12
+\]
+by \eqref{test}. We will pay the demand of every active
+request from $\beta(W)$, the paid capacities $p_F$, the
+skip units and the neighbor units across the cut. The total
+demand is integral, so the half unit in the display drops out.
+Inactive requests pay their source arcs. This proves the
+cut bound. Credits may be computed separately on mutually
+nonadjacent pieces of $W$, since charging a common neighbor
+twice only lowers the estimate.
+
+\paragraph{Ordinary requests alone.}
+At a clique with no active extra request concerning it,
+an active ordinary request needs two. If $p_F\ge2$ this
+is already paid. Otherwise take all of $P_F$. Its only
+constrained neighbor is $b$, or the removed entrance if
+$P_F\ne F$. The credit is $5/2$. Take nothing when neither
+request is active.
+
+\paragraph{An active extra request for a component of order
+at least three.}
+Take the union of the open classes in every clique at a
+vertex of $H$. For a nonempty union in one clique, the
+credit before charging $b$ is at least $9/2-p_F$, since
+each omitted vertex costs two. Even after charging $b$,
+adding back $p_F$ gives at least $5/2$. An empty union
+already paid at least three. Thus after allowing two for
+every ordinary request, the surplus of at least $|H|/2$
+covers this extra request.
+
+\paragraph{Several cliques at one vertex.}
+At $b\in M$ use the same construction on cliques with an
+active extra request. An empty union already paid at least
+three, enough for both requests. For each nonempty one
+we have $9/2$ including its paid capacity, before charging
+$b$ once for the entire collection. If there is any active
+extra request the skip unit is also paid. Thus $a\ge1$
+nonempty unions give at least $9a/2-2+1\ge3a$. Ordinary
+requests alone on other cliques at $b$ are covered as before.
+
+\paragraph{Active extras for singleton components.}
+Let $I$ be the vertices $b$ with $H=\{b\}$ and an active
+extra request. They are independent in $G[B]$ and all their
+neighbors there lie in $S\cup M$. Write $d$ for the number
+of these distinct neighbors. Their neighbor units across
+the cut pay $d$, and all terminal neighbors of $I$ belong
+to $Z$. Write $q_b=1$ or $3$ according as the ordinary
+request at the unique clique of $b$ is inactive or active.
+
+For each $b\in I$ we have two possible tests. If we exclude
+$b$, the credit on its clique plus $p_F$ can reach at least
+$q_b-1$. If we include $b$, this sum can reach at least
+$q_b+3/2$ before charging its neighbors in $S\cup M$.
+Here are the details.
+\begin{itemize}
+\item Suppose $|A_F|=1$. For exclusion use the ordinary
+rule. For inclusion start with $b$ alone, which has just
+one neighbor in $F$ and gives $5/2$. This suffices if
+$q_b=1$ or $p_F\ge2$. Otherwise all of $P_F$ is open.
+For $F$ a singleton add it to $b$, obtaining $9/2$.
+For a larger $F$ add $F-A_F$, producing two components
+with just one neighbor inside the piece.
+\item Suppose $|A_F|\ge2$. Write $V$ for the union of open
+classes in $F$. For exclusion take $V$, and for inclusion
+take $V\cup\{b\}$. If $V$ meets $A_F$, the latter set
+gives $9/2$ after adding back $p_F$ since each omitted
+vertex costs two, except possibly the double class, which
+cannot be omitted here. Exclusion costs just two more at
+$b$. If $V$ is nonempty and misses all entrances, the
+omissions cost at most $p_F+2$ because there is at most
+one double class. Exclusion thus gives at least $5/2$,
+and inclusion adds an isolated vertex with no new neighbor
+in $F$. If $V$ is empty, $p_F\ge4$. In that case inclusion
+gives $9/2-2|A_F|+p_F\ge9/2$ since $p_F\ge2|A_F|$.
+\end{itemize}
+
+If $d\ge |I|$, exclude all of $I$ and use the $d$ units
+to supply the difference. Otherwise include all of $I$.
+The additional charge for neighbors in $S\cup M$ is at
+most $2d$, and the neighbor units refund $d$.
+Since $3|I|/2-d\ge0$, the second estimate suffices.
+No other boundary vertices are included anywhere. This
+finishes the certificate. The integral max-flow min-cut
+theorem proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemmas~\ref{network} and~\ref{assemble}. Restore any
+unused terminals as singleton paths.
+\end{proof}
+
+\section{Concentration on two vertices of each clique}
+We turn to a different way of putting a small clique at the
+center of many branches. The graph in this section has vertex
+partition $Z,W$, where $G[Z]$ is a union of disjoint cliques
+and $W=B\mathbin{\dot\cup}L$. Vertices of $Z$ need degree
+two, vertices of $B$ need degree at least one and those of $L$
+have no requirement. Call this the mixed problem. Its cut
+inequality is
+\begin{equation}\label{mixed}
+ 9c(G[U])\le 4|N_G(U)|+4|U\cap B|+1
+                 \qquad(U\subseteq Z\cup B).
+\end{equation}
+Attaching one new, distinct terminal leaf at each $b\in B$
+converts this into \eqref{test}. Adding a leaf edge only when
+needed converts a mixed solution into a feasible one, and
+deleting the leaves gives the reverse implication. The next
+result extends the matching case of \cite[Section 7]{requests}.
+
+\begin{theorem}\label{two}
+Suppose \eqref{mixed} holds. If every clique component $F$
+of $G[Z]$ has at most two vertices adjacent to $B$, then the
+mixed problem has a solution using one visit per clique.
+There is no restriction on $G[W]$ or the terminal contacts
+inside $F$.
+\end{theorem}
+\begin{proof}
+Choose two distinct exterior neighbors per clique, all
+choices different. For a nonsingleton require distinct
+contacts within the clique. Such choices exist by the
+ordinary flow in \cite[Section 4]{joining}. Indeed send two
+units to each clique, then at most one per vertex, or two
+for a singleton, then through any exterior neighbor with
+capacity one per neighbor. A deficient cut yields nonempty
+$U\subseteq Z$ meeting $t$ cliques with
+$|N_G(U)|\le2t-1$, contrary to \eqref{mixed}. To see this
+take source-side vertices of the source-side cliques,
+dropping any such clique with no such vertex. The latter
+step saves at least the two units needed to cut the arc to
+the clique. Each omitted vertex in a retained clique and
+each external neighbor of the retained vertices costs one.
+
+Join the two chosen vertices of $W$ through their clique.
+Among linear forests with all these properties, allowing
+arbitrary reselection of the pairs and additional edges
+within $W$, minimize the number of isolated vertices in $B$.
+Suppose $v$ is one. Move the isolation from its current
+position $x$ in the following two ways.
+\begin{enumerate}
+\item If $x$ sees $u\in W$, then $u$ must be internal,
+or we could join it to $x$. Replace any forest edge $uy$
+within $W$ by $ux$. There is at least one since $u$ has
+at most one incidence to a clique.
+\item If $x$ sees a clique $F$, exchange $x$ for either
+exterior end $y$ of the traversal of $F$ whenever the new
+pair is permissible, reordering $F$ freely.
+\end{enumerate}
+In both operations $y$ must have been a degree-one member
+of $B$, since otherwise the number of isolated members
+would fall. In the second operation this follows by first
+detaching $y$ and then attaching the isolated $x$, which
+cannot make a cycle. Such an exchange is always possible
+for at least one end because the old contacts were distinct
+in a nonsingleton.
+
+Let $X$ be all possible positions starting at $v$. Internal
+vertices stay internal, so $X$ is independent. In the initial
+forest each vertex of $N(X)\cap W$ has a forest neighbor
+in $X$ along an edge within $W$. Indeed this holds when it
+sees the changing isolated vertex, and all changes at an
+internal vertex along such edges replace a neighbor of $X$
+by another member of $X$.
+
+For each clique $F$ put $R_F=N_G(X)\cap F$. The number
+of its exterior ends in $X$ is invariant under the moves.
+If $R_F$ is nonempty, at least one end is in $X$. If only
+one end is in $X$, the other end $y$ is fixed and cannot
+ever be released. For a nonsingleton, whenever the isolated
+vertex $x$ sees $F$, keeping the moving end and replacing
+$y$ by $x$ is impossible. Hence $x$ and the moving end
+both see just one and the same vertex of $F$. This vertex
+is invariant as the moving end is replaced, so $|R_F|=1$.
+For a singleton this bound is automatic. If both ends
+are in $X$, the hypothesis gives $|R_F|\le2$.
+
+Charge each neighbor of $X$ to these distinct incidences.
+Each member of $X-v$ has at most one incidence in the
+initial forest, and $v$ has none. Thus
+$|N_G(X)|\le|X|-1$, whereas \eqref{mixed} on the
+independent set $X$ gives $4|N_G(X)|\ge5|X|-1$.
+This contradiction proves the result.
+\end{proof}
+
+
+\section{Arbitrary contacts in the mixed problem}
+
+\begin{theorem}\label{mixedthm}
+Suppose $G[Z]$ is a disjoint union of cliques and
+\begin{equation}\label{weak}
+       2c(G[U])\le |N_G(U)|+|U\cap B|
+                        \qquad(U\subseteq Z\cup B).
+\end{equation}
+There is a spanning linear forest with degree two on $Z$
+and positive degree on $B$. There is no restriction on
+$G[W]$ or on the edges from $W$ to $Z$. In particular,
+\eqref{mixed} suffices since $9c-1\ge8c$ for $c\ge1$.
+\end{theorem}
+
+Thus in the capacity language of \cite{capacity}, if the
+vertices of capacity zero induce a disjoint union of cliques,
+every bad vector has a witness with coefficient four, even
+without maximality. We now allow several visits to the same clique. We give the
+proof in stages. The idea is to count the exterior neighbors
+of a clique as soon as a spare contact can be used. To make
+this count valid we keep track of the ends whose visits
+can disappear during an exchange.
+
+\paragraph{Forests and visits.}
+A visit to a clique component $F$ of $G[Z]$ consists of
+one component of the forest restricted to $F$ together
+with its two incident edges to $W$. Its exterior ends
+are the two vertices in $W$. Require degree two on $Z$.
+Designate one visit to each clique as primary. For $|F|>1$
+this visit must use at least two vertices of $F$. All
+exterior ends of primary visits must be distinct, across
+the entire forest. Other visits may contain just one
+vertex of $F$ and may share exterior ends with primary
+visits. A contact is occupied if it has a forest edge to
+$W$. A vertex of $F$ with two such edges makes up the
+interior of a visit by itself.
+
+The flow in Theorem~\ref{two} gives a starting forest with
+these properties since \eqref{weak} on $Z$ rules out
+the same deficient cut. Among all such forests minimize the
+number of isolated members of $B$. Suppose one remains
+and distinguish it as $v$. We follow the isolation as it
+moves to other vertices. Write $x$ for its current position.
+
+At an internal vertex $u\in W$ at least one of its two
+incidences is a forest edge within $W$ or belongs to a
+nonprimary visit. Call either of these objects a removable
+connection at $u$. Deleting such a connection frees a place
+at $u$ and at its opposite end $y$. For a visit we put
+its clique vertices internally on an edge of the primary
+visit inside that clique. This edge exists since only
+nonsingleton cliques can have additional visits. On the
+paths with clique interiors suppressed the operation is
+just edge deletion.
+
+\begin{lemma}\label{moves}
+The following moves preserve both the requirements on
+visits and the minimum number of isolated members of $B$.
+In each move the displaced end $y$ was a degree-one
+vertex in $B$ and becomes the new position of the
+isolation. The set of internal vertices of $W$ stays fixed.
+\begin{enumerate}
+\item If $x$ sees $u\in W$, then $u$ is internal. Delete
+any removable connection at $u$ with opposite end $y$
+and add $ux$.
+\item If $x$ sees an occupied vertex of $F$, replace
+any exterior end $y$ there by $x$. If $x$ sees an
+unoccupied $z\in F$, replace any exterior end $y$ of
+any visit to $F$ by $x$ at $z$.
+\item Suppose $x$ sees an unoccupied $z\in F$ and no
+vertex of $F$ has two exterior incidences. Take any
+$u\in W$ adjacent to $F$ that is neither $x$ nor a
+current exterior end of a visit to $F$. Then $u$ is
+internal. Delete any removable connection at $u$ with
+opposite end $y$. Use $u$ and $x$ to add one visit
+to $F$ as described below.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first move $u$ must be internal, since otherwise
+adding $ux$ improves the minimum. Attaching an isolated
+vertex makes no cycle.
+
+In the second move at an occupied vertex simply change
+one exterior edge. For the unoccupied case, first remove
+$z$ from its position inside a visit, joining its two
+clique neighbors. If the old contact at $y$ has just
+one exterior incidence, put $z$ at that end, retaining
+the old contact internally. For a singleton visit at $t$
+use $z,t$ in place of $t$ and retain the other edge at
+$t$. These operations replace an exterior end by an
+isolation and keep all primary ends distinct. A former
+end that was internal or unrestricted would improve
+the minimum. It follows also that when $x$ sees an
+unoccupied vertex, \emph{all} visits to $F$ are separate
+paths with their exterior ends of degree one in $B$.
+
+For the third move choose a neighbor $t$ of $u$ in $F$.
+The path of $u$ is disjoint from all these separate paths
+and from $x$. We describe how to use a place at $u$.
+\begin{itemize}
+\item If $t$ is unoccupied, remove $z,t$ from their
+interior positions and add the visit $x,z,t,u$, using
+$x,z,u$ when $t=z$.
+\item If $t$ is occupied, let $a$ be the exterior end
+at $t$. Replace the start $a,t$ of that visit by $x,z$,
+removing $z$ from its old position. The old visit keeps
+its designation. Add the singleton visit $a,t,u$.
+\end{itemize}
+In each case the new visit is nonprimary. Removing
+unoccupied vertices from visits keeps both ends of
+each nonsingleton visit. In the second case $a$ is
+isolated just before adding the new visit. Thus neither
+construction creates a cycle. If $u$ had a free place
+we could apply the construction immediately, improving
+the minimum. So $u$ is internal and we first delete
+the indicated connection. It is outside $F$ since $u$
+was not an end there.
+
+In every move the only possible new isolation is $y$.
+It must arise in $B$ by minimality. Hence $y$ had
+degree one and all internal vertices of $W$ stay internal,
+as asserted.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.91cm,y=.78cm,thick,
+ w/.style={circle,draw=ink,fill=white,inner sep=2.2pt,font=\small},
+ f/.style={circle,draw=teal,fill=teal!8,inner sep=2.2pt,font=\small}]
+\foreach \shift/\lab in {0/Before,7.05/After}{
+ \begin{scope}[xshift=\shift cm]
+ \node[ink,font=\small] at (2,2.12) {\lab};
+ \draw[teal!60,rounded corners] (.42,-.52) rectangle (3.58,.52);
+ \foreach \i/\n in {1/t,2/z,3/r}{
+   \node[f] (\n) at (\i,0) {$\n$};}
+ \foreach \i/\j/\n in {0/0/a,2/1.3/x,4/0/b,1/-1.35/u,3/-1.35/y}{
+   \node[w] (\n) at (\i,\j) {$\n$};}
+ \draw (r)--(b) (u)--(-.25,-1.35);
+ \ifdim\shift pt=0pt
+   \draw (a)--(t)--(z)--(r);
+   \draw (u)--node[below,font=\scriptsize]{connection}(y);
+   \draw[dashed,teal] (x)--(z) (t)--(u);
+ \else
+   \draw[teal] (a)--(t)--(u) (x)--(z)--(r);
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+
+\parbox{.91\linewidth}{\small
+Move 3 with $t$ occupied. The old traversal starts at $x$
+after the move and a second visit uses $t$. The connection
+from $u$ to $y$ could itself be a visit to another clique.}
+\end{center}
+
+\section{Counting the ends through all exchanges}
+Keep the initial forest fixed for counting. Allow all
+finite sequences of the three moves and let $X$ consist
+of all positions reached, including $v$. Every member
+of $X-v$ initially had degree one. The first move implies
+that $X$ is independent, since the internal vertices of
+$W$ never change. Write $A=N_G(X)\cap W$ and
+$R_F=N_G(X)\cap F$.
+
+Track visits by their identities, retaining both end
+positions even if an end changes or moves to another
+contact. When a visit is deleted its identity disappears.
+Give new visits fresh identities. Call an initial visit
+permanent if no sequence deletes it. In particular the
+primary visits are permanent. Let $e_F$ count the exterior
+ends in $X$ of permanent visits to $F$ in the initial
+forest. This count stays fixed since every change of an
+end of a retained visit exchanges two members of $X$.
+
+\begin{lemma}\label{exposed}
+For every clique $F$,
+\[
+                        |R_F|\le e_F+1 .
+\]
+In case of equality every member of $R_F$ has exactly
+one neighbor in $X$. Moreover every vertex of
+$(N_G(F)\cap W)-X$ occurs as $u$ in a possible third move.
+\end{lemma}
+\begin{proof}
+Call a state exposed at $F$ if the current isolation $x$
+sees an unoccupied vertex $z$ there. If no such state
+exists, no visit to $F$ can be added. Nor can a visit
+be deleted, since immediately after a deletion the new
+isolation $y$ sees its old contact, now internal in the
+primary visit. Thus every visit there is permanent and
+all changes keep the same contacts. Every contact in
+$R_F$ must be occupied by an end in $X$ at the time its
+neighbor becomes the isolation, hence also initially.
+This gives $|R_F|\le e_F$.
+
+In an exposed state all visits there have exterior ends
+of degree one in $X$ by move 2. They are precisely the
+permanent visits. Indeed a newly added visit always has
+an internal end $u$, which cannot be exchanged for an
+isolation. An initial visit deletable in any sequence
+also has an internal end initially, since deletion takes
+place at an internal vertex and every change at a retained
+end exchanges two noninternal vertices. Such a visit
+cannot still be present in an exposed state. Thus exactly
+$e_F$ incidences are present.
+
+There is no second unoccupied $t\in R_F$. Take a neighbor
+$y\in X$ of $t$. If $y\ne x$, remove $z,t$ from their
+interior positions and add a nonprimary visit $x,z,t,y$.
+If $y=x$, remove $z,t$ as before and insert $z,x,t$
+on an edge of the primary visit inside the clique.
+This splits it into two visits, each with at least two
+clique vertices. Keep the first primary, using the
+previously isolated $x$ as its new end. Both cases improve
+the minimum. This proves the bound.
+
+Equality forces all $e_F$ incidences to be at different
+contacts. A second neighbor $y\in X$ at $z$ would permit
+the extra visit $x,z,y$. Suppose an occupied contact $t$
+with end $a$ has a second neighbor $y\in X$. For $y=x$
+replace the start $a,t$ of its visit by $a,t,x,z$ after
+removing $z$ from the interior. Keep primary status on
+the visit starting $x,z$ if necessary. For $y\ne x$
+replace $a,t$ by $x,z$ and add $a,t,y$ as a new visit.
+Here $a$ is isolated just before the addition, even if
+$y$ is the opposite end of the changed visit. Again we
+have improved the minimum, a contradiction.
+Finally all ends present are in $X$ and no contact is
+doubled, so move 3 applies to every exterior neighbor
+outside $X$.
+\end{proof}
+
+\begin{lemma}\label{pay}
+Let $\mathcal E$ consist of the cliques with
+$|R_F|=e_F+1$, and put
+\[
+ P=\bigcup_{F\in\mathcal E}\bigl((N_G(F)\cap W)-X\bigr).
+\]
+Then
+\[
+                   |A\cup P|+\sum_F e_F\le |X|-1 .
+\]
+\end{lemma}
+\begin{proof}
+Every $u\in A\cup P$ can be used in move 1 or 3.
+Follow a sequence through its first use in either role.
+At that step a removable connection at $u$ is deleted.
+This connection existed initially, since a new edge
+within $W$ or a new visit has just one internal end
+in $W$, namely the vertex used in that role when it
+was created. A change of an end of a retained visit
+cannot change an internal end. The opposite end at
+deletion is in $X$, and was therefore in $X$ initially.
+Charge $u$ to that initial incidence from $X$.
+
+Even though the sequences may differ, no two charges
+use the same incidence. The initial connection has
+just one internal end and its other end in $X$.
+If it was a visit, the deletion shows that it was
+not permanent. Thus none of these charges competes
+with the $e_F$. There are just $|X|-1$ initial
+incidences from $X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mixedthm}]
+Start a test set $U$ with $X$. For every $F\in\mathcal E$
+with $F-R_F$ nonempty add all of $F-R_F$. This gives
+a new component. For every other $F\in\mathcal E$ add
+one vertex of $F$. It has exactly one neighbor in $X$
+by Lemma~\ref{exposed}, so it merges no components and
+saves one boundary vertex. Let $j$ and $k$ count the
+two types respectively. Distinct cliques have no edges
+between them. Hence
+\begin{align*}
+ c(G[U])&=|X|+j,\\
+ |N_G(U)|&\le |A\cup P|+\sum_F |R_F|-k\\
+          &\le |A\cup P|+\sum_F e_F+j\le |X|-1+j .
+\end{align*}
+Since $U\cap B=X$, we have
+\[
+  2c(G[U])-|N_G(U)|-|U\cap B|\ge j+1,
+\]
+contradicting \eqref{weak}.
+\end{proof}
+
+\section{Shared terminals and degree two on the boundary}
+We return to \eqref{test}, where all of $D$ must have degree
+two. The next theorem lets each matched terminal see any
+number of boundary vertices. Merely reserving the matching
+and deleting its terminals can destroy \eqref{weak}.
+A second use of a matched terminal can compensate for
+this loss.
+
+\begin{theorem}\label{support}
+Partition $D$ into a set $Z$ inducing a disjoint union of
+cliques and an arbitrary set $B$. Suppose there are distinct
+terminals $t_b$ adjacent to $b$, for $b\in B$, with no
+neighbors in $Z$. All other terminal lists are arbitrary.
+It suffices for feasibility that
+\begin{equation}\label{twocut}
+                  2c(G[U])\le |N_G(U)|\qquad(U\subseteq D).
+\end{equation}
+In particular \eqref{test} suffices.
+\end{theorem}
+\begin{proof}
+Set $T=\{t_b:b\in B\}$ and work with the forests of
+Section~6 in $G-T$, taking $W=B\cup(L-T)$. The initial
+flow is still available since $T$ misses $Z$.
+Allow the matching between $B$ and $T$ to vary, writing
+$t_b$ for the current mate of $b$. Keep a collection of directed paths on
+$B$ with disjoint vertex sets, regarding unused vertices
+as trivial paths. An arc $a\to b$ requires $at_b\in E(G)$
+and $a$ isolated in the forest. It represents an additional
+edge to the terminal matched to $b$. Each vertex has at
+most one predecessor and one successor, and directed
+cycles are forbidden. Count all matching edges, even those
+that will be discarded in the final construction, together
+with all edges represented by arcs. Call them the recorded
+edges. A path $b_0\to\cdots\to b_q$ thus records the path
+$t_{b_0},b_0,t_{b_1},b_1,\ldots,t_{b_q},b_q$.
+
+An isolated member of $B$ without a successor is now a
+defect. With no defects, add $bt_b$ for each $b$ of
+forest degree at most one, and add $at_b$ for each arc
+$a\to b$. Every member of $B$ receives its required
+degree. Each nontrivial directed path consists of isolated
+vertices followed by one vertex of positive forest degree.
+It expands to a path on new terminals and isolated vertices,
+attached at most at its last vertex. If that vertex already
+has degree two the path stops at its matched terminal.
+There is no cycle.
+
+Minimize the number of defects over forests and directed
+paths together. Suppose a defect $v$ remains. Use moves
+1--3 of Lemma~\ref{moves} on a current defect $x$, keeping
+all arcs unchanged. Every time a defect acquires an edge
+the arc restriction remains valid, since it had no successor.
+The same minimality argument applies. In particular any
+displaced end that becomes a new isolation had no successor
+because it previously had positive degree. Likewise the
+improvements in Lemma~\ref{exposed} remain valid. All
+members of the moving set have no successor whenever
+they have positive degree, and the improvements add an
+edge at the current defect. If another isolated vertex
+with a successor is used as a second end in an improvement,
+delete its outgoing arc. This leaves it of positive degree
+and creates no defect at the head.
+
+Allow also the following move for every $xt_b\in E(G)$
+with $b\ne x$.
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item Write $b_0,\ldots,b_q=x$ for the directed path
+ending at $x$, and abbreviate $t_i=t_{b_i}$. If $b=b_i$
+on this path, replace the recorded edge $b_i t_i$ by
+$x t_i$. The recorded path retains its prefix through
+$t_i$ and continues as
+\[
+        t_i,\ b_q,\ t_q,\ b_{q-1},\ t_{q-1},\ldots,
+                    t_{i+1},\ b_i .
+\]
+Read alternate edges starting at the first terminal as
+the new matching. This reverses the suffix, leaves all
+other recorded edges intact, and makes $b_i$ the new
+defect. In particular the edge entering $t_i$ from the
+prefix, if present, survives. Every boundary vertex
+in this path was isolated in the forest.
+
+If $b$ lies on a different path, it must already have a
+predecessor $a$, since adding $x\to b$ alone would
+otherwise improve the minimum. Replace $a\to b$ by
+$x\to b$, making $a$ the new defect. This joins a prefix
+ending at $x$ to a disjoint suffix starting at $b$.
+\end{enumerate}
+All changes preserve disjoint directed paths. Let $X$ be
+the reachable defect positions from $v$ under all four
+moves. The degree-two vertices of $W$ stay fixed.
+Members of $X$ may now be initially isolated with a
+successor, as well as initially of degree one. Each has
+at most one initial incidence, counting either its forest
+edge or its outgoing arc. The starting $v$ has neither.
+
+Define $A,P,e_F$ in $G-T$ as in Section~7, with permanence
+referring to the enlarged set of moves. The proof of
+Lemma~\ref{exposed} is unchanged since move 4 leaves the
+forest fixed. In particular each member of $X$ has forest
+degree at most one and can accept an edge in the improvements
+there, with the arc adjustment specified above. The charges
+in Lemma~\ref{pay} still use only initial forest incidences.
+Let $q$ count initial arcs with tail in $X$. The preceding
+charges give
+\[
+                 |A\cup P|+\sum_F e_F+q\le |X|-1.
+\]
+There are $|X|+q$ recorded edges out of $X$ initially.
+For each fixed terminal in $T$ the number of recorded
+edges from $X$ is invariant. Indeed moves 1--3 do not
+change the records, and move 4 exchanges exactly one
+edge, replacing the new defect by the old one at the
+same terminal. The roles of edges in the matching may
+change, which is why we count both kinds of recorded
+edges together.
+
+Whenever a defect sees a terminal in $T$, either the
+edge is recorded or move 4 can record it. Consequently
+every neighbor of $X$ in $T$ had an initial recorded
+edge from $X$. For the set $U$ in the proof of
+Theorem~\ref{mixedthm}, no member of $U-X$ sees $T$.
+It follows that
+\[
+      |N_G(U)|\le (|X|-1+j-q)+(|X|+q)
+                   <2(|X|+j)=2c(G[U]),
+\]
+contradicting \eqref{twocut}.
+\end{proof}
+
+\section{When the matched terminals also see cliques}
+Only the initial flow and the last count used the absence
+of edges from $T$ to $Z$. We can relax both requirements.
+Recall that $R_F$ is the set of contacts with the reachable
+defects. If $|R_F|=e_F+1$, then $|R_F|$ is odd and at least
+three. Indeed $e_F$ counts exactly all ends of the visits
+in an exposed state, including the primary visit.
+
+\begin{corollary}\label{overlap}
+Suppose \eqref{test} holds and $T\subseteq L$ is matched
+bijectively to $B$. Allow arbitrary edges from $T$ to $Z$,
+subject to the following conditions.
+\begin{enumerate}
+\item Every $V\subseteq Z$ satisfies
+$|N_{G-T}(V)|\ge2c(G[V])$.
+\item In each clique $F$ of order at least four, every
+set of $|F|-3$ vertices has together at most one
+neighbor in $T$.
+\item Each odd clique of order at least three has a vertex
+with no neighbor in $T$.
+\end{enumerate}
+Then there is a feasible forest. In condition 2 it suffices
+to check a clique $F$ only when there can be three or more
+different contacts each seeing exactly one member of some
+independent set of $B$.
+\end{corollary}
+\begin{proof}
+Run the proof of Theorem~\ref{support} with the given $T$.
+Condition 1 supplies the starting flow. In the final test
+for a clique with $F=R_F$ choose the vertex supplied by
+condition 3. For each of the $j$ cliques with $F-R_F$
+nonempty add the entire remainder as before. Its order
+is at most $|F|-3$, so by condition 2 at most one new
+neighbor in $T$ arises per such clique. This gives
+\[
+  |N_G(U)|\le (|X|-1+j-q)+(|X|+q+j)=2c(G[U])-1,
+\]
+which contradicts \eqref{test}. The qualification in
+condition 2 follows from Lemma~\ref{exposed}.
+\end{proof}
+
+In particular, on cliques of order at most two only the
+initial flow matters. For a triangle it is enough that
+one vertex be missed by $T$. The other two may have
+arbitrary lists. Even the missed vertex is unnecessary
+if no independent boundary set sees the triangle by
+exactly three edges with one at each vertex. These
+conclusions apply to any choice of the partition with the
+stated properties. The cut of \cite[Section 4]{joining}
+is one possible starting point.
+
+\paragraph{A split forced by three boundary vertices.}
+Let $F=\{1,2,3,4\}$ be a clique, with independent boundary
+$B=\{a,b,c\}$ having respective neighborhoods
+$\{1\},\{2,3\},\{2,4\}$ in $F$. Give each boundary
+vertex a private terminal and give $F$ a common terminal
+$s$ adjacent to all four vertices. There are no further
+edges. For a test $U$ write $J=U\cap F$ and $I=U\cap B$.
+For $J=\varnothing$ the score is
+$5|I|-4|N_G(I)\cap F|$, of maximum one. For nonempty
+$J$ put $H=N_G(J)\cap B$. The score is
+\[
+ 9(1+|I-H|)-4(4-|J|+|H-I|+1+|I|).
+\]
+The maximum over the fifteen nonempty $J$ for each $I$
+is as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$I$ & $\varnothing$ & $a$ & $b$ & $ab$ & $c$ & $ac$ & $bc$ & $abc$\\
+Maximum & $-7$ & $-2$ & $-6$ & $-1$ & $-6$ & $-1$ & $-1$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \eqref{test} holds. Each of $a,b,c$ needs an edge
+to $F$, whereas one visit provides just two exterior
+incidences. Two visits suffice, as witnessed by the paths
+\[
+         t_a,a,1,3,b,t_b\qquad\text{and}\qquad
+         t_c,c,4,2,s .
+\]
+
+\paragraph{Scope.}
+Theorem~\ref{main} allows fully shared terminals when
+every boundary vertex has a private clique. Theorem~\ref{mixedthm}
+needs no terminal matching for degree one on the boundary.
+For degree two, Theorem~\ref{support} and Corollary~\ref{overlap}
+still need a matching. In particular boundary vertices
+with no terminal neighbors at all need another source of
+second incidences. The assignment results of \cite{splitting}
+apply to some of these cases. The general $9/4$ conjecture
+remains open here.
+
+\section*{Finite checks}
+The file \texttt{toughness/check\_contacts.py} uses an
+independent exact search for simple paths with permitted
+ends. At each stage it covers the first remaining required
+vertex and recurses on the vertices outside the chosen
+path. The proofs do not depend on these computations.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Family and test & Instances & Passing the test\\
+\midrule
+Private cliques, \eqref{test} & $1{,}247{,}424$ & $1{,}878$\\
+Triangle, \eqref{mixed} & $67{,}584$ & $29{,}946$\\
+Triangle, \eqref{weak} & $67{,}584$ & $55{,}738$\\
+Matched terminals, \eqref{twocut} & $61{,}440$ & $32{,}448$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every passing instance had a solution. In the first row
+the lists of clique orders at successive boundary vertices
+are $(1),(1)$, $(2),(1)$, $(2),(2)$, $(1,1),(1)$,
+$(1),(1),(1)$, $(3)$ and $(1,2)$. We vary all entrances
+and boundary edges and take three terminals with unordered
+lists of neighborhoods, allowing repetitions and empty
+lists. In the triangle rows there are two boundary vertices
+and two terminals, with all boundary edges and contacts
+varied and terminal lists again unordered. For the last
+row a triangle sees three boundary vertices with arbitrary
+contacts up to permutation of the triangle. We vary the
+boundary graph and the six optional edges to the three
+matched terminals.
+
+For a triangle and an edge as the two cliques of $Z$,
+take three members of $B$ and one terminal with no
+edges from that terminal to $B$. Enumerate the exterior
+neighborhoods within each clique up to permutation,
+and all eight graphs on $B$. Among $887{,}808$ cases,
+all $174{,}068$ infeasible instances violated \eqref{weak}.
+Finally, in $282$ checks on cliques of orders three to
+eight we take an odd matching of size at least three to
+the boundary and add one further edge between its
+boundary vertices and the clique. All admit mixed solutions.
+We also check the $2{,}016$ possible reversals in move 4
+on paths with two to 64 boundary vertices.
+
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture}.
+\bibitem{paths}\repo{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\bibitem{joining}\repo{joining}{Joining paths across a constrained boundary}.
+\bibitem{requests}\repo{requests}{Endpoint requests and the $9/4$ path-cover conjecture}.
+\bibitem{splitting}\repo{splitting}{Choosing clique splits across a sparse boundary}.
+\bibitem{west} D. B. West.
+\href{https://dwest.web.illinois.edu/pubs/galledm.pdf}{A short proof of the Berge--Tutte Formula and the Gallai--Edmonds Structure Theorem}, Theorem 5.
+\end{thebibliography}
+\end{document}
