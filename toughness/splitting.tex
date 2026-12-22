@@ -1,0 +1,1857 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_splitting toughness/splitting.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz,needspace}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Choosing clique splits across a sparse boundary}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Choosing clique splits across a sparse boundary}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/8a237af/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Choosing clique splits across a sparse boundary\par}
+\medskip
+{\large Path covers and the $9/4$ toughness conjecture\par}
+\end{center}
+\begin{abstract}
+We study the endpoint formulation of the $9/4$ toughness
+conjecture. At a cut with the maximum number of components,
+suppose the constrained boundary is independent, has no
+unrestricted neighbors and each of its vertices sees exactly
+two component cliques. We prove sufficiency of the cut inequality
+when those cliques have order at least nine. Contacts within
+a clique can differ, and terminals may be shared. We give
+a rule for deciding which cliques to split, prove sharp
+thresholds for an auxiliary matching, and find an optimal
+one-split construction on cycles. We also allow arbitrarily
+long lists of cliques under a condition on contacts. A
+squarefree determinant counts assignments avoiding cycles
+of single contacts. The general conjecture remains open.
+\end{abstract}
+
+\section{The question}
+For a nonempty finite simple graph $G$ let $p(G)$ denote the
+minimum number of paths in a spanning linear forest, with
+singletons allowed. Write $c$ for the number of components and
+$N$ for the external neighborhood. The conjecture is
+\[
+          \max_{S\subseteq V(G)}\{9c(G-S)-4|S|\}\ge4p(G)+1.
+\]
+As a universal assertion it is equivalent to Hamilton-connectedness of all $9/4$-tough
+graphs of order at least three \cite{paths}. An equivalent
+universal statement \cite{capacity} partitions $V(G)$ into
+constrained vertices $D$ and unrestricted vertices $L$. Suppose
+\begin{equation}\label{cut}
+        9c(G[U])-4|N_G(U)|\le1\qquad(U\subseteq D).
+\end{equation}
+Must there be a spanning linear forest giving degree two to
+every vertex of $D$? Call such a forest feasible. We call
+the members of $L$ terminals.
+
+Write $D=B\mathbin{\dot\cup}Y$, with $G[Y]$ a disjoint union
+of nonempty cliques $F_1,\ldots,F_j$. Call $B$ the boundary.
+A visit to $F_i$ is a component of the forest restricted to
+$F_i$. A clique is split if it has at least two visits.
+One can always obtain such a partition by maximizing $c(G[Y])$
+over subsets of $D$. Two nonadjacent vertices of one component,
+together with a vertex of every other component, would improve
+the count. We will also allow other choices of $Y$.
+
+The main result is Theorem~\ref{main}. Its proof starts in
+Section~\ref{treesection} and is independent of the
+two-spanning-tree method in Sections~4--7 and the minimality
+arguments in Sections~8--9. Theorem~\ref{shared} gives the
+exact optimum on a class allowing singletons. Proposition~\ref{sharp}
+explains the thresholds in the matching step.
+Sections~\ref{longer}--\ref{edges} treat longer lists,
+including a variant where four neighbors suffice at the
+assigned clique.
+
+\section{Completing fixed exterior edges}
+An exterior edge is any edge outside the individual cliques.
+Select a set $P$ of exterior edges. We ask for a feasible forest
+whose exterior edge set is exactly $P$. Write $d$ for degree
+in $P$. In $F_i$ denote the counts of degrees zero, one and two
+by $z_i,s_i,t_i$, respectively.
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{exact}
+The following three conditions are necessary and sufficient.
+\begin{enumerate}
+\item The selected edges form a linear forest, with $d(v)=2$
+for all $v\in B$.
+\item For every $i$, $s_i$ is even and $z_i>0$ implies $s_i>0$.
+\item Form a multigraph $R$ by replacing each nontrivial path of
+$P$ by an edge between its ends, identifying ends belonging to
+the same clique. Retain distinct ends in $L$ as separate vertices
+and allow loops. Every component of $R$ containing an edge
+has an end in $L$.
+\end{enumerate}
+The number of visits to $F_i$ is forced and equals
+\[
+          t_i+s_i/2=\frac12\sum_{v\in F_i}d(v).
+\]
+\end{theorem}
+\begin{proof}
+In a completion, vertices counted by $t_i$ are singleton visits.
+The remaining visits have two distinct ends counted by $s_i$
+and contain the vertices counted by $z_i$ internally. This gives
+the second condition and the formula. A path of the completion
+containing a selected edge traces a walk in $R$ from one end
+in $L$ to another. Thus the first and third conditions also hold.
+
+Conversely, add an auxiliary vertex in each nonempty component
+of $R$, joining it once to each of that component's leaves in
+$L$. All degrees are now even, since the clique vertices have
+degrees $s_i$ and there are evenly many leaves. Take an Euler
+tour and cut it at the auxiliary vertex. The resulting trails
+pair all the incidences at each clique. Their underlying ends
+are distinct vertices of that clique since each has degree one
+in $P$. Join each pair by an edge, inserting all the zero-degree
+vertices of that clique on any one such join. Restore the
+original paths and unused singletons of $L$. Every resulting
+walk is simple and the walks are disjoint, since each original
+nontrivial path is used once, the pairings use distinct ends,
+and each inserted vertex is used once. Every walk ends in $L$.
+\end{proof}
+
+\paragraph{A second form of the test.}
+Split each vertex of $L$ in the selected exterior graph into
+one leaf per used edge for purposes of counting incidences only.
+For the actual cycle test the two edges at a vertex of $L$ of
+degree two must remain paired. An equivalent implementation
+therefore keeps all of $L$ unchanged and identifies only the
+degree-one vertices of each $F_i$. Every component containing an
+edge must then contain a degree-one vertex of $L$. This check
+also detects any cycle in the original selection, since such a
+cycle would have no vertex identified in this operation.
+
+\section{When a clique has identical exterior neighborhoods}
+Suppose now that the vertices of each $F_i$ have the same
+neighbors outside $F_i$. Contract each $F_i$ to a vertex $i$
+of weight $n_i=|F_i|$. The vertices of $B\cup L$ retain weight
+one. Denote the resulting simple graph by $Q$ and the set of
+clique vertices by $I$. A multigraph supported on $Q$ may repeat
+edges, but has no loops.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{weighted}
+A feasible forest exists exactly when a multigraph $M$ supported
+on $Q$ has the following properties.
+\begin{enumerate}
+\item Each $i\in I$ has positive even degree at most $2n_i$.
+\item Every vertex in $B$ has degree two and every vertex in $L$
+has degree at most two.
+\item Each component containing an edge has a degree-one vertex
+in $L$.
+\end{enumerate}
+The visits to $F_i$ are exactly $d_M(i)/2$. Furthermore
+\eqref{cut} is equivalent to
+\begin{equation}\label{wcut}
+ 9c(Q[U])-4w(N_Q(U))\le1\qquad(U\subseteq I\cup B),
+\end{equation}
+where $w$ sums the weights.
+\end{theorem}
+\begin{proof}
+Contract each visit of a feasible forest and then identify those
+belonging to each clique. Conversely take Euler trails between
+odd vertices, as in Theorem~\ref{exact}. At each $i$ replace
+its occurrences by disjoint nonempty paths partitioning $F_i$.
+There are enough vertices by the degree bound. The common
+neighborhoods realize all joins, and every vertex of weight one
+occurs at most once. Parallel edges cause no difficulty. Two
+copies would need distinct occurrences at one of their ends,
+since traversing both between two vertices each occurring only
+once is impossible in an open trail. For the cut assertion,
+enlarging a tested set to include every clique it meets changes
+no component count and cannot enlarge the neighborhood. On such
+sets the two tests agree exactly.
+\end{proof}
+
+\section{Two spanning trees of choices}
+First take $B$ independent and assume no edges from $B$ to $L$.
+The edges within $L$ can always be ignored. It is useful to
+keep only the incidence information even for nonidentical
+contacts. Introduce a root $o$ and use the node set $I\cup\{o\}$.
+Each $v\in B\cup L$ supplies one set
+\[
+   C_v=\{i\in I:N_G(v)\cap F_i\ne\varnothing\}
+            \cup\begin{cases}
+               \{o\}&v\in L,\\
+               \varnothing&v\in B.
+            \end{cases}
+\]
+Its label $v$ can be used for an edge between any two distinct
+members. Different labels are distinct even for identical sets.
+
+\begin{lemma}\label{packing}
+Under \eqref{cut} there are two spanning trees on $I\cup\{o\}$
+whose edges use different labels, with no label repeated even
+between trees.
+\end{lemma}
+\begin{proof}
+Consider a partition of the nodes into $k+1$ parts, one containing
+$o$. Say that a label crosses if its set meets at least two
+parts. Let $U$ include all cliques of the $k$ other parts.
+Also include each vertex of $B$ whose nonempty set lies in
+one of those parts. Distinct parts remain disconnected in $G[U]$.
+All exterior neighbors of $U$ are crossing labels. Hence the
+number of crossing labels is at least
+\[
+                 \lceil(9k-1)/4\rceil\ge2k .
+\]
+The packing follows from the hypergraph tree packing theorem
+of Frank, Kir\'aly and Kriesell \cite{fkk}. We give the short
+linear algebra argument for this application below.
+\end{proof}
+
+\paragraph{Independent representatives.}
+Given a finite family of finite vector sets, one can select
+one linearly independent representative from each if every
+subfamily has union of rank at least its size. For completeness,
+induct on the number of sets. A nonempty proper subfamily tight
+in rank can be solved first, then the rest in the quotient by
+its span. The inequalities in the quotient follow by adjoining
+the tight subfamily. If none is tight, choose any nonzero
+representative in one set and pass to the quotient by it.
+Every nonempty remaining subfamily had one unit to spare.
+The single-set case is immediate.
+
+Let $m=|B|+|L|$. To each label give all vectors $e_i-e_h$
+for $i,h\in C_v$ in either of two independent copies of the
+node space. Also give every label the same $m-2j$ additional
+independent vectors in a third space, possible by the partition
+into singletons. A nonempty subfamily of labels whose possible
+edges induce $k+1$ components, counting isolated nodes, spans
+dimension $2(j-k)+m-2j=m-2k$. Indeed within a connected
+component the edge differences span the subspace of coordinate
+sum zero. All crossing labels lie outside the subfamily, so
+its size is at most $m-2k$. The representatives therefore
+exist. At most $m-2j$ are in the third space and at most $j$
+in each of the first two. Equality holds throughout. Each
+of the first two selections gives $j$ independent edge vectors
+and hence a spanning tree.
+
+\section{Correcting parity and assigning unused vertices}
+Fix two trees $T_1,T_2$ as above. Choose the unique subset of
+edges of $T_2$ whose odd-degree set equals that of $T_1$. To
+see existence and uniqueness, remove a leaf of $T_2$, taking
+its edge precisely when the leaf needs odd degree, and update
+the requirement at its neighbor. The remaining set always has
+even cardinality. Write $C$ for $T_1$ together with this subset.
+It is connected and even. An Euler tour starting at $o$ will
+become a collection of paths when the root is removed.
+
+A used label $v\in B$ between $i,h$ is realized by a vertex
+between visits to $F_i,F_h$. A used label $v\in L$ can serve
+in the same way, or be an end if the edge is incident to $o$.
+Unused labels of $L$ become singletons. An unused $v\in B$ must
+still be made internal. Assigning $v$ to $i\in C_v$ means
+inserting it between two successive visits to that clique.
+Equivalently, add one loop at $i$ labelled $v$ before taking
+the tour. Thus the required visit count at $i$ is
+\begin{equation}\label{loads}
+                d_C(i)/2 + \ell_i ,
+\end{equation}
+where $\ell_i$ counts the loops assigned there.
+
+\begin{theorem}\label{budget}
+For identical exterior neighborhoods, the unused labels of $B$
+can be assigned in this construction if and only if for every
+$S\subseteq I$,
+\begin{equation}\label{quota}
+  \sum_{i\in S}d_C(i)/2+
+  |\{v\in B\text{ unused}:C_v\subseteq S\}|\le n(S),
+  \qquad n(S)=\sum_{i\in S} n_i.
+\end{equation}
+Whenever this holds, there is a feasible forest with the visit
+counts \eqref{loads}. The same claim holds for individual integer bounds
+$q_i\le n_i$ in place of $n_i$ if at most $q_i$ visits are allowed.
+\end{theorem}
+\begin{proof}
+Each clique needs $d_C(i)/2$ visits before any loops are added.
+The remaining capacities are nonnegative by the singleton
+inequalities. Hall's theorem assigns each unused label to one
+of these remaining places exactly under \eqref{quota}. On the
+resulting Euler tour cut at the root and realize labels as
+above. Each node $i$ occurs the number of times in \eqref{loads}.
+Partition $F_i$ into that many nonempty paths. All joins exist
+by identical neighborhoods. Each label occurs once, and all
+clique vertices are used exactly once. The cut at $o$ prevents
+a cycle and all ends lie in $L$.
+\end{proof}
+
+\paragraph{A useful cancellation.}
+Write $a(S)=|\{v\in B:C_v\subseteq S\}|$. By testing those
+vertices alone we have $9a(S)\le4n(S)+1$. A label counted
+by $a(S)$ and used in $C$ contributes one unit to the degree
+sum in \eqref{quota} in place of its loop. Thus such labels
+cost exactly one unit each, independently of which tree used them.
+
+\section{A simultaneous cut estimate}
+Assume for the moment that $|C_v|\le2$ for all labels. Let $H$
+be the multigraph of all two-element sets on $I\cup\{o\}$, one
+edge per label. Single-element sets give no edge. For a multigraph
+$J$ put
+\[
+ \Omega(J)=\max_{\mathcal P}\{2|\mathcal P|-e_J(\mathcal P)\},
+\]
+where $\mathcal P$ runs over partitions of the vertex set and
+$e_J(\mathcal P)$ counts edges between parts. In particular the
+empty graph on no vertices has value zero.
+
+\begin{lemma}\label{loss}
+For every $S\subseteq I$,
+\[
+             \Omega(H-S)\le 2+\frac{8n(S)+2}{9}-2a(S).
+\]
+\end{lemma}
+\begin{proof}
+Partition the surviving nodes into $k+1$ parts, distinguishing
+the part of $o$. Let $q$ be the number of surviving crossing
+edges. Take all cliques in the $k$ other parts. Include all
+vertices in $B$ indexed by labels which, after removing $S$,
+are nonempty and contained in one of those $k$ parts. Also
+include all $a(S)$ vertices whose sets are now empty. The latter
+are isolated, so the induced graph has at least $k+a(S)$
+components. All its neighbors are among the deleted clique
+vertices and the $q$ crossing labels. Thus
+\[
+              9(k+a(S))\le4(n(S)+q)+1 .
+\]
+In particular $2k-q\le(8n(S)+2)/9-2a(S)-q/9$.
+Maximizing gives the claim.
+\end{proof}
+
+\paragraph{Reserving space for unused labels.}
+Choose integers $h_i\ge0$ such that
+\[
+             a(S)\le h(S)=\sum_{i\in S}h_i
+                     \qquad(S\subseteq I).
+\]
+One can assign every $v\in B$ to a home clique in $C_v$ with
+at most $h_i$ at $i$, by Hall's theorem. If $C$ is connected,
+even and satisfies $d_C(i)\le2(n_i-h_i)$, the unused labels
+can return to their home cliques. A degree bound of
+$2(n_i-h_i)+1$ on the union of the two spanning trees suffices
+by evenness. We will choose $h$ so that this bound holds.
+
+\section{Sparse attachments of rank two}
+We use Hasanvand's bounded-degree tree packing theorem
+\cite[Theorem 4.3]{hasanvand} with two trees and no prescribed
+edges. In the present notation it provides two edge-disjoint
+spanning trees of $H$ whose union has degrees at most $f_i$
+on $I$ if, for all $S\subseteq I$,
+\begin{equation}\label{has}
+    \Omega(H-S)\le \sum_{i\in S}(f_i-4)+2+\Omega(H[S]).
+\end{equation}
+Here $f_i$ must be positive integers. The parameter in that
+theorem agrees with the partition maximum above. Indeed, choose a maximizing partition with as few parts as
+possible. Each part supports two disjoint spanning trees, since
+a failure of the partition criterion within it would yield a
+strictly better refinement. No subset supporting two trees can
+meet two or more parts. Merging all parts it meets would lose
+two points per merge but recover at least as many crossing
+edges from the trees. Hence these are exactly the maximal
+two-tree-connected blocks.
+
+\begin{theorem}\label{ranktwo}
+Suppose that $B$ is independent with no edge to $L$, the vertices
+of each $F_i$ have identical exterior neighborhoods, each vertex
+of $B$ sees at most two cliques and each vertex of $L$ sees at
+most one. Under \eqref{cut}, a feasible forest exists if
+$0\le h_i<n_i$ are integers satisfying, for all $S\subseteq I$,
+\begin{equation}\label{hcondition}
+     a(S)\le h(S),\qquad
+     18h(S)-9a(S)\le10n(S)-9|S|+6.
+\end{equation}
+In particular, either of the following suffices.
+\begin{enumerate}
+\item Each clique has order at least nine.
+\item Each clique has order at least three and
+$j=\alpha(G[D])$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Set $f_i=2(n_i-h_i)+1$. At most $a(S)$ edges of $H$ lie
+inside $S$. The singleton partition gives
+$\Omega(H[S])\ge2|S|-a(S)$. Thus the right side of
+\eqref{has} is at least
+\[
+        2+2n(S)-2h(S)-|S|-a(S).
+\]
+By Lemma~\ref{loss} and \eqref{hcondition} the left side
+exceeds this lower bound by at most $8/9$. Both are integral.
+Apply the bounded-degree theorem, correct parity and return
+the unused labels to their assigned cliques.
+
+In case 1 put $h_i=\lceil4n_i/9\rceil$. The cut gives
+$a(S)\le\lfloor(4n(S)+1)/9\rfloor\le\lceil4n(S)/9\rceil$.
+Writing $n_i=9k+r$, $0\le r\le8$, we have
+$10n_i-9-18h_i=18k-9+10r-18\lceil r/2\rceil\ge0$
+since $k\ge1$. In case 2 take $h_i=1$. The $a(S)$ vertices
+together with one representative from each clique outside $S$
+are independent, so $a(S)\le|S|$. Now $10n(S)-9|S|\ge21|S|$.
+\end{proof}
+
+\section{Peeling off a clique with private contacts}
+We now allow arbitrary contacts inside a clique. In this section
+and the next, assume that a failure of \eqref{cut} as a
+sufficiency test exists. Among failures, minimize $|D|$, then
+$|L|$, then maximize the number of edges between them.
+We use two consequences proved in \cite{capacity}.
+\begin{itemize}
+\item Every nonempty proper subset of $D$ has at least three
+neighbors, with the possible exception of one singleton with
+two neighbors in $D$ \cite[Theorem 15]{capacity}.
+\item At most one unrestricted vertex has all its constrained
+neighbors in any given singleton \cite[Section 16]{capacity}.
+In fact two such vertices would allow us to make the singleton
+unrestricted and delete the two vertices. Every remaining test
+is unchanged. In a resulting cover attach the deleted vertices
+as leaves to supply any missing degree at the singleton.
+\end{itemize}
+A terminal is private to a set $F$ if
+its nonempty neighborhood in $D$ lies in $F$.
+
+\begin{lemma}\label{prune}
+In a minimum failure there is no nonempty clique $F\subsetneq D$
+with at most one neighbor in $D-F$ and with all terminals
+touching $F$ private to $F$.
+\end{lemma}
+\begin{proof}
+Let $T=N(F)\cap L$. If there is a neighbor in $D-F$, call
+it $b$. There are at least two members of $T$, by the
+three-neighbor property. If $|F|\ge2$, two distinct terminals
+can be attached to distinct vertices of $F$. Otherwise all
+terminal edges would meet the same vertex $u$ of $F$.
+The set $F-u$ would have at most two neighbors, $u$ and
+possibly $b$. The only exception would require $|F-u|=1$
+and both neighbors present.
+
+In that exception $F=\{u,v\}$, $v$ sees $b$, and all terminals
+see only $u$ in $D$. This contradicts the singleton restriction.
+Consequently $F$ admits a spanning path between two terminals
+in the sense that its interior is exactly $F$. For a singleton
+use the two terminals directly.
+
+With no $b$, delete $F$ and $T$, solve by minimality and
+restore this path. Otherwise put $A=N(b)\cap F$. If $|A|\ge2$, we would
+also like to put $b$ between two consecutive vertices of a
+spanning path through $F$ between private terminals.
+This is possible when $|F|=2$. For $|F|\ge3$ choose
+two distinct terminal contacts $x,y$ in $F$ with different
+terminals. We can put a pair from $A$ consecutively on an
+$x,y$-ordering unless $A=\{x,y\}$. If every permissible
+terminal pair has precisely these two contacts, all terminal
+contacts lie in $A$, since a new contact could replace at least
+one of the original pair. Call this the exceptional case.
+It requires $|F|\ge3$, $|A|=2$ and $N(F-A)=A$.
+
+Delete $F$ and $T$, replacing them by $|A|$ unrestricted
+leaves at $b$, or by just one leaf in the exceptional case.
+A tested set $W$ missing $b$ has the same score. For $b\in W$
+the old neighbors in $A$ are replaced one for one except
+in the exceptional case. There $W\cup(F-A)$ had an extra
+component and the same neighborhood as $W$ in the original
+graph. Thus the saving of nine covers the loss of four from
+dropping a leaf. Minimality gives a feasible forest.
+
+If no leaf edge is used, restore the separate path through $F$.
+If one is used, replace it by a path from $b$ through $F$ to
+one private terminal. For $|F|>1$, choose a terminal contact
+different from a chosen neighbor of $b$ using the pair proved
+above. If two are used, their component consists of $b$ and
+the two leaves. Use the consecutive pair construction to
+restore a terminal-to-terminal path through $F$ and $b$.
+All other private terminals can stay singletons. This is
+a contradiction in every case.
+\end{proof}
+
+\section{Opening cycles at irregular contacts}
+Choose $Y\subseteq D$ to maximize $j=c(G[Y])$, then minimize
+$|N(Y)|$, then maximize $|Y|$, as in \cite{joining}. We call
+this the chosen cut. Each vertex $b\in B=D-Y$ sees some
+clique, since otherwise $Y+b$ improves $j$. If $b$ has no
+neighbor in $L$ and sees only one clique, adding it preserves
+$j$ and decreases the boundary. Thus every such $b$ sees
+at least two cliques.
+
+\begin{theorem}\label{open}
+In a minimum failure the chosen cut cannot satisfy all three
+of the following conditions.
+\begin{enumerate}
+\item $B$ is independent with no edge to $L$.
+\item Each $b\in B$ sees at most two cliques.
+\item Every terminal touching $Y$ is private to one clique.
+\end{enumerate}
+There is no condition on orders or on how the contacts are
+distributed inside a clique.
+\end{theorem}
+\begin{proof}
+Each $b$ sees exactly two cliques. Draw its edge between them.
+If $D$ itself is one clique, the test supplies two distinct
+terminals with distinct contacts for $|D|>1$ (otherwise
+$D$ minus the common contact has at most one neighbor),
+or two terminals for a singleton. This case is feasible.
+Thus every clique has degree at least two by Lemma~\ref{prune}.
+Also $|B|\le\alpha(G[D])=j$. Thus all degrees are two, and
+each component of the multigraph is a cycle, possibly of length
+two. For any clique $F$ the two incident boundary vertices
+can be joined by a path with interior exactly $F$. Indeed
+failure would require $|F|\ge2$ with both contacts confined to
+the same vertex $u$. Now $F-u$ contradicts Lemma~\ref{prune}.
+
+Consider one cycle on $k\ge2$ cliques. Testing their union
+shows that the number of private terminals there is at least
+$\lceil(9k-1)/4\rceil-k>k$. Hence some clique $F$ in this
+cycle has two or more private terminals. By the singleton
+restriction, two distinct terminals can be assigned to distinct
+vertices of $F$. Choose such a contact pair $x,y$, and distinct
+contacts $u,v$ for the two boundary vertices incident to $F$.
+We wish to arrange $x,y$ consecutively in a $u,v$-ordering
+of $F$. This is immediate for $|F|=2$, and for larger cliques
+unless every choice gives $\{x,y\}=\{u,v\}$.
+
+In that last case all contacts to the exterior of $F$ are
+confined to $x,y$, by replacement of one contact as in the
+previous proof. Remove $x,y$ from $Y$ and add one of the
+two incident boundary vertices. The remaining $F-\{x,y\}$
+is nonempty and the added vertex sees just one other clique
+in the new set. The component count is unchanged. The boundary
+gains at most $x,y$ and loses at least the two terminals and
+the added vertex. This contradicts the choice of $Y$.
+
+Traverse each clique between its two boundary neighbors, using
+the special ordering on $F$. The result is a cycle through all
+constrained vertices of this component. Cut the edge $xy$ and
+append the two distinct private terminals there. Thus only $F$
+is split, into exactly two visits. Doing this separately on
+every cycle gives disjoint paths, since the terminals are
+private. Add the unused terminals as singletons.
+\end{proof}
+
+\section{Shared terminals and one split per cycle}
+Here is a direct sufficiency theorem, independent of minimality.
+Terminals may be shared arbitrarily. Write $K=G[D]$. In a
+component $A$ of $K$, let $k\ge3$ cliques $F_1,\ldots,F_k$
+alternate cyclically with distinct vertices $b_1,\ldots,b_k$.
+The $b_i$ are independent, with no neighbors in $L$, and
+$b_i$ sees exactly $F_i,F_{i+1}$ (indices modulo $k$).
+There are no edges between cliques. Suppose every vertex of
+$F_i$ sees at least one of $b_{i-1},b_i$. This last condition
+is automatic when $\alpha(A)=k$, by adjoining any missed
+vertex to the $k$ independent vertices.
+
+\begin{theorem}\label{shared}
+If all components of $K$ are of this form, \eqref{cut}
+suffices. Each component $A$ is covered by a single spanning
+path whose ends attach to $L$. Exactly one clique per
+component is split into two visits. This minimizes both
+the number of split cliques and the total number of visits.
+\end{theorem}
+\begin{proof}
+Write $Y_A=\bigcup_i F_i$. Any two distinct vertices of the
+same clique can be made consecutive on a spanning cycle of $A$.
+The incident boundary vertices have distinct representatives
+in a nonsingleton clique since their nonempty contact sets
+cover it. For order at least three, one of these representatives
+can be replaced by a third vertex if their pair is the
+prescribed pair. Now order the clique between the representatives
+with the prescribed vertices consecutive. Traverse the other
+cliques in cyclic order, using a singleton directly.
+
+\paragraph{The slot inequality.}
+Give each terminal two slots, both available to its neighbors.
+We claim we can reserve $2k+1$ slots per component $A$,
+all distinct across components, with at most two at any vertex
+of $Y_A$. A network sends $2k+1$ units into each component,
+then at most two per clique vertex and finally one per slot,
+with unrestricted arcs from each vertex to its available slots.
+By the integral flow theorem it suffices that, for any sets
+$U_A\subseteq Y_A$,
+\begin{equation}\label{slot}
+ 2\left|L\cap N_G\left(\bigcup_A U_A\right)\right|
+ \ge \sum_A\big(2k_A+1-2|Y_A-U_A|\big)_+ ,
+\end{equation}
+where $k_A$ is the number of cliques of $A$ and
+$x_+=\max\{0,x\}$. Indeed a cut retaining a component on
+the source side pays two per omitted clique vertex and must
+retain every slot accessible to the vertices it keeps.
+It may instead pay the whole demand of that component.
+
+For each positive summand, abbreviate $U_A$ to $U$.
+We will exhibit $W\subseteq A$ using only vertices of $U$
+and the terminal-free $b_i$, such that
+\begin{equation}\label{budgetbound}
+ 9c(A[W])-4|N_A(W)|\ge 2(2k+1-2|Y_A-U|).
+\end{equation}
+Let $t$ cliques meet $U$, with $s$ vertices omitted in those
+cliques. Among the absent cliques let $a$ be singletons and
+$d$ nonsingletons. The quantity in parentheses is at most
+$2t+1-2d-2s$.
+
+If $t\le1$, add all $k$ boundary vertices to $U$ to form
+$W$. At most two can meet $U$. Hence $c(A[W])\ge k-1$,
+while $|N_A(W)|\le |Y_A-U|$. Now $9(k-1)\ge4k+2$
+since $k\ge3$.
+
+Suppose $t\ge2$. Begin with $W=U$. Traverse the $t$
+cyclic intervals between successive surviving cliques.
+An interval without a missing clique costs at most one
+boundary vertex. In an interval containing a missing
+nonsingleton leave all $b_i$ out of $W$, paying at most two
+boundary vertices. There are at most $d$ such intervals.
+In an interval of $r\ge1$ missing singletons only, add all
+its $r+1$ boundary vertices to $W$. Pay at most $r$ missing
+singletons in the neighborhood. The $r-1$ middle boundary
+vertices are isolated. No two surviving cliques are joined by
+this operation. If $z$ is the sum of $r-1$ over these last
+intervals, then
+\[
+ c(A[W])\ge t+z,\qquad |N_A(W)|\le s+t+d+z .
+\]
+In the neighborhood count the $s$ omitted vertices also
+cover any new contacts inside surviving cliques. Hence the
+left side of \eqref{budgetbound} is at least
+$5t+5z-4d-4s$, sufficient since $t\ge2$.
+
+Take the union of these $W$ over all positive summands.
+The internal scores add. By \eqref{cut} their sum is at most
+four times the number of neighboring terminals plus one.
+All these terminals touch the original union of the $U_A$.
+The lower bound in \eqref{budgetbound} is even, so the
+extra one drops out, proving \eqref{slot}.
+
+\paragraph{Choosing the split after the reservations.}
+Start with all terminals as singleton paths. Process components
+of $K$ in any order. Among the $2k+1$ reserved incidences
+some clique has at least three. They touch at least two
+vertices there. Group them by the current path carrying their
+slots. Each group has size at most two, since a path has only
+two free ends, counting a singleton twice. There are two
+incidences at different vertices in different groups. Indeed,
+take two at distinct vertices. If in the same group, a third
+outside that group differs in vertex from at least one.
+
+Make the chosen vertices consecutive on the spanning cycle,
+delete their edge, and attach the resulting path at the two
+reserved slots. This joins two different paths, preserving
+acyclicity. Other reserved slots stay available since they
+are distinct. Only the chosen clique is split. For optimality,
+every path segment inside $A$ has ends in $Y_A$ since no
+$b_i$ sees a terminal. It contains one more clique visit
+than boundary vertices. Summing gives at least $k+1$ visits,
+and hence at least one split.
+\end{proof}
+
+\begin{corollary}\label{chords}
+Suppose each component $A$ has $k\ge3$ cliques of order at
+least two, pairwise anticomplete, and at most $k$ other vertices.
+Assume that for each pair of distinct vertices within any one
+clique, $A$ has a spanning cycle using their edge and visiting
+each clique just once. Then \eqref{cut} suffices, with just
+one split per component in the construction. Edges inside the
+boundary, additional clique contacts and edges to terminals
+from the boundary are allowed.
+\end{corollary}
+\begin{proof}
+Take $W=U$. For a positive summand in \eqref{slot}, at least
+two cliques meet $U$, since otherwise $2k+1-4(k-1)\le0$.
+With $t,s$ as above, $|N_A(U)|\le k+s$, so
+\[
+ 9t-4(k+s)\ge 4k+2-4\big(2(k-t)+s\big)
+             \ge 2(2k+1-2|Y_A-U|).
+\]
+Use the same reservations and cycle opening.
+\end{proof}
+
+\section{Trees with overlapping contacts}\label{treesection}
+Suppose $B$ is independent with no edge to $L$, and each $b$
+sees exactly two cliques. Let $J$ be the multigraph on $I$
+with one edge per $b$, joining these two cliques. Designate
+one end $h(b)$ at which $b$ sees the whole clique. Call it
+the home of $b$, and write $a(b)$ for the other end. Put
+\[
+    A_b=N(b)\cap F_{a(b)},\qquad
+    m_i=|\{b:h(b)=i\}|.
+\]
+The sets $A_b$ can be completely different, even on edges
+sharing the same end. Use the threshold
+\[
+ M=\begin{cases}
+ 8&\text{if all homes are distinct},\\
+ 9&\text{otherwise, if each component of $J$ has at most one cycle},\\
+ 18&\text{in general}.
+ \end{cases}
+\]
+Call $F_i$ small for the given assignment if $n_i<M$.
+
+\begin{lemma}\label{flow}
+Suppose for every small $F_i$ the sets $A_b$ with $a(b)=i$
+admit distinct representatives. Under \eqref{cut} there are
+two exterior neighbors chosen by each clique, all $2j$
+choices distinct, with these additional properties.
+\begin{enumerate}
+\item Each nonsingleton clique has distinct contact vertices
+for its two choices.
+\item For all chosen labels $b\in B$ one can simultaneously
+mark distinct representatives $x_b\in A_b$.
+\end{enumerate}
+The marks are separate from the contacts in part 1. In
+particular they are allowed to overlap those contacts.
+\end{lemma}
+\begin{proof}
+Send two units from the source to each clique and then to
+its vertices, with capacity one per vertex, two for a singleton.
+From each vertex run unrestricted arcs to its neighbors in
+$B\cup L$. Terminals send one unit each to the sink. Split
+each $b$ into an input and output linked by a unit arc. On
+the far side of these arcs use a separate copy of $Y$, giving
+$b$ unrestricted access to the copies of $A_b$. Each copy
+can send one unit to the sink.
+
+Suppose a cut has value less than $2j$. As usual omit
+source-side clique nodes with none of their vertices on that
+side, since the arcs to their vertices already cost at least
+two. Discard vertices of cliques whose nodes are on the sink
+side. Let $U$ be the remaining source-side clique vertices.
+Say they meet $t$ cliques and miss $s$ vertices within these
+cliques. Let $X\subseteq Y$ index the copies on the source
+side. Write $q$ for the number of terminals touching $U$
+plus the number of boundary neighbors $b$ of $U$ for which
+$A_b\not\subseteq X$. The cut pays at least
+$2(j-t)+s+|X|+q$, so
+\begin{equation}\label{deficit}
+             s+|X|+q\le 2t-1 .
+\end{equation}
+We may remove from $X$ all vertices of small cliques.
+The number of labels newly counted by $q$ is at most the
+number of removed vertices by the distinct representatives
+hypothesis. Thus \eqref{deficit} persists.
+
+Let $e$ cliques disappear on passing from $U$ to $U-X$,
+and let $k=t-e$. Each disappearing clique costs at least
+$M$ between $s$ and $|X|$. Form $W$ from $U-X$ by adding
+each $b$ with $A_b\subseteq X$ whose home still meets
+$U-X$. Such a vertex sees exactly one surviving clique.
+Every neighbor of $W$ in $Y$ is counted by $s$ or $|X|$
+and every other neighbor is counted by $q$. Thus
+\[
+ Me\le 2(k+e)-1,\qquad
+ 9k\le 4(s+|X|+q)+1\le8(k+e)-3 .
+\]
+Thus $k\le8e-3$, in particular $e>0$. This already
+contradicts the first inequality for $M=18$.
+
+For $M=8,9$ make a second test. Omit from $W$ every
+added label $b$ with $F_{a(b)}$ among the $e$ disappearing
+cliques. Let $h$ be the number omitted. The $k$ components
+remain intact since each removed label was attached to
+only one surviving clique. There are now no neighbors in
+the disappearing cliques. Instead of charging their full
+orders, we pay for the $h$ labels. Thus
+\[
+  9k\le4(2k+2e-1-Me+h)+1,\qquad
+  (M-2)e\le h-k/4-3/4 .
+\]
+For distinct homes $h\le k$, since all omitted labels
+have surviving homes. Otherwise $h\le k+e$ by counting
+edges on these $k+e$ cliques in the pseudoforest $J$.
+In both cases substitution gives $6e\le3k/4-3/4$,
+contradicting $k\le8e-3$.
+
+The integral flow therefore exists, with part 1 given by
+its first copy of $Y$ and part 2 by its last copy.
+\end{proof}
+
+\begin{theorem}\label{tree}
+Suppose $J$ is a forest, the hypotheses of Lemma~\ref{flow}
+hold and $m_i\le\lfloor n_i/2\rfloor$ for every $i$.
+Then \eqref{cut} suffices. Terminals can be shared arbitrarily
+in $G$. In the resulting forest each terminal has degree
+at most one.
+\end{theorem}
+\begin{proof}
+Direct each chosen label from the clique choosing it to the
+other clique, or to the chosen terminal. Each clique has two
+outgoing choices. No boundary label was chosen twice, so this
+orientation is acyclic. Process cliques in topological order.
+With $r$ incoming edges already retained at a clique, retain
+as many outgoing choices as shown below.
+\[
+ \begin{array}{c|ccc}
+     r&0&\text{positive even}&\text{odd}\\\hline
+     \text{outgoing choices retained}&2&0&1 .
+ \end{array}
+\]
+Decisions about the single choice when $r$ is odd are made
+locally below. At this stage a retained label will be used
+between two cliques. Every other boundary vertex must be
+inserted into its home clique. A pair of exterior neighbors is
+called permissible if a path can join them with interior
+exactly the given clique. On a nonsingleton this means the
+neighbors have distinct representatives inside the clique.
+
+Fix $F_i$, writing $n=n_i$, $m=m_i$. Let $u$ incoming
+labels have home $i$, and let $v$ outgoing retained labels
+have home $i$. The other $r-u$ incoming edges have distinct
+fixed contacts $x_b$ by Lemma~\ref{flow}, so $r-u\le n$.
+The $u$ incoming labels are free to use any vertex here.
+If $d$ is the resulting even degree and $l=m-u-v$, we need
+$d/2$ visits before inserting $l$ unused boundary vertices.
+For $r=0$, $d/2+l\le1+m\le n$, including $n=1$.
+For $r>0$,
+\[
+ d/2+l=\lceil r/2\rceil+m-u-v
+ \le\lceil n/2\rceil+m\le n .
+\]
+
+We show that the $d$ incidences can be paired and realized by
+$d/2$ disjoint paths partitioning the clique. For $r=0$
+use the original pair and its distinct contacts, or use the
+singleton. If $r=1$ and $n>1$, take an outgoing choice whose
+contact differs from the incoming one, possible by part 1 of
+the lemma. A free incoming contact can be chosen to differ
+as well. For $n=1$ use the singleton again.
+
+For $r\ge2$ give any required outgoing choice its original
+contact. The fixed contacts are distinct except possibly one
+repetition between that contact and an incoming one. If
+repeated, pair those two incidences into a singleton visit
+and set its vertex aside. At least one more pair remains
+since then $r$ was odd and at least three. The remaining
+fixed contacts are all distinct. Distribute them among the
+remaining pairs, at most two per pair, putting one in each
+before giving any pair a second. Fill empty positions with
+free incidences. A pair with one fixed contact can use just
+that vertex, and a pair with no fixed contact can use a new
+vertex. There are enough vertices since both the number of
+remaining pairs and the number of distinct remaining fixed
+contacts fit. Pairs with two fixed contacts use their edge.
+Insert all leftover vertices on a pair with two distinct
+contacts or by extending a pair with a free incidence. Such
+a pair exists since we excluded the repeated pair.
+
+These paths contain $n-d/2$ clique edges. Subdivide $l$ of
+them once each by the unused labels assigned here, possible
+by the bound above and completeness at the home. The final
+visit count is
+\begin{equation}\label{rule}
+       \max\{1,\lceil r/2\rceil\}+m-u-v .
+\end{equation}
+Join the chosen contacts through the retained labels. No cycle
+can occur inside a clique with its insertions. Any other cycle
+would project to a nonempty closed trail of distinct edges in
+the forest $J$, since terminals are used at most once. This
+proves feasibility.
+\end{proof}
+
+\section{One cycle with arbitrary branches}\label{unicycle}
+We now allow cycles and keep arbitrary sharing of terminals.
+We still assume the independent boundary and two attaching
+cliques per vertex of $B$ as in Section~\ref{treesection}.
+
+\begin{theorem}\label{uni}
+Suppose the boundary vertices have distinct homes of order at
+least two to which they are complete, and the representative condition of Lemma~\ref{flow} holds
+for this assignment. Then \eqref{cut} suffices. In particular,
+if all cliques have order at least eight, only the home assignment
+is required in addition to the incidence hypotheses.
+\end{theorem}
+\begin{proof}
+Every connected component of $J$ has at most as many edges
+as vertices, hence at most one cycle. On a cycle the homes
+of the cycle edges are all its vertices, each once, so that
+the assignment runs consistently around it. In particular
+at every cycle clique one cycle edge can choose its contact
+freely and the other can use its marked or original contact.
+The argument includes parallel pairs.
+
+Take the assignment of Lemma~\ref{flow}. If an edge of the
+unique cycle is unchosen, the selected connections form a
+forest and Theorem~\ref{tree}'s proof applies. Otherwise
+process all vertices outside the cycle that can reach it
+by directed edges, in topological order. The rest of the
+vertices outside the cycle can be treated after the cycle,
+again in topological order. A branch attaches at just one
+vertex, so the latter vertices cannot send edges back into
+the cycle or to the earlier vertices.
+
+A cycle can survive in the expanded graph only if every
+cycle edge is retained and its two cycle incidences at each
+clique are paired together. Indeed any surviving cycle
+projects to a closed trail with distinct edges, necessarily
+the unique cycle. At any clique where a cycle edge is dropped
+we still insert its label at its home by Theorem~\ref{tree}.
+
+\paragraph{The cycle is not directed.}
+The chosen orientation is then acyclic. Apply the rule of
+Theorem~\ref{tree} up to a sink on the cycle. If either
+cycle edge is missing, continue as usual. If both arrive,
+let $p$ other retained edges arrive. Keep both outgoing
+choices for $p=0$, one for $p$ odd and none for positive
+even $p$. The degree is at least four. Only the first case
+increases the number of visits over \eqref{rule}, to two,
+which fit since the home edge is retained and $n\ge2$.
+
+The incoming incidences consist of one free cycle incidence
+and $p+1$ distinct fixed contacts. We can pair the two
+cycle edges separately. For $p=0$ match the fixed cycle
+contact with an outgoing one, taking the equal one if there
+is an equality, and match the free incidence with the other.
+For $p=1$ choose the outgoing contact different from the one
+incoming branch mark. Thus the only possible repetition
+involves the fixed cycle edge. For $p\ge2$ there is at most
+one repeat and if one occurs then the degree is at least six.
+In all cases make the repeat, if present, a singleton visit.
+If the fixed cycle incidence still remains, at least four
+incidences remain, so pair it away from the free incidence.
+Realize the distinct contacts and distribute spare vertices
+as in Theorem~\ref{tree}. Continue in topological order.
+
+\paragraph{A directed cycle with retained incoming branches.}
+At a cycle clique let $p$ be the number of retained incoming
+branch edges, and $a\in\{0,1\}$ indicate retention of the
+preceding cycle edge. Write $y$ for retention of the next
+cycle edge. The two outgoing choices are that edge and one
+other choice, called the exit. We use the following rules.
+\begin{itemize}
+\item For $p=0$ set $y=1$. Use the exit precisely if $a=0$.
+If $a=1$ the cycle pair is permissible by the free contact.
+\item For $p\ge2$ set $y=0$. Use the exit precisely if $p+a$
+is odd. In that case there are at least three incoming
+incidences, so either choice works by Theorem~\ref{tree}.
+\item For $p=1$ and a permissible branch and exit pair, set
+$y=0$. Use the exit if $a=0$, and pair the incoming edges
+if $a=1$. In the latter case the cycle contact is free or
+has a mark different from the branch mark.
+\item For $p=1$ when the branch and exit cannot use distinct
+contacts, both are confined to the same vertex $x$. For
+$a=0$ keep the next cycle edge only. For $a=1$ one may set
+$y=0$ with no exit, or $y=1$ with the exit. In this last case
+pair the branch and exit at $x$. Use the remaining clique for
+the cycle pair. Its fixed contact differs from $x$ by the
+two distinct incoming marks or the two distinct original
+outgoing contacts, according to direction. There are enough
+vertices since the home edge is used.
+\end{itemize}
+If any rule forces zero independently of $a$, choose all
+such zeros and ones everywhere else. Otherwise some vertex
+uses the last rule. Choose just one such zero and ones
+elsewhere, so its input is one. Thus we break the cycle.
+Ordinary cases use \eqref{rule} with the same argument as
+before. For the last rule when $a=0$, the fixed contact of
+the next cycle edge, if needed, differs from $x$ by the
+original outgoing pair.
+
+\paragraph{A directed cycle with no retained incoming branch.}
+Keep every cycle edge except at one chosen clique $i$.
+There use the preceding edge and the exit. At the successor
+use both outgoing choices, and elsewhere use the cycle pair.
+This succeeds whenever some preceding edge and exit form a
+permissible pair. The omitted label is inserted at its home.
+We are left with cycles in which \emph{every} such pair is
+incompatible. Index them in the directed order. Necessarily
+the edge from $i$ to $i+1$ has home $i$, and in each $F_i$
+the preceding label and the exit are confined to a single
+vertex $x_i$. The exit is a terminal $t_i$. Indeed, an
+outgoing branch label must have its home off the cycle,
+since the cycle already uses every home on it. Its mark
+would have to equal the preceding label's mark $x_i$, which
+is impossible. The $t_i$ are all distinct and reserved to
+these cliques by the initial assignment.
+
+\paragraph{Using a branch as an exit.}
+If a branch label $b$ touches $F_i-x_i$, take it as the
+exit instead of $t_i$, omitting the next cycle edge as
+above. This branch has its home outside the cycle, say $h$.
+It was unchosen or chosen at $h$ and subsequently dropped,
+since the original exit here was a terminal. We explain why
+we can receive this extra arrival at $h$.
+
+For an unchosen edge just process the branch in topological
+order with the new free arrival at $h$. For an edge originally
+chosen at $h$, reverse it. The branch is a tree and we can
+reprocess it in topological order. At $h$ one outgoing choice
+has been lost but there is now at least one arrival. The
+remaining choice suffices, since for a single arrival its
+contact is free and for three or more arrivals either outgoing
+choice works. At $h$ no additional mark is needed. All other
+cliques in the branch keep their two original choices.
+No other cycle clique is affected. Thus these repairs still
+use each terminal at most once.
+
+\paragraph{Finding a second slot.}
+Only cycles for which no branch reaches any $F_i-x_i$ remain.
+Finish all other work first, leaving their terminals $t_i$
+reserved. For each remaining cycle we want one extra terminal
+incident to some $F_i-x_i$. These extra terminals can be
+chosen distinct across cycles. Indeed, for a family with $k$
+cliques in total, test the union of their $F_i-x_i$ and all
+their cycle labels. Each cycle label sees only its home inside
+this union. There are $k$ components, and the only neighbors
+apart from terminals are the $k$ vertices $x_i$. Thus the
+number of available terminals is at least
+$\lceil(9k-1)/4\rceil-k$, enough for Hall's theorem. Give
+each extra terminal its second slot, reserving first slots
+for the original choices. Even if the terminal is used
+elsewhere, this is a distinct available slot.
+
+Suppose the extra slot is at $s$ touching $z\in F_i-x_i$.
+Two openings are possible.
+\begin{enumerate}
+\item Omit the edge $i$ to $i+1$ and use $s$ as exit at $i$.
+Insert the omitted label between consecutive vertices in
+the traversal from $x_i$ to $z$. The opposite end uses
+$t_{i+1}$.
+\item Keep all cycle labels. Pair the preceding edge with
+$t_i$ at the singleton $x_i$. Pair the outgoing home edge
+with $s$ through the rest of $F_i$, ending at $z$. The
+opposite end now uses $t_i$.
+\end{enumerate}
+Both describe one path through the cycle with the indicated
+end slots still to attach. The three slots at $s,t_i,t_{i+1}$
+are distinct, even if two belong to the same terminal.
+A current path has at most two free slots, so one of the
+two choices joins distinct paths. Process all remaining cycles
+in this manner. This completes the proof.
+\end{proof}
+
+\section{When two connections require the same home}
+In fact the complete homes can be chosen from the independence
+number alone, at a possible cost of one extra label at a
+single clique per component.
+
+\begin{lemma}\label{orient}
+Suppose $j=\alpha(G[D])$ and each member of the independent
+set $B$ sees exactly two cliques. Each component of $J$ is a
+tree or has just one cycle. There is a complete home assignment
+of the following form.
+\begin{enumerate}
+\item On a tree the homes are distinct.
+\item On a component with a cycle, every edge off the cycle
+has its home farther from the cycle. On the cycle the homes
+can be distinct except possibly when some clique $F$ has
+two partial cycle contacts. In that case those two contact sets
+cover $F$, all other cycle contacts at other cliques are complete,
+and we may choose any other cycle clique to have two home labels,
+leaving none at $F$.
+\end{enumerate}
+Here a partial contact is a nonempty proper subset of its clique.
+\end{lemma}
+\begin{proof}
+Any collection of $e$ edges incident to $v$ cliques satisfies
+$e\le v$. Otherwise take their independent labels together
+with a representative of every untouched clique. Moreover no
+simple path of positive length can have partial contacts at
+both its distinct ends. Its $e$ labels, a missed vertex at
+each end and one representative of each untouched clique give
+$e+2+j-(e+1)>j$ independent vertices. In particular each edge
+has a complete side.
+
+In a tree seek a root and assign every edge to its child.
+An edge with a partial contact requires that the root belong
+to the subtree on the partial side of that edge after the
+edge is cut. Two disjoint requirements would give the
+forbidden path, starting and ending with the respective edges.
+Pairwise intersecting subtrees of a tree have a common vertex.
+Indeed, temporarily root the tree anywhere and take the
+deepest among the closest vertices of the subtrees to this
+root. That vertex belongs to every subtree by intersection
+and uniqueness of paths. This gives the required root.
+
+On a component with a cycle, take the entire cycle and any
+path starting on it and going outwards. The labels already
+number as many as the touched cliques. A missed vertex at
+the far end would contradict independence, proving the rule
+off the cycle. The cycle alone similarly forces its two
+contacts at each clique to cover that clique. To assign
+distinct homes on the cycle we have two directions available.
+If both fail, there is a partial contact in each direction.
+Unless these two contacts occur at the same clique, following
+the cycle from one to the other with the two partial
+contacts as ends gives the forbidden path. Thus both occur
+at one clique and nowhere else. Assign each of the two
+arcs from that clique towards the designated double home.
+\end{proof}
+
+\begin{theorem}\label{main}
+Suppose $j=\alpha(G[D])$, $B$ is independent with no edges
+to $L$, and each $b\in B$ meets exactly two cliques. If every
+clique has order at least nine, then
+\eqref{cut} suffices for feasibility, with arbitrary terminal
+contacts and arbitrary partial contacts at the boundary.
+More generally, it suffices that every clique have order at
+least four and that the assignment of Lemma~\ref{orient}
+satisfy the representative hypothesis of Lemma~\ref{flow}.
+\end{theorem}
+\begin{proof}
+Choose homes by Lemma~\ref{orient}. Run a single flow
+from Lemma~\ref{flow} on all components together. Use the
+proof of Theorem~\ref{uni} on components without a double
+home, postponing the second-slot step until all other
+components are processed. On components with a double
+home use the following modifications. Since $m_i\le2\le\lfloor n_i/2\rfloor$,
+the tree calculation, including the cost of unused labels,
+still applies. At cycle cliques all incident branches still
+have their homes off the cycle. Every pair of cycle contacts
+covers its clique, so we can always traverse a clique between
+the two cycle edges. We detail the other changes to
+Theorem~\ref{uni}.
+
+\paragraph{A sink of a cycle with mixed directions.}
+The same outgoing counts apply. The only change from the
+tree count occurs for $p=0$, with both cycle edges retained
+and two visits needed. No home label at this clique is unused.
+At a double home both cycle contacts are free. For $p=1$
+choose an outgoing contact different from the branch mark.
+For $p=0$ the outgoing pair is already distinct. In the
+remaining cases there is at most one repeat among the branch
+and outgoing contacts, and if it occurs then the degree is
+at least six. Set aside the repeated singleton if needed.
+Pair each free cycle edge with a different remaining
+noncycle incidence and pair the rest arbitrarily. Realize
+as in Theorem~\ref{tree}.
+
+At the clique with two partial contacts the incoming marks
+are all distinct. For $p=0$, if the two outgoing contacts
+give the same set as the two incoming cycle marks, change
+one of the latter to a vertex outside that set. Their union
+covers the clique and there are no other incoming edges.
+There is now at most one repetition. For $p=1$ choose an
+outgoing contact different from the branch mark, and for
+larger $p$ keep the previous rule. At degree four any
+repetition involves a cycle incidence. At larger degree
+at most one pair is forced by repetition. Consequently we
+can pair the cycle incidences separately, honoring any
+repeat, and put leftover vertices on a pair with distinct
+contacts.
+
+\paragraph{A directed cycle.}
+For the rule with $p=0$ and $a=1$ use the covering pair
+of cycle contacts. With $p=1$ and the branch and exit
+confined to the same $x$, the only special pairing is for
+$a=y=1$. After pairing the branch with the exit at $x$,
+both cycle contacts still have a vertex available. This
+follows from the distinct incoming marks and the original
+outgoing choices, or from freedom at a home. Their union
+covers the remaining clique. Thus they can span it. All
+other rules still apply directly. Finally if no incoming
+branch was retained, the double home always permits the
+preceding cycle edge to be paired with its exit. The
+second-slot argument is unnecessary on these components.
+This proves the extension.
+\end{proof}
+
+\section{Sharp thresholds for the simultaneous assignment}
+\begin{proposition}\label{sharp}
+The uniform thresholds eight and nine in Lemma~\ref{flow}
+are sharp for the respective assignments, even when every
+home is forced and $j=\alpha(G[D])$. Both examples admit
+feasible forests.
+\end{proposition}
+\begin{proof}
+Take three disjoint copies of the following arrangement,
+sharing a common set of $T$ terminals. In each copy all
+cliques have order $n$. There is one center, seven ordinary
+leaves and three additional leaves. Use $n$ labels on the
+ordinary leaves in total, with multiplicities as in the table,
+and one each on the additional leaves.
+\begin{center}
+\begin{tabular}{ccclrr}
+\toprule
+$n$ & $T$ & Ordinary multiplicities & $J$ per copy &
+Required & Available\\\midrule
+7 & 26 & $1,1,1,1,1,1,1$ & tree & 48 & 47\\
+8 & 23 & $2,1,1,1,1,1,1$ & one cycle & 48 & 47\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each label sees its leaf completely and all but one center
+vertex. Use different missed vertices for the $n$ ordinary
+labels. For additional labels miss the first center vertex.
+Every home is forced at the leaf. All centers and ordinary
+leaves see all common terminals. Each additional leaf sees
+its own three private terminals instead. There are no other
+edges. An independent set in one copy has size at most eleven.
+Indeed each leaf together with its labels contributes at most
+one, except that taking both labels on the doubled leaf
+excludes the entire center. Thus $j=\alpha(G[D])=33$.
+
+The 24 common-terminal cliques need 48 distinct choices in
+Lemma~\ref{flow}. At most $T$ can be terminals. Every chosen
+label needs a distinct mark in one of the three centers,
+giving at most $T+3n=47$ choices.
+
+For $n=7$, traverse each center separately and insert each
+label between consecutive vertices of its leaf. String the
+24 common-terminal traversals together using 25 terminals
+as ends and separators. For $n=8$ use one label in each copy
+to join its center to an ordinary leaf, choosing a center
+contact it sees. Insert the other labels on leaf edges.
+There are now 21 common-terminal traversals, needing 22
+terminals. In both examples use two private terminals for
+each additional leaf traversal. Leave unused terminals as
+singletons.
+
+\paragraph{Checking every cut.}
+We may test whole leaves since enlarging a nonempty part of
+one cannot increase its neighborhood or change its component
+count. Allow all subsets of the centers. In one copy count
+$9c-4|N|$ locally, ignoring common terminals for now.
+If some labels of an omitted leaf are present, remove them
+all. The neighborhood loses its $n$ leaf vertices and gains
+at most two labels. At most two components are lost, so the
+score increases by at least $4(n-2)-18>0$. This preserves
+whether a common terminal is seen.
+
+With at least two center vertices present, all $n+3$ labels
+touch them. Omit all labels. Indeed including any positive
+number at a present leaf would merge two components to save
+at most eight. An ordinary leaf contributes at most nine,
+an additional leaf at most $\max(0,9-12)=0$. Thus the score
+is at most $72-4(n+3)$. With one center vertex present
+at most four of the charges can disappear, but the other
+$n-1$ center vertices cost at least 24. The same bound holds.
+
+Without the center, omitting all ordinary labels gives at
+most $63-4n$, since each ordinary leaf pays four per label
+if present. Additional leaves cannot help. With one ordinary
+label included we gain at most four but pay at least $4(n-1)$.
+With two or more we pay $4n$ for the whole center and get
+at most $63-4n$ again. The maximum is therefore $63-4n$.
+If no common terminal is seen the score is at most zero.
+Otherwise the global score is at most
+$3(63-4n)-4T=1$, attained on the union of the ordinary
+leaves. This proves \eqref{cut}.
+\end{proof}
+
+\section{Allowing repeated contacts on trees}
+The marks in Lemma~\ref{flow} need not all be distinct.
+A connection with many possible contacts can choose its
+actual vertex after we know which edges are retained.
+
+\begin{theorem}\label{extra}
+Suppose $J$ is a forest with distinct complete homes of
+order at least two. For every clique of order below eight
+assume one of the following.
+\begin{enumerate}
+\item The sets $A_b$ at that clique have distinct representatives.
+\item The clique has order $n\ge5$ and the sets $A_b$ of
+size less than $10-n$ there have distinct representatives.
+\end{enumerate}
+Then \eqref{cut} suffices. In particular, on a maximum-component
+cut with all cliques of order at least five and all boundary
+vertices seeing at least five vertices on each of their two
+sides, the tree case is settled. Here $B$ is still independent
+and has no neighbors in $L$.
+\end{theorem}
+\begin{proof}
+Apply the same flow with a change at cliques using option 2.
+At such a clique of order $n$ place $8-n$ additional copies,
+each of unit capacity, accessible to every label with
+$|A_b|\ge10-n$ there. A label using one of these copies will
+choose a contact later. Thus the minimum sizes for this
+flexibility are five, four and three at orders five, six and
+seven respectively.
+
+In the cut proof, $X$ now also includes paid additional
+copies. Count a label in $q$ if it touches $U$ and has any
+unpaid option. At an option 2 clique where some additional
+copy is unpaid, no label with at least $10-n$ contacts is
+blocked. Discard all paid copies there, paying instead for
+the newly counted labels via the representatives of the
+small sets. At other option 2 cliques all $8-n$ additional
+copies are paid. Thus every disappearing clique still costs
+at least eight, counting the omitted vertices in $s$,
+the ordinary copies in $X$ and any paid additional copies.
+In taking $U-X$ only ordinary copies delete vertices.
+In the second test, the costs of paid additional copies
+at disappearing cliques can also be dropped. The two
+contradictory bounds for $M=8$ are unchanged.
+
+Process the forest as in Theorem~\ref{tree}. At an option 2
+clique with $r>0$ arrivals, at most eight are nonhome
+arrivals. Thus $d/2+l\le4+m\le5\le n$ in the previous
+notation. For $r=0,1$ use the old rule, choosing the sole
+arrival's contact first if necessary. For $r\ge2$ give the
+fixed incoming marks and the outgoing contact, if used,
+their assigned vertices. There is at most one repeated
+vertex at this point. First assign all incoming incidences
+using additional copies. There are at most $f=8-n$ such
+incidences, with at least $f+2$ choices each. Prefer a fresh
+vertex and otherwise take one used just once. Before each
+step at most $1+(f-1)=f$ vertices are used twice, so this
+is possible. Finally assign the free incoming home incidence,
+if any, with the same preference. This is possible since
+$d\le10\le2n$.
+
+Suppose every used vertex now carries two incidences while
+some vertex remains unused. There cannot have been a free
+incoming home incidence, since it would take a fresh vertex
+at the last step. If some incidence using an additional
+copy took an occupied vertex, at least $f+2$ vertices were
+used by that time. Yet at most $1+f$ vertices can have
+doubled. If all such incidences took fresh vertices, the
+last of them is still single. Without any, there is at most
+one doubled vertex, impossible for $d\ge4$. Thus the doubled
+vertices can be made singleton visits, the remaining contacts
+paired, and any unused vertices inserted on a pair of
+distinct contacts. Subdivide for the unused labels as before.
+\end{proof}
+
+\paragraph{What the examples rule out.}
+The order-seven example of Proposition~\ref{sharp} satisfies
+option 2. The example obstructs the requirement of distinct
+marks. The extra copies let the construction use the same
+contact twice when it helps. Neither example violates
+the path-cover inequality.
+
+\section{Choosing two cliques from a longer list}\label{longer}
+The two-clique hypothesis can be dispensed with in a further
+case. In this section each $b\in B$ sees at least two cliques.
+Suppose that the $b$ have distinct complete homes of order
+at least two. Put
+\[
+   A_b=N(b)\cap(Y-F_{h(b)}).
+\]
+Draw an arc $h(b)\to i$ for each $i\ne h(b)$ with
+$|A_b\cap F_i|=1$. This directed graph records all possible
+conflicts at a unique contact on the receiving side. A pair
+of opposite arcs counts as a directed cycle.
+
+\begin{theorem}\label{many}
+Suppose $B$ is independent with no edge to $L$. Under the
+home assumptions above, if every clique has order at least
+eight and the directed graph of single contacts is acyclic,
+then \eqref{cut} suffices. There is no upper bound on the
+number of cliques met by a label. Moreover, order eight
+may be replaced by order two if all sets $A_b$ admit
+simultaneous distinct representatives.
+\end{theorem}
+\begin{proof}
+Run the flow of Lemma~\ref{flow} with the full sets $A_b$.
+At order eight or larger the proof with $M=8$ goes through
+unchanged up to the second test. Indeed a label with
+$A_b\subseteq X$ still sees only its home in $U-X$ if
+its home survives. In the second test remove every added
+label having \emph{any} contact in a disappearing clique.
+There are at most $k$ of them by distinct homes. This again
+saves all costs of the disappearing cliques and gives the
+same contradiction. Under the alternative representative
+hypothesis we can simply drop all of $X$, paying for every
+newly counted label with its distinct representative.
+No clique then disappears.
+
+Now keep just two incident cliques per label. Always keep
+the home. If the label was chosen by its home, keep the
+clique of its mark as well. If chosen by another clique,
+keep the choosing clique. For an unchosen label keep any
+second clique. The resulting multigraph has at most one
+cycle per component by distinctness of homes. The chosen
+pairs still have their contacts. Whenever an incoming edge
+needs a fixed mark it has one, since its tail must be its
+home. These marks are distinct. A label chosen away from
+its home will have its free contact at the receiving clique,
+so its original mark is unnecessary.
+
+Use the construction of Theorem~\ref{uni} with these
+choices. We never need the case in which all exits clash
+on a directed cycle without incoming branches. Indeed such
+a cycle would have every edge directed from its home to
+a unique contact, contrary to acyclicity of the single-contact
+arcs. This also explains why we need no mark for a label
+chosen away from its home. Its mark was used in that proof
+only to analyze this last case. No use of \eqref{cut} on the
+graph with shortened lists is required.
+\end{proof}
+
+\begin{corollary}\label{nohall}
+Suppose $j=\alpha(G[D])$, $B$ is independent with no edge to
+$L$, each $b$ sees at least two cliques, and all cliques have
+order at least eight. Suppose every nonempty contact set in a
+clique has size at least two and the union of all proper
+contact sets from $B$ at each clique misses at least one
+vertex of that clique. Then \eqref{cut} suffices.
+\end{corollary}
+\begin{proof}
+For $X\subseteq B$ let $H$ be the cliques complete to at
+least one member of $X$. Choose in every other clique a
+vertex missed by all proper contacts. Together with $X$ these
+are independent, so $|X|+j-|H|\le j$. Hall's theorem gives
+distinct complete homes. There are no single-contact arcs.
+\end{proof}
+
+\section{Long lists with conflicting single contacts}
+We give two relaxations of the acyclicity assumption in
+Theorem~\ref{many}. Retain its other hypotheses. A label
+chosen at its home may be directed to the clique of its
+mark, as in the proof. Call this an assigned arc. It suffices
+that just the assigned arcs to single contacts be acyclic,
+since a conflict at every exit requires a directed cycle
+consisting of such arcs. In the version with distinct
+representatives of all $A_b$ we may prescribe those marks
+before the flow, by using the ordinary two-choice flow
+without the final layer and assigning the marks afterwards.
+
+For example, take three disjoint cliques of order three.
+Give $b_1,b_2$ homes $F_1,F_2$, respectively. Each sees one
+vertex of the other's home and both see all of $F_3$. Give
+each clique three private terminals complete to it. The
+two single contacts make a directed cycle. Prescribe two
+distinct marks in $F_3$ instead. The cut holds by counting
+three terminals per touched clique and a missing home of
+order three per isolated label.
+
+\paragraph{Opening several cycles using additional terminals.}
+Now allow cycles even among the assigned arcs. Run
+Theorem~\ref{many}'s construction through the step where
+the preceding edge clashes with the exit at every clique
+of a directed cycle with no retained incoming branches.
+Call these cycles the remaining cycles. Denote the common
+single contact in $F_i$ by $x_i$. The exit may now be a
+branch edge, since the label may have received its mark
+in a different clique.
+
+\begin{theorem}\label{dependencies}
+The construction succeeds if we can give each remaining
+cycle $C$ a distinct terminal $s_C$ touching
+$U_C=\bigcup_{i\in C}(F_i-x_i)$. A sufficient condition is
+that, for every nonempty family $\mathcal R$ of remaining
+cycles with $k$ cliques in total, the full graph satisfy
+\[
+ \left|N_G\left(\bigcup_{C\in\mathcal R} U_C\right)\cap B\right|
+ \le \left\lceil(9k-1)/4\right\rceil-k-|\mathcal R|.
+\]
+\end{theorem}
+\begin{proof}
+The displayed condition suffices by \eqref{cut}, applied to
+the indicated union of $k$ cliques, and Hall's theorem. Its
+neighbors in $Y$ are exactly the $k$ removed vertices.
+
+For each $C$, suppose $s_C$ touches $z\in F_i-x_i$.
+Use either opening in the second-slot argument of
+Theorem~\ref{uni}. One uses the exit at $i+1$, the other
+the exit at $i$. If the chosen exit is a branch edge, its
+home is in the branch. Pass it to that home as a free
+arrival. Process the branch by the tree rule. If dropped,
+the label is inserted at its home instead. These alternatives
+use the original pairs of choices at every clique off the cycle. Each
+used exit leads to a terminal, because the branches are
+trees with all constrained degrees satisfied and no other
+connection to the cycle. Thus in either alternative we have
+a collection of paths with one special path from the second
+slot at $s_C$ to an original terminal slot. The two possible
+original terminals are distinct, since the exits are distinct
+and use disjoint branches with disjoint original terminal
+choices. All other paths use only original slots. Here we
+treat the slots as separate leaves until the choices are made.
+
+A terminal's original slot has at most one owner, the
+component of the shortened multigraph that chose it in the
+flow. Draw an arc from $C$ to another remaining cycle $C'$
+if the original slot of $s_C$ belongs to the component of
+$C'$, allowing $C'=C$. This graph has outdegree at most one.
+On each directed cycle, choose one member and take the
+alternative for which its special path ends at a terminal
+different from the extra terminal of its predecessor.
+Such choices are simultaneous since directed cycles are disjoint.
+
+Identify the two slots of each terminal. A cycle created
+this way would use as many original slots as extra slots,
+since at each identification one of each is used. Hence
+all its paths are special, since no path uses two extra
+slots. Following them from original to extra slot gives a
+directed cycle of the ownership graph, with equality of
+the terminals at every transition. This contradicts the
+choice just made. Adding unused terminals as singletons
+completes the construction.
+\end{proof}
+
+The neighborhood condition can be relaxed when each cycle
+label sees only its own home inside the union. Such labels
+can be included in the test set as in Theorem~\ref{uni},
+provided all their remaining neighbors in $Y$ are already
+in the union or among its $k$ removed vertices. They then
+do not count against the displayed bound.
+
+\section{Four neighbors in place of a complete home}\label{weak}
+We now weaken the incidence assumption for long lists.
+Say that a label has an assigned clique if it sees at least
+four vertices of that clique, even if it misses the others.
+As before, assume the assignments are distinct, and use
+$h(b)$ and $A_b$ for the assigned index and all contacts
+outside it.
+
+\begin{theorem}\label{four}
+Assume $B$ is independent with no edge to $L$, every label
+meets at least two cliques, all cliques have order at least
+eight and the labels have distinct assigned cliques as above.
+If the arcs from assigned cliques to single contacts elsewhere
+are acyclic, \eqref{cut} suffices. It again suffices to require
+acyclicity only on the assigned arcs to single contacts.
+\end{theorem}
+\begin{proof}
+The flow proof in Section~\ref{longer} still works. In forming
+$W$, add a blocked label only if it has an actual neighbor
+in the surviving part of its assigned clique. It then sees
+only that clique, all omitted neighbors there are charged
+to $s$ or $|X|$, and distinct assignments still give $h\le k$
+in the second test. Shorten the lists as before. Each clique
+now has at most one incidence whose previously free contact
+must be chosen from a set of size at least four. We explain
+the local changes. A repeated contact is always used as a
+singleton visit.
+
+\paragraph{Ordinary pairings when the assigned label is unused.}
+Besides at most one repeated contact all fixed incidences
+are at distinct vertices. After setting aside the repeat,
+at least two single incidences remain by the degree-two
+rule. At least three neighbors of the unused label remain.
+If one such neighbor is not an end of the remaining visits,
+place it beside a second such neighbor on a visit. Indeed
+two interior vertices can be put consecutively on any visit,
+and an interior vertex can be put next to a prescribed end.
+If all these neighbors are ends, there are at least four
+ends by parity. Pair two neighboring the label and place
+all spare vertices on another pair. In either case subdivide
+the indicated edge by the label.
+
+\paragraph{Ordinary pairings when the assigned label is retained.}
+If the assigned label is outgoing we use its original contact
+whenever the original pair is taken. When only one outgoing
+edge is needed its contact can be chosen again. Apart from
+the assigned label there is at most one repetition. With
+$d\le4$ choose a fresh contact among the four. With $d\ge6$
+avoid any doubled vertex and choose an arbitrary other allowed
+contact. There are now at most two repeats and at least two
+single contacts, giving a pair on which to insert spare
+vertices. The old rule for $r=1$ still uses distinct contacts.
+
+\paragraph{A sink with both cycle edges present.}
+At degree four choose a fresh contact for the assigned
+cycle edge among its four neighbors. The other contacts
+are as in Theorem~\ref{uni}. For $d\ge6$, if there is
+an existing repeat, set it aside. If it did not involve
+the other cycle edge we must avoid forcing the two cycle
+edges together. In choosing the assigned contact avoid the
+other cycle contact and the repeated vertex. A new repeat
+can then only pair the assigned edge with a noncycle
+incidence. At most two repetitions leave a pair for spare
+vertices. If both cycle edges remain unpaired, at least
+four incidences remain and we can separate them.
+
+\paragraph{A directed cycle.}
+In the branch rules the only forced pairs needing attention
+are a cycle pair, a single incoming edge paired with a
+prescribed outgoing edge, or a cycle pair after setting
+aside $x$. When a cycle pair uses the assigned edge, take
+a contact different from its mate and from $x$ if necessary.
+When $p=1$ and $a=0$, neither a prescribed exit nor the
+branch edge is assigned here. If the next cycle edge must
+be used instead, its original contact or the four choices
+give the required distinctness. An omitted assigned label
+is inserted by the first paragraph. With no retained incoming
+branch, an assigned preceding edge is always compatible with
+the exit. Thus incompatibility at every clique again forces
+a directed cycle of assigned arcs to single contacts. This
+is excluded. All joins and the proof of acyclicity are
+unchanged.
+\end{proof}
+
+\begin{corollary}\label{size}
+Suppose $j=\alpha(G[D])$, $B$ is independent with no edge
+to $L$, and each label sees at least two cliques. Suppose
+every nonempty contact set of a label in a clique has size
+at least two. For each $i$ let $d_i$ count labels with two
+or three neighbors in $F_i$. If $n_i\ge\max\{8,3d_i+1\}$
+for every $i$, then \eqref{cut} suffices. In particular
+$\max\{8,3|B|+1\}$ suffices as a uniform bound.
+\end{corollary}
+\begin{proof}
+For $X\subseteq B$, let $H$ be the cliques in which at
+least one member of $X$ has four or more contacts. In each
+clique outside $H$ the union of contacts of $X$ has size
+at most $3d_i<n_i$. Take a missed vertex there. The
+independence number gives $|X|+j-|H|\le j$, proving the
+assignment condition by Hall's theorem. Apply
+Theorem~\ref{four}. In particular the same argument works
+if the union of all contact sets of size two or three
+misses a vertex in each clique of order at least eight.
+\end{proof}
+
+\section{Edges within the boundary}\label{edges}
+For this extension allow arbitrary edges inside $B$ and from
+$B$ to $L$. Suppose each $b$ sees at least two cliques, has
+a distinct assigned clique in which it has at least four
+neighbors, and the directed graph of single contacts from
+Section~\ref{longer} is acyclic. The construction after the
+flow in Theorem~\ref{four} uses only the chosen pairs and
+the marks. In particular, all the additional edges can be
+discarded \emph{after} the assignment is obtained. One must
+still prove that the original cut inequality supplies that
+assignment.
+
+\begin{theorem}\label{edgethm}
+Under these assumptions, \eqref{cut} suffices in either of
+the following cases.
+\begin{enumerate}
+\item The sets $A_b$ admit distinct representatives. Here
+all cliques are assumed to have order at least four.
+\item All cliques have order at least $M\ge8$. There is a
+partition $B=P\mathbin{\dot\cup}R$ with $P$ independent.
+For an integer $r>8$ let
+\[
+     g_b=\begin{cases}
+       1& b\in R,\\
+       |N(b)\cap(R\cup L)|& b\in P .
+     \end{cases}
+\]
+Suppose $(M-8)(r-8)\ge54$ and the sets $A_b$ admit
+$r g_b$ representatives each, all distinct across and
+within the sets.
+\end{enumerate}
+In particular $M=r=16$ works in the second case.
+No representative is requested for a label of $P$ with
+all its neighbors in $Y$.
+\end{theorem}
+\begin{proof}
+For part 1 take the ordinary flow from the cliques to
+$B\cup L$ with unit capacity per exterior neighbor. A
+deficient cut as in Lemma~\ref{flow} gives $U\subseteq Y$
+meeting $t$ cliques with $|N_G(U)|\le2t-1$, contradicting
+\eqref{cut}. Supply the prescribed marks separately. Apply
+Theorem~\ref{four}'s construction. Its local arguments use
+only the four neighbors at each assigned clique. The
+larger order was used to obtain marks.
+
+For part 2 suppose the flow with marks has a deficient cut.
+Keep the notation $s,X,q,t,e,k$ of Lemma~\ref{flow}. As
+before $s+|X|+q\le 2(k+e)-1$. Start with $U-X$ and add
+only those blocked labels with a surviving assigned contact
+that lie in $P$. They are independent, so all $k$ components
+stay separate. For the omitted blocked labels of $R$ we
+pay at most one neighbor each. For every added label in $P$
+we pay for all its neighbors in $R\cup L$. This also covers
+neighbors invisible from the original $U$. Thus the extra
+cost beyond $s+|X|+q$ is at most
+$d=\sum_{b:A_b\subseteq X}g_b$. All the representatives
+of these labels are in $X$, giving $rd\le |X|$. Hence
+\[
+  9k\le 8(k+e)-3+4d,
+  \qquad (r-8)k < 8(r+1)e .
+\]
+For the second test add no labels at all. There are at most
+$k$ blocked labels touching $U-X$ since each must have a
+different surviving assigned clique. No disappearing clique
+is a neighbor of $U-X$. Therefore
+\[
+  9k\le 4(2(k+e)-1-Me+k)+1,\qquad
+  (M-2)e\le 3k/4-3/4 .
+\]
+The first test implies $e>0$. Combining gives
+$(M-2)(r-8)<6(r+1)$, contrary to the hypothesis.
+Apply Theorem~\ref{four}'s construction to the resulting
+flow.
+\end{proof}
+
+The useful case of part 2 is when the contacts of labels
+with no neighbors outside $Y$ overlap severely. One can take
+$P$ to consist of all such labels. In this choice $R$ contains
+both ends of every edge inside $B$ as well as every boundary
+vertex adjacent to a terminal. Then only members of $R$ need
+the $r$ representatives.
+
+\section{An exact test for changing the marks}
+Fix just the two disjoint choices of exterior neighbors
+at every clique, retaining their original contacts. Assume
+distinct assigned cliques with four or more contacts as
+in Theorem~\ref{four}. Drop any prior marks. Only labels
+chosen by their assigned clique require new marks. Let $P$
+be the indices of the cliques making such a choice, and
+write $b_i$ for the label chosen at $i\in P$. These are
+well defined by distinct assignments. Give each $x\in Y$
+its own commuting variable $z_x$.
+
+For $x\in A_{b_i}$ let $j$ be the clique of $x$. Define a
+row vector on $P$ by
+\[
+  v(i,x)=
+  \begin{cases}
+    e_i-e_j & j\in P\text{ and }A_{b_i}\cap F_j=\{x\},\\
+    e_i     & \text{otherwise}.
+  \end{cases}
+\]
+Here $e_i$ is the coordinate row at $i$. Form the square
+matrix $D(z)$ whose $i$th row is
+$\sum_{x\in A_{b_i}} z_x v(i,x)$.
+
+\begin{proposition}\label{det}
+The coefficient sum over all squarefree monomials of
+$\det D(z)$ is the exact number of distinct choices of marks
+for these labels avoiding directed cycles of assigned arcs
+to single contacts. In particular, a nonzero determinant in
+the quotient by $z_x^2=0$ for every $x$ certifies a feasible
+forest. This test applies even when $B$ has internal edges
+or neighbors in $L$.
+\end{proposition}
+\begin{proof}
+Expand by multilinearity in the rows. Each term chooses a
+mark $x_i$ in each row and contributes the product of its
+variables times the determinant of the chosen rows. If the
+single-contact arcs form a directed cycle, the corresponding
+rows sum to zero. Otherwise ordering the indices topologically
+in both coordinates gives a triangular matrix with diagonal
+one. Thus every term has coefficient zero or one before
+collecting terms. Exactly the products for distinct marks
+survive the squarefree restriction. The empty determinant
+is one. With a successful choice, shorten the lists and
+apply Theorem~\ref{four}'s construction. Edges inside $B$
+and from $B$ to $L$ can simply be ignored once the original
+choices exist.
+\end{proof}
+
+In the three-clique example of Section~17, suppose both
+labels are chosen at their homes. Write $u,v$ for the
+single contacts at $F_1,F_2$, respectively, and put
+$w=\sum_{x\in F_3}z_x$. Then
+\[
+ \det\begin{pmatrix} z_v+w & -z_v\\ -z_u & z_u+w\end{pmatrix}
+ = (z_u+z_v)w+w^2 .
+\]
+The cycle has disappeared. There are six choices using
+one mark in $F_3$ and six using two distinct marks there.
+This is a test for fixed exterior choices. Failure does
+not exclude another choice or one of the cycle repairs
+in Section~17. Expanding squarefree terms can take
+exponential space.
+
+\Needspace{21\baselineskip}
+\section{An example and the remaining question}
+Take four cliques of order three, a center $F=\{x,y,z\}$
+and leaves $H_1,H_2,H_3$. Give each leaf a boundary vertex
+$b_i$ complete to it, with $A_{b_1}=\{x\}$, $A_{b_2}=\{y\}$
+and $A_{b_3}=\{y,z\}$ at the center. Give each clique three
+private terminals complete to it, with no other edges. The
+cut test holds. If a tested set meets $k$ cliques, at least
+$3k$ terminals are neighbors. Each isolated boundary vertex
+contributes its own missing leaf of order three to the
+neighborhood. All other components meet a clique.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,thick,
+ group/.style={draw=teal,fill=teal!5,rounded corners=3pt,
+ minimum width=1.02cm,minimum height=.58cm},
+ labelnode/.style={draw=ink,fill=white,circle,inner sep=2pt,font=\small},
+ term/.style={circle,fill=ink,minimum size=4pt,inner sep=0pt}]
+\node[group] (F) at (0,0) {$F$};
+\foreach \i/\y in {1/1.08,2/0,3/-1.08}{
+ \node[group] (h\i) at (-4,\y) {$H_{\i}$};
+ \node[labelnode] (b\i) at (-2.4,\y) {$b_{\i}$};
+ \node[term,label=left:{$s_{\i}$}] (s\i) at (-5.2,\y) {};
+ \draw[teal] (s\i)--(h\i)--(b\i);
+ \draw[teal,->] (b\i)--(F);
+}
+\node[term,label=right:{$t$}] (t) at (1.6,.44) {};
+\node[term,label=right:{$t'$}] (tt) at (1.6,-.44) {};
+\draw[teal,->] (F)--(t);
+\draw[gray,dashed,->] (F)--(tt);
+\node[align=left,anchor=west,font=\small,text=ink] at (2.5,0)
+ {$r=3$, one exit\\Two visits to $F$\\$x,y$ and $z$};
+\end{tikzpicture}
+
+{\small The arrows indicate choices between cliques or from
+the center to terminals. The dashed choice is discarded.}
+\end{center}
+
+Choose $s_i,b_i$ at each leaf, and $t,t'$ at the center.
+Mark $x,y,z$ in order. Use $t$ at $z$ and discard $t'$.
+Writing $H_i$ for a traversal of that clique, the two paths are
+\[
+  s_1\,H_1\,b_1\,x\,y\,b_2\,H_2\,s_2
+  \qquad\text{and}\qquad
+  s_3\,H_3\,b_3\,z\,t .
+\]
+Alternatively the center can be left intact by inserting
+$b_3$ on an edge of $H_3$ and using two terminals at that
+leaf. Thus the split location depends on the retained
+connections, even with the same graph and the same homes.
+
+\paragraph{Consequences for a minimum failure.}
+For the chosen cut of Section~9, assume $B$ is independent
+with no neighbor in $L$ and each $b$ touches at most two
+cliques. Then each touches exactly two. By Theorem~\ref{open}
+some terminal must touch different cliques. By
+Theorem~\ref{main} some clique has order at most eight.
+If $J$ is a forest, either some clique has order at most
+four or a clique of order $n$ between five and seven has
+a collection of sets $A_b$ of size below $10-n$ without
+distinct representatives, by Theorem~\ref{extra} and
+Lemma~\ref{orient}. These deductions do not force a
+contradiction. Boundary edges, labels touching three or
+more cliques, and unrestricted adjacencies to the boundary
+also remain outside Theorem~\ref{main}. Theorem~\ref{many}
+and Theorem~\ref{dependencies} handle some longer lists.
+Theorem~\ref{four} replaces completeness at the assigned
+clique by four neighbors, still requiring distinct assignments
+and control of single contacts. Theorem~\ref{edgethm}
+allows additional edges under explicit matching conditions.
+None of these assumptions is known here to follow in
+general from \eqref{cut}. The general $9/4$
+conjecture remains unresolved here.
+
+\section*{Finite checks}
+Run \texttt{python3 toughness/check\_splitting.py} from
+the repository root. The proofs above are independent of
+these checks. In five small clique partitions the script
+compares Theorem~\ref{exact} against direct enumeration
+of internal edge subsets. Of $1{,}638{,}400$ exterior
+selections, 680 admit completion. It checks $13{,}871$
+prescribed edges with covering contacts through order six,
+$1{,}092$ sink configurations through order eight,
+$349{,}512$ cyclic rule sequences through length nine
+and 174 final states of the repeated-contact procedure.
+The four-neighbor test covers $1{,}722$ local insertion and
+retention cases on cliques of orders four to eight.
+For Theorem~\ref{dependencies} it tests $67{,}237$ possible
+coincidences of extra terminals with pairs of alternative
+endpoints, through five cycles. Other paths are irrelevant
+to this check since they have no extra endpoints.
+For Lemma~\ref{orient} it tests $60{,}563$ connected
+patterns through five cliques passing the restrictions
+on partial contacts at degree-one ends of edge subsets.
+Of these, $10{,}837$ require a double home. For
+Proposition~\ref{sharp} a separate dynamic program tracks
+the subset of the center in the neighborhood and whether
+a common terminal is seen. The local maxima with common
+terminals seen, before charging for them, are 35 and 31.
+Both global maxima are one. The determinant calculation
+in Proposition~\ref{det} agrees with direct enumeration
+on $2{,}793$ systems of lists with two to four rows.
+
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture}.
+\bibitem{paths}\repo{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\bibitem{joining}\repo{joining}{Joining paths across a constrained boundary}.
+\bibitem{fkk} A. Frank, T. Kir\'aly and M. Kriesell.
+\href{https://doi.org/10.1016/S0166-218X(02)00463-8}{On decomposing a hypergraph into $k$ connected sub-hypergraphs}.
+\emph{Discrete Applied Mathematics} \textbf{131} (2003), 373--383.
+\bibitem{hasanvand} M. Hasanvand.
+\href{https://arxiv.org/abs/2205.05044}{Spanning tree-connected subgraphs with small degrees}, Theorem 4.3.
+\end{thebibliography}
+\end{document}
