@@ -1,0 +1,1562 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_digons toughness/digons.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Cycles of mutual choices}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Cycles of mutual choices}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/499b6fc/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Cycles of mutual choices\par}
+\medskip
+{\large Terminal sharing in the $9/4$ path-cover conjecture\par}
+\end{center}
+\begin{abstract}
+For the endpoint version of the $9/4$ path-cover
+conjecture we determine a limit of a method based
+on two matchings. When two vertices meet all candidate
+edges, the matchings can avoid cycles of mutual
+choices. Three disjoint candidate edges allow an
+unavoidable cycle, and the minimum number of such
+cycles can be arbitrarily large in feasible graphs.
+We give a direct construction that opens cycles
+after the matchings have been chosen. It proves
+the endpoint inequality when the constrained graph
+is bipartite and each constrained vertex sees at
+most one terminal shared by the two sides, with one
+arbitrary exception. We also give a switching procedure
+for cycles of arbitrary lengths. Finally we prove the
+endpoint assertion with unrestricted terminal sharing
+whenever the bipartite constrained graph has a maximum
+matching that is unique on its endpoints. The general
+conjecture remains open.
+\end{abstract}
+\section{The problem}
+For a nonempty finite simple graph $G$ write $p(G)$
+for the least number of components in a spanning
+linear forest, counting singletons, and $c(G)$ for
+the number of components of $G$. The proposed inequality
+\[
+ \max_{S\subseteq V(G)}\{9c(G-S)-4|S|\}\ge 4p(G)+1
+\]
+is equivalent as a universal assertion to the following
+endpoint problem \cite{paths,capacity}. Partition
+$V(G)=D\mathbin{\dot\cup}L$ and suppose
+\begin{equation}\label{cut}
+  9c(G[U])-4|N_G(U)|\le1\qquad (U\subseteq D),
+\end{equation}
+where $N_G$ is the external neighborhood. Is there a
+spanning linear forest in which every member of $D$
+has degree two? We call this feasibility. Members
+of $L$ are terminals. Their mutual edges may be ignored.
+
+We study the case $K=G[D]$ bipartite with sides $A,B$.
+A set $I\subseteq D$ independent in $K$ satisfies
+\begin{equation}\label{expand}
+ |N_G(I)|\ge 2|I|+\left\lceil (|I|-1)/4\right\rceil .
+\end{equation}
+In particular, two nonadjacent vertices of $D$ cannot
+both have degree two in $G$. Two adjacent vertices
+of degree two cannot have a common terminal, by
+\eqref{cut} on the pair.
+
+\section{Two matchings with no prescribed receivers}
+We recall the decomposition of \cite[Theorem 5]{overlap}.
+Match as many receivers in $D$ as possible to two
+sender copies of $D$ along edges of $K$. From all
+unmatched receivers follow alternating paths. Let
+$P$ be the reached receivers and $Q$ the union of
+their open neighborhoods in $K$. Both copies of
+each vertex in $Q$ are matched into $P$ by the
+augmenting path criterion. Thus $P\cap Q$ is empty,
+since its members would send twice their number of
+choices into the intersection itself. Write
+$F=D\setminus(P\cup Q)$. Every vertex of $F$ is
+matched from $F$. In particular every subset of $F$
+can receive distinct sender copies from $F$.
+
+A side matching assigns two distinct neighbors to each
+sender in one of
+\[
+           S_A=(F\cap A)\cup P,\qquad
+           S_B=(F\cap B)\cup P,
+\]
+without repeating a receiver within that matching.
+Both sets are independent, so Hall's theorem applies
+by \eqref{expand}. A vertex of $P$ retains the two
+choices on its own side as primary, with the other
+two as secondary options. We first concentrate on $F$.
+Draw an arc from each sender to each choice. A sink
+is a sender with two terminal choices. A digon
+consists of two opposite arcs. An active digon in $F$
+has one terminal choice at each end. Join these
+two terminals by an edge for each active digon.
+The resulting multigraph has maximum degree two.
+Its cycles, including loops and parallel pairs,
+are called pure cycles.
+
+\begin{lemma}\label{repair}
+From any two side matchings we can give every sink
+of $F$ an incoming arc from $F$ without introducing
+any new active digon or changing the terminal choices
+of a surviving active digon.
+\end{lemma}
+\begin{proof}
+Choose a sink $x$ of $F$ with no predecessor.
+Consider all current sinks in its part of $F$.
+Their current incoming arcs form a partial matching
+to sender copies of the opposite part of $F$.
+There is an alternating path from $x$ to a free
+copy since all these sinks can be matched. Equivalently
+follow edges from sinks to eligible senders and
+return along choices into sinks until a sender has
+a choice that does not go to a sink in $F$. Choose
+a shortest such path so that no sender repeats.
+
+Shift the choices along this path. The last sender
+drops one choice outside the sink set. This cannot
+uncover any sink in $F$, and if the dropped choice
+is a terminal or a vertex of $Q$ it simply releases
+its place. Every added arc goes to a sink in the
+opposite part, whose choices have not changed, so
+none can be mutual. The number of nonterminal
+choices at every sender stays the same or increases.
+An old digon meeting a changed sender either loses
+an arc or has a new outgoing choice to a sink, so
+it cannot remain active. No new sink is created.
+The number of sinks without predecessors decreases.
+Iterate on either side.
+\end{proof}
+
+\begin{theorem}\label{free}
+Any two side matchings without a pure cycle imply
+feasibility.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{repair}. We give the completion
+argument to clarify which receiver conditions are
+needed in \cite[Theorem 5]{overlap}. For a primary
+sink of $P$ reserve a third terminal option if either
+secondary choice is a terminal. Otherwise mark this
+sink. The two secondary choices of a marked sink are
+in $Q$ and disjoint from those of every other marked
+sink, since neighbors of any given member of $Q$
+in $P$ have the same color. Match the marked sinks
+to copies of $Q$ and augment to cover both copies
+of every member of $Q$ within $P$. Use these as
+the choices out of $Q$. This preserves the coverage
+of all marked sinks. No active digon uses $Q$ or $P$.
+
+Put an edge between the two terminals of each
+active digon, each sink in $F$ and each marked sink.
+At every terminal of a cycle the two incidences
+come from opposite sides. Across a digon the side
+changes, while across a sink it stays the same.
+Consequently each cycle has an even number of sinks.
+There are no pure cycles, so each has at least two
+sinks with predecessors. At each remaining sink of
+$P$ use two of its three terminal places in different
+components. This is possible because a path has at
+most two unused places and a cycle none. This creates
+no new cycle. All choices now have distinct targets
+at each sender, with indegree at most one on $D$
+and at most two on $L$. The two movable pairs per
+cycle criterion of \cite[Theorem 27]{seconds} gives
+the required forest.
+\end{proof}
+
+\section{A vertex cover of size two}
+Call a terminal shared if it sees both sides of $K$.
+Let $R$ consist of vertices in $F$ adjacent to a
+shared terminal, and put $H=K[R]$. Every pair of
+a pure cycle belongs to $H$. In fact its terminals
+are used on opposite sides by vertices of $F$.
+
+\begin{lemma}\label{omit}
+Fix $a\in F\cap A$. In the matching on $S_B$
+one can omit $a$ as a receiver unless a neighbor
+$b\in F\cap B$ has degree two in $G$. One may always
+forbid a single choice by any one sender of degree
+at least three. Both assertions hold with the sides
+interchanged.
+\end{lemma}
+\begin{proof}
+In either operation any set of senders loses at most
+one neighbor. By \eqref{expand} only a singleton of
+degree two can fail Hall's condition. No member
+of $P$ sees $a$.
+\end{proof}
+
+\begin{theorem}\label{cover}
+Assume \eqref{cut} and $K$ bipartite. If $H$ has
+matching number at most two then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+By K\H{o}nig's theorem, two vertices suffice to
+cover all the edges of $H$. If $H$ is edgeless use
+Theorem~\ref{free}. In the one-vertex case we can
+always supplement the cover by a neighbor of its
+vertex. Let $x,y$ be distinct covering vertices.
+
+\paragraph{Both in $A$.}
+Take the matching on $S_B$ first. Omit one of
+$x,y$ as receiver if possible. The other can receive
+at most one choice. If neither can be omitted, both
+are seen by the same degree-two sender, by
+\eqref{expand}. This sender has no terminal choice,
+and neither center can belong to an active digon.
+
+When one center was omitted, there is at most one
+candidate $ab$ for an active digon of $H$, where
+$a$ is the remaining center and $b$ chooses $a$ and
+a terminal. If no candidate exists we are done. If $d_G(a)\ge3$ forbid $a\to b$ by
+Lemma~\ref{omit}. Otherwise $a$ has just the one
+internal neighbor $b$. If $b$ has degree at least
+three, change the first matching to omit $a$ and
+consider the other center instead. The other center has degree at least three by
+\eqref{expand}, so the previous argument applies.
+If instead $b$ also has degree two, its terminal
+differs from that of $a$ by \eqref{cut}. This one
+possible digon cannot make a cycle.
+
+\paragraph{One center on each side.}
+Write $x\in A$ and $y\in B$. If both centers can
+be omitted, do so in their respective matchings.
+Otherwise suppose $x$ has a neighbor $b\in F\cap B$
+of degree two. If $b$ has a terminal and $d_G(x)=2$, the only
+possible active digon at $x$ is $xb$ and its two
+terminals differ. If $y=b$, this also disposes
+of $y$, since its only internal choice is $x$.
+Otherwise omit $y$ as receiver. This is possible
+since $x$ is the only degree-two vertex of $A$
+and sees no vertex of $B$ other than $b$.
+
+In all other cases first choose the matching on
+$S_A$. If $b$ has a terminal, forbid $x\to b$,
+possible since $d_G(x)\ge3$. If $b$ has none,
+no restriction is needed. In either case $x$ cannot
+be in an active digon, since $b$ must choose $x$
+on $S_B$. If $y=b$ we are done. Otherwise
+$d_G(y)\ge3$, since $b,y$ are nonadjacent.
+At most one member $a$ of $F\cap A$ chooses $y$.
+If there is such a choice, forbid $y\to a$ on
+$S_B$. This excludes all active digons at $y$.
+In every case Theorem~\ref{free} now gives feasibility.
+\end{proof}
+
+\section{Pure cycles can be unavoidable}
+Theorem~\ref{free} is sufficient. We now disprove
+its converse, even with arbitrarily many forced
+cycles and an induced matching for $H$. In particular
+the two-vertex cover bound cannot be extended to
+arbitrary matchings by finding better side matchings.
+
+\begin{theorem}\label{gap}
+For each integer $m\ge1$ there is a connected bipartite
+constrained graph $K$ with $F=D$ satisfying \eqref{cut}
+for which $H$ is a matching of size $5m$. The minimum
+number of pure cycles over all pairs of side matchings
+is exactly $m$. Nevertheless a feasible forest exists.
+\end{theorem}
+\begin{proof}
+Put $k=5m$, $h=3m$, $n=2k+h$.
+Use parts
+\[
+ A=\{a_1,\ldots,a_k\}\cup X\cup U,\qquad
+ B=\{b_1,\ldots,b_k\}\cup Y\cup V,
+\]
+where $X,Y$ have size $h$, and $U,V$ size $k$.
+Use indices starting at one within each set.
+Join $a_i$ to $b_i$ and add all edges in the
+five complete bipartite graphs listed below.
+\[
+   (\{a_i\}_{i=1}^k,V),\quad (X,V),\quad (X,Y),
+       \quad (U,Y),\quad (U,\{b_i\}_{i=1}^k).
+\]
+There are no other internal edges. Terminal $t_i$ sees
+just $a_i,b_i$. Give $U$ and $V$ separate pools of
+$3n$ terminals each. Each terminal of a pool sees
+all vertices of its own set and no others.
+
+The three matchings $a_i v_i$, $u_i b_i$, $x_j y_j$
+give a perfect matching of $K$. Thus $F=D$ and
+$H$ consists of the $k$ edges $a_i b_i$. The graph
+$K$ is connected.
+
+\paragraph{Verifying the cut.}
+For a set $W\subseteq D$ meeting $U$ or $V$ the
+terminal pool supplies at least $3n$ neighbors,
+and $c(G[W])\le n$ by the perfect matching.
+Otherwise let $p$ count pairs $a_i,b_i$ met,
+$r$ count those met in one vertex, and put
+$i=|W\cap X|$, $j=|W\cap Y|$. The pairs contribute
+$p$ different terminals and $r$ omitted mates.
+
+If $i=j=0$ and $W$ is nonempty, there are $p$
+components. When both sides are met there are
+at least $p+2k$ neighbors, and otherwise at least
+$2p+k$. Both bounds suffice. When $i,j>0$ there
+are $p+1$ components and at least $p+2k$ neighbors,
+which suffice since $3k\ge9$.
+
+Suppose $i>0$ and $j=0$, the last case up to
+symmetry. There are $p+i$ components. All of $Y,V$
+are neighbors. If no $b$ occurs then $r=p$ and
+\[
+  4|N_G(W)|-9(p+i)\ge 4k+4h-p-9i
+      \ge 3k-5h=0 .
+\]
+If some $b$ occurs, all of $U$ are neighbors too, so
+\[
+  4|N_G(W)|-9(p+i)\ge 8k+4h-5p-9i
+      \ge 3k-5h=0 .
+\]
+This proves \eqref{cut}, in fact with zero in place
+of one.
+
+\paragraph{Counting the forced cycles.}
+The $2h$ choices from $X$ all go to $Y\cup V$.
+At most $h$ can use $Y$, leaving at most $k-h$
+places in $V$ for all the $a_i$. By symmetry at
+most $k-h$ indices can use $U$ at $b_i$. At least
+\[
+                       k-2(k-h)=m
+\]
+indices therefore use neither option. Both endpoints
+must choose each other and $t_i$. Each such pair
+makes a provisional loop, expanding to the triangle
+$t_i a_i b_i t_i$.
+
+For equality, let $x_j$ choose $y_j,v_j$ and let
+$y_j$ choose $x_j,u_j$. Give $k-h$ of the $a_i$
+the remaining distinct choices in $V$, and give
+$k-h$ of the $b_i$ with disjoint indices the remaining
+choices in $U$. Each endpoint with such a choice
+also chooses $t_i$. Each other endpoint chooses
+its mate and $t_i$. Let $U,V$ use distinct terminals
+of their own pools. This leaves just the $m$ loops.
+
+\paragraph{A forest in the same graph.}
+For $1\le i\le h$ take
+\[
+                 t_i\,a_i\,b_i\,u_i\,y_i\,x_i\,v_i
+\]
+and extend the last vertex to a terminal of its pool.
+For $h<i\le k$ take $t_i\,a_i\,b_i\,u_i$ and extend
+to a terminal in the pool of $U$. Put each unused
+$v_i$ between two terminals in its pool. Choose all
+pool terminals distinct and leave the rest isolated.
+Every vertex of $D$ is internal.
+\end{proof}
+
+\begin{corollary}\label{sharp}
+Two is the largest universal bound on the matching
+number of $H$ guaranteeing a pair of side matchings
+without pure cycles under \eqref{cut}.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{cover} gives the positive
+assertion. In Theorem~\ref{gap} take $k=3,h=2$
+instead, with $n=8$. The two estimates using
+$3k-5h$ give $-1$, which suffices in \eqref{cut}.
+Every other estimate still holds. Exactly one loop
+is unavoidable. The displayed forest works unchanged.
+\end{proof}
+
+\section{Permuting the terminal incidences}
+We test whether the same obstruction persists for longer cycles.
+For an integer $d\ge1$ use blocks of $d$ indices.
+Replace the terminal incidences $a_i t_i,b_i t_i$
+by $a_i t_i,b_i t_{\pi(i)}$, where $\pi$ is a cyclic
+shift within each block. A block where no $a_i$
+chooses a vertex of $V$ and no $b_i$ chooses a
+vertex of $U$ forces a pure cycle of length $d$.
+We examine how far this construction can go.
+
+\begin{proposition}\label{blocks}
+In this construction with $|U|=|V|=k$ and
+$1\le h\le k$, the minimum number of pure cycles
+is
+\[
+                  \max\{0,k/d-2(k-h)\}
+\]
+when $d$ divides $k$. If \eqref{cut} holds, this
+quantity is zero for $d\ge2$.
+\end{proposition}
+\begin{proof}
+The count in Theorem~\ref{gap} allows at most
+$2(k-h)$ blocks to be touched by an outside choice.
+Conversely give those choices to endpoints in as
+many different blocks as possible. Use the same
+choices at $X,Y,U,V$ as before and let an endpoint
+with an outside choice also choose its terminal.
+All other endpoints choose their mates and terminals.
+The only possible cycles are intact blocks.
+
+Testing all $a_i,b_i$ together with $X$ gives
+$k+h$ components and $3k+h$ neighbors. Hence
+$5h\le3k+1$. It follows that
+$2(k-h)\ge(4k-2)/5\ge k/2$ for $k\ge2$.
+\end{proof}
+
+\section{Opening forced cycles in the graph}
+A direct repair succeeds in a class containing the
+obstructions above. In this section put
+$R_0=\{v\in D:v\text{ sees a shared terminal}\}$,
+so that $R=R_0\cap F$.
+
+\begin{theorem}\label{direct}
+Suppose $K$ is bipartite, \eqref{cut} holds, and
+each member of $R_0$ has exactly one terminal neighbor.
+If $K[R]$ has maximum degree at most one, then $G$
+is feasible, with no bound on the number of pairs
+or the number of neighbors of a shared terminal.
+\end{theorem}
+\begin{proof}
+Use the assignment of \cite[Theorem 5]{overlap},
+or carry out the construction of Theorem~\ref{free}
+without assuming the absence of pure cycles.
+Before the final greedy step every terminal on a
+provisional cycle is shared. A sink would need two
+distinct shared terminals. Thus all cycles are pure.
+The last greedy step introduces no further cycles.
+
+Expand each cycle into a cycle of $G$ by replacing
+each edge by the three-edge path through its mutual
+pair. The expansions are vertex-disjoint. Let $W$
+be the constrained vertices outside them. Each
+expansion requests one vertex of $W$ adjacent to
+one of its constrained vertices.
+
+Take any $q\ge1$ expansions with $p$ pairs in total,
+and let $Z$ consist of their $2p$ constrained vertices.
+By the matching hypothesis $G[Z]$ has exactly $p$
+components, and no edge joins $Z$ to another expansion's
+constrained vertices. Exactly $p$ terminals see $Z$,
+since every vertex of $Z$ has just its displayed terminal.
+Thus the union of the requested lists has size at least
+\[
+                  \left\lceil\frac{9p-1}{4}\right\rceil-p
+                    \ge p\ge q.
+\]
+Hall supplies distinct representatives.
+The entry criterion of \cite[Theorem 4]{overlap}
+applies, since all internal directed cycles are even
+and every vertex on an expanded pair is eligible
+for an entry. Concretely, an entry at $x$ replaces
+the cycle edge from $x$ to its terminal. The resulting
+path extends the outside representative to that
+terminal. It is immaterial if the corresponding
+edge was absent from the side matchings.
+\end{proof}
+\section{Opening cycles by links between expansions}
+We now remove the restriction on $K[R]$ in
+Theorem~\ref{direct}. The main issue is that one
+outside cycle may receive several requests. Bipartiteness
+is useful in resolving this conflict.
+
+\begin{theorem}\label{unique}
+Let $K$ be bipartite and suppose \eqref{cut} holds.
+If every vertex seeing a shared terminal has no
+other terminal neighbor, then $G$ is feasible.
+\end{theorem}
+
+Fix the assignment as in Theorem~\ref{direct}.
+All provisional cycles are pure. In each expanded
+cycle $C$ denote the constrained vertices by $D_C$
+and its terminals by $L_C$. All choices in these
+cycles remain within their own expansion, and no
+choice enters any of them. Let $W$ consist of the
+remaining constrained vertices. A cycle is optional if its own vertices admit a
+feasible forest. All other cycles are mandatory.
+
+\begin{lemma}\label{local}
+For each mandatory cycle there is a nonempty set
+$Z\subseteq D_C$ such that
+\[
+     9c(G[Z])-4|N_{G[V(C)]}(Z)|\ge4 .
+\]
+Here $G[V(C)]$ includes all chords of the expansion.
+\end{lemma}
+\begin{proof}
+Write $p=|L_C|$. In cyclic order the expansion reads
+$a_i b_i t_i a_{i+1}$ with $a_i\in A,b_i\in B$,
+subscripts taken modulo $p$ starting at zero.
+If $p\ge4$, use all $a_i$. These have $p$ components
+and at most $2p$ local neighbors, giving a score
+of at least $p$. With no internal edges other than
+the pairs, take all $2p$ vertices for score $5p$.
+
+For $p=2,3$, if all additional internal edges meet
+one vertex, omit that vertex from $D_C$. There are
+still $p$ components and at most $p+1$ neighbors,
+for score at least $5p-4\ge6$. Otherwise there are
+two disjoint additional edges by bipartiteness.
+We show this makes the cycle optional. Denote the
+edge $a_i b_j$ by $ij$. Up to cyclic relabelling
+the possibilities are in the table. Unused terminals
+are isolated.
+\[
+\begin{array}{ccl}
+p&\text{edges}&\text{path}\\\midrule
+ 2&01,10&t_0 a_1 b_0 a_0 b_1 t_1\\
+ 3&01,10&t_0 a_1 b_0 a_0 b_1 t_1 a_2 b_2 t_2\\
+ 3&01,12&t_0 b_0 a_0 b_1 a_1 b_2 a_2 t_1\\
+ 3&02,10&t_0 b_0 a_1 b_1 t_1 a_2 b_2 a_0 t_2
+\end{array}
+\]
+For $p=3$ the two directed index pairs are either
+opposite or successive in one of the two cyclic
+directions. This proves exhaustiveness.
+\end{proof}
+
+\subsection{A matching covering prescribed sets}
+We keep each contact vertex available for its own matching edge.
+
+\begin{lemma}\label{group}
+Let $B_0$ be a finite graph whose vertices
+are partitioned into nonempty independent sets called
+groups. Some groups are mandatory. Suppose the union of
+the mandatory groups induces a bipartite graph. There is a matching
+incident with at least one vertex of each mandatory
+group if and only if for every collection $\mathcal I$
+of mandatory groups whose union is independent,
+\begin{equation}\label{neighbors}
+             |N_{B_0}(\bigcup\mathcal I)|\ge |\mathcal I|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Necessity follows by taking a matching edge at each
+group of $\mathcal I$. For sufficiency call the
+original vertices contacts. Give each group $C$
+exactly $|C|-1$ dummies if mandatory, $|C|$ otherwise.
+Join each dummy to all contacts of its own group.
+Make all dummies a single clique, adding enough
+further clique vertices without contact neighbors
+to make the order even and the clique larger than
+the number of contacts. A perfect matching is equivalent
+to the desired matching. Indeed at least one contact
+of each mandatory group must be matched externally.
+Conversely, match any leftover contacts to their own
+dummies and pair the even remainder of the clique.
+
+Apply Tutte's theorem. Suppose a deletion of $X$
+contacts and $Y$ clique vertices violates its condition.
+Some clique vertex survives, since deleting the whole
+clique already costs more than the number of contacts.
+We can assume all dummies of optional groups survive.
+Indeed if only some of a group's dummies were deleted,
+restoring these vertices cannot merge components,
+since all surviving contacts of the group already lie
+in the clique component. If all $d$ dummies of an
+optional group were deleted, restore them together.
+At most $d$ components other than the clique component
+merge into it, since the group has $d$ contacts.
+The number of odd components can fall by at most $d+1$,
+and its change has the parity of $d$ by vertex count.
+Thus it falls by at most $d$. In either case the
+violation persists, since the deletion size also falls
+by the number restored.
+
+Write $C_*$ for the component containing the surviving
+clique. Let $\mathcal U$ be the groups all of whose
+dummies were deleted, $u$ the number of mandatory
+groups in $\mathcal U$, and $V_0=\bigcup\mathcal U$.
+Put $x=|X\cap V_0|$ and $z=|X\setminus V_0|$.
+Then
+\[
+                 |Y|\ge |V_0|-u.
+\]
+All components except $C_*$ consist only of contacts
+in $V_0\setminus X$. Let $w$ count surviving contacts
+of $V_0$ in $C_*$. In the union of components outside
+$C_*$ let $M$ be a minimum vertex cover, of size $r$.
+Only mandatory contacts occur there, so by
+K\H{o}nig's theorem this union has a matching of
+size $r$. Each odd component leaves at least one vertex
+unmatched. Thus the number of odd components outside
+$C_*$ is at most $|V_0|-x-w-2r$.
+Parity in the even-order auxiliary graph implies that
+a violation of Tutte's condition has excess at least
+two. Allowing one odd component for $C_*$ gives
+\[
+      |V_0|-x-w-2r\ge |X|+|Y|+1,
+      \qquad u>2x+z+w+2r.
+\]
+From the mandatory groups in $\mathcal U$ discard
+those meeting $X$, $C_*$ or $M$. At least
+$u-x-w-r>x+z+r$ groups remain. Their union is
+independent in $B_0$ and all its neighbors lie in
+$X\cup M$. This contradicts \eqref{neighbors}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{unique}]
+Take $B_0$ on $D$, with groups $D_C$ for expanded
+cycles and the singletons of $W$. Keep the edges of
+$K$ between groups, excluding edges within $W$.
+Require the mandatory cycles only. Consider any
+collection $\mathcal I$ as in Lemma~\ref{group},
+of size $q$. For each of its cycles take the set
+from Lemma~\ref{local} and write $Z$ for their union.
+Component counts add, and every terminal neighbor
+of $Z$ is on its corresponding expansion, by the
+one-terminal hypothesis. Every additional constrained
+neighbor is counted by $N_{B_0}(\bigcup\mathcal I)$.
+Consequently
+\[
+  1\ge9c(G[Z])-4|N_G(Z)|
+      \ge4q-4|N_{B_0}(\bigcup\mathcal I)|.
+\]
+Integrality gives \eqref{neighbors}.
+
+Use a matching from Lemma~\ref{group} and discard
+edges while preserving coverage until none is
+redundant. On the groups, each retained edge has
+an endpoint of degree one which is mandatory.
+Thus the nontrivial components on groups are stars,
+including single edges. Whenever a star uses a
+vertex of $W$, that vertex has degree one and the
+star is a single edge. Indeed any other edge at the
+opposite group would make the edge to $W$ redundant.
+
+For a star entirely on expansions, add its matching
+edges, cutting the incident terminal edge at every
+matched contact. Each contact has exactly one such
+edge, and the new edges form a matching. Degrees on
+$D$ are therefore two. Each old cycle has been cut,
+and each joining edge is a bridge since the graph
+on groups is a tree. This gives a feasible forest
+on the star. Use the local solution for each isolated
+optional expansion. These deletions remove whole
+components of the chosen graph. The remaining
+expansions have distinct representatives in $W$.
+Apply \cite[Theorem 4]{overlap} to finish.
+\end{proof}
+\section{Allowing additional terminal neighbors}
+
+\begin{theorem}\label{unshared}
+Let $K$ be bipartite and suppose \eqref{cut} holds.
+If every constrained vertex sees at most one shared
+terminal, then $G$ is feasible. Each shared terminal
+can see any number of constrained vertices. There
+is no bound on the number of other terminal neighbors
+of any vertex.
+\end{theorem}
+\begin{proof}
+Use ordinary Hall matchings, two neighbors each on
+$A$ and on $B$, with no repetition within a side.
+These exist by \eqref{expand}. We dispense with
+the decomposition $P,Q,F$. Define provisional edges
+for all active digons and all sinks. A terminal
+on a provisional cycle must be shared, since its
+two incidences come from opposite sides. A sink on
+such a cycle would need two distinct shared terminal
+neighbors. Thus every cycle is pure. Let $W$ again
+consist of the constrained vertices outside all
+expansions and let $L_0$ denote the unshared terminals.
+
+Repeat the proof of Theorem~\ref{unique}, adding
+to $B_0$ all members of $L_0$ as optional singleton
+groups and all their edges to expanded constrained
+vertices. This is bipartite since each new vertex
+sees only one side. Lemma~\ref{local} still applies
+inside each expansion. Each of its constrained
+vertices already sees its unique shared terminal
+there. Consequently every additional neighbor
+is counted in $B_0$, whether in $W$, in a different
+expansion, or in $L_0$. The same cut calculation
+gives \eqref{neighbors}.
+
+Use an inclusion-minimal matching as before. Cover
+the stars consisting of expansions and the isolated
+optional expansions. Set aside also those expansions
+matched to terminals in $L_0$. Each remaining
+expansion has its own representative in $W$.
+Use the entry construction there. For clarity,
+the construction in \cite[Theorem 4]{overlap}
+uses only the original choices and the specified
+entry edges. Thus every $t\in L_0$ still has degree
+at most one, because the ordinary matchings use it at
+most once. For each set-aside expansion with contact
+$x$ matched to $t$, cut the terminal edge at $x$
+and attach the resulting path to $t$ via $x$.
+These are extensions at distinct available endpoints.
+They cannot create a cycle even if two extend the
+same path. This proves feasibility.
+\end{proof}
+
+\section{Different restrictions on different cycles}
+Use any pair of ordinary side matchings on $A,B$.
+Suppose all provisional cycles are pure. Let $T_2$ denote the terminals receiving two choices
+in these matchings. For each expansion $C$ define
+\[
+ E_C=\{x\in D_C: \text{all neighbors of }x\text{ in }T_2\text{ lie in }L_C\},
+ \quad
+ s_C=\max_{Z\subseteq E_C}
+ \{9c(G[Z])-4|N_{G[V(C)]}(Z)|\}.
+\]
+
+\begin{theorem}\label{budget}
+Under \eqref{cut}, feasibility follows if
+\[
+            \sum_{C\text{ mandatory}}(4-s_C)_+\le2,
+   \qquad u_+=\max\{0,u\}.
+\]
+\end{theorem}
+\begin{proof}
+Use the auxiliary graph of Theorem~\ref{unshared}
+with all constrained contacts and all terminals
+outside $T_2$, including shared terminals with
+a free place. These are optional singleton groups,
+so bipartiteness on mandatory groups persists.
+For an independent collection $\mathcal I$
+of $q$ mandatory groups use maximizing sets for
+$s_C$. Every terminal in $T_2$ at those sets is local.
+The previous cut estimate now gives
+\[
+      1\ge \sum_{C\in\mathcal I}s_C
+              -4|N_{B_0}(\bigcup\mathcal I)|
+        \ge 4q-2-4|N_{B_0}(\bigcup\mathcal I)|.
+\]
+Thus the neighborhood has at least $q$ members.
+Lemma~\ref{group} and the same construction finish.
+Indeed the entry construction uses no new edge at a
+terminal outside $T_2$, so each of those terminals
+can still take one extension.
+\end{proof}
+
+\begin{corollary}
+If each member of $A$ sees at most one shared
+terminal, it suffices that some pair of ordinary
+side matchings have no pure cycle with fewer than
+four pairs. No restriction on the terminal lists
+of $B$ is needed.
+\end{corollary}
+\begin{proof}
+In any provisional cycle the numbers of incidences
+from $A$ and $B$ are equal. Each digon contributes
+one of each and a sink contributes two of its own
+color. A sink in $A$ is impossible on the cycle,
+so no sink in $B$ occurs either. On every expansion
+$D_C\cap A\subseteq E_C$, giving $s_C\ge |L_C|$
+as in Lemma~\ref{local}. Apply Theorem~\ref{budget}.
+\end{proof}
+
+This argument also works if the restricted side is
+chosen separately on each pure cycle of length at
+least four, provided all provisional cycles are pure.
+For smaller cycles Lemma~\ref{local} suffices whenever
+$E_C=D_C$. The score criterion allows additional
+short cycles when their combined shortfall is small.
+
+\begin{corollary}\label{exception}
+In Theorem~\ref{unshared} one vertex may have
+arbitrarily many shared terminal neighbors.
+\end{corollary}
+\begin{proof}
+Say the exceptional vertex $b$ belongs to $B$ and
+sees at least two shared terminals. Take an ordinary
+side matching on $A$. At most one sender $a$ chooses
+$b$. If such a sender exists then $d_G(b)\ge3$.
+Forbid $b\to a$ when matching the $B$ side.
+This is possible by the single-deletion argument
+of Lemma~\ref{omit}, applied to $B$. The preceding
+parity argument rules out any sinks on cycles.
+Also $b$ belongs to no active digon. Thus $E_C=D_C$
+for every expansion, and Lemma~\ref{local} and
+Theorem~\ref{budget} suffice.
+\end{proof}
+
+\newpage
+\section{Several exceptional vertices on either side}
+Here is a sufficient condition allowing arbitrarily
+many vertices with several shared neighbors on
+both sides. It relates the exceptions to their
+constrained neighbors. Let $T$ be the set of
+shared terminals and let $Z$ consist of vertices
+seeing at least two members of $T$. For $a\in A$
+write $D_a=N_G(a)\setminus T$. Choose the side
+names in either order.
+
+\begin{theorem}\label{many}
+Assume \eqref{cut} and $K$ bipartite. Take two copies of each $a\in A$, one with list
+$D_a$ and the other with full list $N_G(a)$.
+Suppose there is a matching covering these copies.
+For every $a$ choosing a terminal of $T$ and a
+vertex $b\in B$ with $\{a,b\}\cap Z\ne\varnothing$,
+record $(b,a)$ in $M$. Put
+\[
+   m(Y)=|\{(b,a)\in M:N_G(a)\cap Y=\{b\}\}|.
+\]
+If for every $Y\subseteq B$ we have
+\begin{equation}\label{avoid}
+                 |N_G(Y)|\ge 2|Y|+m(Y),
+\end{equation}
+then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+Each recorded first coordinate occurs at most once
+because the choices of $A$ are distinct. Each
+second coordinate occurs at most once as well.
+When choosing on $B$, forbid all recorded choices
+$b\to a$. Exactly $m(Y)$ neighbors disappear from
+the union of lists at $Y$, proving Hall's condition.
+The matching on $A$ precludes a sink there on
+any cycle. The equal incidence count therefore
+precludes sinks on $B$ on cycles too. All cycles
+are pure. No pair on one meets $Z$, since both
+ends choose shared terminals as well as one another.
+Now $E_C=D_C$ in every expansion. Apply
+Lemma~\ref{local} and Theorem~\ref{budget}.
+\end{proof}
+
+\begin{corollary}
+Suppose the first matching of Theorem~\ref{many}
+exists and $r=|M|\ge1$. If each first coordinate
+in $M$ has degree at least $9r-6$ in $G$, then
+\eqref{cut} suffices.
+\end{corollary}
+\begin{proof}
+If $m(Y)=j\ge1$ and $|Y|\ge4j-2$, then
+$\lceil(|Y|-1)/4\rceil\ge j$ and \eqref{expand}
+suffices. Otherwise $2|Y|+j\le9j-6$, and $Y$
+contains a first coordinate of $M$. If $j=0$ use
+\eqref{expand} directly.
+\end{proof}
+
+\section{Using terminals released by other cycles}
+Continue with ordinary side matchings with only
+pure provisional cycles. Let $\mathcal C$ be the set
+of expansions and $W$ the remaining constrained vertices.
+Suppose the following two conditions hold.
+\begin{enumerate}
+\item Whenever $x\in D_C$ sees a terminal of
+$T_2\setminus L_C$, that terminal lies on an
+expansion of a loop, hence on a triangle.
+\item On $\mathcal C$ draw $C\to C'$ for each
+such adjacency to a terminal on $C'$. This directed
+graph has no directed cycle.
+\end{enumerate}
+Thus occupied terminals on other triangles may
+appear in the lists, and there is no bound on
+the number of such appearances.
+
+\begin{theorem}\label{cascade}
+Under these two conditions, bipartiteness of $K$
+and \eqref{cut} imply feasibility.
+\end{theorem}
+\begin{proof}
+Use the graph on groups of Theorem~\ref{budget}.
+Add a separate optional singleton for the terminal
+of every triangle. Connect this singleton only to
+its neighbors in other expansions. This is allowed
+by Lemma~\ref{group}, since the mandatory contacts
+are still bipartite. Use all vertices of each
+expansion as candidates for the local estimate
+of Lemma~\ref{local}. Every additional terminal
+neighbor of a local witness is now represented
+by an optional singleton. The proof of
+Theorem~\ref{unique} gives \eqref{neighbors}.
+Take a minimal matching covering the mandatory groups.
+
+As before solve all stars of expansions directly
+and use the entry construction for expansions
+matched to $W$. Each triangle is mandatory since
+it contains just one terminal. A triangle in a star
+or opened at an entry has at least one unused
+place on its terminal, because at least one of
+its terminal edges was cut. In particular this is
+true for a triangle at an entry, which is traversed
+from its matched contact to the terminal.
+
+It remains to add expansions matched to terminal
+singletons. Start with those matched to terminals
+outside $T_2$. They extend available path ends as
+in Theorem~\ref{unshared}. For an expansion matched
+to a terminal of another triangle, wait until that
+triangle has been added. The acyclic condition gives
+an order for these operations, for instance reverse
+topological order. The terminal has a free place
+by the preceding argument and no other matching
+edge can have claimed it. Cut the incident terminal
+edge at the matched contact and use the resulting
+path to extend the available end. If the added
+expansion is itself a triangle, this operation
+again releases its terminal. This proves the claim.
+\end{proof}
+
+\section{Removing the order restriction}
+The next argument allows arbitrary cyclic dependencies
+among triangle terminals. We first record a directed
+matching fact.
+
+\begin{lemma}\label{ordered}
+Let $I$ be a finite set, $E$ a disjoint set of
+receivers and $T=\{t_i:i\in I\}$ distinct additional
+receivers. Give each $i$ a list in $E\cup T$.
+Write $L(X)$ for the union of the lists in $X$
+and $T_X=\{t_i:i\in X\}$. There is an injective
+choice from the lists for which the arrows
+$i\to j$ on choosing $t_j$ are acyclic if
+\[
+            |L(X)\setminus T_X|\ge |X|
+                      \qquad(X\subseteq I).
+\]
+\end{lemma}
+\begin{proof}
+Induct on $|I|$. If all senders can choose in $E$,
+we are done. Otherwise choose $X$ maximizing
+$|X|-|L(X)\cap E|$. Its deficiency is positive by
+Hall's theorem, and $X\ne I$ by the hypothesis
+at $I$. Set $Y=I\setminus X$. For $Z\subseteq Y$,
+maximality compared with $X\cup Z$ gives
+\[
+            |(L(Z)\cap E)\setminus L(X)|\ge |Z|.
+\]
+Match $Y$ to those outside receivers. Apply induction
+to $X$ with outside set $(L(X)\cap E)\cup T_Y$.
+Every subset of $X$ retains all its eligible
+receivers. No cycle uses $Y$ since all members of
+$Y$ chose outside $T$.
+\end{proof}
+
+\begin{theorem}\label{induction}
+Suppose \eqref{cut} holds and a pair of ordinary
+side matchings has only pure provisional cycles.
+Suppose the first condition of Theorem~\ref{cascade}
+holds and there is no edge of $K$ between constrained
+vertices of different expansions. Then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+Keep just the mandatory expansions as senders.
+For each such $C$ its list consists of the neighbors
+of $D_C$ in $W$, the terminal neighbors outside
+$T_2$, and the neighboring terminals of other
+triangles. For a triangle use its terminal as $t_C$.
+For every longer expansion introduce a dummy $t_C$
+on no list. All triangles are mandatory.
+
+For any $q$ senders take the union of their witnesses
+from Lemma~\ref{local}. Component counts add by the
+absence of cross edges. All the terminals belonging
+to the $q$ expansions are local to the union. In
+particular a neighboring triangle terminal among
+these incurs no extra cost when the local witness
+of that triangle contains an endpoint. Every other
+outside neighbor belongs to the union of the lists
+with the $q$ distinguished receivers removed.
+Consequently \eqref{cut} and the local scores of
+at least four imply that at least $q$ such choices
+remain. Apply Lemma~\ref{ordered}. Solve the optional
+expansions separately. For the selected contacts in
+$W$ use the entry construction. Then open the
+remaining expansions in reverse order of the arrows
+just as in Theorem~\ref{cascade}.
+\end{proof}
+
+\section{Combining the two matching arguments}
+We can in fact drop the restriction on edges
+between expansions. The following lemma combines
+the two types of matching.
+
+\begin{lemma}\label{combine}
+Use the hypotheses on groups of Lemma~\ref{group}.
+Give each mandatory group $i$ an additional optional
+singleton $t_i$ with edges only to contacts of
+other mandatory groups. For a collection $X$ of
+mandatory groups write $N_0(X)$ for its neighboring
+contacts in the original graph, and $L(X)$ for the
+neighboring new singletons. Put $T_X=\{t_i:i\in X\}$.
+Suppose
+\[
+          |N_0(X)|+|L(X)\setminus T_X|\ge |X|
+\]
+whenever the union of $X$ is independent.
+There is a matching covering the mandatory groups
+such that the arrows $i\to j$ on matching a contact
+of $i$ to $t_j$ are acyclic.
+\end{lemma}
+\begin{proof}
+Maximize $|X|-|N_0(X)|$ over independent collections
+$X$ of mandatory groups, taking an inclusion-minimal
+maximizer. If the maximum is zero, Lemma~\ref{group}
+suffices. Otherwise let $N=N_0(X)$ and let $Y$ be the
+mandatory groups outside $X$ having a contact in
+$N$. Each group of $Y$ is adjacent to $X$.
+
+In the bipartite incidence graph from $X$ to $N$
+we can cover $N$ by distinct groups of $X$. Indeed
+if $U\subseteq N$ has fewer than $|U|$ neighbors,
+deleting these neighbors from $X$ increases the
+deficiency. Fix such a matching. In particular it
+covers $Y$ at its contacts in $N$.
+
+Let $Z$ be the remaining mandatory groups outside
+$X\cup Y$. Delete $X$ and the contacts $N$, and
+regard the surviving contacts of $Y$ as optional.
+The remaining graph admits a matching covering $Z$
+without using any new singleton. For every independent
+collection $J\subseteq Z$, its union with $X$ is
+independent. By maximality of the deficiency of $X$,
+$|N_0(J)\setminus N|\ge |J|$, and none of these
+neighbors lies in $X$. Apply Lemma~\ref{group}.
+
+It remains to cover $X$ without losing the coverage
+of $N$. Lemma~\ref{ordered} applied to $X$ with
+outside set $N\cup T_{Y\cup Z}$ gives an acyclic
+assignment, but may leave some of $N$ unused. In the incidence graph from $N$ to $X$,
+augment the part of this assignment landing in $N$
+until it covers $N$. This is possible by the first
+matching above. Each augmentation changes only
+assignments within $N$ except at the last group of
+$X$, whose choice outside $N$ is discarded. Thus
+it can only remove arrows. Realize the final choices
+at any witnessing contact of the corresponding group
+of $X$. There is just one choice per group of $X$,
+and every receiver lies outside these groups or is
+a separate singleton. Consequently this matching
+and the matching for $Z$ are disjoint. Together
+they cover every mandatory group with no directed
+cycle of arrows.
+\end{proof}
+
+\newpage
+\begin{theorem}\label{triangle}
+Let $K$ be bipartite and assume \eqref{cut}. Suppose
+a pair of ordinary side matchings has only pure
+provisional cycles. Whenever a constrained vertex
+on an expansion sees a twice-used terminal outside
+that expansion, suppose that terminal lies on a
+triangle expansion. Then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+Use the groups from Theorem~\ref{budget}, adding
+the triangle terminals as the special singletons
+of Lemma~\ref{combine}. Add isolated special
+singletons for the other mandatory groups. Only
+edges from mandatory groups to special singletons
+are needed.
+
+For an independent collection $X$ of mandatory
+groups, take the union of the local witnesses of
+Lemma~\ref{local}. A triangle in $X$ contributes
+its terminal to its own local neighborhood, since
+its witness is nonempty. Thus an additional incidence
+at that terminal from another group of $X$ costs
+nothing. All other external neighbors beyond
+the local ones lie in $N_0(X)$ or $L(X)\setminus T_X$.
+The cut calculation of Theorem~\ref{unique}
+now gives the hypothesis of Lemma~\ref{combine}.
+Use the resulting matching, pruning redundant edges.
+Its selected arrows are acyclic. The construction
+of Theorem~\ref{cascade} needs only this acyclicity
+of selected arrows, and therefore gives feasibility.
+\end{proof}
+
+\paragraph{What changes for a longer expansion.}
+The special receiver $t_i$ works for a triangle
+because every opening of that triangle releases
+its unique terminal. In a longer expansion, a
+link at a constrained contact releases one
+particular terminal. A request from another
+expansion may be at a different terminal.
+For example on $a_0 b_0 t_0 a_1 b_1 t_1 a_0$,
+an entry at $a_0$ cuts $a_0t_1$, leaving $t_0$
+internal. The matching has to coordinate these two
+choices to use the same argument. This is a
+constraint on this construction.
+
+\section{Reassigning both ends of every pair}
+Long cycles can exchange arbitrary terminals if the
+constrained vertices on the expansions induce a
+matching. Here the cut supplies two distinct contacts
+per pair. We use a slightly more general formulation.
+
+\begin{theorem}\label{induced}
+Assume \eqref{cut}, $K$ bipartite and a pair
+of ordinary side matchings with only pure
+provisional cycles. Write $D_*$ and $L_*$ for
+the unions of the constrained and terminal vertices
+on their expansions. Suppose every terminal seeing
+$D_*$ belongs to $L_*$ or receives at most one
+choice. If $K[D_*]$ is a matching, then $G$ is
+feasible.
+\end{theorem}
+\begin{proof}
+Match each $x\in D_*$ to a different neighbor
+outside $D_*$. Indeed for a nonempty subset meeting
+$p$ pairs, of which $r$ are met only once, the
+induced subgraph has $p$ components. Its neighborhood
+in $D_*$ has size $r$. Hence the eligible neighborhood
+has size at least
+\[
+                  \left\lceil(9p-1)/4\right\rceil-r
+                     \ge 2p-r,
+\]
+as required. Write $r(x)$ for the matched receiver.
+Give every receiver outside $L_*$ a distinct temporary
+leaf called an exit. In particular, two exits never
+represent the same vertex. We now route every cycle
+to an exit, possibly through terminals of other cycles.
+
+\paragraph{Switching edges.}
+Keep the pair edges throughout. Each constrained
+vertex starts with its original terminal edge and
+may switch once to $r(x)$, using the exit leaf if
+appropriate. Maintain a collection of cycles and
+paths with at most one exit on any path. To open
+a cycle remove one original terminal edge $xt$ on it,
+leaving $x$ loose. Such an edge exists since each
+terminal has at most one switched incidence by
+injectivity. The path of the loose vertex has no
+exit. We maintain this last property until the
+loose vertex is absorbed.
+
+At the current loose vertex $x$ do the following.
+\begin{itemize}
+\item If $r(x)$ is an exit, attach it and finish.
+\item If $r(x)$ is a terminal on another component
+of degree at most one at that terminal, attach there
+and finish. The path of $x$ has no exit, so at most
+one exit occurs on the joined path.
+\item In every other case put $u=r(x)$. No switched
+edge ends at $u$ since $r$ is injective and $x$ has
+not yet switched. If $u$ is on the path of $x$, cut
+its incident edge toward $x$. This applies even if
+$u$ is the other end of that path. If $u$ is on
+another path, it is internal. Cut an incident edge
+so that the detached piece avoiding $u$ has no exit.
+If $u$ is on a cycle, cut either incident edge.
+Write $uy$ for the cut edge. Insert $xu$ and
+continue with $y$ loose.
+\end{itemize}
+In the last case the cut edge is original. On the
+same path the cut separates $x$ from $u$, so insertion
+creates no cycle. In fact $y\ne x$, since the loose vertex
+has just its pair edge, not an edge to a terminal.
+On different components cutting a cycle opens it,
+and cutting a path leaves the new loose end on the
+piece without an exit. Every step creates a switched
+edge. No switched edge is cut, so all operations
+terminate, with no cycles and at most one exit per
+path.
+
+\paragraph{Realizing exits.}
+For each exit at a vertex $v\in W=D\setminus D_*$
+we need an outside forest with a free end at $v$.
+Delete all expansions, leaving an assignment whose
+provisional graph is a forest. Give $v$ a required
+fresh leaf in place of an outgoing arc not on a
+directed cycle. Do this simultaneously at the distinct
+specified vertices. The required-leaf construction
+of \cite[Theorem 4]{overlap} supplies a forest using
+all those leaves. In detail, replacing the arcs can
+only introduce provisional edges at fresh terminals.
+Replace each required leaf by a child with two copies
+of a single fresh terminal. The new loops are the
+only provisional cycles and have distinct predecessors.
+Apply the split-leaf construction of
+\cite[Theorem 27]{seconds} as in \cite[Theorem 4]{overlap},
+then shorten the new pendant paths. Each required
+leaf is used. Removing these leaves gives the desired
+free ends. Other exits are at ordinary terminals
+with at most one choice in the remaining assignment.
+Each can also take one extension.
+
+Finally replace every exit by the actual receiver.
+Every path containing an exit is attached at just
+one end. Thus no two outside vertices are joined,
+and the resulting spanning linear forest is feasible.
+\end{proof}
+
+\section{Extra edges among the pairs}
+Let $P_*$ be the matching of mutual pairs on $D_*$.
+Index the pairs $a_i b_i$ with $a_i\in A,b_i\in B$.
+Draw $i\to j$ when $i\ne j$ and $a_i b_j\in E(K)$.
+A directed cycle here lets us remove all the
+corresponding digons from the assignment. Simply
+replace $a_i\to b_i$ by $a_i\to b_j$ around the
+cycle. The receivers are permuted and no new digon
+or sink is created. In particular, for side matchings
+minimizing the number of pure cycles this digraph
+is acyclic. Equivalently $P_*$ is the unique perfect
+matching of $K[D_*]$, since another perfect
+matching would permute the $b_i$ nontrivially.
+
+\newpage
+\begin{theorem}\label{extend}
+In Theorem~\ref{induced} one can replace the hypothesis
+that $K[D_*]$ is a matching by the weaker condition
+that it has a unique perfect matching.
+\end{theorem}
+\begin{proof}
+In $G-P_*$ take all members of $D_*$ as mandatory
+singleton groups and every other vertex as an
+optional singleton. For an independent set
+$U\subseteq D_*$ in this graph, the only edges
+of $G[U]$ are pair edges. If $p$ pairs are met,
+$r$ of them once, removing $P_*$ costs at most
+$r$ neighbors. As in Theorem~\ref{induced},
+\[
+           |N_{G-P_*}(U)|\ge 2p-r=|U|.
+\]
+By Lemma~\ref{group} there is a matching $M$ of
+$G-P_*$ covering $D_*$. Discard its edges missing
+$D_*$. Write $M_0$ for its internal edges on $D_*$.
+
+The graph $P_*\cup M_0$ is a collection of
+nontrivial paths. An alternating cycle would give
+a second perfect matching. Each path end $x$
+has an original terminal choice and a receiver
+$r(x)$ outside $D_*$ supplied by $M$. These
+receivers are all distinct. Keep the path edges
+and restore the original terminal edges at the
+two ends of each path. Each terminal has at most
+two incidences. The resulting graph can contain
+paths as well as cycles, with no exits used yet.
+
+Run the switching proof of Theorem~\ref{induced},
+treating each fixed path as one pair. Contracting
+its interior to a single edge has no effect on
+any step, since all cuts are made at its ends.
+The paths present initially already meet the
+invariant. Expanding and realizing the exits
+proves the claim.
+\end{proof}
+
+\section{Prescribing any maximal matching}
+The argument using a second matching applies on
+all of $D$. It gives a different way to exclude
+cycles, without conditions on the terminal lists
+or on the cycles of a preliminary assignment.
+Call a matching \emph{uniquely restricted} if it
+is the unique perfect matching on the subgraph
+induced by its endpoints. Equivalently there is no
+cycle alternating between the matching and other
+edges.
+
+\begin{theorem}\label{maximal}
+Suppose $K$ is bipartite and \eqref{cut} holds.
+For any inclusion-maximal matching $P_0$ in $K$
+there is a spanning subgraph containing $P_0$
+with degree two at each constrained vertex and
+degree at most one at each terminal.
+If $P_0$ is a maximum matching, every cycle of
+the subgraph alternates between $P_0$ and other
+edges of $K$. In particular, if $K$ has a uniquely
+restricted maximum matching, $G$ is feasible.
+\end{theorem}
+\begin{proof}
+Let $I$ be the constrained vertices missed by
+$P_0$. They are independent by maximality.
+Delete $P_0$ from $G$ and replace each vertex of
+$I$ by two nonadjacent copies with the same
+neighbors. All constrained vertices, including
+both copies, are mandatory singleton groups.
+Terminals are optional singleton groups. The
+mandatory subgraph is still bipartite.
+
+Consider any nonempty independent set of mandatory
+vertices in this auxiliary graph and project it to
+$U\subseteq D$. Suppose $U$ meets $p$ edges of
+$P_0$, of which $r$ are met once, and contains
+$s$ vertices of $I$. Then $G[U]$ consists of
+$p-r$ edges and $r+s$ isolated vertices. Deleting
+$P_0$ loses at most $r$ external neighbors, and
+copying vertices loses none. Thus the size of the
+auxiliary neighborhood is at least
+\[
+  \left\lceil\frac{9(p+s)-1}{4}\right\rceil-r
+       \ \ge\ 2p-r+2s,
+\]
+which bounds the size of the original independent
+set from above. Lemma~\ref{group} supplies a matching
+covering all mandatory vertices.
+
+Identify the copies, discard edges between terminals
+and add back $P_0$. The two copies have distinct
+neighbors, as these neighbors are not copied. This
+gives the asserted degrees.
+
+Now suppose $P_0$ has maximum cardinality. All
+cycles lie in $K$. At each vertex of a cycle
+outside $I$, exactly one of the two cycle edges
+is in $P_0$. If a cycle uses two or more vertices
+of $I$, the segment between two successive such
+vertices is an augmenting path for $P_0$,
+a contradiction. If it uses exactly one, the
+other vertices of the cycle are paired by $P_0$
+on the cycle. This gives an odd cycle, contrary
+to bipartiteness. Thus every cycle alternates,
+proving the final assertion.
+\end{proof}
+
+For example, begin with pairs $a_i b_i$, $1\le i\le n$,
+and add any edges $a_i b_j$ with $i<j$. The perfect
+matching is unique, by successively removing $b_1$
+and its mate, then $b_2$ and its mate, and so on.
+One may also add any number of leaves adjacent to
+vertices $b_i$, since the original matching still
+saturates the entire $b$ side. Theorem~\ref{maximal}
+therefore applies with arbitrarily many unmatched
+vertices and arbitrarily many edges among matched
+vertices. No restriction on shared terminals is
+needed beyond \eqref{cut}.
+
+\subsection{Opening the alternating cycles}
+
+\begin{theorem}\label{alternating}
+Let $K$ be bipartite, let $P_0$ be a maximum
+matching of $K$, and let $H_0$ be the spanning
+subgraph constructed in Theorem~\ref{maximal}.
+Suppose we can mark some vertices on its cycles
+and assign them distinct adjacent terminals.
+If each cycle contains three consecutive marked
+vertices, $G$ is feasible. The terminals may
+already be used as ends of paths of $H_0$.
+\end{theorem}
+\begin{proof}
+Initially retain just the path components of $H_0$,
+including all terminals. At any stage, the terminals
+assigned to marks on unprocessed cycles have degree
+at most one, because they started with that property
+and are reserved for distinct marks. Each path has
+at most two such terminals.
+
+For three consecutive marked vertices on the next
+cycle, the three marks cannot all have their assigned
+terminals on the same path. Open the cycle at
+an edge whose assigned terminals are on different
+paths. Use the two assigned incidences to join
+those paths through the opened cycle. The result
+is still a linear forest. Iterate over the cycles.
+\end{proof}
+
+\paragraph{A prescribed perfect matching can force a cycle.}
+Take a square $v_0v_1v_2v_3v_0$ as $K$.
+Give each of $v_2,v_3$ three private terminals
+and give $v_0,v_1$ none. Nonempty subsets of
+$\{v_0,v_1\}$ have one component and two neighbors.
+Any connected set meeting $\{v_2,v_3\}$ has at least
+three neighbors. The only disconnected nonempty
+sets are the two opposite pairs, each with two
+components and five neighbors. Thus \eqref{cut} holds.
+
+The perfect matching $\{v_0v_1,v_2v_3\}$ cannot
+be contained in a feasible forest. The degree
+requirements at $v_0,v_1$ force all three other
+edges of the square. Yet the path
+$t_2v_2v_1v_0v_3t_3$, where $t_i$ is a terminal
+at $v_i$, covers $D$ and contains the other
+perfect matching. Requiring one preselected
+maximum matching throughout the argument can
+therefore lose feasibility.
+
+\newpage
+\section{What a failed rotation search would imply}
+This last observation uses no bipartiteness. Choose
+a spanning linear forest $F_0$ maximizing the sum
+of the degrees at $D$, ignoring terminal--terminal
+edges. Suppose there is a vertex $v\in D$ with
+degree less than two. Distinguish a missing
+incidence there. The following search allows the
+distinguished incidence to change sides in the
+bipartite case.
+
+At its current location $x$, take any neighbor
+$u$ for which $xu$ is unused. On the path of $x$,
+remove the incident edge $uy$ toward $x$.
+On another path $u$ must have degree two,
+or adding $xu$ improves the sum. Remove either
+incident edge $uy$ in that case. Add $xu$.
+The resulting graph is a linear forest. In either
+case $y\in D$, since releasing a terminal improves
+the sum. Move the distinguished incidence to $y$.
+Every such move is reversible. Let $X$ consist of
+all locations attainable by finite sequences of moves.
+
+\begin{proposition}\label{rotate}
+Let $q=c(G[X])$ and $h=c(F_0[X])$. Under
+\eqref{cut} any such failed search satisfies
+\[
+                 8h\ge9q+3.
+\]
+In particular some component of $G[X]$ has at
+least three vertices and is disconnected in $F_0[X]$.
+\end{proposition}
+\begin{proof}
+Every external neighbor $u\in N_G(X)$ has a
+forest neighbor in $X$ in every reachable state.
+Indeed, reach a location $x$ adjacent to $u$.
+If $xu$ is present we have the assertion there.
+Otherwise the possible move at $u$ releases a
+vertex in $X$. The number of neighbors of $u$
+in $X$ in the forest is invariant, since $u$ is
+never the moving location, and any pivot at $u$
+exchanges two neighbors in $X$. Thus
+\[
+ |N_G(X)|\le\sum_{x\in X}d_{F_0}(x)-2|E(F_0[X])|
+             \le 2h-1 .
+\]
+Applying \eqref{cut} to $X$ gives the claimed
+bound on $h$, in particular $h>q$.
+
+If $ab$ is a two-vertex component of $G[X]$,
+reach location $a$. The edge $ab$ must then be
+present, since otherwise a pivot at $b$ would
+release a member of $X$ other than $a$ adjacent
+to $b$. The edge cannot have been added by a move,
+for the same reason at either of its ends. Hence
+$ab$ belonged to $F_0$. A component disconnected
+by the restriction therefore has at least three
+vertices.
+\end{proof}
+
+\begin{corollary}\label{fork}
+No member of $X$ has two neighbors of degree one
+in $G[X]$. For bipartite $K$ some component of
+$G[X]$ has order at least four and is disconnected
+in $F_0[X]$.
+\end{corollary}
+\begin{proof}
+Reach the putative common neighbor $x$. Every
+edge to a leaf of $G[X]$ must be used at that
+moment. Otherwise a pivot at that leaf releases
+a second neighbor in $X$. Yet $x$ currently has
+degree at most one in the forest. This excludes
+a three-vertex path as a component, and in a
+bipartite graph there is no triangle. Apply
+Proposition~\ref{rotate}.
+\end{proof}
+
+\section{Finite checks and the remaining issue}
+Run \texttt{python3 toughness/check\_digons.py}
+from the repository root. For the sharp example
+$k=3,h=2$ the script reduces each pool to seven
+terminals. It tests all $65{,}536$ subsets of $D$
+and obtains maximum score one. It verifies the
+displayed forest and independently searches for a
+cover. For this example $X=\{x_1,x_2\}$ must use four
+distinct vertices of $Y\cup V$, leaving at most
+one of the three vertices of $V$ available to
+$a_1,a_2,a_3$. Similarly at most one of $b_1,b_2,b_3$
+can use $U$. Thus at least one pair must use its
+own triangle. Choices made by $U,V$ cannot prevent it. Enumerating both matchings
+restricted to the other senders gives
+\[
+\begin{array}{c|rrr}
+\text{forced triangles}&1&2&3\\\midrule
+\text{pairs of restrictions}&7{,}776&10{,}368&900 .
+\end{array}
+\]
+Every restriction extends since each pool has room
+for six distinct choices. The script also checks
+the forest for $1\le m\le10$ in Theorem~\ref{gap}
+and the short-cycle table in Lemma~\ref{local}.
+
+For Lemma~\ref{group} we enumerate every bipartite
+graph of the indicated part sizes, every partition
+into independent groups and every choice of mandatory
+groups. Direct enumeration of the vertices covered
+by matchings agrees with \eqref{neighbors} throughout.
+\[
+\begin{array}{crr}
+ \text{part sizes}&\text{instances}&\text{feasible}\\\midrule
+ 2,3&15{,}474&11{,}052\\
+ 3,3&536{,}194&429{,}705
+\end{array}
+\]
+
+We additionally tested all nonbipartite graphs
+on five labelled contacts, with all independent
+group partitions and all choices of mandatory
+groups inducing a bipartite subgraph. Of $66{,}603$
+instances, $62{,}968$ were feasible. Again there
+were no discrepancies.
+
+For Lemma~\ref{combine} the script varies all internal
+bipartite edges between groups, all edges to ordinary
+outside receivers and all directed options between
+distinct mandatory groups. For the first row the
+two-contact group has one contact on each side,
+as do the two singletons together. For the second
+row there are two singletons on each side.
+Direct enumeration of matchings and acyclic choices
+confirms every predicted success.
+\[
+\begin{array}{crrr}
+\text{group sizes}&\text{outside receivers}&\text{instances}&
+\text{hypothesis met}\\\midrule
+2,1,1&1&8{,}192&6{,}656\\
+1,1,1,1&0&65{,}536&28{,}672
+\end{array}
+\]
+
+We tested the switching process of Theorem~\ref{induced}
+with $p$ pairs. Number terminals by the first side's
+choices, permute the second side's choices, and
+assign $k$ of the $2p$ vertices injectively to
+terminals, giving the rest distinct exits.
+This gives $p!\sum_{k=0}^p \binom{2p}{k}p!/(p-k)!$
+instances. With fixed tie breaking we checked all
+degrees and the exit condition at every step.
+\[
+\begin{array}{crrr}
+p&\text{instances}&\text{total switches}&\text{maximum}\\\midrule
+1&3&4&2\\
+2&42&82&4\\
+3&1{,}374&3{,}308&6\\
+4&81{,}432&226{,}117&8
+\end{array}
+\]
+
+For Theorem~\ref{maximal} we used every labelled
+bipartite graph with parts of size three, each maximal
+matching and each spanning subgraph of maximum degree
+at most two containing that matching. Missing incidences
+can be filled with distinct private terminals. Of the
+$6{,}687$ triples with a nonmaximum matching, $72$
+had a cycle through a missed vertex. None of the
+$5{,}098$ triples with a maximum matching did.
+
+\paragraph{Remaining issues.}
+The rotation search forces a component of order
+at least four in the bipartite case. It does not
+yet exclude such a component. The square example
+shows why the choice of the first matching in
+Theorem~\ref{maximal} matters.
+Two obstacles remain for the switching approach even when
+$K$ is bipartite. A shared terminal outside an
+expansion may already have two incident choices
+and need not be on a triangle.
+Also an expansion containing a sink can receive
+an incoming choice from outside. Its removal may
+therefore destroy the assignment on the remaining
+vertices. The forced cycles in Theorem~\ref{gap}
+disprove the universal sufficiency of searching
+for cycle-free side matchings. They satisfy the
+original endpoint assertion.
+
+\begin{thebibliography}{9}
+\bibitem{paths}\repo{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture}.
+\bibitem{seconds}\repo{seconds}{Second incidences without terminal neighbors}.
+\bibitem{overlap}\repo{overlap}{Overlapping neighborhood assignments}.
+\end{thebibliography}
+\end{document}
