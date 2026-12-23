@@ -1,0 +1,751 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_overlap toughness/overlap.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Overlapping neighborhood assignments}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Overlapping neighborhood assignments}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/f3bf423/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Overlapping neighborhood assignments\par}
+\medskip
+{\large Terminal sharing in the $9/4$ path-cover conjecture\par}
+\end{center}
+\begin{abstract}
+We study path covers with prescribed internal vertices
+$D$ and arbitrarily shared terminals. For $G[D]$
+bipartite we prove the endpoint form of the $9/4$
+conjecture when the edges between vertices with
+terminal neighbors have matching number at most one
+or there are just two such edges.
+The proof also applies after a reduction by two
+matchings. A secondary assignment gives additional
+options to vertices that cannot all receive incoming
+edges. We reduce the general bipartite case to
+opening cycles made exclusively of mutually chosen
+pairs and give sufficient conditions to do so.
+The general conjecture remains open.
+\end{abstract}
+
+\section{The question}
+For a nonempty finite simple graph $G$, let $p(G)$ be
+the minimum number of components in a spanning linear
+forest. Count singleton paths. With $c$ denoting the
+number of components, the proposed inequality is
+\[
+  \max_{S\subseteq V(G)}\{9c(G-S)-4|S|\}\ge4p(G)+1.
+\]
+As a universal statement this is equivalent to
+Hamilton-connectedness of all $9/4$-tough graphs of
+order at least three \cite{paths}. We work with the
+equivalent endpoint question \cite{capacity}. Write
+$V(G)=D\mathbin{\dot\cup}L$ and assume
+\begin{equation}\label{cut}
+  9c(G[U])-4|N_G(U)|\le1\qquad(U\subseteq D).
+\end{equation}
+Here $N_G$ is the external neighborhood. Must there be
+a spanning linear forest giving degree two to every
+member of $D$? Call this feasibility. Vertices of $L$
+are terminals. Edges within $L$ may be ignored.
+
+Write $K=G[D]$. In an assignment, each constrained
+vertex chooses two different neighbors. Each vertex
+of $D$ may be chosen once and each terminal twice.
+For $K$ bipartite such an assignment always exists.
+Indeed, for every independent set $I\subseteq D$,
+\begin{equation}\label{exp}
+   |N_G(I)|\ge \lceil(9|I|-1)/4\rceil\ge2|I|.
+\end{equation}
+Apply Hall's theorem to two copies of each side
+separately. The difficulty is to avoid cycles when
+the same terminal is used from both sides.
+
+\section{One pool of neighbors}
+For $X\subseteq D$ put $\Gamma(X)=\bigcup_{x\in X}N_G(\{x\})$.
+This set includes the nonisolated vertices of $K[X]$.
+In particular $\Gamma(X)$ differs from the external
+neighborhood when $K[X]$ has edges.
+
+\begin{lemma}\label{pool}
+If $K$ is bipartite, then
+\[
+        |\Gamma(X)|\ge (13|X|-2)/8\qquad(X\subseteq D).
+\]
+In particular one can assign three slots at neighbors
+to each member of $D$, giving two slots to every
+vertex of $G$, with no slot assigned twice.
+\end{lemma}
+\begin{proof}
+Let $I$ be the isolated vertices of $K[X]$, and split
+the remainder into its two color classes $A,B$.
+The two independent sets $A\cup I,B\cup I$ have at
+least $(9(|X|+|I|)-2)/4$ neighbors counted with
+multiplicity. The $|X|-|I|$ nonisolated vertices are
+counted exactly once each and all other neighbors
+at most twice. Hence
+\[
+  8|\Gamma(X)|\ge13|X|+5|I|-2.
+\]
+For $|X|\ge2$ this implies $2|\Gamma(X)|\ge3|X|$.
+For singletons use \eqref{exp}. Hall's theorem gives
+the assignment.
+\end{proof}
+
+\section{Mixed costs for internal choices}
+A partial assignment chooses only neighbors in $D$.
+Direct these choices from the vertex making them.
+Allow indegree at most one and outdegree at most two.
+A pair of opposite arcs is called a digon. Write $r_v$
+for the outdegree. Define costs
+\[
+  f(0)=3,\qquad f(1)=1,\qquad f(2)=0 .
+\]
+At each digon with both outdegrees one, charge an
+additional unit at either vertex. Request these costs
+as slots from adjacent terminals, with two slots
+available per terminal. A sink is a vertex of outdegree zero. Slots can be reserved twice
+on the same adjacency if the slots themselves differ.
+
+\begin{lemma}\label{cost}
+If all the costs can be paid simultaneously, there is
+a feasible forest.
+\end{lemma}
+\begin{proof}
+Complete the partial assignment using the reserved
+slots, regarding each slot as a separate leaf for
+now. Each vertex of outdegree zero chooses two of its
+three slots, and a vertex of outdegree one chooses
+one. We arrange these choices first at sinks and at
+digons whose two outdegrees are one.
+
+On the original terminals maintain a multigraph,
+initially empty. A sink contributes an edge between
+the two selected terminals. A digon of the indicated
+type contributes an edge between the terminals chosen
+at its two vertices. These are exactly the provisional
+edges of \cite[Theorem 24]{seconds}. Keep this multigraph
+a forest. Its components are paths, each with at most
+two unused slots in total. At a sink, two of the three
+slots therefore belong to different components. At a
+digon, one end has a fixed slot, and the two choices
+at the other end cannot both be on its path. This
+constructs the required provisional forest. Finish
+all other choices arbitrarily. The cited theorem now
+gives feasibility.
+\end{proof}
+
+\section{Using the edge into a sink}
+A sink's predecessor, if present, is the tail
+of its unique incoming arc. The next test replaces
+the individual cost of three at a sink by a joint
+charge shared with its sibling. It also allows two
+slots at the very same terminal for a sink which
+will be entered from above.
+
+\begin{theorem}\label{sibling}
+Suppose the partial assignment has no odd directed
+cycle. Write $L(v)=N_G(v)\cap L$. Make the following
+requests, each payable from the two slots per terminal.
+\begin{enumerate}
+\item At each $v$ request $2-r_v$ slots from $L(v)$.
+\item Request one more at each sink without a predecessor.
+\item For each pair of sinks $x,y$ with the same predecessor,
+request one more from $L(x)\cup L(y)$.
+\item For each digon $x,y$ with $r_x=r_y=1$,
+request one more from $L(x)\cup L(y)$.
+\end{enumerate}
+If all requests are payable together, feasibility follows.
+No bipartition of $K$ is required.
+\end{theorem}
+\begin{proof}
+Assign each extra slot to an eligible endpoint.
+At most one sink below each predecessor now has
+just two slots. Mark every such sink. These sinks
+all have predecessors. Choose the two reserved
+leaves at every marked sink, permitting two copies
+of the same terminal. At all unmarked sinks and
+eligible digons use the greedy rule of
+Lemma~\ref{cost}, ignoring the marked pairs. Thus
+every cycle in the provisional graph contains a
+marked pair, including any loop. Select one such
+pair on each cycle. The selected pairs have distinct
+predecessors. There are no odd directed cycles.
+
+These are the selection rules of
+\cite[Theorem 27]{seconds}. To justify the slight
+extension to repeated leaves, recall that the proof
+splits all terminal slots into distinct leaves and
+initially removes the selected pairs. Every pair
+on a single terminal has been selected, since it is
+itself a cycle. The construction enters its sink by
+the predecessor edge and uses just one of the two
+leaves. This is legitimate also when the leaves
+represent the same terminal. Indeed, in the current
+forest of terminal paths, the two unused slots
+together with the slot at the opposite end of the
+new path cannot all lie on one path. Thus a valid
+choice always exists. All unselected pairs have
+distinct terminals and the rest of the construction
+is unchanged.
+\end{proof}
+
+\section{Entering a cycle through an unused edge}
+Start afresh with any full assignment. Write $J$ for
+its provisional multigraph. Expand every cycle $C$ of
+$J$ into a cycle $\widehat C$ of $G$ by replacing
+each provisional edge by the path through its sink
+or digon. Even a loop from a digon expands to a
+triangle. These expanded cycles are vertex-disjoint.
+Let $W$ be the set of constrained vertices outside
+them. An entry into $C$ is an edge $vx$ with $v\in W$
+and $x\in D\cap V(\widehat C)$ of one of the following types.
+\begin{itemize}
+\item The assignment contains the arc $v\to x$ and $x$ is a sink.
+\item The vertex $x$ is a sink without a predecessor, or is
+a vertex of a digon.
+\end{itemize}
+The second type uses edges outside the assignment.
+Let $E(C)$ consist of all possible $v$.
+
+\begin{theorem}\label{entry}
+Suppose the internal arcs contain no odd directed cycle.
+If
+\begin{equation}\label{hall}
+  \left|\bigcup_{C\in\mathcal U} E(C)\right|
+                  \ge |\mathcal U|
+        \qquad(\mathcal U\subseteq\{\text{cycles of }J\}),
+\end{equation}
+then $G$ is feasible. In particular this applies to
+bipartite $K$ with arbitrary terminal sharing when \eqref{hall} holds.
+\end{theorem}
+\begin{proof}
+Choose an entry for every cycle, using distinct vertices
+$v$ by Hall's theorem. Delete the expanded cycles
+temporarily. Each of their terminals already received
+both choices from its cycle. Each digon vertex received
+its only incoming arc from its mate. Thus the only
+lost choices at $W$ are arcs entering sinks. Replace
+each by a leaf at a fresh terminal, recording its target
+sink.
+
+For a chosen entry of the first type, designate the
+corresponding leaf as required. For a chosen entry of
+the second type, give $v$ a new required leaf, recording
+its target $x$. To make room, drop one outgoing arc
+at $v$ that is not on a directed cycle. Such an arc
+exists since the indegree is at most one. No other
+required leaf is dropped. At most one leaf is required
+at each vertex. The directed cycles that remain are
+even.
+
+We claim that a feasible forest using all required
+leaves exists on this auxiliary graph. Indeed, all
+remaining provisional edges between old terminals
+belong to the original $J$ outside its cycles.
+Dropping an incoming arc does not change a vertex's
+children. Replacing a choice by a fresh leaf can
+create only provisional edges incident with a fresh
+terminal, which has just one incidence. To force a
+required leaf at $v$, replace it by a child with
+two leaves representing one new terminal, using
+a different terminal for each such child. This adds
+one provisional loop per requirement, and no other
+cycles. Select all these loops. Their predecessors
+are distinct. The split-leaf argument of
+Theorem~\ref{sibling} applies, and every new child
+must use its predecessor edge. Shortening these
+pendant paths recovers the required leaves.
+
+Now fix $C$. The leaves used for $C$ have distinct
+targets, since only a target with no incoming arc
+from $W$ was eligible for a new entry. There is at
+least one used leaf. Orient $\widehat C$ so that at
+each used target the edge coming in along the cycle
+is from a terminal. This is possible since every
+sink has terminals on both sides, and at most one
+target lies in a digon. Cut all these incoming cycle
+edges. What remains is a disjoint family of paths,
+each running from one target to a terminal. Replace
+each used leaf by its recorded entry edge followed
+by the corresponding path. This only extends path
+ends. It covers every constrained vertex of the
+expanded cycle and creates no cycle. Discard unused
+artificial leaves and restore any isolated terminals.
+\end{proof}
+
+\section{Concentrating the obstruction in digons}
+Write $R=\{x\in D:L(x)\ne\varnothing\}$.
+We next remove the predecessor inequalities in
+\cite[Theorem 28]{seconds}. The terminal lists can
+overlap arbitrarily. Vertices away from $R$ can have
+edges among themselves.
+
+\begin{theorem}\label{normalize}
+Suppose $K$ is bipartite and
+$|N_G(I)|\ge 2|I|$ for every independent $I\subseteq D$.
+There is a full assignment in which every cycle of $J$
+either consists entirely of digons or contains at least
+two sinks with predecessors. All the digons on the
+former cycles lie in the set $F$ constructed below.
+\end{theorem}
+\begin{proof}
+Match as many receivers in $D$ as possible to two
+sender copies of $D$ along edges of $K$. Starting
+from unmatched receivers, follow alternating paths,
+first along unmatched edges and then back along
+matching edges. Write $P$ for the reached receivers,
+including the starting vertices. Let $Q$ be the union
+of their open neighborhoods in $K$. Both sender copies
+of every member of $Q$ are matched into $P$. Indeed
+every neighboring copy is reachable (a matching
+edge leads back to an already reached copy), and
+an unmatched reachable copy would augment the
+matching.
+
+Crucially $P\cap Q=\varnothing$. Each member of
+the intersection sends two choices to $P$ and,
+being itself in $P$, their targets belong to $Q$
+as well. This would give twice as many distinct
+targets as vertices in the intersection. Thus $P$
+is independent. Put $F=D\setminus(P\cup Q)$.
+Every receiver in $F$ is matched from $F$, since
+$P$ misses $F$ and both copies of $Q$ send to $P$.
+
+\paragraph{Reserving four slots.}
+Let $A,B$ be the two parts of $K$ and give each member of $D\setminus P$
+a receiving place for each side, accessible only
+to senders of that side. Give each terminal the same
+two places. Thus outside $Q$ a constrained receiver
+can actually be used from just one side. The
+exceptional senders in $P$ will make requests on both sides.
+They see only $Q$ and terminals.
+
+
+Request two places on its own side for each member
+of $F$. Each member of $P$ requests two places on
+its own side and two on the opposite side. Call
+these the primary and secondary requests, respectively.
+The two matchings exist by Hall's theorem applied to
+\[
+                (F\cap A)\cup P,\qquad (F\cap B)\cup P.
+\]
+Both sets are independent and neither sees $P$.
+Start with the matching into $F$ from
+copies of $F$ found above, using one
+request per copy and the place for its side.
+Augment on each side to the full matching. No previously
+occupied place becomes vacant. Since $P$ has no
+neighbors in $F$, every member of $F$ still has a predecessor from $F$.
+
+\paragraph{Using the secondary requests.}
+Keep both choices at each member of $F$ and the
+primary choices at $P$. All constrained receivers
+are chosen at most once since only the opposite
+side can make a retained choice there. Together
+with the two choices at each $q\in Q$, these choices
+give a full assignment.
+A sink $x\in P$ already has two primary terminal
+places. If either secondary place is at a terminal,
+set it aside as a third option. Otherwise both
+secondary places are at distinct members of $Q$.
+Call these latter sinks marked. No two marked
+sinks can claim the same member of $Q$. Indeed
+all its neighbors in $P$ lie on the same side,
+so their secondary requests compete for the
+same single place there.
+
+Recompute the choices out of $Q$. Match one copy
+of a neighboring member of $Q$ to each marked sink,
+using the secondary places just described. Augment
+to cover both copies of every member of $Q$, which
+is possible by the original matching into $P$.
+This preserves coverage of every marked sink, though
+the predecessors need no longer be distinct.
+
+\paragraph{Avoiding the remaining cycles.}
+All digons contributing provisional edges lie in
+$F$, since $Q$ sends both choices into $P$ and
+$P$ misses $F$. Start with the provisional edges
+of all such digons, all sinks in $F$ and all marked
+sinks in $P$. Every one of these sinks has a predecessor.
+At each terminal on a cycle the two incidences come
+from different sides of $K$. Traversing a digon
+changes sides once more, whereas traversing a sink
+does not. Hence every cycle has an even number of
+sinks, counting a loop as one digon and zero sinks.
+
+For each other sink in $P$ choose two of its three
+terminal places in different path components, as
+in Lemma~\ref{cost}. The old cycles have no free
+places. No new cycle is created, proving the claim.
+\end{proof}
+
+\begin{corollary}\label{ind}
+If $K$ is bipartite and $R$ independent, then
+\eqref{cut} implies feasibility. More generally
+the independent set bound of Theorem~\ref{normalize}
+suffices if $K[R\cap F]$ is edgeless.
+\end{corollary}
+\begin{proof}
+There are no provisional digons in the specified
+assignment. Every cycle has at least two movable
+pairs, so \cite[Theorem 27]{seconds} applies.
+\end{proof}
+
+\section{Joining cycles of digons}
+Use the assignment of Theorem~\ref{normalize}. Call
+a cycle pure if all its provisional edges come from
+digons. Each pure cycle expands to an entire component
+of the underlying chosen graph. All terminal places
+there are full and all incoming internal arcs are
+accounted for by the digons. Each constrained vertex
+on it has exactly one incident terminal edge along
+the expansion. Removing that edge gives a spanning
+path of the cycle with that vertex and a terminal
+as its ends.
+
+\begin{theorem}\label{join}
+Form a graph on the pure cycles, joining two if
+some edge of $K$ runs between their expansions.
+Take any matching in this graph. For every pure
+cycle left unmatched, ask for one vertex in $W$
+adjacent in $K$ to its expansion, where $W$ excludes
+the expansions of \emph{all} provisional cycles.
+Allow each representative once, or twice if it
+has no incoming arc in the assignment. Suppose
+such representatives exist and each nonpure cycle
+still has two sinks with predecessors outside
+these representatives. Then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+For each matched pair use a joining edge. At each
+end remove the incident terminal edge along its cycle.
+The result covers both cycles as a single path with
+terminal ends. Remove these entire components.
+For each representative used twice, join its two
+cycles through that vertex, again cutting the incident
+terminal edge on each. Delete the vertex as well
+as the two cycles. No remaining sender loses a choice
+because the representative had no incoming arc.
+Its own outgoing arcs disappear. The provisional
+graph on the remaining terminals can only lose
+edges. The chosen predecessors on the nonpure
+cycles are unaffected. For all remaining cycles
+apply Theorem~\ref{entry}.
+The unmatched pure cycles have the stated representatives.
+For each other cycle select two of its sinks with
+predecessors outside the given representatives. Their predecessors belong to $W$,
+since no vertex in an expanded cycle chooses an
+internal neighbor outside its own expansion.
+Each predecessor occurs at most twice among all
+these selections, so Hall gives distinct representatives
+for these cycles alone. Together these representatives satisfy \eqref{hall}.
+\end{proof}
+
+\section{Forbidding reverse choices}
+We work just before the secondary requests are used
+in Theorem~\ref{normalize}. Fix the matching on
+$(F\cap A)\cup P$. For each $a\in F\cap A$
+that has one terminal choice and one choice
+$b\in F\cap B$, with $b\in R$, forbid $b$ to
+choose $a$. Denote this set of forbidden ordered
+pairs by $M$. It is a matching since all choices
+on the fixed side are distinct.
+
+\begin{theorem}\label{reverse}
+Assume the independent set bound of
+Theorem~\ref{normalize}. If the lists on
+$(F\cap B)\cup P$ after the forbiddances satisfy
+Hall's condition for two copies, then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+From the old matching on that side remove only
+forbidden choices. Augment to cover both copies of
+every sender, using the shortened lists. The only
+receivers of $F$ that may have lost their predecessors
+are targets $a$ of forbidden pairs. Each such $a$ has
+a fixed internal choice and cannot be a sink. Thus
+every sink of $F$ still has a predecessor. No digon
+of $F$ gives a provisional edge. Use the secondary
+requests and finish exactly as in
+Theorem~\ref{normalize} and Corollary~\ref{ind}.
+\end{proof}
+
+\begin{corollary}\label{one}
+Assume \eqref{cut} and suppose $K$ is bipartite.
+If $K[R\cap F]$ has matching number at most one,
+then $G$ is feasible.
+\end{corollary}
+\begin{proof}
+If $M$ is empty we are done. Otherwise $M=\{(b,a)\}$.
+For any independent set of size $m\ge2$,
+\eqref{exp} gives at least $2m+1$ neighbors, so the
+single deletion does no harm. A failure requires
+$d_G(b)=2$. As $a$ and $b$ have a terminal neighbor
+each and $M$ has size one, the only possible provisional digon uses $a,b$.
+If the terminals chosen by them differ, this digon
+cannot by itself be a cycle. Thus
+Theorem~\ref{normalize} already suffices unless both
+choose the same terminal. In that case $d_G(a)\ge3$
+by \eqref{cut} on $\{a,b\}$. Reverse the roles of the sides, keeping the original
+choices at $b$. Since $b$ already chooses $a$,
+no other fixed sender can choose $a$. Every edge
+of $K[R\cap F]$ meets $ab$, so the sole forbidden
+pair is now $(a,b)$. The shortened list at $a$ has
+size at least two, and larger sets have the same
+slack as before. Apply Theorem~\ref{reverse}.
+\end{proof}
+
+\section{Rerouting both matchings}
+The preceding test forbids choices on just one side.
+When both sides change, the target of a forbidden
+choice may itself become a sink. The next observation
+allows this to happen.
+
+\begin{lemma}\label{repair}
+Start with the two full matchings just before the
+secondary requests are used in Theorem~\ref{normalize}.
+On each side delete at most one matched choice $a\to b$
+with $a,b\in F$, where the other choice at $a$ is
+a terminal. On that side restore a full matching
+avoiding this choice by a simple augmenting path.
+Suppose the deleted edges have disjoint endpoints.
+If after these augmentations no digon in $F$ contributes
+a provisional edge, then $G$ is feasible.
+\end{lemma}
+\begin{proof}
+On each side the only receiver of $F$ that may lose
+its predecessor is the target $b$ of the deleted choice.
+The augmenting path starts at $a$ and need never
+return to it, regarding a sender as a vertex of
+capacity two. Hence the other original choice at
+$a$ is still a terminal. If $b$ has become or remained
+a sink and lacks a predecessor, drop this terminal and
+restore $a\to b$. The place at $b$ is free and $b$
+does not choose $a$. This creates no new provisional
+digon. In fact if $a$ was itself a sink it has now
+ceased to be one. The repairs have disjoint endpoints,
+and no constrained receiver loses an incoming arc
+in the repairs. All remaining sinks of $F$ have
+predecessors. Finish with the secondary requests and
+the parity argument of Theorem~\ref{normalize}.
+\end{proof}
+
+\begin{theorem}\label{two}
+If $K$ is bipartite and $K[R\cap F]$ has at most
+two edges, then \eqref{cut} implies feasibility.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{one} suppose the two edges are
+disjoint. Start with the two matchings of
+Theorem~\ref{normalize}. If there is no pure cycle,
+that theorem and \cite[Theorem 27]{seconds} suffice.
+Otherwise take an edge $a_1b_1$ of a digon on such
+a cycle, and write the other edge as $a_2b_2$.
+Use the notation $a_i\in A$, $b_i\in B$, allowing
+us to interchange the two parts. First suppose neither edge has both endpoints
+of degree two. We may arrange
+\[
+                  d_G(a_1)\ge3,\qquad d_G(b_2)\ge3.
+\]
+Indeed two degree-two vertices in $D$ must be adjacent
+by \eqref{exp}. There cannot be degree-two vertices on
+different edges, since there is no cross edge between
+them. Thus at most one of the four degrees is two.
+
+Delete $a_1\to b_1$ from the first matching. In the
+second matching, if $b_2$ chooses both $a_2$ and a
+terminal, delete $b_2\to a_2$. Otherwise leave the
+second matching unchanged. Each deletion permits a
+simple augmentation on its side, since the affected
+sender has degree at least three and larger sets have
+at least one unit of slack by \eqref{exp}. Neither
+edge can now yield a provisional digon. Apply
+Lemma~\ref{repair}.
+
+Finally suppose one edge has both ends of degree
+two. Its ends are forced to choose each other and
+different terminals by \eqref{cut} on the pair.
+This digon cannot by itself make a pure cycle.
+Thus the other edge also lies on a pure cycle and
+we may name that other edge $a_1b_1$. Both its
+ends have degree at least three.
+Neither list at $a_2,b_2$ can change. Delete only $a_1\to b_1$
+and augment on the first side. The second digon
+cannot alone make a pure cycle. The only receiver
+that could lose a predecessor is $b_1$, which still
+chooses $a_1$. Theorem~\ref{normalize}'s construction
+therefore finishes the proof.
+\end{proof}
+
+\newpage
+\section{Two simultaneous cuts}
+Suppose the two sides are to avoid choosing both
+directions of an edge. Let $X\subseteq (F\cap A)\cup P$
+and $Y\subseteq (F\cap B)\cup P$.
+Write $H$ for the bipartite graph of edges between
+$X\cap F$ and $Y\cap F$. Put $m=|X|+|Y|$ and
+$k$ equal to the number of components of $H$ with edges.
+Let $h$ be the number of nonisolated vertices of $H$. Write $s(X)=|N_G(X)|-2|X|$,
+and similarly for $Y$.
+\begin{lemma}\label{double}
+For disjoint $X,Y$ one has
+\[
+ s(X)+s(Y)\ge
+   \frac{m-1}{4}+\frac{9k-5h}{4}
+                  +|N_G(X)\cap N_G(Y)|.
+\]
+In particular if $H$ consists of $k$ disjoint
+edges and isolated vertices, then
+\[
+ s(X)+s(Y)\ge (m-k-1)/4+|N_G(X)\cap N_G(Y)|.
+\]
+\end{lemma}
+\begin{proof}
+There are $m-h+k$ components of $G[X\cup Y]$.
+Exactly $h$ vertices of the union are in the two
+neighborhoods. Apply \eqref{cut} to the union and
+use inclusion--exclusion.
+\end{proof}
+
+\section{Choosing which reverse arcs to permit}
+Fix the first matching as in Theorem~\ref{reverse}.
+Each $(b,a)\in M$ has a distinct label $t(b)$,
+the terminal chosen by $a$. Form a directed graph
+on these pairs. Draw an arc from the pair indexed
+by $b$ to the pair indexed by $b'$ whenever $b$
+sees $t(b')$. Allow loops. A pure cycle requires
+a directed cycle on the pairs whose reverse choices
+were actually used.
+
+\begin{theorem}\label{split}
+Suppose \eqref{cut} holds and $K$ is bipartite.
+Let $M'$ be the pairs on directed cycles of the
+label graph, and let $g$ be its directed girth.
+Assume for each $(b,a)\in M'$ that $b$ is the
+only neighbor of $a$ in $F$. If
+\begin{equation}\label{girth}
+  |\{(b,a)\in M': b\in Y\}| < g+s(Y)
+             \qquad(Y\subseteq (F\cap B)\cup P),
+\end{equation}
+then $G$ is feasible. For an acyclic label graph
+take $g=\infty$.
+\end{theorem}
+\begin{proof}
+Forbid only the pairs in $M'$. Shortening the lists
+loses exactly the number of neighbors on the left
+of \eqref{girth}, since $P$ misses $F$. By Hall's
+theorem the deficiency for matching two copies of
+each sender is strictly less than $g$. Start with
+the original matching on this side and remove the
+forbidden choices. Augment on the shortened lists
+until the deficiency is attained. Restore the
+original lists and finish by augmenting.
+
+Each of the last augmentations introduces at most
+one forbidden choice. Indeed every restored choice
+not currently used leads to an unoccupied receiver,
+so the path can stop as soon as it uses such a choice.
+Here the two copies of a sender are treated as a
+single node of capacity two. Thus fewer than $g$
+forbidden choices are used. Every sink of $F$ keeps
+a predecessor as in Theorem~\ref{reverse}.
+A pure cycle would require at least $g$ choices from
+$M'$. Finish as in Theorem~\ref{normalize}.
+\end{proof}
+
+In particular $|M'|\le g$ suffices if $g\ge2$.
+An offending $Y$ would contain all $g$ senders,
+but \eqref{exp} gives $s(Y)\ge1$ in this case.
+For instance this handles a single directed cycle
+of arbitrary length at least two under the stated
+neighbor hypothesis.
+
+\section{A finite separation of the slot tests}
+Here are ten constrained vertices with bipartition
+$01234\mid56789$. Digits in a cell are separate
+vertex names. The terminal names $t_i$ are abbreviated
+by their indices in the third row.
+\[
+\begin{array}{c|cccccccccc}
+ v&0&1&2&3&4&5&6&7&8&9\\\midrule
+ N_K(v)&569&6789&679&578&68&03&0124&123&134&012\\
+ L(v)&0&23&45&-&1&01&5&-&4&23\\
+ \text{choices in }K&9&-&-&57&68&-&0&12&34&-
+\end{array}
+\]
+Here \eqref{cut} holds. For these internal choices,
+reserve the two listed terminal slots at each sink
+$1,2,5,9$, one at each of $0,6$ and an extra at
+$2$ using $t_4$. This pays the shared cost for the
+children $1,2$ of $7$. No other extra is required.
+Theorem~\ref{sibling} applies.
+
+For comparison, even omitting the extra charge for
+digons in Lemma~\ref{cost}, no partial assignment can
+pay all its costs. For a partial assignment let
+\[
+ d=\max_{U\subseteq D}
+   \left(\sum_{v\in U} f(r_v)-2\left|\bigcup_{v\in U}L(v)\right|\right).
+\]
+Discard any choice with $|L(v)|<2-r_v$, which cannot
+pay even the individual cost. The remaining counts
+are
+\[
+\begin{array}{c|rrrr}
+ d&1&2&3&4\\\midrule
+ \text{assignments}&97&149&168&54
+\end{array}
+\]
+The script \texttt{toughness/check\_overlap.py}
+verifies the table by enumerating subsets of available
+internal neighbors of size at most two at successive
+vertices. It also tests every cut and checks feasibility
+by a separate search over disjoint paths.
+
+\paragraph{Checks of the construction.}
+For fixed part sizes $a,b$ and $k$ terminals, take
+all $2^{ab}$ bipartite graphs and every multiset
+of $k$ terminal neighborhoods, including empty ones.
+For $(a,b,k)=(1,2,5),(1,3,6),(2,2,4),(2,3,4)$
+this gives 3,850,336 cases. Of these 87,755 pass
+\eqref{cut}. The script constructs the assignment
+of Theorem~\ref{normalize} and independently finds
+a feasible forest in every passing case. The chosen
+matchings give 80,412 cases with an extra terminal
+option, 865 with a pure cycle and 525 with a cycle
+containing sinks. These counts may overlap. No sink
+is marked in this run. To exercise that step the
+script also checks the bipartite graph with neighbor
+lists $89,346789,345789$ at $0,1,2$ respectively,
+and twenty terminals adjacent to all ten vertices.
+
+\paragraph{Remaining question.}
+Even for bipartite $K$, the estimates above do not
+yet show that all pure cycles can be opened or
+avoided simultaneously. A failure of one of the
+matching tests alone does not disprove \eqref{cut}
+as a sufficient condition.
+
+\begin{thebibliography}{9}
+\bibitem{paths}\repo{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture}.
+\bibitem{seconds}\repo{seconds}{Second incidences without terminal neighbors}.
+\end{thebibliography}
+\end{document}
