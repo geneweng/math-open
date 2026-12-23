@@ -1,0 +1,1632 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_maximum toughness/maximum.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\definecolor{rust}{HTML}{A5422A}
+\hypersetup{pdftitle={Choosing a maximum matching in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Choosing a maximum matching}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/160d000/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Choosing a maximum matching in the $9/4$ conjecture\par}
+\medskip
+{\large Rotations, alternating cycles and shared terminals\par}
+\end{center}
+
+\begin{abstract}
+We study when a linear forest can give prescribed
+vertices degree two and contain a maximum matching
+on those vertices. Under the endpoint cut bound, if
+the constrained graph is bipartite and each terminal
+sees at most one part, rotations give such a forest.
+For arbitrary sharing in the bipartite case, one missing
+incidence can be repaired if the initial forest contains
+a maximum matching and uses each terminal at most once.
+This repair may change the matching number. For
+simultaneous cycle openings with reserved contacts
+we give an exact rank test that preserves matching
+number. We also certify the matching assertion for
+all bipartite components through order twelve.
+When the constrained graph has a perfect matching,
+a single remaining alternating cycle can be opened
+if any vertex on it has a terminal neighbor.
+In general graphs the gap between the matching
+numbers can be unbounded. The original conjecture
+remains open.
+\end{abstract}
+
+\section{The question}
+For a finite nonempty simple graph $G$ let $p(G)$
+be the least number of paths in a spanning linear
+forest, counting singletons. With $c$ denoting the
+number of components, the conjecture is
+\[
+  \max_{S\subseteq V(G)}(9c(G-S)-4|S|)\ge 4p(G)+1.
+\]
+As a universal statement this is equivalent to the
+following question \cite{paths,capacity}. Partition
+the vertices into constrained vertices $D$ and
+terminals $L$. Write $K=G[D]$ and take external
+neighborhoods throughout. Assume
+\begin{equation}\label{cut}
+   9c(K[U])-4|N_G(U)|\le 1\qquad (U\subseteq D).
+\end{equation}
+Does $G$ have a spanning linear forest giving every
+member of $D$ degree two? Call such a forest feasible.
+In particular, any nonempty independent $X\subseteq D$
+satisfies
+\begin{equation}\label{expand}
+   |N_G(X)|\ge 2|X|+\lceil(|X|-1)/4\rceil .
+\end{equation}
+
+Write $\nu$ for matching number. We study the stronger
+requirement $\nu(F[D])=\nu(K)$ for the feasible
+forest $F$. By \cite[Theorem 25]{digons}, if $K$ is
+bipartite, every maximum matching of $K$ extends
+to a spanning subgraph with the prescribed degrees,
+terminal degrees at most one, and only alternating
+cycles. The question here is whether we can choose
+the matching so that all cycles disappear. As the
+square in \cite[Section 16]{digons} shows, fixing the
+matching in advance can make this impossible.
+\newpage
+\section{Selecting the matching by rotations}
+Fix a graph $G$ with constrained set $D$, terminals $L$,
+and $K=G[D]$. Drop edges within $L$.
+A spanning linear forest $F$ is admissible if
+$d_F(t)\le1$ for $t\in L$ and $\nu(F[D])=\nu(K)$.
+There is always such a forest, since one can start
+with a maximum matching of $K$ and isolated vertices.
+Choose an admissible forest maximizing $\sum_{v\in D}d_F(v)$.
+
+\begin{lemma}\label{move}
+Suppose $x\in D$ has a missing incidence in this forest.
+For any unused edge $xu$ we can replace an edge $uy$
+by $xu$, preserving admissibility and moving the
+missing incidence to $y\in D$.
+\end{lemma}
+\begin{proof}
+If $u$ is a terminal, it already has degree one,
+since otherwise $xu$ could just be added. Remove its
+one edge and attach it at $x$. No internal edge changed.
+
+If $u$ is constrained and on the path of $x$, cut
+the edge at $u$ toward $x$ and insert $xu$. This
+reorders a single path. Its constrained vertices
+are consecutive, since terminals have degree at most
+one. Their number $k$ is unchanged, and before
+and after the move their path supports a matching
+of size $\lfloor k/2\rfloor$. Thus we still have
+a maximum matching of $K$, possibly a different one.
+
+Otherwise $u$ is constrained on another path and
+must have degree two, since adding $xu$ would
+preserve the old matching. Choose a maximum matching
+of $K$ in the forest. At least one of the edges
+at $u$ is outside that matching. Cut such an edge
+and insert $xu$. The resulting forest contains the
+chosen matching. The released vertex cannot be a
+terminal, since that would improve the degree sum
+on $D$. All moves preserve the optimum.
+\end{proof}
+
+\begin{theorem}\label{oneside}
+Suppose $K$ is bipartite, no terminal sees both
+parts, and $|N_G(X)|\ge 2|X|$ for every subset
+of either part. Then some maximum matching of $K$
+is contained in a feasible forest in which every
+terminal has degree at most one.
+\end{theorem}
+\begin{proof}
+If there is a missing incidence, follow all sequences
+of the moves of Lemma~\ref{move} from that incidence.
+Let $X$ consist of all attainable locations. Every
+move releases a vertex in the same part as the
+moving vertex. Thus $X$ lies in one part.
+
+For every $u\in N_G(X)$ reach a neighbor $x\in X$.
+Either $xu$ is present or the move at $u$ releases
+a neighbor in $X$. In either case $u$ has a forest
+neighbor in $X$. This count at $u$ is invariant,
+since $u$ is never a location and pivoting at it
+exchanges two neighbors in $X$. Hence already in
+the initial forest
+\[
+      |N_G(X)|\le \sum_{x\in X}d_F(x)\le 2|X|-1,
+\]
+a contradiction.
+\end{proof}
+
+\section{The structure of a failed search}
+Start at an optimum admissible forest $F$ and a
+missing incidence. Define $X$ using all moves of
+Lemma~\ref{move}, now allowing arbitrary terminal
+sharing and arbitrary $K$. A move at a constrained
+vertex on another path can use any maximum matching
+contained in the current forest. Write $H=F[X]$
+and $h=c(H)$. The external-neighbor count gives
+\begin{equation}\label{ext}
+  |N_G(X)|\le 2h-1.
+\end{equation}
+Indeed the count at each external neighbor is
+invariant as before, and $|X|-h$ internal edges
+consume two incidences each.
+
+\begin{lemma}\label{isolates}
+The isolated vertices of $H$ form an independent
+set of $K$. The same holds with $F$ replaced by
+any reachable state.
+\end{lemma}
+\begin{proof}
+A location change from $x$ to $y$ affects the
+degrees inside $X$ only at $x$ and $y$. If two
+isolates are adjacent in $K$, follow a sequence
+until one of the two is first reached. At this
+moment the other vertex is still isolated in the
+restriction. A move pivoting there is impossible,
+since the released vertex would have to be in $X$.
+This contradicts Lemma~\ref{move}. For the extension
+to any reachable state, moves within a path or
+at a terminal are reversible. Across paths, the
+edge cut was outside a maximum matching retained
+by the move. The inverse can use that same matching
+and cut the newly added edge. Thus the search set
+remains $X$.
+\end{proof}
+
+For bipartite $K$ under \eqref{cut} put $a=|X\cap A|$, $b=|X\cap B|$,
+$n=a+b$, and let $s$ count isolated vertices of $G[X]$.
+Write $t$ for the number of terminals meeting both
+parts of $X$. Counting the neighborhoods of the two
+parts with multiplicity gives
+\[
+  (9n-2)/4\le n-s+|N_G(X)|+t\le n-s+2h-1+t .
+\]
+When $G[X]$ is connected and $H$ consists of
+pairs this already forces $t\ge (n+2)/4$.
+\section{Saving choices at vertices covered by every maximum matching}
+Call $v$ essential if $\nu(K-v)<\nu(K)$. A vertex
+of this kind already has degree at least one in
+every admissible forest.
+
+\begin{theorem}\label{save}
+Let $K$ be bipartite with parts $A,B$. Suppose
+one can assign to the vertices of $D$ distinct
+terminal neighbors, allowing some vertices to get
+no assignment. Let $k_x$ denote the number assigned
+to $x$, at most one for an essential vertex and at
+most two for any other. Put
+\[
+    U=\{x:k_x=0\}\cup\{x:k_x=1,\ x\text{ inessential}\}.
+\]
+If
+\begin{equation}\label{strong}
+    |N_K(X)|\ge\sum_{x\in X}(2-k_x)
+      \quad (X\subseteq A\cap U\text{ or }X\subseteq B\cap U),
+\end{equation}
+then there is an admissible feasible forest.
+\end{theorem}
+\begin{proof}
+Retain only assigned terminal edges. An essential
+vertex with an assignment cannot have a missing
+incidence at an optimum, since it has an internal
+edge and can add its terminal edge if needed. The
+same argument works at vertices with two assignments.
+Thus the set of locations is contained in $U$.
+For a failed search use the last count of
+Theorem~\ref{oneside}. Each assigned terminal
+contributes a distinct neighbor in addition to
+$N_K(X)$, contradicting \eqref{strong}.
+\end{proof}
+
+When $K$ has a perfect matching, \eqref{strong} asks us to
+cover each vertex either by one terminal or by
+two internal receivers, without repeating receivers.
+This follows directly from Hall's theorem applied
+to two copies of $U$. There is a fractional
+relaxation with variables $w_x$ for the amount
+of terminal assignment at $x$ and internal demand
+$2(1-w_x)$. Give every vertex two distinct choices
+on its own side, all different across senders on
+that side. Charge half a unit per terminal choice
+and a full unit per internal choice. This satisfies
+the relaxation under \eqref{cut}.
+
+\begin{proposition}\label{six}
+Even for bipartite $K$ with a perfect matching
+the integral condition of Theorem~\ref{save} can
+fail by an unbounded amount under \eqref{cut}.
+\end{proposition}
+\begin{proof}
+Let $K$ consist of $4m$ disjoint six-cycles and
+take $15m$ terminals, each adjacent to all of $D$.
+For one six-cycle and a nonempty subset meeting
+it in $j$ components, at least $j$ vertices are
+external neighbors inside the cycle, except when
+the whole cycle is selected. Indeed every cyclic
+gap contributes a distinct neighbor. Since $j\le3$,
+the score inside the cycle is at most $5j\le15$,
+and the whole cycle has score nine. Summing and
+charging the common terminals gives at most zero
+for every nonempty set.
+
+On each side of each cycle at most one vertex can
+lack an assigned terminal, since two vertices
+would need four receivers among three. Thus at
+least $16m$ distinct terminals are required by
+the criterion. Nevertheless one may simply open
+each cycle at any edge and attach its ends to two
+distinct unused terminals. All the resulting paths
+on six constrained vertices have perfect matchings.
+\end{proof}
+
+\section{A bound on necessary sharing}
+Assume \eqref{cut} and let $K$ be bipartite with parts $A,B$.
+Define $R_A(X)=N_K(X)$ for $X\subseteq A$ and
+similarly on $B$. Write $L(X)=N_G(X)\cap L$.
+Set
+\[
+ d=\max_{X\subseteq A,\,Y\subseteq B}
+ \{2|X|+2|Y|-|R_A(X)|-|R_B(Y)|-|L(X\cup Y)|\}.
+\]
+Give each vertex of $D$ two distinct neighbors, with no
+receiver repeated by senders of the same part.
+There are two such side assignments with just $d$
+common terminal choices. Indeed, Hall deficiency
+for two copies of every vertex with all receivers
+distinct is exactly $d$. Use a flow, giving
+capacity two to each sender and one to each receiver,
+with a separate node for each combination of
+terminal and sender side, of capacity one.
+First maximize with unit receiver capacities.
+Allow each terminal to receive twice and augment
+to full size, possible by independent expansion
+on each side. At most $d$ terminals receive two
+units, as augmentation preserves the usage of all
+previous receivers. At least $d$ are needed by
+the definition. This is the flow argument of
+\cite{seconds} with the additional side capacities.
+
+For the chosen assignments split every common
+terminal into one copy per side and retain only
+the terminal choices of the assignments, along
+with all of $K$. Theorem~\ref{oneside} yields
+an admissible feasible forest on the split graph.
+Identifying the copies leaves every constrained
+vertex internal and preserves the maximum matching.
+Each resulting cycle uses at least one common
+terminal. Thus there are at most $d$ cycles.
+
+\section{Opening the last cycle by counting paths}
+Let $K$ be bipartite with parts $A,B$ and assume
+\eqref{cut}. Count the order of a path here by
+its constrained vertices only. Ignore isolated
+terminals. Call a path with both constrained ends
+in $B$ a $BB$ path, and define $AA$ paths similarly.
+A singleton counts as having two ends in its own part.
+
+\begin{lemma}\label{count}
+Let a spanning linear forest $F$ have terminal degrees
+at most one and exactly one missing incidence on $D$,
+at $x\in A$. Suppose $G$ is infeasible, even with
+terminal degrees up to two. If the deficient path has
+even order and every other $BB$ path has order at most
+three, then $d_G(x)=2$ and $x$ sees the terminal at
+the far end of its path.
+\end{lemma}
+\begin{proof}
+Use all rotations at constrained pivots as in
+Lemma~\ref{move}, allowing either edge on a
+different path. We drop the matching requirement.
+On a different path both incident edges must lead
+to constrained vertices, since releasing a terminal
+would finish the construction. At any state, the
+moving vertex can see no terminal on another path,
+since adding such an edge would finish the forest
+with terminal degrees at most two. Consequently
+it sees at most one terminal, the other end of
+its current path.
+
+Also permit a rotation at that terminal when
+its neighbor is in $A$ and differs from the moving
+vertex. This transfers the missing incidence to
+the old terminal neighbor. All search states have
+terminal degrees at most one. The part containing
+the neighbor of each used terminal stays fixed.
+
+Let $S\subseteq A$ be the locations reached.
+Write $b$ for the number of vertices in $B$
+incident in the initial forest with two members
+of $S$, and $a$ for the number of terminal edges
+from $S$. Every member of $N_K(S)$ has an initial
+edge to $S$, by the invariant in the proof of
+Theorem~\ref{oneside}. Also every terminal seeing
+$S$ and used from $A$ has an initial edge to $S$,
+since pivoting there is allowed. Thus
+\[
+  |N_K(S)|=2|S|-1-b-a .
+\]
+
+Consider the initial paths that can be touched
+by the moving path, over all possible sequences.
+For each initial path other than the starting one,
+its first contact must be a pivot at a vertex of
+$B$ on the still untouched path. Both edges there
+can be cut, so both its initial neighbors belong
+to $S$. Distinct such paths give distinct vertices
+counted by $b$, even if different sequences are
+used. Thus at most $b+1$ initial paths can be
+touched. Every terminal seeing $S$ is on one
+of these paths.
+
+More generally, if $h$ of these paths are $BB$ and
+$j$ are $AA$, there are at most $b+1+h-j$ terminals
+used from $B$ on them. This yields
+\begin{equation}\label{charge}
+ |N_G(S)|\le 2|S|-1-b-a+a+b+1+h-j=2|S|+h-j.
+\end{equation}
+Each touched $BB$ path has at least five constrained
+vertices, since the first pivot in $B$ must have
+two constrained neighbors. Here $h=0$. By
+\eqref{expand}, $S=\{x\}$ and $d_G(x)=2$.
+Besides its first constrained neighbor $x$ must see
+the terminal at the far end, since any other
+constrained neighbor gives a second location.
+\end{proof}
+\begin{lemma}\label{odd}
+Let $K$ be bipartite and assume \eqref{cut}. If an
+admissible forest has just one missing incidence
+and its deficient path has odd order, there is a
+feasible forest containing a maximum matching of
+$K$. Terminal degrees up to two are allowed in
+the conclusion.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. The deficient path has both
+constrained ends in the same part, say $A$.
+Write $x$ for the moving vertex. Use rotations,
+allowing a pivot at a terminal only when it is
+used from $A$. We shall maintain odd order of
+the deficient path. Consequently the only
+terminal the moving vertex can see is the far
+end of this path, used from $A$, since any other
+terminal edge would finish the construction.
+
+A rotation on the current path preserves its order.
+For a move to a constrained pivot $u\in B$ on
+another path, that path cannot have both constrained
+ends in $B$. Otherwise the two odd paths support
+maximum matchings leaving $x$ and $u$ exposed.
+Each can be omitted since it splits its path into
+even pieces. Adding $xu$ contradicts maximal
+cardinality in $K$. Hence the other path has
+a constrained end in $A$. Cut the edge from $u$
+toward such an end. The detached part has odd
+order and its new end is in $A$. The two resulting paths have the same
+total constrained order as before, and one of
+them is odd, as was the original deficient path.
+Thus the sum of their matching numbers is unchanged.
+This remains valid even if the deleted edge itself
+was in the original matching. The move is a valid
+rotation with the additional parity rule just given.
+
+All reached locations stay in $A$. Every terminal
+neighbor of any reached vertex is on its path and
+used from $A$. Therefore the external-neighbor count
+of Theorem~\ref{oneside} applies to all neighbors
+of the reached set. It contradicts \eqref{expand}.
+\end{proof}
+
+\begin{theorem}\label{last}
+Suppose an admissible forest has just one missing
+incidence on $D$. If $G$ is infeasible, this forest
+has both an $AA$ path of order at least five and a
+$BB$ path of order at least five. In particular,
+$G$ is feasible if $K$ has a matching saturating
+one of the two parts.
+\end{theorem}
+\begin{proof}
+Suppose there is no long $AA$ path, where long
+means order at least five. By Lemma~\ref{odd}
+the deficient path has even order. If the missing
+incidence is in $B$, Lemma~\ref{count} with the
+parts exchanged forces its vertex to have degree
+two and to see its far terminal. Switch the edge
+of this terminal to the moving vertex. The missing
+incidence is now in $A$, with the same constrained
+paths and the same matching number.
+
+Start in $A$ and use only constrained pivots of
+Lemma~\ref{move}, retaining a maximum matching.
+Every resulting deficient path is even by
+Lemma~\ref{odd}. Furthermore no $AA$ path changes.
+Indeed a pivot in a different $AA$ path would
+release an odd deficient path in either direction.
+A pivot on a different even path leaves two even
+paths, while a pivot on a $BB$ path leaves an
+even deficient path and a $BB$ path. A rotation
+on the current path preserves its order.
+
+Let $X\subseteq A$ be the set of locations reached.
+Whenever a location $u$ sees a terminal $t$, this
+terminal must be at the far end of its current
+path. Let $v\in B$ be the neighbor of $t$. Switch
+$vt$ to $ut$. This new forest still has no long
+$AA$ path, so Lemma~\ref{count} forces $d_G(v)=2$.
+There is at most one such vertex in $B$, by
+\eqref{expand} on pairs. Moreover it has just one
+terminal neighbor, since it also has a constrained
+neighbor on its path. Thus $|L(X)|\le1$.
+
+The invariant at constrained pivots gives
+$|N_K(X)|\le2|X|-1$, so \eqref{expand} forces
+$X=\{u\}$ and $d_G(u)=2$. The unique terminal
+$t$ is common to $u$ and the degree-two vertex
+$v$ above. If $u,v$ are nonadjacent they violate
+\eqref{expand}, and if adjacent they have just
+one external neighbor, violating \eqref{cut}.
+This contradiction proves the first assertion by
+symmetry. For the last assertion, a matching in
+the forest saturating $A$ excludes every $AA$
+path, and similarly for $B$.
+\end{proof}
+
+The matching restriction matters here. In
+Lemma~\ref{count} we used both directions at the
+first pivot on another path. The proof of
+Theorem~\ref{last} guarantees feasibility, and
+the completed forest might lose matching edges.
+The odd case in Lemma~\ref{odd} retains them
+in number.
+
+\section{Completing one missing incidence in every bipartite case}
+The following argument removes both restrictions on the odd
+paths. The price is that we can lose matching edges at the
+completion step. Throughout this section $K$ is bipartite
+and \eqref{cut} holds.
+
+Fix a vertex cover $Z$ of $K$ of size $\nu(K)$, which
+exists by K\H{o}nig's theorem. Put $W=D\setminus Z$.
+Every maximum matching pairs every member of $Z$ to a
+member of the independent set $W$. Call an edge within
+$Z$ a cover edge.
+
+\begin{lemma}\label{shape}
+In an admissible forest each path has at most one
+cover edge. A path with a cover edge has both constrained
+ends in $W$. Every other path has at most one constrained
+end in $Z$.
+\end{lemma}
+\begin{proof}
+Fix a maximum matching in the forest. Split each
+constrained path at its cover edges. The resulting
+segments alternate between $Z$ and $W$, and every
+vertex of $Z$ is matched inside its segment. Thus no
+segment can start and end in $Z$. This excludes the
+interval between two consecutive cover edges, even if
+the interval is a single vertex. It also forces the
+claimed ends.
+\end{proof}
+
+\begin{lemma}\label{cover}
+Suppose an admissible forest has exactly one missing
+incidence, at $x\in W$. If $G$ is infeasible, $x$ has
+degree two in $G$, and its only unused edge leads to
+the terminal at the far end of its path. That terminal
+is used from $Z$.
+\end{lemma}
+\begin{proof}
+Work with a moving missing incidence in $W$. Allow
+rotations at vertices of $Z$, cutting only edges to
+$W$. Also allow a switch at a terminal used from $W$.
+These moves keep all cover edges fixed, but may change
+the matching number. The moving vertex sees no terminal
+on another path, since otherwise we finish.
+
+\paragraph{The choice of direction.}
+Write $P$ for the moving path and $k(Q)$ for the
+number of cover edges on a path $Q$. Maintain
+\begin{equation}\label{budget}
+             k(P)+\sum_{Q\ne P}(k(Q)-1)_+\le1 .
+\end{equation}
+This holds initially by Lemma~\ref{shape}. In
+particular $P$ has at most one cover edge. For an
+unused edge to a pivot $u\in Z$ on $P$, the edge
+at $u$ toward the moving vertex goes to $W$. Otherwise
+the segment from the moving vertex to $u$ alternates
+from $W$ to $Z$ and then takes the unique cover edge.
+It has even length, whereas adjacency in $K$ requires
+odd length. A rotation here preserves \eqref{budget},
+as does switching at the far terminal.
+
+At a pivot $u\in Z$ on a different path $Q$, an edge
+to a terminal would allow immediate completion by
+cutting it. Thus both neighbors are constrained.
+If $k(Q)=0$, either cut is permitted and the detached
+part becomes the new moving path. The joined path has
+$k(P)$ cover edges and \eqref{budget} still holds.
+If $k(Q)>0$, cut toward a side containing as few
+cover edges as possible, breaking ties in favor of
+an edge to $W$. This is possible because the cover
+edges are a fixed matching by Lemma~\ref{shape}.
+When $k(Q)=1$ the chosen side has none of them.
+When $k(Q)=2$ it has either none or one, and a tie
+cannot have a cover edge first on both sides.
+If $d$ is the number on the detached side, the
+new contribution from these two paths is
+\[
+       d+\big(k(P)+k(Q)-d-1\big)_+
+        \le k(P)+(k(Q)-1)_+.
+\]
+Indeed $k(Q)\ge1$ and $d\le k(Q)-1$. This proves
+\eqref{budget} inductively.
+
+\paragraph{Counting the reached vertices.}
+Let $S\subseteq W$ be the set of reached vertices,
+$a$ the initial number of terminal edges at $S$ and
+$b$ the number of pivots in $Z$ initially having two
+neighbors in $S$. As before, $|N_K(S)|=2|S|-1-a-b$.
+All terminals meeting $S$ and used from $W$ are
+accounted for by $a$. Every other terminal meeting
+$S$ is used from $Z$ and lies on a touched initial
+path. Each such path has at most one terminal used
+from $Z$ and contains no cover edge. Unless it is
+the starting path, its first pivot gives a distinct
+contribution to $b$. In particular
+\[
+     |N_G(S)|\le 2|S|-1-a-b+a+b+1=2|S|.
+\]
+Equality requires a terminal used from $Z$ on the
+starting path. By \eqref{expand} the reached set is
+a singleton, and the unused edge at $x$ can only
+go to this terminal.
+\end{proof}
+
+\begin{theorem}\label{nocover}
+If an admissible forest has just one missing
+incidence, then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. If the incidence is missing
+in $W$, Lemma~\ref{cover} allows a switch at its
+far terminal, bringing the missing incidence to
+$Z$. Start there and use only constrained pivots of
+Lemma~\ref{move}, retaining the matching number.
+A move into $W$ would give an admissible forest with
+one missing incidence at a vertex having an unused
+edge to the constrained pivot. Lemma~\ref{cover}
+excludes this. Thus all locations stay in $Z$ and in
+a single part of $K$.
+
+Let $X$ be the set of locations. The constrained
+neighbor count gives $|N_K(X)|\le2|X|-1$.
+Each location seeing a terminal sees only the far
+terminal of its current path. By Lemma~\ref{shape},
+the path has no cover edge and the other constrained
+end belongs to $W$. Switching at the terminal and using
+Lemma~\ref{cover} shows that this other end has
+degree two. All these ends are in the part opposite
+$X$, since the paths alternate between $Z$ and $W$
+and have even order. By \eqref{expand} there is at
+most one such vertex. It has just one terminal
+neighbor, so $|L(X)|\le1$. Now \eqref{expand} forces
+a single location of degree two sharing its terminal
+with the degree-two vertex in $W$. This contradicts
+\eqref{expand} if the vertices are nonadjacent, and
+\eqref{cut} on the pair otherwise.
+\end{proof}
+
+\begin{corollary}\label{cycles}
+If there is a spanning subgraph of maximum degree two
+giving every constrained vertex degree two, containing
+a maximum matching of $K$, and having exactly one
+terminal of degree two, which lies on the only cycle,
+then $G$ is feasible.
+\end{corollary}
+\begin{proof}
+Delete either edge at that terminal and apply
+Theorem~\ref{nocover}.
+\end{proof}
+
+\begin{corollary}\label{deficient}
+Assign terminals as in Theorem~\ref{save}. Put
+\[
+ \delta_C=\max_{X\subseteq C\cap U}
+  \left(\sum_{x\in X}(2-k_x)-|N_K(X)|\right)
+   \qquad(C=A,B).
+\]
+If $\delta_A+\delta_B\le1$, then $G$ is feasible.
+\end{corollary}
+\begin{proof}
+Match $2-k_x$ copies of each vertex $x\in U$ to
+distinct neighbors in $K$. By Hall's theorem the
+minimum total number of uncovered copies is
+$\delta_A+\delta_B$, since the sides use disjoint
+receivers. Give the one uncovered copy, if any, a new
+private terminal. Now Theorem~\ref{save} supplies a
+feasible admissible forest in the enlarged graph.
+Indeed the new assignment only shrinks $U$, and the
+matched copies witness \eqref{strong} on the remaining
+vertices. Removing the new terminal leaves at most
+one missing incidence and preserves the matching.
+Apply Theorem~\ref{nocover}.
+\end{proof}
+
+For instance, in Proposition~\ref{six} take $m=1$.
+Giving each side of every cycle except one two distinct
+terminals, and assigning two on one side and one on the
+other in the last cycle, uses fifteen terminals. Exactly
+one side of one cycle has two unassigned vertices, so
+the sum of deficiencies is one. The
+deficiency $d$ of Section~5 is at least nine by taking
+both parts in full. Thus this criterion goes beyond
+a bound of two on $d$ as in \cite{seconds}.
+
+The gap between the two deficiencies can be arbitrarily
+large even in this example. Add $r$ further six-cycles,
+each supplied with four new terminals adjacent to every
+vertex of that cycle only. The cut bound follows by
+adding the nonpositive local scores. Each added cycle
+uses two assigned terminals per part and has zero local
+deficiency under Corollary~\ref{deficient}, whereas
+$d\ge9+2r$. The shortage of one terminal in the
+original four cycles persists.
+
+\newpage
+\section{Opening several alternating cycles simultaneously}
+Suppose $K$ is bipartite. Start with a maximum matching
+$M$ and an extension $H$ as in \cite[Theorem 25]{digons}.
+All cycles are alternating and all terminals have degree
+at most one. We allow $M$ to change separately on each
+cycle. Reserve the unused incidences of terminals among
+cycles in any way. A terminal $t$ has $2-d_H(t)$ such
+incidences, each assigned to at most one cycle. Leave
+unwanted incidences unassigned. A single reservation
+can appear in many alternatives for its own cycle.
+
+Contract each path of $H$ to a vertex, including each
+isolated terminal. For each cycle $C$ construct a
+multigraph $J_C$ on this common vertex set. For each
+edge $xy$ of $C$, choose in all possible ways terminals
+reserved for $C$ adjacent to $x$ and $y$, respectively. Draw an edge
+between their paths if these paths differ. Keep the
+choices with the edge. We can also include any pair
+$x,y$ joined by a spanning path of $K[V(C)]$.
+For a family $I$ of cycles let $J_I$ be the union
+of their graphs. Put $r(J)=|V(J)|-c(J)$, counting
+isolates throughout.
+
+\begin{theorem}\label{rainbow}
+All cycles can be opened by these choices, leaving
+every original path intact, if and only if
+\begin{equation}\label{rank}
+              r(J_I)\ge |I|\qquad\text{for every }I.
+\end{equation}
+The resulting feasible forest contains a maximum
+matching of $K$. More generally the minimum number
+of cycles left unopened by this operation equals
+$\max_I(|I|-r(J_I))$.
+\end{theorem}
+\begin{proof}
+Choose one edge from each $J_C$, requiring a forest
+on the contracted vertices. Lifting an edge replaces
+it by a path traversing $C$ and using its two terminal
+contacts. The reservations guarantee degree at most
+two at terminals. A cycle after lifting would give
+a cycle after contraction, including the possibility
+of two parallel edges. Conversely a cycle after
+contraction also lifts to a cycle. Thus the forest
+condition is exact for the stated operation.
+On an opened cycle of order $2k$, use the first,
+third and subsequent odd edges of the spanning
+path. These $k$ disjoint edges replace the $k$
+matching edges of the cycle. Together with $M$ off
+these cycles they are a maximum matching. For an
+opening at an edge of $M$, this flips the matching
+on that cycle.
+
+For completeness we prove the graphic case of Rado's
+independent transversal theorem. Necessity of
+\eqref{rank} follows since $r$ counts the edges
+of a spanning forest. For sufficiency induct on
+the number of cycles. The case of at most one is
+immediate. If a nonempty proper $I$ has equality,
+choose for $I$ by induction. Its chosen forest
+spans the components of $J_I$. Contract it and
+discard loops. For a set $B$ of remaining cycles
+the resulting rank is
+\[
+                   r(J_{I\cup B})-|I|\ge |B|.
+\]
+Apply induction again and lift. If no such $I$
+exists, take any edge for one cycle and contract it.
+Each nonempty set of remaining cycles had at least
+one unit of slack and loses at most one rank, so
+induction still applies.
+
+If the maximum deficit is $q$, at least $q$ cycles
+must be omitted. Add $q$ disjoint new edges on fresh
+vertices, each available for every cycle. This raises
+every nonempty union rank by $q$. Apply the proved
+case and discard the new edges. At most $q$ choices
+are lost, as asserted.
+\end{proof}
+
+\begin{corollary}\label{tworank}
+It suffices that every cycle offer two distinct
+unordered pairs of paths, with one exception allowed
+to offer a single pair. The pairs may intersect.
+\end{corollary}
+\begin{proof}
+Every contracted path has at most two free incidences,
+so it occurs in at most two different colors. Here a
+color means the set of edges offered by one cycle.
+For a connected component $Q$ of $J_I$ containing edges,
+let $v_i$ count vertices of $Q$ incident with color $i$.
+Then $\sum_i v_i\le2|V(Q)|$. If at least two colors
+occur, their separate ranks in $Q$ sum to at most
+$\sum_{i:v_i>0}(v_i-1)\le2(|V(Q)|-1)$. With one
+color the same bound is immediate. Consequently
+\[
+  2r(J_I)\ge\sum_{C\in I}r(J_C)\ge2|I|-1.
+\]
+The ranks are integral, so Theorem~\ref{rainbow}
+applies. Two different nonloop pairs always give
+rank at least two, even when they have a common end.
+\end{proof}
+
+For a simple instance take two squares. Let the first
+offer the path pairs $PQ,QR$ and the second offer
+$PQ$ only. The shared paths $P,Q$ each need one
+reserved incidence per square. Using $PQ$ twice
+would close a cycle. The rank test allows $QR$ for
+the first square, leaving $PQ$ for the second.
+If both squares offer only $PQ$, the rank deficit
+is one. This obstructs the prescribed operation,
+while other rotations or reservations may still work.
+
+\begin{theorem}\label{tree}
+Form a bipartite graph $B$ between the colors and
+the nontrivial components $Q$ of the union of all
+offers. Join a color to $Q$ if it offers a pair in
+$Q$. The minimum number of unopened cycles is the
+number of components of $B$ which are trees and
+satisfy $d_B(Q)=|V(Q)|$ at every component node.
+An isolated color counts as one such tree.
+\end{theorem}
+\begin{proof}
+Make the same incidence graph $B_I$ using only
+colors in $I$, recomputing the components $Q$.
+Each incident color meets at least two vertices of
+$Q$, and each vertex meets at most two colors.
+Hence $d_{B_I}(Q)\le |V(Q)|$. Equality forces each
+color there to offer a single unordered pair and
+each vertex to meet exactly two colors. These pairs
+form a cycle, possibly two parallel edges. No color
+outside $I$ can meet its vertices, so $Q$ remains
+an entire component of the full union.
+
+For a connected component of $B_I$ with $a$ colors,
+$b$ component nodes and $e$ edges, the contribution
+to $|I|-r(J_I)$ is
+\[
+   a-\sum_Q(|V(Q)|-1)
+   =a+b-e-\sum_Q\big(|V(Q)|-d_{B_I}(Q)\big)\le1.
+\]
+A positive contribution requires a tree and equality
+at every component node. By the preceding paragraph
+this is already a whole component of $B$, since all
+offers of its colors were included. Conversely use
+all colors in all such trees of $B$ to realize one
+unit per tree. Apply Theorem~\ref{rainbow}.
+\end{proof}
+
+\paragraph{Finite check.}
+Run \texttt{python3 toughness/check\_maximum.py}.
+The program enumerates multisets of simple graphs on
+a common labeled vertex set, allowing empty graphs
+and repeated colors. It compares the maximum rank
+deficit with direct selection and leaf deletion,
+including parallel pairs. For four colors on three
+vertices, three on four and two on five there were
+$330$, $45{,}760$ and $524{,}800$ families,
+respectively. All counts agreed. Of these families,
+$96$ in the middle case and $523{,}721$ in the last
+met the two-pair criterion and the incidence bound.
+The tree formula agreed in all $37+2{,}417+524{,}800$
+cases satisfying the incidence bound.
+
+\newpage
+\section{Why a maximum matching can be too much}
+For any $m\ge 1$ take $m$ disjoint triangles.
+Give each corner $a$ a pendant neighbor $b_a$.
+All $6m$ vertices so far are constrained. Join
+each $b_a$ to two private terminals. We can make
+$K$ connected by joining a single corner of the
+first triangle to one corner in each other triangle.
+
+\begin{center}
+\begin{tikzpicture}[x=0.92cm,y=0.75cm,
+    plain/.style={draw=ink!40,line width=0.75pt},
+    match/.style={draw=rust,line width=2.1pt},
+    chosen/.style={draw=teal,line width=1.95pt},
+    corner/.style={circle,fill=ink,inner sep=2.5pt},
+    term/.style={rectangle,draw=ink,fill=white,inner sep=2.3pt}]
+\foreach \off in {0,7.25}{
+ \begin{scope}[xshift=\off cm]
+ \coordinate (a) at (-.98,-.42);
+ \coordinate (c) at (0,.87);
+ \coordinate (e) at (.98,-.42);
+ \coordinate (p) at (-1.96,-1.05);
+ \coordinate (q) at (0,1.98);
+ \coordinate (r) at (1.96,-1.05);
+ \coordinate (p1) at (-2.86,-.82);
+ \coordinate (p2) at (-2.08,-1.93);
+ \coordinate (q1) at (-.74,2.6);
+ \coordinate (q2) at (.74,2.6);
+ \coordinate (r1) at (2.86,-.82);
+ \coordinate (r2) at (2.08,-1.93);
+ \draw[plain] (a)--(c)--(e)--cycle (a)--(p) (c)--(q) (e)--(r);
+ \foreach \z in {p,q,r}{\draw[plain] (\z1)--(\z)--(\z2);}
+ \ifdim\off pt=0pt
+  \draw[match] (p)--(a) (c)--(q) (e)--(r);
+  \node[font=\small\bfseries,text=rust] at (0,-2.54) {Unique perfect matching};
+ \else
+  \draw[chosen] (p1)--(p)--(a)--(c)--(e)--(r)--(r1) (q1)--(q)--(q2);
+  \node[font=\small\bfseries,text=teal] at (0,-2.54) {A feasible forest};
+ \fi
+ \foreach \z in {p,q,r}{
+   \node[term] at (\z1) {}; \node[term] at (\z2) {};
+   \node[corner] at (\z) {};
+ }
+ \node[corner,label=below:$a$] at (a) {};
+ \node[corner,label=right:$c$] at (c) {};
+ \node[corner,label=below:$e$] at (e) {};
+ \end{scope}
+}
+\end{tikzpicture}
+\par\small The six disks are constrained. The squares are private terminals.
+\end{center}
+
+\begin{proposition}\label{triangle}
+For a single triangle with the indicated attachments
+the cut inequality holds, but no feasible forest
+contains a maximum matching of $K$.
+\end{proposition}
+\begin{proof}
+The pendant edges form the unique perfect matching.
+Keeping them leaves each corner needing one edge
+in the triangle, an impossibility. For feasibility
+order the corners $a,c,e$ and take the path
+\[
+  t_a b_a\,a\,c\,e\,b_e t_e ,
+\]
+where $t_i$ is a private terminal at $b_i$. Cover
+$b_c$ between its two terminals.
+
+For the cut, let $W$ meet $k$ corners and $j$
+pendants, $r$ of which have their corner in $W$.
+For $k=0$ we have $j$ components and $3j$
+neighbors. For $k>0$ there are $1+j-r$
+components, with $3-k$ missing corners, $k-r$
+missing pendants at the selected corners, and
+$2j$ terminals in the neighborhood. The score
+is
+\[
+                 9(1+j-r)-4(3-r+2j)=j-5r-3\le0.
+\]
+\end{proof}
+
+
+\begin{corollary}\label{gap}
+In the connected version, for $m\ge2$, the maximum
+matching number of $K$ is $3m$. The largest
+matching number of $F[D]$ over feasible forests
+is exactly $2m+2$.
+\end{corollary}
+\begin{proof}
+Adding edges cannot increase any cut score, and
+the pendant edges still form the unique perfect matching.
+
+At most two triangles other than the first can
+use a joining edge, since the common corner has
+degree at most two in $F$. A triangle using no
+joining edge contributes at most two matching
+edges by Proposition~\ref{triangle}. If exactly
+two joining edges occur, the first triangle and
+the two joined triangles together cannot contribute
+nine matching edges, since then all pendant edges
+would occur in $F$, including a third edge at the
+common corner. Thus the total is at most $2m+2$
+in all cases.
+
+Use one joining edge and include all pendant edges
+of its two triangles. Join the two remaining corners in each triangle
+and give every pendant a private terminal. These paths
+retain six matching edges. Each other triangle retains
+two by the preceding construction.
+\end{proof}
+
+\section{Arbitrary terminal sharing in small components}
+
+\begin{theorem}\label{finite}
+Suppose \eqref{cut} holds and every component
+of $K$ is bipartite and has at most twelve
+vertices. There is a feasible forest $F$ with
+$\nu(F[D])=\nu(K)$. If $K$ is connected, each terminal can
+be used at most once.
+\end{theorem}
+\begin{proof}
+For a component $C$ and $U\subseteq V(C)$ put
+\[
+  q_C(U)=\max_{Y\subseteq U}\left(
+               \left\lceil(9c(C[Y])-1)/4\right\rceil-|N_C(Y)|\right).
+\]
+The empty set is allowed. A request $(P,t)$,
+where $P\subseteq V(C)$, asks for $t$ distinct
+vertices in $P$. Across requests the same vertex
+may be selected more than once. For each component
+we seek a family of requests satisfying
+\begin{enumerate}
+\item for every $U\subseteq V(C)$,
+$g_C(U)=\sum_{(P,t)}(t-|P\setminus U|)_+\le q_C(U)$,
+\item every selection supports all ends of a
+spanning linear forest in $C$ containing a maximum
+matching of $C$, with multiplicities. A singleton
+needs two selections.
+\end{enumerate}
+For a single component, condition (1) and the
+cut bound give $g_C(U)\le |L(U)|$. For several
+components there is a rounding issue. The local
+ceilings need not add to the global ceiling. We
+therefore use two slots per terminal as follows.
+
+Each $g_C$ is nondecreasing, integer and supermodular,
+as is $h_C=(2g_C-1)_+$ by convexity. Set
+$h(U)=\sum_C h_C(U\cap V(C))$. For a maximizing set
+$Y$ in the definition of $q_C$ let $s=9c(C[Y])-4|N_C(Y)|$.
+Then $h_C\le\lfloor s/2\rfloor$ at that argument,
+since $2\lceil(s-1)/4\rceil-1\le\lfloor s/2\rfloor$
+and $s\ge0$ if ties at zero use the empty set.
+Adding over components and applying \eqref{cut}
+to the union gives $h(U)\le2|L(U)|$. Indeed
+the sum of the scores is at most $4|L(U)|+1$.
+
+By the integral sandwich lemma of \cite[Section 3]{capacity}
+there is a nonnegative integer vector $z$ with
+$h(U)\le z(U)\le 2|L(U)|$ for all $U$. Hall's theorem
+reserves $z_x$ slots at neighboring terminals for each
+$x$, without using a slot twice. Begin with the terminals
+as isolated vertices. Process the components one by one.
+Each existing path has at most two unused slots. For
+the current component, every $U$ therefore meets at
+least $g_C(U)$ different paths through its reserved
+slots, since it has at least $2g_C(U)-1$ such slots.
+
+For completeness, select the vertices requested in
+$C$ by a flow. Each request receives $t$ units
+from a common source and sends at most one to each
+vertex of $P$. Each vertex passes units to paths it
+meets through reservations, with no capacity bound,
+and each path sends at most one to the sink. For a
+source-side set $U$ of vertices of $C$, minimizing
+over request nodes gives the sum of the $t$'s less
+$g_C(U)$, plus the number of paths met. Thus a
+full integral flow exists. By (2) choose the local
+forest. Extend both ends of each of its paths to
+the selected slots. All used paths are distinct, so
+there is no cycle. The internal matchings are preserved
+and their union is maximum in $K$. For a single
+component the initial paths are isolated terminals,
+so no terminal is used twice.
+
+\paragraph{Verification of (1) and (2).}
+We use the request checker of \cite{capacity} with
+a matching constraint. For each subset $R$ of a
+component compute $\nu(C[R])$ by leaving its first
+vertex unmatched or pairing it with each possible
+neighbor in turn. Decompose a cover of $R$ into a
+path on $W$ containing that first vertex and a
+cover of $R\setminus W$. Keep this choice only if
+\[
+ \lfloor |W|/2\rfloor+\nu(C[R\setminus W])=\nu(C[R]).
+\]
+Induction shows every stored cover then attains the
+required matching number. Path ends on each set are
+computed by deleting the last vertex of a path.
+Discarding covers can make a search inconclusive
+but cannot yield a false certificate. The checker
+recomputes (1) on all subsets and checks (2) on
+all selections independently of the search heuristic.
+
+The general search left two graphs unresolved at
+order twelve. Both cases have direct certificates.
+Take a star with $r\ge2$ ordinary leaves, optionally
+adding one arm of length two with a special leaf.
+Request all leaves once and $r-1$ distinct ordinary
+leaves once more. On a set meeting $i>0$ ordinary
+leaves and $j$ special leaves, the demand is $2i+j-1$.
+Those $i+j$ leaves have $1+j$ neighbors in $C$, so
+they alone witness the required bound. A special
+leaf by itself witnesses demand one. Use the omitted
+ordinary leaf as one end of a path through the center,
+finishing at the special leaf when present, otherwise
+at another ordinary leaf. All remaining leaves are
+singletons. This keeps a maximum matching of size
+two or one, respectively.
+
+The order-twelve total below combines $5{,}208{,}545$
+selections on the other graphs with $11+9$ for these
+two explicit certificates. The checker tries these
+requests before branching and verifies them in the same way.
+The following counts were obtained on the connected
+bipartite graphs up to isomorphism.
+\[
+\begin{array}{r|rrr}
+ |C|&\text{graphs}&\text{selections}&\text{unresolved}\\\midrule
+1&1&1&0\\
+2&1&1&0\\
+3&1&2&0\\
+4&3&8&0\\
+5&5&12&0\\
+6&17&85&0\\
+7&44&338&0\\
+8&182&2{,}455&0\\
+9&730&16{,}362&0\\
+10&4{,}032&107{,}733&0\\
+11&25{,}598&742{,}065&0\\
+12&212{,}780&5{,}208{,}565&0
+\end{array}
+\]
+To reproduce the verification with nauty's
+\texttt{geng} and a C++17 compiler, run
+\begin{small}
+\begin{verbatim}
+c++ -O3 -std=c++17 toughness/check_requests.cpp -o /tmp/maximum
+for n in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  geng -cbq "$n" | GROUPED=1 MAXIMUM=1 /tmp/maximum
+done
+\end{verbatim}
+\end{small}
+Each output row gives the order, number of graphs, search
+nodes, selections, largest request count and unresolved
+inputs. Selection counts can vary with tie breaking.
+\end{proof}
+
+\newpage
+\paragraph{Private terminals at order twelve.}
+As a separate check, cap private terminal counts at two per
+vertex. The checker excludes stored end vectors and their
+upper bounds from $\{0,1,2\}^{12}$. For each maximal
+survivor $f$ it finds $U$ avoiding entries of value two with
+$9c(C[U])-4|N_C(U)|-4\sum_{v\in U}f_v\ge2$.
+This contradicts \eqref{cut} even for uncapped lists
+whose capped counts lie below $f$. All $6{,}334{,}711$
+vectors passed. To reproduce, run
+\begin{small}
+\begin{verbatim}
+geng -cbq 12 | CAPACITY=1 MAXIMUM=1 /tmp/maximum
+\end{verbatim}
+\end{small}
+\section{Using existing path ends and one fewer contact}
+Return to the bipartite extension $H$ of Section~8
+and assume \eqref{cut}. Here we reserve at most one
+contact per isolated terminal. On a nontrivial path
+reserve an end by its incident edge $ut$, where $t$
+is a terminal. The new contact is at $u$. To use the
+contact for a cycle vertex $x$ adjacent to $u$, delete
+$ut$ and add $ux$. If $u$ is the only constrained
+vertex on its path, its two terminal edges give two
+separate contacts. Assign each contact to at most one
+cycle and form the graphs $J_C$ as before, now using
+these contacts. Keep a list of single contacts as well.
+
+\begin{theorem}\label{oneport}
+If each cycle has at least one reserved contact
+adjacent to one of its vertices and the rank deficit
+of Theorem~\ref{rainbow} is at most one, then $G$ is
+feasible. In particular a single alternating cycle
+can be repaired if it has an edge to an isolated
+terminal or to a constrained vertex incident with
+a terminal edge of $H$.
+\end{theorem}
+\begin{proof}
+Use the forest selection of Theorem~\ref{rainbow}.
+Deleting the indicated terminal edges leaves the
+constrained sequence of every original path intact.
+Thus contraction still certifies acyclicity, and the
+matching on every original path is retained. If a
+cycle was omitted, open it at an edge incident with
+a vertex having a reserved contact. Use this contact
+alone. Its reservation is still free, and one edge
+to the rest of the forest cannot close a cycle.
+The resulting forest is admissible, since every
+terminal has degree at most one and the opened
+cycles each retain a perfect matching. There is
+just one missing incidence. Apply Theorem~\ref{nocover}.
+\end{proof}
+
+By the rank estimate of Corollary~\ref{tworank},
+if every cycle offers at least one pair, as many as
+three cycles may offer just one pair each when all
+others offer two or more. Indeed $2r(J_I)\ge2|I|-3$
+gives a deficit at most one. The final repair can
+change the matching number.
+
+\paragraph{A direct Hall test.}
+Alternatively fix one opening edge per cycle and
+let $R$ be their endpoints. If every $U\subseteq R$
+sees at least $|U|-1$ distinct original paths through
+the contacts above, Hall's theorem assigns all but
+at most one endpoint to distinct paths. Opening the
+cycles and using these contacts creates no cycle.
+Again apply Theorem~\ref{nocover} if needed.
+
+\section{How many occupied terminals can block one cycle?}
+Let $K$ be bipartite, assume \eqref{cut}, and let $H$
+be an extension as in Section~8 with just one alternating
+cycle $C$, of order $2k$. Put $m=k+\lceil(k-1)/4\rceil$.
+
+\begin{theorem}\label{two}
+If $G$ is infeasible, $H$ uses at least $m$ terminals
+from each part, meaning their neighbors in $H$ belong
+to that part. The component of $C$ in $K$ sees at least
+$m$ occupied terminals.
+\end{theorem}
+\newpage
+\begin{proof}
+Open $C$ at each possible edge. These starting forests
+are admissible because each opened path has a perfect
+matching. All are optimal among admissible forests,
+since an improvement leaves at most one missing incidence
+and implies feasibility by Theorem~\ref{nocover}.
+
+From each start move the missing incidence in $A$ and
+keep the one in $B$ fixed. Use all constrained pivots
+of Lemma~\ref{move}, and also allow a pivot at any
+terminal used from $A$. Such a pivot is allowed even
+on another path. It changes only the attachment of
+that terminal and never changes the part using it.
+Every location stays in $A$.
+Write $S$ for the union of locations over the starts.
+For every constrained neighbor of $S$, the number of
+forest neighbors in $S$ is invariant during the search.
+Thus that number is positive in the corresponding
+starting forest. This is true in every starting forest,
+since all vertices of $A$ on $C$ are in $S$ and no
+vertex of $B$ on $C$ loses both its cycle edges.
+
+Every terminal seeing $S$ is occupied, since an isolated
+one gives an improvement. Each such terminal used from
+$A$ has an initial edge to $S$, by the same invariant
+and the availability of its pivot. Let $a$ count these
+terminal edges. In a fixed starting forest let $b$ count
+vertices with two forest neighbors in $S$. Then
+\[
+          |N_K(S)|=2|S|-1-a-b .
+\]
+By \eqref{expand}, at least $1+b+\lceil(|S|-1)/4\rceil$
+further neighbors are required. They are all terminals
+used from $B$. Now $b\ge k-1$ on the opened path alone
+and $|S|\ge k$. Repeat the argument from the other part.
+The two counts are disjoint because each used terminal
+has just one neighbor in $H$.
+
+For a local version, omit all terminal pivots. The
+reached set stays in the component of $C$ in $K$.
+The same constrained count and \eqref{expand} require
+at least $m$ occupied terminal neighbors in total
+there. They may be used from either part.
+\end{proof}
+
+\begin{corollary}
+If $H$ has fewer than $m$ nontrivial path components
+in addition to $C$, then $G$ is feasible.
+\end{corollary}
+\begin{proof}
+Each such path has exactly two terminals. The two
+searches of Theorem~\ref{two} require at least $2m$.
+\end{proof}
+
+For example, failure with a ten-cycle requires at least
+six additional paths, using twelve distinct terminals.
+Each part must use at least six. The second restriction
+can be useful even with many more paths present.
+Since the bipartition can be flipped separately in
+each component of $K$, the bound holds for every
+choice of those parts. If a component has $a_i$
+and $b_i$ occupied terminal incidences on its two
+sides, put the smaller number on side $A$ throughout.
+A necessary condition for infeasibility is then
+\[
+                 \sum_i \min(a_i,b_i)\ge m .
+\]
+In particular, components whose occupied terminals
+all attach on the same side contribute nothing.
+
+\newpage
+\section{An occupied terminal as an extra edge}
+There is a local sufficient test even when no unused
+terminal sees the cycle. Keep the assumptions of
+Section~12. Suppose $x\in V(C)$ sees a terminal $t$
+used by $b$ in the part opposite $x$. Write
+$G'=G-t+xb$ and $K'=G'[D]$, allowing $xb$ to be
+an existing edge. The following test concerns sets
+of at most five vertices, independently of $|D|$.
+
+\begin{theorem}\label{contract}
+Suppose $\nu(K')=\nu(K)$. Assume the following two
+conditions in $G'$.
+\begin{enumerate}
+\item Every independent $S\subseteq D$ with
+$1\le |S|\le5$ and $t\in N_G(S)$ satisfies
+\[
+ |N_{G'}(S)|\ge 2|S|+\lceil(|S|-1)/4\rceil .
+\]
+\item No adjacent degree-two vertices of $D$ share
+a terminal.
+\end{enumerate}
+Then $G$ is feasible. The matching hypothesis holds
+whenever $K$ has a matching saturating one part.
+\end{theorem}
+\begin{proof}
+Open $C$ at either edge incident with $x$ and replace
+$bt$ by $bx$. The two paths being joined were disjoint.
+The forest now has just one missing incidence and
+contains a maximum matching of $K'$ by the matching
+hypothesis and the parity of the cycle.
+
+Theorem~\ref{nocover} uses only minimum degree two
+on $D$, strict expansion $|N(S)|>2|S|$ for independent
+sets of order at least two, and condition 2. Each
+independent set in $K'$ is independent in $K$.
+Only neighbors of $t$ lose an incidence. For
+$s=|S|\ge6$ we have
+\[
+    |N_{G'}(S)|\ge 2s+\lceil(s-1)/4\rceil-1\ge2s+1.
+\]
+For smaller sets use condition 1. Hence the proof
+gives a feasible forest in $G'$.
+If it uses $xb$, replace this edge by $xtb$.
+Otherwise restore $t$ as an isolated vertex.
+\end{proof}
+
+With a matching saturating one part, take that part
+as $Z$ in Theorem~\ref{nocover}. It suffices to test
+each part separately and independent pairs across
+parts for the final degree-two comparison.
+
+\section{A single contact on the opposite side}
+A stronger conclusion is available by retaining the
+two possible directions of opening at $x$. We give a
+version using a minimum vertex cover, so a perfect
+matching is unnecessary.
+
+\begin{theorem}\label{sole}
+In the setting of Section~13, suppose $K'$ has a
+vertex cover $Z$ of size $\nu(K)$ containing $x$
+and omitting $b$. Put $W=D\setminus Z$.
+If $N_G(t)\cap W=\{b\}$, then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+The cover shows $\nu(K')=\nu(K)$. It meets every
+other vertex of $C$, since the perfect matching on
+$C$ extends to a maximum matching of $K$ and every
+matching edge has precisely one end in $Z$. Thus both
+neighbors $y,z$ of $x$ on $C$ belong to $W$.
+
+In $G'$ open $C$ at $xy$ and replace $bt$ by $bx$.
+This is an admissible forest with missing incidence
+at $y$. Suppose $G$ is infeasible, so $G'$ is too,
+by the lifting argument of Theorem~\ref{contract}.
+Perform the search of Lemma~\ref{cover} starting at
+$y$. Its rotations and the proof of \eqref{budget}
+require only bipartiteness, the shape of the starting
+forest and infeasibility. In particular, they do not
+use the cut bound for $G'$.
+
+Let $S\subseteq W$ be the reached set. The pivot
+at $x$ using the edge $yx$ cuts $xz$ and releases
+$z$. Hence $|S|\ge2$. Write $a$ for the initial
+number of terminal edges at $S$ and $q$ for the
+number of vertices of $Z$ with two initial forest
+neighbors in $S$. As in Lemma~\ref{cover},
+\[
+    |N_{K'}(S)|=2|S|-1-a-q.
+\]
+There are $a$ terminal neighbors used from $W$.
+Among terminals used from $Z$, at most one is on
+the starting path. Each other touched initial path
+with such a terminal accounts for a distinct one of
+the $q$ vertices, by its first pivot.
+
+If $b\in S$, then $x$ itself is counted by $q$
+because $xz$ and $xb$ are present. This contribution
+is on the starting path, so it cannot pay for first
+contact with any other path. Consequently
+\[
+  |N_{G'}(S)|\le 2|S|-\mathbf{1}_{b\in S}.
+\]
+Restoring $t$ adds at most $\mathbf{1}_{b\in S}$
+neighbors, by hypothesis, and deleting a possible
+new edge $xb$ only decreases the count. Thus
+$|N_G(S)|\le2|S|$, contradicting \eqref{expand}.
+\end{proof}
+
+\section{An occupied terminal on the same side}
+Keep the assumptions of Section~12.
+\begin{theorem}\label{same}
+Suppose $K$ has a matching saturating $A$, $H$ has
+just one cycle $C$, and a vertex $x\in A$ on $C$
+sees a terminal $t$ used from $A$. Suppose the path
+using $t$ has even constrained order. Then $G$ has a feasible forest.
+\end{theorem}
+\begin{proof}
+Treat $t$ as constrained, retaining just its edges
+to $A$. The new constrained graph is bipartite with
+parts $A$ and $B\cup\{t\}$. Its matching number
+is still $|A|$. At $x$ open $C$ by deleting an
+edge $xy$ and add $xt$, keeping the old edge at
+$t$. This gives a single missing incidence at
+$y\in B$ on a path of odd constrained order.
+The forest retains a maximum matching of $K$.
+
+Run the odd-path search of Lemma~\ref{odd}. If a
+location reaches $t$, we have feasibility in the
+original graph. If instead an improvement saturates all enlarged
+constraints, this also suffices. Otherwise the reached
+set $S$ lies entirely in $B$. The odd-path count
+gives at most $2|S|-1$ neighbors in the modified
+graph. Deleting the edges at $t$ to $B$ lost at
+most one neighbor, so $|N_G(S)|\le 2|S|$. But
+$S$ contains both neighbors of $x$ on $C$, since
+a rotation at $x$ can reverse the direction of
+opening there. This contradicts \eqref{expand}.
+\end{proof}
+
+\begin{corollary}
+If $K$ has a perfect matching and $H$ has just one
+cycle, a terminal contact at any cycle vertex $x$
+suffices whenever the terminal has at most one
+neighbor in the part opposite $x$.
+\end{corollary}
+\begin{proof}
+Unused terminals work by Theorem~\ref{oneport}.
+All paths have even constrained order. Apply
+Theorem~\ref{same} for use from the same part and
+Theorem~\ref{sole} for use from the opposite part.
+\end{proof}
+
+\newpage
+\section{Alternating squares and chords}
+We continue to assume bipartiteness and \eqref{cut}.
+\begin{theorem}\label{square}
+Suppose $K$ has a perfect matching and $H$ has just
+one cycle $C$. If $C$ has order four and any vertex
+of $C$ sees a terminal, then $G$ is feasible.
+More generally suppose the contact is at $x$, and
+in one direction the cycle begins $x,y,u,v$.
+It suffices that $y$ be adjacent in $K$ to the
+cycle vertex immediately following $v$.
+\end{theorem}
+\begin{proof}
+Only an occupied terminal used from the opposite
+part remains, by Theorems~\ref{oneport} and
+\ref{same}. Take $Z$ to be the part of $x$. Use
+the proof of Theorem~\ref{sole} without imposing
+$N_G(t)\cap W=\{b\}$. Open at $xy$. If $w$ is
+the vertex following $v$ on the cycle, the initial
+path starts $y,u,v,w$, where $w=x$ for a square.
+Pivoting at $w$ using $yw$ releases $v$. Consequently
+$y,v\in S$ and $u$ contributes one to $q$ on the
+starting path. This contribution cannot be used for
+first contact with another path. The count now gives
+$|N_{G'}(S)|\le2|S|-1$ regardless of whether
+$b\in S$. Restoring $t$ adds at most one neighbor,
+again contradicting \eqref{expand} since $|S|\ge2$.
+\end{proof}
+
+\begin{proposition}\label{tiny}
+Suppose $K$ has a perfect matching, $H$ has just one
+cycle $C$, and $G$ is infeasible. Fix any terminal
+$t$ adjacent to $x\in A\cap V(C)$. It is used
+from some $b\in B$. There is a set $S\subseteq B$
+with the following properties.
+\begin{enumerate}
+\item $3\le |S|\le5$, $|N_G(S)|=2|S|+1$,
+and $S$ contains both neighbors of $x$ on $C$.
+\item $S$ omits $b$ but contains a neighbor of $t$.
+\item No two members of $S$ are at distance two
+along $C-x$. Moreover $S$ sees the other terminal
+of the original path using $t$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Theorems~\ref{oneport} and \ref{same} force use
+from $B$. Repeat the proof of Theorem~\ref{sole}
+with $Z=A$, without restricting the other neighbors
+of $t$. The reached set contains the two indicated
+vertices, and $|N_{G'}(S)|\le2|S|$. Restoring $t$
+can add at most one. By \eqref{expand} it must add
+one, both counts must be tight, and $|S|\le5$.
+Each vertex counted by $q$ must therefore be a first
+pivot on a different path from the starting one.
+There is no such contribution on the starting path,
+excluding $b$ and every pair at distance two along
+$C-x$. Equality also requires the unique terminal
+on the starting path to see $S$. This is exactly the
+other terminal of the original path using $t$.
+By Theorem~\ref{same} no cycle vertex in $B$ sees
+$t$, which is used from $B$. The neighbor of $t$
+in $S$ is therefore a third vertex off $C$.
+\end{proof}
+
+\newpage
+\section{One alternating cycle with a terminal contact}
+\begin{theorem}\label{contact}
+Suppose $K$ is bipartite with a perfect matching
+and \eqref{cut} holds. If an extension $H$ as in
+Section~8 has exactly one alternating cycle $C$ and
+some vertex of $C$ has a terminal neighbor, then
+$G$ is feasible. There is no restriction on the
+number of neighbors of the terminal in either part.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. Let $x\in A$ on $C$ see $t$.
+Use Theorems~\ref{oneport} and \ref{same} to deduce
+that $t$ is used from $b\in B$. In particular no
+vertex of $C$ in $B$ sees $t$. Write $y,z$ for
+the two cycle neighbors of $x$.
+
+\paragraph{Representing the occupied terminal.}
+Open at $xy$ and replace $bt$ by the marked edge
+$xb$ as in Theorem~\ref{sole}. It represents $xtb$,
+whether or not $xb$ itself belongs to $K$. Let $P$
+be the starting path. It begins $y,\ldots,z,x,b$.
+It has even constrained order, as do all other
+nontrivial paths, by the perfect matching.
+
+Run the search of Lemma~\ref{count} from $y$.
+Use ordinary constrained pivots in $A$, with both
+cuts on different paths, and allow switches at a
+far terminal used from $B$. Keep the marked edge
+until a rotation cuts it, in which case $t$ becomes
+isolated. Any completion lifts to $G$. Also allow
+one extra move. At a location $d\in B$ adjacent to
+$t$, replace the marked edge $xb$ by a marked edge
+$xd$ whenever this gives a linear forest. This
+releases $b$ and represents a change of the user of
+$t$. The rule can be repeated with the current user.
+
+\paragraph{Equality in the count.}
+Let $S\subseteq B$ be all locations reached. The
+pivot from $y$ at $x$ releases $z$, so $|S|\ge2$.
+Let $q$ count the vertices of $A$ with two initial
+forest neighbors in $S$, and $a$ the initial terminal
+edges from $S$, with $t$ omitted. The number of
+forest neighbors in $S$ at any fixed $A$ vertex
+is invariant, including under the extra move. Every
+ordinary neighbor in $K$ of a reached vertex has
+at least one forest neighbor in $S$. Therefore
+\[
+           |N_K(S)|\le 2|S|-1-a-q .
+\]
+As in Lemma~\ref{count}, terminals used from $B$
+other than $t$ contribute at most $a$. Each other
+initial path touched for the first time gives a
+distinct pivot counted by $q$, since both cuts there
+are allowed. The extra move cannot be a first contact
+with another initial path, as it pivots at $x$. Every
+initial path supplies at most one terminal used from
+$A$. The starting path contributes no first pivot,
+and $x$ consumes one unit of $q$ if $b\in S$.
+Counting $t$ separately gives
+\[
+ |N_G(S)|\le 2|S|-1-a-q+a+(1+q-\mathbf{1}_{b\in S})+1.
+\]
+By \eqref{expand} equality is necessary. Thus
+$|S|\le5$, $b\notin S$ and $S$ contains a neighbor
+of $t$. The marked edge $xb$ is never cut or
+changed, since the first such move would release $b$.
+
+\paragraph{Returning from another path.}
+Take a shortest sequence reaching any neighbor $d$
+of $t$. It is off $C$ by Theorem~\ref{same}. Suppose
+there is a first pivot $u$ on a different initial path
+$Q$. Both its neighbors $p,r$ on $Q$ are reachable.
+Neither sees $t$. Indeed after either cut the new
+location is on a path disjoint from $x$, so the extra
+move would release $b$. We now have five distinct
+locations $y,z,p,r,d$, exhausting $S$.
+
+Before this first contact only $y,z$ can be locations.
+Each move between them pivots at $x$, reversing the
+direction in which the cycle was opened. To see this,
+the pivot releasing $z$ must be its successor on
+the path starting at $y$, and that successor is $x$.
+The reverse is identical. The far terminal on $P$
+is used from $A$, so there is no switch there.
+In particular the first pivot $u$ is entered from
+$w\in\{y,z\}$ on the unchanged path $P$ up to this
+reversal. The initial neighbors of $u$ are $p,r$.
+There can be no other vertex of $A$ with two initial
+neighbors in $S$. Equality in the count would require
+a further touched initial path, which would contribute
+two more locations outside $P,Q$. By invariance
+only $u$ can serve as a pivot across paths.
+
+Immediately after the first contact, one side of
+$Q-u$ is detached and contains exactly one of $p,r$.
+The other is joined to $P$ through $u$ and $w$.
+A move within the detached path must release $d$,
+since it contains no other possible new location.
+This is impossible, since $x$ remains on the other
+path and the extra move would release $b$. The only
+alternative is a pivot back at $u$. Cutting toward
+the other side of $Q$ merely interchanges the roles
+of $p$ and $r$. Cutting $uw$ restores $P$ and $Q$
+exactly, with the location back at $w$, contradicting
+shortest length. Therefore the sequence to $d$ uses
+only the starting path.
+
+\paragraph{Reversing the attachment.}
+At $d$ the path must have order $d,\ldots,x,b,\ldots$,
+since in the reverse order at the marked edge the
+extra move releases $b$. Expand $xb$ to $xtb$ and
+replace $xt$ by $dt$. This gives a linear forest
+with missing incidence at $x$. Regard $t$ as a new
+constrained vertex in $A$, retaining only its edges
+to $B$. The moving path now has odd constrained
+order. All other paths are still even. Hence the
+forest contains a matching saturating $B$, maximum
+in the enlarged bipartite graph.
+
+Apply the odd-path search of Lemma~\ref{odd}. A
+completion or a location at $t$ gives feasibility
+in the original graph. Otherwise the reached set
+$X$ lies in $A$ and contains $x$. Its neighborhood
+in the enlarged graph has size at most $2|X|-1$.
+Restoring the omitted edges to $t$ adds at most
+one neighbor. By \eqref{expand} we must have
+$X=\{x\}$ and $d_G(x)\le2$. Yet $x$ sees $y,z,t$.
+This final contradiction proves the theorem.
+\end{proof}
+
+\section{What remains}
+For a perfect matching and one cycle, Theorem~\ref{contact}
+leaves cycles without terminal contacts. In an infeasible
+instance constrained pivots still reach a terminal
+neighbor by the count $|N_K(X)|\le2|X|-1$ in
+Theorem~\ref{two}. But the moving incidence may then
+be on the very path supplying that terminal, so adding
+the edge would close a cycle.
+
+For several cycles we have no proof that some matching,
+extension and reservations avoid every obstruction of
+Theorem~\ref{tree}. For general $K$ the matching
+requirement can fail outright. The path-cover inequality
+remains open.
+
+\begin{thebibliography}{9}
+\bibitem{paths}\repo{path_cover}{Path covers and the $9/4$ toughness conjecture}.
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture}.
+\bibitem{seconds}\repo{seconds}{Second incidences without terminal neighbors}.
+\bibitem{digons}\repo{digons}{Cycles of mutual choices}.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,7 @@
 // CAPACITY=1 instead tests the private-leaf inequality on maximal bad vectors.
 // GROUPED=1 searches for ordinary requests with budget ceil((score-1)/4).
 // The grouped construction in capacity.tex uses this tighter local bound.
+// MAXIMUM=1 requires the selected cover to contain a maximum matching.
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
@@ -20,6 +21,8 @@ Mask full, adj[N], neighbors[Size], reach[N][Size];
 long long graphs, nodes, failures, selections, capacity_tests;
 const bool capacity_mode = std::getenv("CAPACITY") != nullptr;
 const bool grouped_mode = std::getenv("GROUPED") != nullptr;
+const bool maximum_mode = std::getenv("MAXIMUM") != nullptr;
+int matching[Size];
 const int node_limit = grouped_mode ? 2000000 : 10000;
 int max_requests, explored;
 Mask low(Mask x) { return x & -x; }
@@ -65,10 +68,20 @@ void build() {
     }
     covers[0] = {{0,0}};
     for (Mask r = 1; r <= full; ++r) {
+        if (maximum_mode) {
+            // Leave the first vertex unmatched or pair it with a neighbor.
+            Mask rem = r ^ low(r);
+            matching[r] = matching[rem];
+            for (Mask v = rem & adj[index_of(r)]; v; v &= v-1)
+                matching[r] = std::max(matching[r], 1 + matching[rem ^ low(v)]);
+        }
         auto &out = covers[r];
         out.clear();
         for (Mask a = r; a; a = (a-1) & r) if (a & low(r)) {
             Mask b = r ^ a;
+            // A path on a supports floor(|a|/2) independent edges.
+            if (maximum_mode && matching[b] + size_of(a)/2 != matching[r])
+                continue;
             for (Mask t = a; t; t &= t-1) {
                 Mask x = low(t);
                 for (Mask z = reach[index_of(t)][a] & ~(x-1); z; z &= z-1) {
@@ -175,6 +188,37 @@ bool verify() {
     return all_selections(0, {0,0});
 }
 
+// Try two explicit families before the more expensive request search.
+// A failed attempt has no effect on the fallback or the reported totals.
+bool star_requests() {
+    if (n < 3) return false;
+    Mask leaves = 0;
+    for (int i = 0; i < n; ++i)
+        if (size_of(adj[i]) == 1) leaves |= 1u << i;
+    if (size_of(full ^ leaves) > 2) return false;
+    for (Mask v = full ^ leaves; v; v &= v-1) {
+        Mask ordinary = adj[index_of(v)] & leaves;
+        if (!ordinary || size_of(leaves ^ ordinary) > 1) continue;
+        chosen = {{leaves, size_of(leaves), 0}};
+        if (size_of(ordinary) > 1)
+            chosen.push_back({ordinary, size_of(ordinary)-1, 1});
+        long long before = selections;
+        if (verify()) return true;
+        chosen.clear();
+        selections = before;
+    }
+    return false;
+}
+
+void report_requests(const std::string &graph) {
+    max_requests = std::max(max_requests, static_cast<int>(chosen.size()));
+    if (std::getenv("SHOW")) {
+        std::cout << graph;
+        for (auto r : chosen) std::cout << ' ' << r.set << '/' << r.quota;
+        std::cout << '\n';
+    }
+}
+
 void run(const std::string &graph) {
     std::fill(adj, adj+n, 0u);
     int b = 0;
@@ -214,10 +258,14 @@ void run(const std::string &graph) {
         }
         return;
     }
+    chosen.clear();
+    if (grouped_mode && maximum_mode && star_requests()) {
+        report_requests(graph);
+        return;
+    }
     options.clear();
     tests.clear();
     requests.clear();
-    chosen.clear();
     explored = 0;
     for (Ends f : bad) {
         std::vector<Inequality> q;
@@ -262,12 +310,7 @@ void run(const std::string &graph) {
         std::cout << "UNRESOLVED " << graph << std::endl;
         return;
     }
-    max_requests = std::max(max_requests, static_cast<int>(chosen.size()));
-    if (std::getenv("SHOW")) {
-        std::cout << graph;
-        for (auto r : chosen) std::cout << ' ' << r.set << '/' << r.quota;
-        std::cout << '\n';
-    }
+    report_requests(graph);
 }
 } // namespace
 
