@@ -1,0 +1,749 @@
+% Run twice from the repository root
+% pdflatex -output-directory=output/pdf -jobname=toughness_recombination toughness/recombination.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.0in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Preventing replacement cycles in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Preventing replacement cycles}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/5554818/toughness/#1.tex}{#2}}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Preventing replacement cycles in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+We study the endpoint formulation of the $9/4$ path-cover
+conjecture. Opening several prescribed cycles simultaneously
+may still leave new cycles. For a bipartite constrained graph, we
+prove that the required linear forest exists if deleting
+one vertex leaves a forest. We can also preserve two chosen
+edges at a vertex while breaking a prescribed return path
+of length at least four and opening disjoint cycles elsewhere.
+Further results cover bipartite cacti with cycles of length
+at least ten and chains of squares with exponentially many
+overlapping cycles.
+The general conjecture remains open.
+\end{abstract}
+\section{The problem}
+For a nonempty simple finite graph $H$, write $p(H)$ for
+the minimum number of paths in a spanning linear forest,
+including singleton paths. The conjecture is
+\[
+       \max_{S\subseteq V(H)}(9c(H-S)-4|S|)\ge4p(H)+1,
+\]
+where $c$ counts connected components.
+The equivalent universal endpoint problem \cite{capacity}
+partitions $V(G)$ into constrained vertices $D$ and terminals
+$L$. Delete terminal--terminal edges, write $K=G[D]$ and assume
+\begin{equation}\label{cut}
+    9c(K[U])-4|N_G(U)|\le1\quad(U\subseteq D)
+\end{equation}
+with external neighborhoods. Does some spanning linear forest
+give each member of $D$ degree two? We call such a forest
+feasible. A completion gives these degrees, has degree
+at most one at each terminal, and may have cycles.
+When $K$ is bipartite every matching in $K$ is contained in
+a completion by \cite[Lemmas~1 and~2]{interacting}.
+In particular a completion exists. A feasible forest may
+use each terminal twice.
+
+A single vertex of $D$ has degree at least two in $G$.
+For every nonempty independent set $X\subseteq D$,
+\begin{equation}\label{ind}
+   |N_G(X)|\ge2|X|+\lceil(|X|-1)/4\rceil .
+\end{equation}
+In particular two nonadjacent vertices of $D$ cannot both
+have degree two. Two adjacent degree-two vertices cannot
+have a common terminal, by \eqref{cut} on the pair.
+
+\section{Forcing two edges and breaking a return path}
+Let $K$ be bipartite. We first prove a statement in which
+the rest of $K$ is arbitrary. In a completion containing $xu$
+and $xv$, a cycle through $x$ would have to return along a
+$u,v$ path in $K-x$.
+
+\begin{theorem}\label{path}
+Fix $x\in D$ and two distinct neighbors $u,v$ in $K$ for
+which a completion using $xu,xv$ exists. Given any simple
+$u,v$ path $P$ of length at least four in $K-x$, there is
+a completion using $xu,xv$ and missing at least one edge of
+$P$.
+\end{theorem}
+
+Remove $x$. On $D'=D\setminus\{x\}$ prescribe degree
+$r=1$ on $R=\{u,v\}$ and $r=2$ elsewhere. Each terminal has
+capacity one.
+Use $H=G-x$, $J=D'\setminus R$. Write $\Gamma(U)$ for the
+union of open neighborhoods in $H$ of members of $U\subseteq D'$.
+Set
+\[
+ B_2(U)=\{y\in J: |N_H(y)\cap U|\ge2\},\qquad
+ d(U)=|\Gamma(U)|+|B_2(U)|-\sum_{z\in U}r(z).
+\]
+
+\begin{lemma}\label{flow}
+The prescribed degrees are possible exactly when $d(U)\ge0$
+for all $U\subseteq D'$. This test works after arbitrary edge
+deletions in $H$ if the neighborhoods are recomputed. The
+function $d$ is submodular.
+\end{lemma}
+\begin{proof}
+Send one unit along each used edge from each constrained
+end to the other end. The receiver limits are $r(y)$ at
+constrained vertices and one elsewhere. Each ordered adjacency
+carries at most one unit. This proves necessity.
+
+Conversely in the network from constrained senders to all
+receivers use those limits, with capacity $r(z)$ from the
+source to sender $z$. For senders $U$ on the source side,
+each receiver costs the lesser of its capacity and its
+number of neighbors in $U$. Their sum is
+$|\Gamma(U)|+|B_2(U)|$. This is submodular by diminishing
+increments. The cut conditions give an integral flow filling
+every demand.
+
+Give each constrained vertex one copy per outgoing choice.
+Assign incoming choices to distinct copies at their targets,
+pairing any two opposite choices to use the same two copies.
+This is possible since each such pair uses a different
+outgoing choice at each end. We get directed paths ending
+at terminals and even directed cycles, including digons.
+On paths use alternate edges starting at the source, and on
+cycles use a perfect matching. Identifying copies cannot
+repeat an edge, since opposite choices form a digon and
+give just one edge. This proves sufficiency.
+\end{proof}
+
+\begin{lemma}\label{local}
+If $U$ contains all vertices of $P$, then
+$2d(U)\ge |V(P)|$. If $d(U)=0$ then $U$ contains no two
+vertices at distance two along $P$.
+\end{lemma}
+\begin{proof}
+Let $I$ be the isolates of $H[U]$, $Q=U\setminus I$,
+and put $S_A=I\cup(Q\cap A)$, $S_B=I\cup(Q\cap B)$ for
+the two colors $A,B$. Let $W_B$ comprise the vertices of
+$Q\cap B\cap J$ with exactly one neighbor in $U$.
+Define $W_A$ with colors exchanged. Put $Y_A=S_A\cup W_B$
+and $Y_B=S_B\cup W_A$. Since $S_A$ is independent and
+each added vertex sees one vertex of $S_A$,
+$c(K[Y_A])=|S_A|$. Set
+\[
+  e_A=|N_H(Y_A)|-2|S_A|,\qquad
+  e_B=|N_H(Y_B)|-2|S_B|.
+\]
+By \eqref{cut}, $e_A\ge0$ if $|S_A|\ge2$. If $|S_A|=1$
+and $Y_A$ contains an internal vertex of $P$ but misses
+both ends, the two directions of $P$ give two distinct
+external neighbors, so again $e_A\ge0$.
+The same observation holds for $e_B$.
+
+The two-color count of \cite[Lemma~1]{interacting} gives
+\begin{equation}\label{count}
+ 2d(U)\ge |B_2(U)|+e_A+e_B+
+                 |S_A\cap R|+|S_B\cap R|.
+\end{equation}
+Indeed $N_H(Y_A)$ is contained in $\Gamma(S_A)$ minus
+$W_B$, together with neighbors of $W_B$ outside $U$ missed
+by $S_A$. The latter are counted on the $S_B$ side only in
+$\Gamma(S_A),\Gamma(S_B)$. Consequently
+\[
+ |N_H(Y_A)|+|N_H(Y_B)|\le
+     2|\Gamma(U)|-|Q|-|W_A|-|W_B|.
+\]
+Use $|W_A|+|W_B|=|Q\cap J|-|B_2(U)\cap Q|$ and
+$|S_A|+|S_B|=2|U|-|Q|$ to obtain \eqref{count}.
+
+Put $h_A=e_A+|S_A\cap R|$ and define $h_B$ similarly.
+Each is at least $-1$. It can be negative only if the
+corresponding $S$ is a singleton and $Y$ misses $P$.
+Indeed $W_A,W_B$ omit $R$ by definition, and any endpoint
+in $S$ offsets a loss of one. If $U$ contains $P$, one of
+the $S$ sets contains both ends so has $h\ge2$, the other
+has $h\ge0$, and every internal path vertex belongs to
+$B_2(U)$. This proves the first assertion.
+
+Suppose two vertices at distance two on $P$, say of
+color $A$, belong to $U$. Their middle vertex is in
+$B_2(U)$. Also $h_A\ge0$. If $h_B<0$, the singleton
+$S_B$ misses $P$, so $I$ is empty and all vertices of
+$U\cap A$ have the same unique neighbor in $U$.
+If either of the two vertices is internal to $P$ it
+belongs to $W_A$, contradicting $Y_B\cap V(P)=\varnothing$.
+If both are endpoints, $h_A\ge2$ offsets $h_B$.
+In every case \eqref{count} gives $2d(U)\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{path}]
+By hypothesis $d$ is nonnegative. The union $T$ of
+all zero sets has $d(T)=0$ by submodularity. Assume
+every completion with the two prescribed edges uses $P$.
+Deleting any edge $ab$ of $P$ with both ends outside $T$
+makes the flow test fail. A deficient set must contain
+at least one endpoint and hence had positive surplus.
+Deletion loses at most one receiver unit per endpoint
+in the set. Thus the witness has surplus exactly one and
+contains both ends of $ab$.
+
+Split the vertices of $P$ outside $T$ into maximal consecutive
+runs. For each run of length at least two, unite witnesses
+in edge order. The first has surplus one. Each subsequent
+intersection contains the common vertex outside $T$ and
+therefore has surplus at least one. By submodularity the
+union still has surplus at most one. Let $q$ be the number
+of such runs. Unite these sets with $T$ to obtain a set
+$U$ with $d(U)\le q$.
+
+No internal vertex can be a singleton run, by the distance-two
+assertion of Lemma~\ref{local}. Let $s$ be the number of singleton
+runs at the two ends and let $n=|V(P)|\ge5$.
+The $q+s$ runs are separated by at least $q+s-1$ vertices
+in $T$. Thus
+\[
+                   3q\le n-2s+1.
+\]
+The set $U$ contains the path after those $s$ endpoints are
+omitted. In particular it contains both colors, and at least
+$n-2-s$ vertices belong to $B_2(U)$. The $2-s$ remaining
+ends contribute at least $2-s$ to $h_A+h_B$ in the proof
+of Lemma~\ref{local}. Indeed if $s\le1$ the color of the
+ends occurs at least twice in this subpath, so its $e$
+is nonnegative. Both $h$ terms are always nonnegative here.
+By \eqref{count},
+\[
+              n-2s\le2d(U)\le2q\le 2(n-2s+1)/3 .
+\]
+This requires $n-2s\le2$. But then $q\le1$ and the only
+possibility, by oddness of $n$ and $n\ge5$, is $n=5,s=2$.
+Now $3q\le2$ gives $q=0$, again impossible.
+\end{proof}
+
+A two-edge return path can be compulsory. For example take
+a square $xuyvx$ and give $x,u,v$ three private terminals
+each. To verify \eqref{cut}, start with $\varnothing$ or
+$\{y\}$, which satisfy the bound. Adding any other vertex
+adds at most one component and at least two neighbors net.
+If the net gain is just two then it was already adjacent
+to the set and the component count does not rise. Prescribing $xu,xv$
+forces the square because $y$ must use both its edges.
+The instance is feasible by extending $u,y,v$ and the
+singleton $x$ to private terminals.
+
+\begin{corollary}\label{apex}
+If $K$ is bipartite and $K-x$ is a forest for some $x$,
+there is an acyclic completion.
+\end{corollary}
+\begin{proof}
+If there is at most one cycle, use \cite[Corollary~14]{interacting}
+to omit an edge of that cycle, or take any completion if $K$
+is a forest. If the neighbors of $x$ lie in more than one
+tree or are not all on a path in their tree, the construction
+of \cite[Corollary~21]{interacting} gives an acyclic completion.
+Indeed one chooses two neighbors in different components,
+or forces a third branch edge at an internal vertex of their
+unique connecting path.
+
+Otherwise the shortest path containing the neighbors of $x$
+in $K$ has at least three such neighbors. Its ends $u,v$
+are neighbors of $x$ and its length is at least four by
+bipartiteness. By \cite[Lemma~20]{interacting} the edges
+$xu,xv$ can be prescribed. The only possible compulsory
+choice there has degree at most one in $K-x$ and thus
+cannot be an internal vertex of this path. Apply
+Theorem~\ref{path}. Every cycle would have to use $x$ and
+the entire unique $u,v$ path, a contradiction.
+\end{proof}
+
+\section{Breaking all cycles that use designated paths}
+A path can be used by many different cycles. The next theorem
+allows their simultaneous exclusion without keeping any
+particular matching. It reduces the sufficient number of
+vertices in \cite[Theorem~16]{interacting} from $21$ to $12$.
+
+\begin{theorem}\label{twelve}
+Suppose $K$ is bipartite. Take any family of vertex-disjoint
+paths on at least twelve vertices and cycles of arbitrary
+length in $K$, with all members disjoint. Some completion
+omits an edge from each member. Consequently, if every
+cycle of $K$ contains the edges of at least one member of
+the family, there is an acyclic completion.
+\end{theorem}
+\begin{proof}
+Shorten every path to twelve vertices. Use the function
+$d$ of Lemma~\ref{flow} on the whole graph, with degree
+two at every constrained vertex. For $U\subseteq D$ put
+$B_2(U)=\{y\in D: |N_G(y)\cap U|\ge2\}$. The count
+\eqref{count}, now without deleting $x$ and with $R$ empty,
+gives
+\[
+   2d(U)\ge |B_2(U)|+(|U|-2)/4,
+\]
+since \eqref{cut} gives $e_A\ge(|S_A|-1)/4$ and likewise for
+$e_B$, with $|S_A|+|S_B|\ge|U|$. The unrounded count
+also gives $d(U)\ge0$.
+
+As in \cite[Lemma~7]{interacting}, call $J\subseteq D$
+independent if $|J\cap U|\le d(U)$ for every $U\subseteq D$.
+These sets form a matroid with rank
+\begin{equation}\label{rank}
+       R(Z)=\min_{U\subseteq D}\bigl(d(U)+|Z\setminus U|\bigr).
+\end{equation}
+Indeed, for an independent set maximal in $Z$, take the union
+of all tight sets. It is tight by submodularity and covers
+every element of $Z$ not chosen. This proves the formula
+and shows that all maximal independent subsets of $Z$ have
+equal size. If $J$ is independent we may forbid any matching
+on its vertices. The loss in the flow test for $U$ is at
+most one per endpoint in $J\cap U$.
+
+We choose distinct independent representatives for the
+following requests.
+\begin{itemize}
+\item On a cycle of order $2k$ ask for $\lfloor k/2\rfloor$
+vertices from each color class, with one additional vertex
+of either color if $k$ is odd.
+\item On a path $a_1 b_1\ldots a_6 b_6$ ask for four
+arbitrary vertices, one vertex of $\{b_1,b_2,b_3\}$ and
+one vertex of $\{a_4,a_5,a_6\}$.
+\end{itemize}
+Consider any sublist of requests with union of lists $Z$.
+Each color class represented in $Z$ is either a whole class
+on a cycle, a whole class on a path, or one indicated triple.
+For $m$ of its $h$ members in $U$, each consecutive pair
+in the class order within $U$ puts the intervening vertex
+in $B_2(U)$. These contributions are distinct, including on
+a square where the two cyclic positions give two different
+intervening vertices.
+
+For a cyclic class its contribution from missing vertices
+and the $B_2$ term is at least
+\[
+    h-m+\max(0,m-h/2)\ge h/2.
+\]
+For a linear class include also its contribution to $|U|/8$.
+The result is at least
+\[
+      h-m+\max(0,m-(h+1)/2)+m/8.
+\]
+For $h=6$ the minimum is three, and for $h=3$ it is
+$5/4$. The two whole classes of a path thus pay for six
+requests, and a triple pays for its single request. The
+cyclic classes pay for their requests as well. The overall
+loss of $1/4$ is absorbed by integrality in \eqref{rank}.
+By the independent transversal theorem, in the form proved
+in \cite[Theorem~9]{interacting}, the requested choice exists.
+
+On each cycle the $k$ chosen vertices include both colors,
+so two are adjacent. On a path the six chosen vertices
+either include an $a_i,b_i$ pair or include exactly one
+of each. In the second case a $b$ occurs before an $a$,
+so there is a consecutive choice $b_i,a_{i+1}$. Forbid
+one such edge on every member simultaneously. This proves
+the theorem, since a cycle of a completion lies in $K$.
+\end{proof}
+
+\section{Eliminating cycles from the leaves inward}
+There is a different way to stop cycles that share vertices.
+A retained edge from a cycle into a different block rules
+out the whole cycle. The question is where to retain edges.
+
+\begin{lemma}\label{selection}
+Let $\mathcal C$ be a finite family of sets, each of
+size at least two. Suppose the incidence graph on the
+sets and their elements is a forest. We can choose disjoint
+members of $\mathcal C$ and designate at most one element
+of each chosen member so that every unchosen member contains
+a designated element.
+\end{lemma}
+\begin{proof}
+Root each nonempty component at a set node. Process element
+nodes from greater to smaller depth. When processing $v$,
+consider its child sets which have not yet been met by a
+designation. If any remain, choose one and designate $v$
+on it. All other child sets of $v$ are now met. A child
+set under consideration cannot meet an already chosen set.
+Such a meeting at an element below $v$ would have to be
+with a child set of that element, which would have
+designated the element. There is no earlier chosen set
+at $v$. Finally choose each unmet root set without a
+designation. The same argument ensures disjointness.
+\end{proof}
+
+\begin{theorem}\label{cactus}
+Suppose $K$ is a bipartite cactus in which every cycle
+has length at least ten. There is an acyclic completion.
+More generally one may root the incidence forest of cycles
+and vertices in such a way that at each step of
+Lemma~\ref{selection}, whenever there are unmet child
+cycles there is one of length at least ten among them.
+In this case the conclusion holds as well.
+\end{theorem}
+\begin{proof}
+In a cactus each edge belongs to at most one simple cycle.
+The cycle--vertex incidence graph is a forest. For instance,
+it is obtained from the block-cut forest by removing
+noncycle blocks and adding the vertices of each cycle that
+are not cut vertices as leaves. Apply Lemma~\ref{selection},
+choosing a long cycle whenever a designation is needed.
+On each such cycle take alternate edges as a matching and
+protect the one at the designated vertex. At least four
+consecutive matching edges remain unprotected. On any
+selected root cycle take alternate edges without protection.
+
+By \cite[Theorem~18]{interacting} there is a completion
+opening every selected cycle while keeping the protected
+edges. An unselected cycle would use both its own edges
+at a designated vertex in addition to the retained edge
+from the selected cycle. This is impossible. Since terminals
+have degree at most one, no cycle remains.
+\end{proof}
+
+For a mixed example let any number of squares meet
+at one vertex and otherwise be disjoint. Attach a ten-cycle
+at one noncentral vertex of each square, using distinct new
+vertices. Select the ten-cycles and designate their meeting
+vertices. The
+number of squares and of cycles sharing an individual
+vertex is unrestricted.
+
+\section{Reserving other cycle openings during the search}
+The return path need not be the only place where a cycle
+can form. We can simultaneously break all the cycles of an
+arbitrary prescribed vertex-disjoint family away from it.
+These cycles need not be in separate components.
+
+\begin{theorem}\label{both}
+Under the hypotheses of Theorem~\ref{path}, prescribe also
+a family $\mathcal C$ of disjoint cycles avoiding $x$ and
+the vertices of $P$. There is a completion retaining $xu,xv$
+and omitting an edge of $P$ and of every cycle in $\mathcal C$.
+\end{theorem}
+\begin{proof}
+Use again $H=G-x$ with the degree prescriptions of
+Section~2. Make the cycle requests of Theorem~\ref{twelve}
+on $\mathcal C$. For a color class $C$ of a cycle of order
+$2k$ define
+\[
+  g_C(U)=\max(0,|U\cap C|-k/2),\qquad
+  g(U)=\sum_C g_C(U).
+\]
+These functions are supermodular by increasing marginal
+increments. The $k$ positions of $C$ in cyclic order show
+that the number of vertices of $B_2(U)$ on the opposite
+color class of that cycle is at least $2g_C(U)$.
+Thus $2g(U)$ is accounted for by the $B_2$ term,
+without using any vertex of $P$.
+
+For a set $Z$ that is a union of whole color classes, the
+number of requests whose lists lie inside $Z$ is at most
+$\sum_{C\subseteq Z}|C|/2$. Consequently, if the available
+surplus dominates $g$, the rank formula of
+Theorem~\ref{twelve} gives independent representatives for
+all requests. In fact $g(U)+|Z\setminus U|\ge|Z|/2$.
+
+We use an integer variant of $g$. For each cycle define
+$g_i(U)$ to be the maximum, over unions $Z$ of either,
+both or neither of its color classes, of
+\[
+   \#\{\text{requests on cycle }i\text{ with list inside }Z\}
+                     -|Z\setminus U|.
+\]
+It is integral and at most the sum of the two corresponding
+$g_C(U)$. It is supermodular. Indeed the request count is
+supermodular in $Z$, and $-|Z\setminus U|$ is supermodular
+in $(Z,U)$ on the product lattice. Use the union and
+intersection of maximizing sets to compare two values.
+Put $g_0=\sum_i g_i$. Domination of $g_0$ by a nonnegative
+integer submodular surplus still suffices by the same rank
+formula and the independent transversal theorem.
+
+Consider $d^*=d-g_0$. We show $d^*\ge0$. In \eqref{count}
+the payment $2g_0$ uses only vertices of the specified cycles.
+When $g_0(U)>0$, at least one $S$ contains two or more
+vertices of the same color, so at most one $h$ is negative.
+This gives $2d^*(U)\ge-1$ and integrality suffices.
+When $g_0(U)=0$ use $d(U)\ge0$ directly.
+
+The proof of Lemma~\ref{local} still holds for $d^*$.
+Indeed in \eqref{count} we may keep all the terms $h_A,h_B$
+and count $B_2(U)$ on $P$ alone. Repeat the proof of
+Theorem~\ref{path} with $d^*$, using as the test after
+deleting an edge $e$ of $P$ that $d_e-g_0$ be nonnegative.
+Here $d_e$ denotes the surplus recomputed in $H-e$.
+The losses on deletion are unchanged, and the witnesses
+still have integral surplus. All the same inequalities apply,
+so some edge passes this test.
+
+Now $d_e\ge g_0$. Use the matroid of \eqref{rank} with
+$d_e$ in place of $d$. For the union $Z$ of the lists
+in any sublist of requests, $g_0(U)+|Z\setminus U|$ is
+at least the size of the sublist. Thus the full system has
+independent representatives. Delete one edge between
+representatives per cycle, as in Theorem~\ref{twelve}.
+With $e$ already absent, Lemma~\ref{flow} supplies a
+completion in the reduced graph. Restore $xu,xv$.
+\end{proof}
+
+\begin{corollary}\label{joint}
+Suppose $K$ is bipartite and $xu,xv$ can be prescribed in a
+completion. If $K-x$ has exactly one $u,v$ path, this path has
+length at least four, and all cycles of $K-x$ are pairwise
+disjoint and avoid this path, then $G$ has an acyclic completion.
+The same conclusion holds if $u,v$ are disconnected in $K-x$
+and the cycles of $K-x$ are pairwise disjoint and avoid $u,v$.
+\end{corollary}
+\begin{proof}
+In the first case apply Theorem~\ref{both} to all cycles of
+$K-x$. In the second, the proof that $d\ge g_0$ uses no path,
+since $h_A,h_B\ge-1$ and each is nonnegative as soon as its
+$S$ has size at least two. Thus take representatives directly.
+Any remaining cycle has to use $xu,xv$, which would require
+an intact return path.
+\end{proof}
+
+\begin{corollary}\label{segment}
+Keep the hypotheses of Theorem~\ref{path}, and fix any
+segment $Q$ of at least nine consecutive vertices of $P$.
+Prescribe disjoint cycles in $K-x$ avoiding $Q$ and $u,v$.
+They may meet $P$ outside these vertices.
+We may require the omitted edge of $P$ to lie on $Q$
+while opening all the prescribed cycles.
+In particular, all return paths containing this segment
+are then broken simultaneously.
+\end{corollary}
+\begin{proof}
+Form $d^*$ as in Theorem~\ref{both}. Its nonnegativity
+uses only that the cycles avoid $u,v$. The distance-two
+argument of Lemma~\ref{local} on $Q$ still applies, since
+the middle vertex is outside the reserved cycles and the
+two directions of $P$ are still available for the proof
+about $h_A,h_B$. Suppose every edge of $Q$ fails the deletion test.
+Apply the witness argument only on $Q$. With $n=|V(Q)|$
+and $q,s$ defined using this segment, the distance-two
+exclusion still gives $3q\le n-2s+1$. The witness union
+contains a subpath on $n-s$ vertices. Each color is present,
+so both $h$ terms are nonnegative. Every interior vertex
+of this subpath lies in $J$ and counts in $B_2$ outside
+the reserved cycles. Thus
+\[
+          n-s-2\le2q\le 2(n-2s+1)/3,
+\]
+giving $n+s\le8$, impossible.
+\end{proof}
+
+\begin{corollary}\label{allthrough}
+Suppose $K$ is bipartite and $xu,xv$ can be prescribed.
+Let $Q$ be a segment on at least nine vertices of a simple
+$u,v$ path $P$ in $K-x$. Suppose every $u,v$ path of
+$K-x$ contains $Q$, and that every cycle in $K-x$ either
+contains $Q$ or is a member of a vertex-disjoint family of
+cycles avoiding $Q$ and $u,v$. Then $G$ has an acyclic completion.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{segment} to break $Q$ and all the
+listed cycles. A cycle through $x$ would require an intact
+return path, and no cycle avoiding $x$ remains either.
+\end{proof}
+
+For example, take a chain of squares in which successive
+squares are joined by single bridge edges, with $u$ and $v$
+attached as leaves at opposite ends. Use opposite vertices
+for the two connections at each square, and subdivide one
+bridge to give at least nine consecutive internal vertices.
+Choose the parity of the subdivision so $u,v$ have the
+same color. Add $x$ adjacent to $u,v$. For $m$ squares there
+are $2^m$ return paths. They all use the subdivided bridge,
+and the only cycles off $x$ are the $m$ squares. Whenever
+\eqref{cut} holds and the pair is possible, one completion
+avoids all $2^m+m$ cycles. For instance, three private
+terminals at each vertex suffice to realize these hypotheses.
+
+\section{Switching between path ends}
+We can remove the long subdivision from the preceding
+example. In this section terminals may have degree two in
+the final forest. We can allow cyclic dependencies among terminal choices
+by reserving three terminal incidences per cycle.
+
+
+\begin{theorem}\label{multiple}
+Given a completion, choose an edge $p_i b_i$ on each cycle
+$i$. Suppose we can choose distinct terminals $r_i$ adjacent
+to $p_i$ and distinct vertices $q_i$ adjacent to $b_i$,
+where each $q_i$ is the sole constrained vertex on a path
+$s_i q_i t_i$ of the completion. Then $G$ is feasible.
+The $r_i$ may include any of the $s_j,t_j$. The assertion
+does not require bipartiteness or \eqref{cut}.
+\end{theorem}
+\begin{proof}
+Since terminals have degree at most one in the completion
+and the $q_i$ are distinct, all $s_i,t_i$ are distinct.
+
+Set the cycles aside and delete all the $s_i q_i t_i$
+edges. The remaining paths include the newly isolated
+terminals. Regard each degree still available at a terminal
+as a slot. Reserve a slot at each $r_i$, and also one
+at each $s_i,t_i$. These are distinct reservations even
+if $r_i$ coincides with some $s_j$ or $t_j$. Indeed each
+newly isolated terminal has two slots, and elsewhere
+the original completion used at most one.
+
+Process cycles in any order. Delete $p_i b_i$ from the
+cycle and add $b_i q_i$. This gives a path with ends
+$p_i,q_i$. Its three reserved slots are still free.
+A path of the current forest has at most two free slots,
+including when it is a singleton. Therefore one of
+$s_i,t_i$ is on a different path from $r_i$. Use that
+terminal at $q_i$ and $r_i$ at $p_i$. This joins two
+paths, never making a cycle. Release the unused reservation.
+Induction proves the result.
+\end{proof}
+
+\begin{corollary}\label{flex}
+More generally replace the paths $s_i q_i t_i$ by any
+distinct path components with terminal ends $s_i,t_i$.
+Require that for either choice of terminal end there is
+a path starting at $b_i$, continuing through all constrained
+vertices of the assigned component exactly once in some
+order, and ending at that terminal. The same conclusion holds.
+In particular it suffices for $b_i$ to see both constrained
+ends of the assigned path.
+\end{corollary}
+\begin{proof}
+Set aside the whole assigned component, making both terminals
+isolated. When the proof of Theorem~\ref{multiple} chooses
+the slot at $s_i$ or $t_i$, append the corresponding path
+at $b_i$ instead of using $b_i q_i$ and the chosen terminal
+edge. The free-slot count is identical. In the last case
+read the assigned path in either direction.
+\end{proof}
+
+\paragraph{Simultaneous choices.}
+Suppose we have already fixed one edge $p_i b_i$ per cycle.
+Form two lists at each cycle, the terminals seen by $p_i$
+and the path components that satisfy Corollary~\ref{flex}
+at $b_i$. It suffices that each list system separately has
+union of size at least $j$ on every $j$ cycles. Indeed
+Hall's theorem supplies the two matchings independently.
+A terminal matched by the first matching may lie on any
+path matched by the second, including the path assigned
+to the very same cycle.
+
+Call a vertex $p$ on a cycle eligible if it has just two
+constrained neighbors $a,b$ and some vertex $q$ outside
+the cycle has $N_K(q)=\{a,b\}$. Both $a,b$ already have
+degree two on the cycle, so $q$ lies on a path between
+two terminals. Choices of $q$ for different cycles are
+automatically distinct.
+
+\begin{corollary}\label{four}
+Four eligible vertices on every cycle of a completion
+suffice. For a single cycle, two eligible vertices suffice.
+\end{corollary}
+\begin{proof}
+Eligible vertices are independent. Indeed if $p,p'$ were adjacent eligible vertices, $p'$ would
+have a third constrained neighbor, namely the off-cycle
+partner of $p$. Across cycles there is also no such
+adjacency. For $j$ cycles take four eligible vertices
+on each. These $4j$ independent vertices have at most
+$8j$ constrained neighbors. By \eqref{ind} they see
+at least $j$ terminals. Hall's theorem now gives the
+choices for Theorem~\ref{multiple}. For a single cycle
+two such vertices have at most four constrained neighbors
+and at least five neighbors altogether.
+\end{proof}
+
+\paragraph{Chains without the long subdivision.}
+Take the preceding chain of $m\ge2$ squares without
+subdividing any bridge, with the parity chosen so that
+$K$ is bipartite. More generally we may use arbitrary
+connecting paths respecting the parity, with no other
+constrained edges. By \cite[Corollary~14]{interacting}
+there is a completion omitting one edge of each square.
+Every remaining cycle passes through $x$ and hence there
+is at most one. In each square traversed it uses one of
+the two internal vertices between opposite corners, while
+the other lies outside the cycle. Thus it has at least
+$m$ eligible vertices, and Corollary~\ref{four} applies.
+Arbitrary disjoint copies of such chains with $m\ge4$
+in each copy also work, even with shared terminal lists.
+
+\section{Finite checks and remaining question}
+The program \texttt{python3 toughness/check\_recombination.py}
+checks the following counts. It verifies the endpoint cut
+by testing every constrained subset. For each internal
+edge set of maximum degree two it uses direct assignment
+of the outstanding ends to distinct terminals, independently
+of the flow proof. Only the internal edge set is counted,
+regardless of how many assignments work.
+
+Take the path $b_0a_1b_1a_2b_2$ and join $x$ to all three
+$b_i$. This gives two squares sharing an edge and a six-cycle.
+Give the graph four terminals. Each of the two color classes
+has size three and needs seven neighbors by \eqref{ind}.
+Thus all four terminals must see both colors. There are
+$7^2=49$ possible neighborhoods per terminal. We enumerate
+all multisets of four such neighborhoods.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test & Count\\
+\midrule
+Terminal multisets & $270{,}725$\\
+Multisets passing \eqref{cut} & $247{,}922$\\
+Internal choices with $xb_0,xb_2$ & $2{,}193{,}122$\\
+Prescribed pairs tested on the six-cycle & $1{,}487{,}532$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every admissible multiset allows an acyclic completion with
+$xb_0,xb_2$. At each vertex of the six-cycle one can prescribe
+its two cycle edges and omit another edge of that cycle.
+The latter test does not itself exclude a square.
+
+Next attach a square by an edge from $b_1$ to a new square
+vertex. Use seven terminals and draw $2{,}500$ sets of lists
+with seed $9368$. All $2{,}329$ instances passing \eqref{cut}
+admit acyclic completions retaining $xb_0,xb_2$. Separately
+the program checks $142{,}120$ binary patterns in the run
+count through order $23$, and all $757$ admissible choices
+of six representatives on a twelve-vertex path.
+
+The switch check represents each existing path by its two
+ends. For $k=1,2,3,4$ it tries each coincidence pattern
+of the distinct $r_i$ with the $2k$ terminals $s_j,t_j$
+and all pairings by existing paths of the remaining $r_i$.
+An unpaired $r_i$ has an anonymous other end. This also
+models an isolated $r_i$, since its second slot is never
+requested. Trying all processing orders and all legal
+choices at $q_i$ gives respectively $4$, $112$, $7{,}392$
+and $885{,}504$ complete sequences. No intermediate state
+blocks the next switch.
+
+\paragraph{Scope.}
+A prescribed pair reduces cycles through its vertex
+to return paths. Excluding one return path can still leave
+another. Theorem~\ref{both} handles disjoint cycles away from
+the path while retaining that pair. It does not yet give
+a simultaneous rule for overlapping return paths with
+arbitrary intersections. The general bipartite endpoint
+problem and the full $9/4$ conjecture remain unresolved here.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{interacting}\repo{interacting}{Interacting alternating cycles in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
