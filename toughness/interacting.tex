@@ -1,0 +1,957 @@
+% Run twice from the repository root
+% pdflatex -output-directory=output/pdf -jobname=toughness_interacting toughness/interacting.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Interacting alternating cycles in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Interacting alternating cycles}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/baffc33/toughness/#1.tex}{#2}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Interacting alternating cycles in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+For the bipartite endpoint problem, we open any specified
+family of disjoint alternating cycles simultaneously. We may
+drop one matching edge per cycle. If the matching must be kept,
+length fourteen suffices and is sharp. We give conditions
+excluding replacement cycles, including one for overlapping
+cycles. A family without terminal contacts forces arbitrarily
+many cycles for a prescribed matching. These results leave
+the general $9/4$ conjecture open.
+\end{abstract}
+\section{The extension problem}
+The path-cover formulation of the $9/4$ conjecture asks whether
+\[
+  \max_{S\subseteq V(G)}(9c(G-S)-4|S|)\ge 4p(G)+1
+\]
+for every nonempty finite simple graph. Here $c$ counts components and
+$p$ is the least number of paths in a spanning linear forest,
+including singleton paths. We work with the equivalent universal
+endpoint question of \cite{capacity}. Partition $V(G)$ into
+constrained vertices $D$ and terminals $L$, omit edges inside $L$
+and set $K=G[D]$. Assume
+\begin{equation}\label{cut}
+  9c(K[W])-4|N_G(W)|\le1\qquad(W\subseteq D),
+\end{equation}
+where $N$ denotes the external neighborhood. Does $G$ have a
+spanning linear forest giving every vertex of $D$ degree two?
+Such a forest is called feasible.
+
+Throughout, $K$ is bipartite with parts $A,B$ and $M$ is a
+maximum matching of $K$. An extension of $M$ is a spanning
+subgraph containing $M$ with degree two on $D$ and degree
+at most one on $L$. Each cycle of an extension alternates with
+$M$. Indeed a cycle has even order, so if any vertex on it were
+unmatched we could increase the matching on that component.
+An acyclic extension proves feasibility.
+
+\paragraph{The distinction between two quantifiers.}
+A cycle is forced if it occurs in every extension. Excluding
+each cycle separately allows a different extension for each.
+To study simultaneous exclusion we keep track of the cycles that
+become forced as edges are forbidden. Terminal lists and edges
+between cycles are arbitrary.
+
+\section{Counting both sides of a set}
+For the lemmas of this section $M$ may be \emph{any} matching
+of $K$, even the empty one. Put $H=G-M$ and let
+$J_0=D\setminus V(M)$. Each edge of $M$ forms a block and
+each vertex of $J_0$ forms a block of its own.
+For $U\subseteq D$ write $\Gamma(U)$ for the union of open
+neighborhoods in $H$, including nonisolated vertices of $H[U]$.
+Define
+\begin{align*}
+ p_0(U)&=|U|+|J_0\cap U|,&
+ n(U)&=\#\{\text{blocks meeting }U\},\\
+ B_2(U)&=\{v\in J_0: |N_H(v)\cap U|\ge2\},&
+ \eta(U)&=\lceil(n(U)-1)/4\rceil,\\
+ d(U)&=|\Gamma(U)|+|B_2(U)|-p_0(U).
+\end{align*}
+A vertex of $J_0$ can receive two choices, but only from
+different senders. Thus the total receiver count is a sum of
+neighborhood counts capped at one or two. It is submodular,
+as adding a sender gives diminishing increments. So is $d$.
+
+Let $b(S)$ count matched vertices in $S$ whose mate is outside
+$S$ and belongs to $\Gamma(S)$.
+\begin{lemma}\label{surplus}
+Let $Q$ consist of the nonisolated vertices of $H[U]$ and
+$I=U\setminus Q$. Put $S_A=I\cup(Q\cap A)$ and
+$S_B=I\cup(Q\cap B)$. Then
+\begin{equation}\label{sur}
+  2d(U)\ge b(S_A)+b(S_B)+\eta(S_A)+\eta(S_B)+|B_2(U)|.
+\end{equation}
+In particular $d$ is nonnegative. If $U$ contains the vertices
+of an alternating cycle of order $2k$, then
+$d(U)\ge k+\lceil(k-1)/4\rceil$.
+\end{lemma}
+\begin{proof}
+Each $S=S_A,S_B$ is independent in $H$. In $K$ it induces
+matching edges and isolated vertices, so $c(K[S])=n(S)$.
+We show how to count the unmatched vertices that see just
+one sender. Let $W_B$ consist of the vertices of $Q\cap B\cap J_0$
+with just one neighbor in $U$ in $H$. Define $W_A$ symmetrically.
+
+Take $S=S_A$. Each vertex of $W_B$ has exactly one neighbor
+in $S$ even in $K$, since it is unmatched. Adjoining all
+of $W_B$ to $S$ therefore leaves the component count unchanged.
+This removes $|W_B|$ vertices of $\Gamma(S)$ from the external
+neighborhood and adds at most
+$\ell_B=|\Gamma(W_B)\setminus(U\cup\Gamma(S))|$
+new neighbors. The number of external neighbors supplied
+only by $M$ is at most $2n(S)-p_0(S)-b(S)$ by counting
+matched pairs met just once. Thus \eqref{cut} gives
+\[
+ |\Gamma(S_A)|-p_0(S_A)\ge
+    b(S_A)+\eta(S_A)+|W_B|-\ell_B .
+\]
+The symmetric inequality also holds.
+
+Each vertex of $Q$ is counted just once in the two open
+neighborhoods. Outside $U$ the $\ell_A+\ell_B$ vertices
+just charged are also counted just once, since each appears
+only on the other side. Further,
+$p_0(S_A)+p_0(S_B)=2p_0(U)-p_0(Q)$. Adding the bounds gives
+\[
+ 2(|\Gamma(U)|-p_0(U))\ge
+ \sum_{S=S_A,S_B}\bigl(b(S)+\eta(S)\bigr)
+   +|W_A|+|W_B|-|J_0\cap Q|.
+\]
+The last three terms total $-|B_2(U)\cap Q|$. Add
+$2|B_2(U)|$ to obtain \eqref{sur}. All vertices of a
+contained alternating cycle lie in $Q$, and each matching
+edge on it contributes to both $b$ terms.
+\end{proof}
+
+For $E\subseteq E(H)$ write $d_E$ for the function calculated
+in $H-E$, and put $\lambda_E(U)=d(U)-d_E(U)$.
+\begin{lemma}\label{hall}
+An extension avoiding $E$ exists if and only if $d_E(U)\ge0$
+for every $U\subseteq D$. More generally, if $F\subseteq M$
+and
+\[
+                d_E(U)\ge |U\cap V(F)|\qquad(U\subseteq D),
+\]
+there is a spanning subgraph of degree two on $D$ and at most
+one on $L$ containing $M\setminus F$ and avoiding $E\cup F$.
+\end{lemma}
+\begin{proof}
+For necessity when $F=\varnothing$, send a choice in each
+direction of every edge of the extension outside $M$,
+omitting the choices from terminals. Conversely, ask each
+$v\in D$ for $p_0(\{v\})+\mathbf1_{v\in V(F)}$ distinct
+choices in $H-E$. Allow each receiver one choice, or two
+if it lies in $J_0$. Use a flow from the source to the senders
+with these demands as capacities, from each sender to its
+neighboring receivers with unit capacities, and from receivers
+to the sink with the stated limits. For senders $U$ on the
+source side of a cut, each receiver costs the smaller of its
+capacity and its number of neighbors in $U$. Thus the displayed
+condition gives an integral flow filling every demand.
+
+Make one copy of each sender per outgoing choice. Assign incoming
+choices to distinct copies at their target, possible since
+the receiver limit is at most the number of copies. For every
+mutual pair assign its two arcs to the same two copies in
+opposite directions. These prescriptions are compatible because
+different outgoing choices use different copies. The resulting
+components are directed paths ending at terminals or even
+directed cycles, including digons. Take alternate edges on
+each path starting at its source and a perfect matching on
+each cycle. This covers all sender copies. On identifying
+copies no edge repeats, since a repeated edge would require
+mutual choices and these formed a digon. Restore $M\setminus F$.
+\end{proof}
+
+Henceforth $M$ is again maximum unless specified otherwise.
+
+\section{The total size of the forced cycles}
+Fix $E$ for which an extension avoiding $E$ exists. Take
+any family of cycles present in every such extension.
+They are vertex-disjoint because they all occur in one
+extension. Let $k$ be their total number of edges outside
+$M$. Write $T$ for the union of all sets with $d_E=0$.
+By submodularity and Lemma~\ref{hall}, $d_E(T)=0$.
+Let $r$ count the edges outside $M$ on these cycles meeting $T$.
+
+\begin{lemma}\label{after}
+There is a set $W\supseteq T$ with $d_E(W)\le k-r$
+containing both ends of each of the $k-r$ edges missing $T$.
+\end{lemma}
+\begin{proof}
+For each such edge $e$, its deletion violates a flow inequality.
+A witness must contain an endpoint and hence has positive
+surplus before the deletion. It loses at most two receivers,
+so it must lose both, contain both ends and have surplus one.
+Unite one such witness per edge with $T$. Use submodularity
+of $d_E$ and its nonnegativity.
+\end{proof}
+
+\begin{theorem}\label{cost}
+There is a set $W$ meeting every edge outside $M$ on the
+forced cycles such that
+\begin{equation}\label{costeq}
+   2k-r\le 8\lambda_E(W)+2 .
+\end{equation}
+Consequently $k\le16|E|+2$.
+\end{theorem}
+\begin{proof}
+Use $W$ of Lemma~\ref{after} and the two sets $S_A,S_B$
+of Lemma~\ref{surplus} for $U=W$, formed in the original $H$.
+Write one cycle with edges $a_i b_i$ outside $M$ and
+$b_i a_{i+1}$ in $M$, using cyclic subscripts and $a_i\in A$.
+Whenever $a_i,a_{i+1}\in W$, both are in $S_A$.
+If $b_i\in W$ then it belongs to $Q$, so in either case
+$b_i\notin S_A$. It is seen from $a_i$. Thus $a_{i+1}$
+contributes to $b(S_A)$. Likewise consecutive $b_i,b_{i+1}$
+in $W$ give a contribution to $b(S_B)$ from $b_i$.
+
+At most $r$ cycle vertices are missing from $W$. Each can
+destroy at most two of these $2k$ contributions. Also the
+vertices present in each color belong to distinct blocks
+within that color. Hence
+\[
+ b(S_A)+b(S_B)\ge2k-2r,\qquad n(S_A)+n(S_B)\ge2k-r.
+\]
+By \eqref{sur},
+\[
+     d(W)\ge k-r+(2k-r-2)/8 .
+\]
+Subtract $d_E(W)\le k-r$. Each forbidden edge loses at
+most two receivers and $r\le k$, proving both assertions.
+\end{proof}
+
+\begin{corollary}\label{square}
+If an alternating cycle is forced with $E=\varnothing$, it is
+a square and one of its matching edges joins two vertices of
+degree two in $G$. Conversely such a square is forced.
+There is a maximum matching for which no cycle is forced.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{cost} gives $k=r=2$. Take $W=T$, so $d(T)=0$.
+Since $n(S_A),n(S_B)\le1$ by Lemma~\ref{surplus}, there is
+exactly one vertex of the square of each color in $T$, one
+from each of its two edges outside $M$. They must be mates,
+say $x,y$. No further vertex can occur in $T$ since each
+color is confined to this same block. The two other square
+vertices are already two receivers, exhausting $\Gamma(T)$.
+Bipartiteness and deletion of $M$ leave only one possible
+neighbor for each of $x,y$ in $H$. Both have degree two in $G$.
+
+Conversely their two edges outside $M$ are compulsory.
+By \eqref{cut} two nonadjacent constrained vertices cannot
+both have degree two. Thus in bipartite $K$ there is at most
+one such pair. Change $M$ around the forced square. The
+resulting maximum matching omits this pair, so it has no
+forced cycle.
+\end{proof}
+
+\section{Eliminating cycles by successive deletions}
+Represent each $M$-alternating cycle by the binary vector
+of its edges outside $M$. Write $\rho$ for the dimension of
+their span over $\mathbb F_2$. When $\rho>0$ write $g$ for half
+the length of a shortest such cycle. These parameters concern
+$K$ alone, with its fixed matching.
+
+\begin{theorem}\label{rank}
+There is an extension with $q$ cycles satisfying
+\[
+             (g+16)q\le16\rho+2
+\]
+when $\rho>0$. If $\rho=0$ every extension is acyclic.
+If $M$ saturates one part and $g>8(\rho-2)+1$, the endpoint
+problem has a feasible forest.
+\end{theorem}
+\begin{proof}
+Start with $E=\varnothing$. As long as some alternating cycle
+in $K-E$ is absent in some extension avoiding $E$, forbid an
+edge of that cycle missing from this extension. The deleted
+edge is outside $M$ and the extension survives. The rank
+drops by at least one, since all surviving vectors have zero
+in the deleted coordinate and the chosen cycle had a one.
+There are finitely many steps.
+
+At termination every surviving alternating cycle is forced.
+An extension avoiding $E$ therefore has exactly these cycles.
+Their disjoint supports imply $q\le\rho-|E|$. By
+Theorem~\ref{cost},
+\[
+        gq\le k\le16|E|+2\le16(\rho-q)+2.
+\]
+The stated strict inequality forces $q\le1$. Apply
+\cite[Theorem~1]{last} in the original graph, where the
+deleted edges are again available. The final forest may
+change the matching.
+\end{proof}
+
+For example, rank two suffices for every $g$. The rank bound
+allows cross edges without requiring that they provide an
+ordered chain. For a family with unbounded rank, take $s$ disjoint
+alternating cycles of length $2g$ with $g>8(s-2)+1$. Order
+the cycles and insert any edges from $A$ on earlier cycles
+to $B$ on later cycles. Orient nonmatching edges from $A$ to
+$B$ and matching edges in reverse. A directed cycle cannot
+use a forward step between blocks, so $\rho=s$. This includes
+orders and choices of edges for which no directed path visits
+all the blocks. Terminal lists may overlap arbitrarily subject
+to \eqref{cut}.
+
+\section{Choosing many deletions at once}\label{sim}
+We now dispense with any bound on the rank of the alternating
+cycles. The slack in the flow inequalities can pay for many deletions
+made simultaneously. For $J\subseteq D$ call $J$ independent
+in a new matroid if
+\begin{equation}\label{extra}
+                  |J\cap U|\le d(U)\qquad(U\subseteq D).
+\end{equation}
+This means that each member of $J$ may ask for one extra receiver,
+subject to the receiver limits and unit capacities on ordered
+edges of Lemma~\ref{hall}.
+
+\begin{lemma}\label{matroid}
+Condition \eqref{extra} defines a matroid with rank function
+\[
+             R(Z)=\min_{U\subseteq D}\{d(U)+|Z\setminus U|\}.
+\]
+If $J$ is independent, then for every matching $P$ of edges of
+$K-M$ with all ends matched and in $J$, there is an extension
+avoiding all of $P$.
+\end{lemma}
+\begin{proof}
+The empty set is independent and heredity is immediate.
+For independent $J$ the sets tight in \eqref{extra} are closed
+under union, by submodularity. Their union $U_J$ is tight.
+An element outside $J$ cannot be added exactly when it lies
+in $U_J$, by integrality. If $J$ is maximal within $Z$ then
+$Z\setminus J\subseteq U_J$, giving
+\[
+       |J|=d(U_J)+|Z\setminus U_J|.
+\]
+Every independent subset of $Z$ has size at most
+$d(U)+|Z\setminus U|$ for every $U$. This gives the formula
+and proves that all maximal independent subsets of every
+restriction have the same size, the matroid property.
+
+Each edge of $P$ can lose a receiver from $\Gamma(U)$ only
+at a sender in $U\cap J$, with at most one loss per such sender
+since $P$ is a matching. Thus $d_P(U)\ge0$ for every $U$.
+Apply Lemma~\ref{hall}.
+\end{proof}
+
+\begin{lemma}\label{unions}
+Let $Z$ be the vertex set of disjoint alternating cycles
+$C_i$ of lengths $2k_i$. Then
+\[
+ R(Z)\ge \sum_i k_i+
+           \left\lceil\frac{\sum_i\lceil k_i/2\rceil-1}{4}\right\rceil .
+\]
+\end{lemma}
+\begin{proof}
+Take any $U$ in the rank formula. For each cycle and each
+color let $m$ be the number of its vertices of that color
+in $U$. In that cyclic color order there are at least
+$\max(0,2m-k_i)$ consecutive pairs in $U$, counted by
+starting position. They each contribute to the corresponding
+$b$ in Lemma~\ref{surplus}, just as in Theorem~\ref{cost}.
+The $m$ vertices also contribute $m$ distinct blocks to
+the corresponding $n$, with no repetitions across cycles.
+Consequently $d(U)+|Z\setminus U|$ is bounded below by
+$-1/4$ plus the sum over the two colors on all cycles of
+\[
+   k_i-m+\max(0,m-k_i/2)+m/8
+         \ \ge\ k_i/2+\lceil k_i/2\rceil/8.
+\]
+Indeed the minimum over integers $m$ occurs at
+$\lceil k_i/2\rceil$. Sum and round up.
+\end{proof}
+
+\begin{theorem}\label{nine}
+Let $C_1,\ldots,C_s$ be vertex-disjoint $M$-alternating
+cycles, of lengths $2k_i$. Set
+\[
+   w_i=\min(4,\lceil k_i/2\rceil),\qquad
+   a=\left\lceil\frac{\sum_i w_i-1}{4}\right\rceil .
+\]
+One extension omits at least $a$ of the specified cycles.
+In particular when every length is at least fourteen, one
+extension omits them all.
+\end{theorem}
+\begin{proof}
+Take $k_i+1$ copies of each set $V(C_i)$ as requests for
+independent representatives in Lemma~\ref{matroid}.
+Adjoin $s-a$ new elements available in every request, free
+to be chosen independently of all other elements. For any
+nonempty sublist, let $I$ index the cycles represented.
+The rank of its union is at least
+\[
+  \sum_{i\in I} k_i+
+       \left\lceil\frac{\sum_{i\in I}w_i-1}{4}\right\rceil+s-a
+      \ \ge\ \sum_{i\in I}(k_i+1),
+\]
+since the omitted weights total at most $4(s-|I|)$.
+Thus every sublist has union of rank at least its size.
+
+For completeness, this condition gives distinct independent
+representatives by induction on the list length, the one-set
+case being immediate. For a nonempty proper tight sublist,
+choose representatives for it first. These form a basis of
+its union. Contract them and apply induction to the remaining
+sets, whose rank inequalities follow by adjoining the tight
+sublist before contraction. If no proper nonempty sublist is
+tight, take any nonloop from the last set and contract it.
+Each other nonempty sublist had at least one unit to spare
+and loses at most one.
+
+At least $a$ cycles use no new element. On each such cycle
+the $k_i$ edges outside $M$ partition its vertices into pairs.
+At least one pair has both ends chosen. One such edge per
+cycle forms a matching with independent endpoint set.
+Lemma~\ref{matroid} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{many}
+If all $M$-alternating cycles are pairwise vertex-disjoint and
+all have length at least fourteen, there is an acyclic
+extension. If at most one has smaller length and $M$ saturates
+one part, the endpoint problem still has a feasible forest.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{nine} to all long cycles. In the second
+case apply \cite[Theorem~1]{last} to the resulting extension.
+\end{proof}
+
+\section{Overlapping cycles}\label{overlaps}
+Contract $M$ to a directed graph on the matched pairs. An
+edge from the $A$ vertex of one pair to the $B$ vertex of
+another gives an arc in that direction. Ignore unmatched
+vertices. Directed cycles correspond exactly to alternating
+cycles. Each arc uses two original vertices. Consecutive
+arcs of a directed path use different vertices even at their
+common pair.
+
+\begin{theorem}\label{paths}
+In the directed graph choose any family of simple directed
+paths of at least fifteen arcs and simple directed cycles of
+at least seven arcs. Suppose no two chosen arcs have the
+same tail or the same head, counting all arcs of the family
+once per occurrence. Some extension of $M$ omits at least
+one arc of each member. In particular if every directed
+cycle contains an entire chosen member, $M$ has an acyclic
+extension.
+\end{theorem}
+\begin{proof}
+The arc edges in $K$ form a matching. For any subfamily
+let $Z$ be the union of their endpoints, and $k_i$ the arc
+counts. Repeat the proof of Lemma~\ref{unions}. For a path,
+among $m$ selected positions in linear order there are at
+least $\max(0,2m-k_i-1)$ consecutive pairs. They give the
+same contributions to $b$ as before. Distinct contributions
+within one color are guaranteed by the distinct heads and
+distinct tails hypotheses. Put $\delta_i=1$ for a path and
+$\delta_i=0$ for a cycle. The minimum contribution per
+color now is
+\[
+ \min_{0\le m\le k_i,\ m\in\mathbb Z}
+  \{ k_i-m+\max(0,m-(k_i+\delta_i)/2)+m/8\}
+ =\frac{k_i-\delta_i}{2}+\frac{\lceil(k_i+\delta_i)/2\rceil}{8}.
+\]
+Thus
+\[
+ R(Z)\ge \sum_i(k_i-\delta_i)+
+   \left\lceil\frac{\sum_i\lceil(k_i+\delta_i)/2\rceil-1}{4}
+   \right\rceil\ge\sum_i(k_i+1).
+\]
+The last inequality uses $\lceil(k_i+\delta_i)/2\rceil\ge
+4(1+\delta_i)$. Request $k_i+1$ representatives on each
+member. The proof of Theorem~\ref{nine} gives one simultaneous
+deletion on each. Every cycle in the extension would project
+to a surviving directed cycle, which proves the last assertion.
+\end{proof}
+
+\paragraph{Arbitrary branching.}
+Start with any finite loopless directed graph and replace
+each arc by a directed path of length seventeen, using distinct
+new internal vertices. Take the middle fifteen arcs on each
+path. These satisfy Theorem~\ref{paths} and every directed
+cycle contains at least one of them. The original graph
+can be complete in both directions. In particular the cycles
+to be eliminated can share arbitrarily many vertices and
+arcs. The terminal lists need only satisfy \eqref{cut}.
+The theorem also works if only a set of arcs hitting all
+directed cycles is subdivided in this way.
+
+\section{Why the choice of matching matters}\label{obstruction}
+\begin{proposition}\label{manyforced}
+Fix $k\in\{2,4,6\}$ and $s\ge2$. Put
+$t=\lceil(sk/2-1)/4\rceil$. There is an instance satisfying
+\eqref{cut} with $s$ disjoint cycles of length $2k$ and a
+perfect matching $M$ of $K$ such that
+\begin{enumerate}
+\item no alternating cycle is forced individually,
+\item the minimum number of cycles in an extension of $M$
+is exactly $s-t$,
+\item another perfect matching has an acyclic extension.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write each cycle as a cyclic succession of $k/2$ groups
+$x,y,u,v$ in this order. Take $xy,uv$ in $M$. Give
+all $x,y$ vertices a common pool of $t$ terminals and no
+other terminal neighbors. Give each $u,v$ vertex four private
+terminals. There are no further edges.
+
+For \eqref{cut}, a nonempty set of $x,y$ vertices meeting $j$
+pairs has $j$ components and exactly $2j+t$ external neighbors.
+Each pair met supplies two distinct neighbors, including
+the missing mate if only one vertex was taken. The score is
+$j-4t\le1$. Adding a vertex of type $u,v$ gains at most
+one component and at least three external neighbors, hence
+decreases the score. This also handles sets starting from
+the empty set.
+
+If a cycle is absent from an extension, at least one of
+its $x,y$ vertices uses a pool terminal. Indeed every edge
+outside $M$ on the cycle has one such end. Thus at most $t$
+cycles can be absent. Conversely, on any $t$ chosen cycles
+delete one $yu$ edge each, attaching $y$ to a distinct pool
+terminal and $u$ to a private terminal. Keep the other
+cycles intact. Finally deleting a single $uv$ edge on each
+cycle and attaching its ends to private terminals gives
+an acyclic extension of the other perfect matching.
+\end{proof}
+
+Thus Theorem~\ref{nine} gives the exact guarantee for these
+three lengths. Taking $k=6$ and $s=4$ shows that fourteen
+cannot be lowered to twelve.
+
+\paragraph{No terminal contacts.}
+For squares one can also require that no cycle vertex sees
+any terminal. Put $t=\lceil(s-1)/4\rceil$ and use two pools
+of $t$ new constrained vertices, one pool for all $x$ vertices
+and the other for all $y$ vertices. Use four private new
+constrained neighbors for each $u,v$ vertex. Place every
+new neighbor $w$ in the appropriate opposite part, give
+it a private mate $w'$ in $M$ and give each of $w,w'$
+four private terminals. The preceding cut verification on
+old vertices still works, with at least $t$ pool neighbors.
+Adding new vertices can only decrease the score.
+
+No alternating cycle visits a new vertex, since its matching
+edge has a leaf of $K$ at one end. At most $2t$ squares
+can be absent. This is attained by deleting $yu$ on $t$
+squares and $vx$ on $t$ others, attaching the exposed ends
+to distinct new neighbors. Complete each used matching
+edge $ww'$ by attaching $w'$ to a terminal, and each unused
+one by attaching both ends to terminals. Changing the square
+matchings again permits all squares to be opened at $uv$.
+Thus even with no contacts the minimum cycle count for a
+prescribed matching can grow without bound.
+
+\section{Opening every prescribed cycle, including squares}\label{variable}
+The obstruction in Proposition~\ref{manyforced} depends on
+keeping $M$. We now allow a matching edge to be deleted on
+each of some cycles. A \emph{completion} is a spanning subgraph
+of degree two on $D$ and at most one on $L$, possibly with
+cycles, with no requirement on its matching.
+
+\begin{theorem}\label{all}
+For any family of vertex-disjoint $M$-alternating cycles
+of arbitrary lengths there is a completion omitting an edge
+of every member. It contains all of $M$ except possibly
+one edge per specified cycle. There are no restrictions on
+edges between the cycles, terminal sharing or distances.
+\end{theorem}
+\begin{proof}
+We first choose $k_i$ vertices on each cycle of length $2k_i$
+so that both colors occur on each and the entire choice is
+independent in Lemma~\ref{matroid}. Request $\lfloor k_i/2\rfloor$
+vertices of each color, and for odd $k_i$ one further
+vertex of either color. For any sublist, the union $Z$ of
+available vertices consists of full color classes of individual
+cycles. Each such class on cycle $i$ contributes at most
+$k_i/2$ requests on average, since a flexible request includes
+both classes.
+
+For every $U\subseteq D$ and each included class, let $m$
+be its number of vertices in $U$. The contribution to
+$d(U)+|Z\setminus U|$ from its missing vertices and consecutive
+pairs is at least
+\[
+        k_i-m+\max(0,m-k_i/2)\ge k_i/2
+\]
+by Lemma~\ref{surplus}. We may discard the nonnegative
+$\eta$ terms. Summing proves the required rank inequalities.
+Choose independent representatives as in Theorem~\ref{nine}.
+A set of $k_i$ vertices with no adjacent pair on a cycle of
+length $2k_i$ must take alternate vertices, hence just one color.
+Choose an adjacent pair among the representatives on each cycle.
+
+Let $P$ be the chosen edges outside $M$ and $F$ the chosen
+edges in $M$. Delete $P$ from $H$. Give each endpoint
+of $F$ one extra request. For $U\subseteq D$ the receiver
+loss from $P$ is at most $|U\cap V(P)|$, and the number of
+extra requests is $|U\cap V(F)|$. Their sum is at most
+$d(U)$ by \eqref{extra}. Thus $d_P(U)\ge |U\cap V(F)|$.
+Apply Lemma~\ref{hall}.
+\end{proof}
+
+\begin{corollary}\label{any}
+Take any collection of vertex-disjoint cycles of $K$ and
+any matching $N$ on the remaining vertices. There is a
+completion containing $N$ and omitting an edge from every
+cycle in the collection. In particular this applies to
+the cycles of \emph{any} completion.
+\end{corollary}
+\begin{proof}
+Enlarge $N$ by alternate edges on each cycle to get $M$.
+The proof of Theorem~\ref{all} uses no maximality of $M$.
+In detail, Lemmas~\ref{surplus} and~\ref{hall} hold for
+arbitrary matchings, so the matroid rank formula and the
+consecutive-pair count do as well. The chosen omitted edges
+all lie on the specified cycles.
+\end{proof}
+
+\begin{corollary}\label{recombine}
+Suppose $M$ is perfect and all its alternating cycles are
+pairwise vertex-disjoint. Apply Theorem~\ref{all} to all
+these cycles. If $f$ matching edges were dropped, at most
+$\max(0,f-1)$ cycles remain. If the directed graph of Section~\ref{overlaps}
+becomes a forest on contracting its strongly connected
+components and forgetting directions, no cycle remains.
+Here we keep parallel edges between components.
+\end{corollary}
+\begin{proof}
+In the directed graph of Section~\ref{overlaps}, each
+nontrivial strongly connected component is just one directed
+cycle. Indeed each of its arcs lies on a directed cycle, and
+any additional arc would force two cycles sharing a vertex.
+Consequently a surviving cycle in $K$ cannot lie within a
+single component, since the only possible cycle there has
+been opened.
+
+Order the components topologically. On any remaining cycle
+consider its earliest component. Each crossing edge there
+uses an $A$ vertex inside that component. Inside the component
+the cycle uses equal numbers of internal edge ends in the two
+colors. Hence the number of $A$ vertices of the cycle there
+strictly exceeds the number of $B$ vertices there. Every
+retained matching edge accounts for one of each color,
+so the cycle must contain the $A$ end of a dropped matching
+edge. Similarly the latest component supplies the $B$ end
+of a dropped matching edge. Distinct cycles use distinct such
+$A$ ends. The last component with a dropped edge cannot
+supply an earliest component, proving the count. Finally any
+cycle using crossing edges would give a nonempty closed
+trail after contraction, impossible in a forest.
+\end{proof}
+
+\paragraph{Charging the changes only to short cycles.}
+The two transversal arguments can be combined. In the setting
+of Corollary~\ref{recombine} let $s$ be the number of cycles
+and $a$ as in Theorem~\ref{nine}. One can take $f\le s-a$.
+To see this, request the balanced $k_i$ vertices of
+Theorem~\ref{all} and one additional vertex of either color
+on every cycle. Make $s-a$ free dummy elements available to
+the additional requests only. For a sublist, let $I$ be
+the cycles on which it includes an additional request.
+On these cycles both colors are present. On all others
+use the half-class bound of Theorem~\ref{all}. On $I$ use
+the estimate from Lemma~\ref{unions}, retaining the $\eta$
+terms for those cycles alone. When $I\ne\varnothing$ the
+gain above $\sum_{i\in I}k_i$ together with the dummies is
+at least $|I|$ by Theorem~\ref{nine}. This proves the rank
+inequalities. Whenever the additional request received
+a real vertex, choose a pair outside $M$. Only cycles
+using dummies may lose a matching edge.
+In particular $s-a\le1$ suffices for feasibility.
+
+\section{Preventing replacement cycles along paths}
+There is also a way to dispense with the contraction of a
+maximum matching altogether. We give a sufficient condition
+directly in the original constrained graph.
+
+\begin{theorem}\label{undirected}
+Suppose $K$ contains vertex-disjoint paths of at least
+$21$ vertices each, such that every cycle of $K$ contains
+all edges of some one of the paths. Then $G$ is feasible.
+\end{theorem}
+\begin{proof}
+Keep only $21$ consecutive vertices on each path and put
+$M=\varnothing$. We will use Lemma~\ref{matroid} for the
+function of Section~2. On each path request five vertices
+in each color and a further vertex of either color.
+
+For a sublist, its union $Z$ consists of color classes
+of individual paths. For each included class of size
+$h\in\{10,11\}$, let $m$ count the members in a set $U$.
+Every consecutive pair of these positions in the class
+order with both positions in $U$ puts the intervening
+vertex in $B_2(U)$. No two such contributions coincide.
+The class also contributes $m$ to the block count of the
+corresponding set in Lemma~\ref{surplus}. With the rounding
+loss of $1/4$ taken just once overall, the lower bound on
+$d(U)+|Z\setminus U|$ therefore includes per class
+\[
+ h-m+\max(0,m-(h+1)/2)+m/8
+ \ge (h-1)/2+\lceil(h+1)/2\rceil/8.
+\]
+For $h=10$ this gives $5+1/4$, for $h=11$ it gives
+$5+3/4$. Thus one class pays for five requests, two
+classes on a path pay for eleven. After the overall loss
+of $1/4$, integrality still gives the desired bound.
+Choose independent representatives by the argument of
+Theorem~\ref{nine}.
+
+Eleven independent vertices of a path on $21$ vertices
+would have to occupy precisely the odd positions. The
+representatives include both colors, so choose an adjacent
+pair on each path. Delete the resulting matching $P$.
+In the flow inequality each removed edge reduces the
+capped count by at most one per endpoint in $U$. By
+\eqref{extra}, $d_P(U)\ge0$ for every $U$. Lemma~\ref{hall}
+therefore supplies the required degrees in $G-P$. There is
+no cycle left in $K-P$, and terminals have degree at most one.
+\end{proof}
+
+\begin{corollary}\label{cactus}
+If $K$ is a cactus with every cycle of length at least $22$,
+then $G$ is feasible. Cycles may meet at arbitrary cut
+vertices, and the number of cycles through a vertex is
+unbounded.
+\end{corollary}
+\begin{proof}
+A cactus is a graph in which each edge lies on at most one
+simple cycle. In each component root the block-cut tree.
+Each cycle block has at most one vertex toward the root,
+and all shared vertices further down belong to this block
+in preference to its descendants. Remove the vertex toward
+the root from each cycle, or any one vertex of a root cycle.
+The remaining paths are disjoint. Each has at least $21$
+vertices and the only cycles are the original cycle blocks.
+Apply Theorem~\ref{undirected}.
+\end{proof}
+
+\section{Retaining edges at shared vertices}
+A different use of the rank inequality protects vertices
+that lie on many cycles. Fix any matching $M$ and a family
+of disjoint alternating cycles. On each cycle of length
+$2k$ write its edges outside $M$ as $a_i b_i$, with
+$b_i a_{i+1}\in M$, subscripts cyclic. Specify some matching
+edges as protected.
+
+\begin{theorem}\label{root}
+On each cycle either protect no edge, or leave at least
+four cyclically consecutive matching edges unprotected.
+There is a completion opening every specified cycle,
+retaining all protected edges and dropping at most one
+edge of $M$ per specified cycle. All other edges of $M$
+are retained.
+\end{theorem}
+\begin{proof}
+For cycles with no protected edge use the requests from
+Theorem~\ref{all}. On every other cycle renumber so that
+$b_i a_{i+1}$ for $1\le i\le4$ are unprotected.
+Ask for $k-2$ arbitrary vertices and one vertex from each of
+\[
+         \{b_1,b_2,b_3\},\qquad \{a_3,a_4,a_5\}.
+\]
+In a sublist with any arbitrary request this cycle supplies
+both full color classes and pays for all $k$ requests as
+before. Otherwise each included triple pays for one request.
+Indeed, if $m$ members of a triple lie in $U$, the contribution
+from missing vertices and consecutive pairs to
+$d(U)+|Z\setminus U|$ is at least
+$3-m+\max(0,m-2)\ge1$. This proves all rank inequalities
+even in a mixture of the two types of cycles.
+
+Choose independent representatives. If a pair $a_i,b_i$
+is chosen we can delete that edge. Otherwise exactly one
+of each pair is chosen. Some $b_i$ is chosen with $i\le3$
+and some $a_j$ with $j\ge3$, where the two indices cannot
+coincide. In moving from $i$ to $j$ the choices change
+from $b$ to $a$ at least once. That gives an unprotected
+matching edge with both endpoints chosen. Finish as in
+Theorem~\ref{all}.
+\end{proof}
+
+\begin{corollary}\label{flowers}
+In a bipartite $K$ select disjoint cycles. Suppose each
+unselected cycle contains a vertex of a selected cycle
+where neither edge of the selected cycle is used by the
+unselected one. Designate one such vertex per unselected
+cycle. On each selected cycle with designations, suppose
+there are eight consecutive vertices without designations.
+Then $G$ is feasible.
+\end{corollary}
+\begin{proof}
+Take alternate edges of each selected cycle so as to match
+the eight consecutive vertices among themselves. Protect
+the matching edges at designated vertices. The four edges
+on the eight vertices are unprotected. By Theorem~\ref{root}
+we can open all selected cycles while retaining a matching
+edge at each designated vertex. An unselected cycle would
+give degree at least three at its designated vertex.
+\end{proof}
+
+In particular, for a cactus choose any maximal set of disjoint
+cycles. All other cycles meet these, and at each meeting
+the two cycles use different edges. If every selected cycle
+with a meeting has an interval of eight vertices free of
+meetings, the result applies with no length restriction on
+the unselected cycles. For example, arbitrarily many squares
+can share a common vertex with a single ten-cycle, with
+arbitrary terminal lists subject to \eqref{cut}.
+
+\section{Cycles through one vertex}\label{onevertex}
+\begin{lemma}\label{reserve}
+Fix $x\in D$. At most one neighbor of $x$ in $K$ needs
+to be specified so that any two distinct neighbors in $K$
+including that one, if specified, can be used at $x$ in
+a completion. Moreover, if the chosen neighbors are
+$u,v$ and $P$ is a simple $u,v$ path in $K-x$, we may
+also require any one edge $wz$ of $K-x$ where $w$ is internal
+to $P$ and $z$ is outside $P$.
+\end{lemma}
+\begin{proof}
+Specify a neighbor $a$ in either of the following cases.
+\begin{enumerate}
+\item $a$ has degree two in $G$.
+\item There is an edge $ab$ of $K-x$ with
+$N_G(\{a,b\})=\{x,t\}$, where $t$ is a terminal adjacent
+to both $a$ and $b$.
+\end{enumerate}
+In the second case $b$ has degree two and its only
+constrained neighbor is $a$. Since two nonadjacent
+constrained vertices cannot both have degree two, the
+first case gives at most one vertex, the second gives
+at most one vertex, and any simultaneous specifications
+must agree.
+
+Remove $x$ and prescribe degree one at $u,v$ and degree
+two elsewhere on the remaining constrained set. Use
+$M=\varnothing$ or $M=\{wz\}$ when that edge is required.
+In the notation of Section~2 exclude $u,v$ from $J_0$,
+keeping them as singleton blocks. Thus their demands and
+receiver limits are both one. The flow proof of
+Lemma~\ref{hall} applies verbatim if $d(U)\ge0$ for every
+$U$ in this modified problem. We can then restore $xu,xv$.
+
+Repeat the proof of Lemma~\ref{surplus} with the modified
+data. In the bound for $S=S_A$ and $Y=S_A\cup W_B$,
+replace $\eta(S)$ by
+\[
+    \epsilon_A=|N_{G-x}(Y)|-2n(S)+|S\cap\{u,v\}|.
+\]
+Indeed the upper bound for neighbors supplied only by $M$
+is now $2n(S)-p_0(S)-b(S)-|S\cap\{u,v\}|$. Define
+$\epsilon_B$ symmetrically. The result is
+\[
+    2d(U)\ge b(S_A)+b(S_B)+\epsilon_A+\epsilon_B+|B_2(U)|.
+\]
+Since $c(K[Y])=n(S)$ and removing $x$ loses at most one
+neighbor, each $\epsilon$ is at least $-1$. Equality requires
+one block, a single external neighbor in $G-x$, and no
+$u,v$ in $Y$. Such a $Y$ cannot contain $w$, since the
+two directions along $P$ to $u,v$ would give two external
+neighbors. Hence its $S$ is a singleton, even if $M$
+is nonempty.
+
+If $d(U)<0$, both $\epsilon$ terms must equal $-1$ and
+both $S$ sets are singletons. If $U$ has one vertex,
+it has degree two in $G$ and sees $x$, so was specified,
+a contradiction. Otherwise $U$ consists of the ends of
+an edge of $H$, one of each color. If one end is $z$,
+the other is unmatched, so the $Y$ formed from the singleton
+$z$ contains both. If neither is matched both corresponding
+sets $Y$ contain both. In either case the pair has exactly
+two external neighbors in $G$, one being $x$. Call its
+end adjacent to $x$ by the name $a$, the other $b$.
+The second external neighbor must see $b$ since $d_G(b)\ge2$.
+If it misses $a$ then $a$ has degree two. Otherwise it
+must be a terminal by bipartiteness. In both cases $a$
+was specified, again impossible.
+\end{proof}
+
+\begin{corollary}\label{branching}
+Suppose $K-x$ is a forest. If the neighbors of $x$ lie in
+more than one component of $K-x$, or if in a single tree
+they do not all lie on a path, then $G$ is feasible.
+\end{corollary}
+\begin{proof}
+Choose two neighbors as in Lemma~\ref{reserve}, in different
+components if possible. A cycle in the completion would have
+to pass through $x$ and use both chosen edges, impossible
+in that case. Otherwise the minimal subtree containing all
+neighbors has a branch vertex. Choose a path between two
+neighbors through a branch vertex with a third branch
+outside the path. Any specified neighbor has degree at most one in
+$K-x$ by the two rules, so can be taken as one endpoint.
+Force an edge into that third branch by Lemma~\ref{reserve}.
+The unique path between the chosen neighbors cannot occur
+in the completion, by the degree bound at the branch vertex.
+\end{proof}
+
+\section{Verification and scope}
+Run \texttt{python3 toughness/check\_interacting.py} from the
+repository root. For every subgraph of $K_{2,2}$ and three
+labelled terminals, enumerate all terminal lists and keep
+the $729$ instances satisfying \eqref{cut}. Test
+Lemma~\ref{surplus} on every subset for all $5{,}103$
+matchings of these instances, including the empty matching.
+
+A second test starts with two alternating squares, adds
+cross edges and terminal lists, and optionally adds one
+unmatched vertex. There are eight terminals. The program
+uses seed $9368$ and includes one prescribed instance of
+the obstruction for each size. It checks \eqref{cut} before
+testing any conclusion. On the $497$ accepted instances with
+eight constrained vertices and $377$ with nine, it compares
+the flow inequalities against direct enumeration of internal
+edges and terminal assignments. The $13{,}984$ comparisons
+cover every subset of the four nonmatching square edges as
+forbidden edges. The program also checks $13{,}354$ pairs
+of deletions certified by the matroid, this time allowing
+matching edges to be removed. Two instances require a change
+of matching to omit both specified squares. Across both test
+families a separate enumeration checks Lemma~\ref{reserve}
+for $20{,}497$ neighbor pairs and $51{,}489$ additional branch
+edges. These counts include only branches at internal
+vertices of the relevant paths.
+
+\paragraph{What remains.}
+Lemma~\ref{hall} with $E=F=\varnothing$ shows that every
+matching of a bipartite $K$ extends to the stated degrees.
+Corollary~\ref{any} excludes all the cycles of any one completion
+in a new completion. A replacement cycle may use pieces
+of several old cycles or paths. Even a strict decrease for
+one step in Corollary~\ref{recombine} does not justify
+iteration, since the new completion may no longer contain
+a perfect matching. A general argument excluding these
+replacements is missing. For example, when $K-x$ is a forest
+and all neighbors of $x$ lie on a single path, the branch
+argument alone gives no choice of a third branch. Forcing
+an edge at a chosen endpoint would require an additional
+argument, since it would prescribe both edges there. The examples in
+Section~\ref{obstruction} admit feasible forests and therefore
+give no counterexample to the path-cover inequality.
+
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{last}\repo{uncontact}{Opening alternating cycles without terminal contacts.}
+\end{thebibliography}
+\end{document}
