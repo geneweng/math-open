@@ -1,0 +1,855 @@
+% Run twice from the repository root
+% pdflatex -output-directory=output/pdf -jobname=toughness_returns toughness/returns.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.0in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Overlapping return paths in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Overlapping return paths}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/fb5c82d/toughness/#1.tex}{#2}}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Overlapping return paths in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+In the bipartite endpoint problem, any specified constrained
+vertex can be kept off every cycle of a completion.
+This proves the desired linear forest exists when there
+are no two vertex-disjoint constrained cycles, even if the
+cycles have no common vertex. We can also include any number
+of Hamiltonian components sharing the terminals. If the two edges at the
+vertex must be kept, a cycle of length at least eighteen
+in one completion suffices to obtain another completion
+with no return at that vertex. The argument uses an
+assignment matroid on a longest return and two applications
+of the component inequality. The full $9/4$ conjecture
+remains open here.
+\end{abstract}
+
+\section{The endpoint problem}
+For a nonempty finite simple graph $G$, write $p(G)$ for
+the minimum number of paths in a spanning linear forest
+and $c(G)$ for its number of components. The conjecture is
+\[
+    \max_{S\subseteq V(G)}\bigl(9c(G-S)-4|S|\bigr)\ge4p(G)+1.
+\]
+In the equivalent universal endpoint problem \cite{capacity}
+there is a partition into constrained vertices $D$ and
+terminals $L$. Delete edges inside $L$ and set $K=G[D]$.
+Use external neighborhoods. The hypothesis is
+\begin{equation}\label{cut}
+    9c(K[Y])-4|N_G(Y)|\le1\qquad (Y\subseteq D).
+\end{equation}
+The target is a spanning linear forest giving every
+constrained vertex degree two. We call this feasibility.
+A completion gives those same degrees, has degree at most
+one on $L$, and may have cycles.
+
+Here $K$ is bipartite with colors $A,B$. Fix $x\in A$ and
+two distinct neighbors $u,v\in B$ for which a completion
+using $xu,xv$ exists. Put
+\[
+ R=\{u,v\},\qquad J=K-\{x,u,v\},\qquad H=G-x.
+\]
+In $H$ require degree one at $u,v$, two on $V(J)$, and
+at most one at terminals. Such a subgraph will be called
+a reduced completion. It corresponds to a completion with
+the fixed pair. We want the two vertices of $R$ on
+different paths. Equivalently no cycle passes through $x$
+after inserting $xu,xv$. Cycles elsewhere are a separate
+issue. A single specified return path of length at least
+four can always be broken \cite[Theorem~1]{previous}.
+
+\section{Where a return path can survive}
+Fix a maximum matching $M$ of $J$. Let $I$ be the vertices
+of $J$ that it misses. At a vertex of $I$ we need two
+edges, whereas every other constrained vertex in $H$
+needs one edge beyond $M$.
+
+\begin{lemma}\label{one}
+In a reduced completion containing $M$, every cycle alternates
+with $M$. If $u,v$ lie on the same path then this path
+contains exactly one vertex of $I$. That vertex is in $A$
+and is joined to both ends by paths alternating between
+edges outside and inside $M$, starting and ending outside.
+\end{lemma}
+\begin{proof}
+Between any two consecutive unmatched vertices of $J$
+along a cycle or path the edges form an augmenting path
+in $J$, which is impossible. A cycle with one unmatched
+vertex would have odd length. A path between $u,v$ has
+even length since both are in $B$. Its odd number of
+internal vertices cannot all be covered by $M$. The
+alternation assertion and the color follow immediately.
+\end{proof}
+
+\begin{lemma}\label{extend}
+Every matching $M$ of $J$ maximal under inclusion lies in a
+reduced completion.
+\end{lemma}
+\begin{proof}
+Keep $M$ and form $H-M$. Duplicate every vertex of $I$
+into two independent copies with the original neighbors.
+No two vertices of $I$ are adjacent. We seek a matching
+covering the constrained vertices of this copied graph.
+It suffices to verify the open-neighborhood Hall inequality
+for independent constrained subsets. Indeed, for any subset
+the nonisolated vertices account for themselves and the
+isolates have their neighbors outside. An injective choice
+of neighbors given by Hall decomposes into directed paths
+ending at terminals and even directed cycles, including
+digons. Take alternate edges on each path starting at its
+source and a perfect matching on each cycle. On identifying
+copies no edge repeats, since no neighbor of a copied vertex
+was copied.
+
+Project an independent set to $U$ before copying. It
+meets $m$ blocks, one per matching edge or single unmatched
+vertex, where $u,v$ also count as singleton blocks. In $K$
+the set induces just isolated vertices and matched pairs,
+so $c(K[U])=m$. Let $r$ count matching edges met once.
+At most $2m-r-|U\cap R|$ copies are requested. By
+\eqref{cut}, at least
+\[
+       2m+\lceil(m-1)/4\rceil-1-r
+\]
+neighbors remain after losing $x$ and the possible $r$
+mates. This suffices for $m\ge2$ or $U\cap R\ne\varnothing$.
+For one block outside $R$, a singleton before copying has
+two neighbors in $H$ by the assumed reduced completion,
+losing at most one for a matched vertex. A full pair
+has at least two external neighbors in $H$. If there
+were just one, both vertices would have to use the pair
+edge and connect to this same neighbor. It would have
+to be a terminal by bipartiteness, contrary to terminal
+capacity one. This proves the Hall inequality.
+\end{proof}
+
+\begin{corollary}\label{easy}
+Suppose $J$ has a matching covering $A\setminus\{x\}$.
+Then there is a completion with the prescribed pair and
+no cycle through $x$. If such a matching has no alternating
+cycle, there is an acyclic completion.
+\end{corollary}
+\begin{proof}
+The matching is maximum. Apply Lemmas~\ref{one} and
+\ref{extend}. In the last assertion all other cycles are
+excluded by alternation.
+\end{proof}
+
+\section{Requiring terminal edges at the unmatched vertices}
+We record an exact test of a sufficient condition. Let
+$H_M$ be the copied graph in Lemma~\ref{extend}.
+For each $a\in I\cap A$ restrict one copy of $a$ to its
+terminal neighbors. Keep the other copy unchanged. Let
+$L(X)$ be the terminal neighbors of $X$ in $G$.
+
+\begin{theorem}\label{special}
+For a fixed maximum matching $M$ of $J$, a reduced completion
+containing $M$ with a terminal edge at every $a\in I\cap A$
+exists if and only if
+\begin{equation}\label{test}
+  |\Gamma_M(U)\cup L(X)|\ge |U|+|X|
+\end{equation}
+for every independent set $U$ of unrestricted constrained
+copies in $H_M$ and every $X\subseteq I\cap A$. Here
+$\Gamma_M$ counts all neighbors of those copies after
+the restriction. Such a completion separates $u,v$.
+\end{theorem}
+\begin{proof}
+The independent constrained sets in the restricted graph
+are exactly the unions of such a set $U$ and the restricted
+copies indexed by $X$. The latter are adjacent only to
+terminals. Thus \eqref{test} is precisely the independent
+set test of Lemma~\ref{extend}. Matching the copies and
+identifying them gives the asserted completion. Conversely
+we can always give the required terminal edge to the
+restricted copy, providing a matching. Lemma~\ref{one}
+excludes a return since the unmatched vertex on it would
+need both its incidences within the return.
+\end{proof}
+
+\section{An exact two-color test}
+We now allow all matchings to vary. In the following
+criterion, $M$ need not have maximum size. Write
+$D'=D\setminus\{x\}$ and let $\Gamma_{H-M}$ denote the
+union of open neighborhoods in $H-M$, with no copying.
+
+\begin{theorem}\label{exact}
+A reduced completion separating $u,v$ exists if and only
+if there is a matching $M$ in $J$ such that, writing
+$I=V(J)\setminus V(M)$, we have
+\begin{equation}\label{two}
+   |\Gamma_{H-M}(U)\cup L(X)|\ge |U|+|X|
+\end{equation}
+for every independent $U\subseteq D'$ in $H-M$ and every
+$X\subseteq I$.
+\end{theorem}
+\begin{proof}
+Color the edges of a separating reduced completion alternately
+red and blue, starting with red at each of $u,v$. The paths
+are distinct and the cycles even. Let $M$ be the blue edges
+internal to $J$. All vertices of $I$ use blue terminal edges.
+The red edges constitute a matching covering $D'$ in $H-M$.
+Those edges avoid the terminals used in blue, giving
+\eqref{two}.
+
+Conversely add one extra vertex for each $z\in I$ to $H-M$,
+adjacent just to the terminal neighbors of $z$. Demand a
+matching covering $D'$ and these extra vertices. By the
+independent set argument of Lemma~\ref{extend}, the exact
+criterion for that matching is \eqref{two}. Give the edges
+at the extra vertices to their originals in blue, keep the
+other matching edges in red and insert $M$ in blue.
+The two matchings share neither an edge nor a terminal.
+This gives the required degrees. Any $u,v$ path would have
+even length, yet its colors would alternate starting and
+ending in red.
+\end{proof}
+
+\section{Extending a longest return}
+Choose a reduced completion whose $u,v$ path $P$ has the
+largest possible number $n=2k+1$ of vertices, among those
+with such a path. If there is none we are done. Put
+$C=V(P)$ and $W=D'\setminus C$. In the chosen completion
+$P$ is an entire component, so the remaining edges give
+the required degrees on $W$ using just $W\cup L$.
+
+For $U\subseteq W$, $T\subseteq C$, set
+\begin{align*}
+ g(U,T)&=\sum_{z\in W\cup L}
+ \min\{r_z, |N_H(z)\cap(U\cup T)|\}-2|U|,\\
+ r_z&=2\quad(z\in W),\qquad r_z=1\quad(z\in L).
+\end{align*}
+In particular $g(U,\varnothing)\ge0$, by sending one unit
+from each constrained end of each edge of the outside
+completion to the opposite end.
+Call $S\subseteq C$ independent for the following assignment
+if each vertex of $S$ can send one unit and each of $W$ two
+to neighbors in $W\cup L$, with capacities $r_z$ and at
+most one unit per ordered edge.
+
+\begin{lemma}\label{rank}
+These independent sets form a matroid, with rank on
+$Z\subseteq C$ given by
+\[
+   R(Z)=\min_{U\subseteq W,\,T\subseteq Z}
+               \{g(U,T)+|Z\setminus T|\}.
+\]
+If two consecutive vertices of $P$ are independent, there
+exists a reduced completion separating $u,v$.
+\end{lemma}
+\begin{proof}
+Use a network with one node per sender, one per receiver,
+a unit arc per permitted ordered edge, and the stated
+demands and capacities on source and sink arcs. For sender
+set $U\cup T$ on the source side, the least cut capacity
+is $2|W|+g(U,T)+|Z\setminus T|$, by placing each receiver
+on its cheaper side. Start with a flow satisfying $W$.
+Augmenting from the remaining senders leaves all filled
+source arcs full. Thus a maximum independent subset
+has the displayed size by integral max-flow min-cut.
+Starting instead with a maximal independent subset gives
+the same conclusion, since any augmentation enlarges it.
+This proves the matroid assertion.
+
+Suppose $p,q$ are consecutive and independent. In the
+graph on $W\cup L\cup\{p,q\}$ delete $pq$. The assignment
+still works and does not use either $p$ or $q$ as a
+receiver. Allowing them to receive one unit each, we can
+apply the degree realization argument of
+\cite[Lemma~2]{previous}. For clarity, make a copy for
+each outgoing choice, assign incoming choices to different
+copies and put each pair of opposite choices on the same
+two copies. The resulting directed paths end in terminals
+and directed cycles are even. Keep alternate edges starting
+at each source and take a perfect matching around each
+cycle. Opposite choices form a digon and contribute just
+one edge. This realizes degree one at $p,q$ and two on
+$W$ with terminal degrees at most one.
+
+Insert all edges of $P$ except $pq$. If the two pieces
+reconnect, the connecting path uses at least one vertex
+of $W$, since $pq$ is absent and terminals have degree
+at most one. The resulting return contains strictly more
+vertices than $P$. Maximality excludes it.
+\end{proof}
+
+\begin{lemma}\label{count}
+Write $P$ as $b_0,a_1,b_1,\ldots,a_k,b_k$. Let
+$T\subseteq C$, $U\subseteq W$, $V=U\cup T$, and let $I$
+be the isolates of $H[V]$. Put $Q=V\setminus I$ and
+$S_A=I\cup(Q\cap A)$, $S_B=I\cup(Q\cap B)$. Write
+$\eta(s)=\lceil(s-1)/4\rceil$. For a color $i$ and the
+opposite color $j$, let $F_j$ consist of the vertices of
+$Q\cap W\cap j$ with just one neighbor in $V$. Set
+$Y_i=S_i\cup F_j$ and
+\[
+   e_i=|N_G(Y_i)\cap(C\cup\{x\})\cap i|,\qquad
+   h=|\{w\in W:|N_H(w)\cap V|\ge2\}|.
+\]
+Then
+\begin{align}
+ 2\big(g(U,T)+|C\setminus T|\big)
+ \ \ge\ 2k+\eta(|S_A|)+\eta(|S_B|)
+          +h+2|I\cap C|-e_A-e_B.\label{lower}
+\end{align}
+\end{lemma}
+\begin{proof}
+Each $S_i$ is independent and adding $F_j$ preserves its
+component count. Thus $|N_G(Y_i)|\ge 2|S_i|+\eta(|S_i|)$.
+There are at most $k+1+e_i$ neighbors in $C\cup\{x\}$.
+Let $E$ be the union of open neighborhoods of $V$ restricted
+to $W\cup L$. In the sum of the two external neighborhoods
+on $W\cup L$ the vertices of $Q\cap W$ count at most once
+each, and those in $F_A\cup F_B$ count zero times. Hence
+\[
+ 2(|S_A|+|S_B|)+\eta(|S_A|)+\eta(|S_B|)
+ \le 2|E|-|Q\cap W|-|F_A|-|F_B|+2k+2+e_A+e_B.
+\]
+Use $g=|E|+h-2|U|$,
+$|S_A|+|S_B|=|U|+|T|+|I|$ and
+$|F_A|+|F_B|\ge |Q\cap W|-h$ to obtain \eqref{lower}.
+\end{proof}
+
+\section{A bound independent of the intersections}
+The following argument counts the successors of vertices
+that can send a unit into the outside graph. Two parallel
+elements of a matroid are two nonloops of joint rank one.
+
+\begin{theorem}\label{long}
+If any completion with the prescribed pair has a cycle
+through $x$ of length at least $18$, some completion with
+that pair has no cycle through $x$. There is no condition
+on how different returns intersect.
+\end{theorem}
+\begin{proof}
+Suppose that every reduced completion connects $u$ to $v$.
+Take $P$ longest as above. In the matroid of Lemma~\ref{rank},
+let $s$ be the number of singleton parallel classes, $q$
+the number of classes of size at least two, and $r=s+q$.
+Thus the nonloops are partitioned into $r$ classes, with
+independent pairs exactly the pairs in different classes.
+
+\paragraph{A common witness.}
+Let $T$ be all of $C$ except the $s$ elements in singleton
+classes. There is $U\subseteq W$ such that $g(U,T)\le q$.
+Indeed each loop individually has a witness of cost zero
+in the rank formula. Each nonsingleton class has rank one,
+and a minimizing set of senders in the formula for that
+class must include the entire class. Omitting two costs
+at least two, while omitting one costs one plus at least
+one for the remaining nonloops. Unite all these witnesses.
+The function $g$ on the combined sender set is submodular,
+being a sum of counts capped at constant capacities minus
+a modular term. It is nonnegative, so the union costs at
+most the sum.
+
+Use the notation of Lemma~\ref{count} for this $U,T$.
+Each vertex counted by $e_A+e_B$ is outside $T$, since
+a vertex of $T$ of color $i$ belongs to $Y_i$. Therefore
+$e_A+e_B\le s+1$. With $E_0=\eta(|S_A|)+\eta(|S_B|)$,
+\eqref{lower} yields
+\begin{equation}\label{upper}
+       h+E_0\le 2q+3s-2k+1.
+\end{equation}
+In particular $r\ge1$.
+
+\paragraph{Successors.}
+Write $P=p_0\ldots p_{2k}$, with $p_0=u$. Let $Z$ be the
+set of $p_{i+1}$ for which $0\le i<2k$ and $p_i$ is a nonloop.
+Consecutive nonloops must be parallel by Lemma~\ref{rank},
+so $Z\subseteq T$. Put $z=|Z|$ and $b=c(K[Z])$. We have
+\[
+                z\ge s+2q-1,\qquad b\ge r-1 .
+\]
+For the second inequality, successors of nonloops of
+different classes cannot be adjacent. Indeed take such
+nonloops $p_i,p_j$ in path order, $i<j<2k$.
+Since they are independent, $j>i+1$. Delete
+$p_ip_{i+1},p_jp_{j+1}$ and add $p_{i+1}p_{j+1}$ if present.
+This leaves two paths, one from $u$ to $p_i$ and the
+other from $p_j$ back to $p_{i+1}$ and then on to $v$.
+Use the outside realization of Lemma~\ref{rank} at
+$p_i,p_j$, omitting the edge between them. Reconnection
+would again give a longer return. Thus every component
+of $K[Z]$ comes from just one class, and at most one
+class loses all its representatives at the last vertex.
+
+\paragraph{A second cut.}
+In $H[U\cup Z]$ remove the $a$ vertices of $U$ of degree
+at least two. They are counted in $h$, since $Z\subseteq T$.
+Among the remaining vertices of $U$, let $i$ count those
+originally isolated in $H[U\cup Z]$, $d$ those whose sole
+neighbor was removed, $m$ those in isolated pairs within
+$U$, and $y$ those whose sole neighbor belongs to $Z$.
+This partitions $U$, so $|U|=a+i+d+m+y$. The $y$ vertices
+have no neighbors in $U$ and gain at least one unit each
+when $T$ is added to the sender set. Consequently
+$y\le g(U,T)-g(U,\varnothing)\le q$.
+
+Let $Y$ be the remaining vertex set after the removal.
+It has exactly $b+i+d+m/2$ components. Its neighbors on
+$C\cup\{x\}$ number at most $2k+2-z$. Its neighbors
+on $W\cup L$ belong to the set $E$ in Lemma~\ref{count},
+which has size $2|U|+g(U,T)-h$. The $d+m+y$ retained
+vertices of positive original degree are in $E$ and
+cannot count as external neighbors. Applying \eqref{cut},
+\begin{align*}
+  2b+2i+2d+m+\eta(b)
+   &\le 2k+2-z+2|U|+q-h-d-m-y,\\
+  2b+z+\eta(b)
+   &\le 2k+2+q+2a-h+y-d\le 2k+2+2q+h.
+\end{align*}
+With the bounds on $z,b$ this gives
+\[
+    3s+2q-3+\eta(r-1)\le 2k+2+h.
+\]
+Combining with \eqref{upper} cancels all the linear terms
+in the class counts, leaving
+\begin{equation}\label{round}
+              E_0+\eta(r-1)\le6.
+\end{equation}
+Since $|S_A|+|S_B|\ge 2k+1-s$ and $r=s+q$,
+the left side is at least $(2k+q-3)/4$. Thus $k\le13$ before further refinements.
+
+\paragraph{Sharpening the length bound.}
+Put $l=|U|$, $i_0=|I\cap W|$, $p=l+i_0$ and
+$\delta=\mathbf 1_{q>0}$. If $q>0$ then $y\le q-1$.
+Indeed $y=q$ would force $g(U,\varnothing)=0$ and
+all the increase of $g$ on adding $T$ would come from
+the $y$ vertices, one unit each. Each has capacity two
+and no neighbor in $U$, so sees exactly one vertex of
+$T$. Each nonloop in $T$ must give an increase by itself
+at the same $U$, by the rank formula. There are at least
+$2q$ such vertices, impossible. We may therefore subtract
+$\delta$ from the upper bound in the second cut. Hence
+\[
+ h\ge H_0:=\max\{0,3s+2q-2k-5+\eta(r-1)+\delta\},
+ \qquad E_0+\eta(r-1)+\delta\le6.
+\]
+As $|S_A|+|S_B|\ge 2k+1-s+p$, this implies
+\begin{equation}\label{small}
+ 2k+q+p+4\delta\le27,\qquad
+ \left\lceil\frac{2k-s+p-1}{4}\right\rceil
+             \le 2q+3s-2k+1-H_0 .
+\end{equation}
+
+Finally use \eqref{cut} directly on $V\cap A$ and
+$V\cap B$ for $V=U\cup T$. On $C\cup\{x\}$ their
+neighborhoods have total size at most $2k+2$ by color.
+On $W\cup L$ their combined size is at most
+$2|E|-(l-i_0)$, since each nonisolated vertex of $U$
+is counted just once. Thus
+\[
+ 2(2k+1-s+l)+\left\lceil\frac{2k-s+l-1}4\right\rceil
+ \le 2k+2+4l+2q-2h-l+i_0 .
+\]
+Using $l\ge\lceil p/2\rceil$ yields
+\begin{equation}\label{direct}
+ \left\lceil\frac{2k-s+\lceil p/2\rceil-1}4\right\rceil
+       \le 2(r-k-H_0)+p .
+\end{equation}
+There are at least $r-1$ loops separating the parallel
+classes in path order. Thus $2s+3q\le2k+2$.
+For clarity, the entire remaining integer check is given
+below. The last line counts surviving triples for each $k$.
+\begin{verbatim}
+for k = 8,...,13
+    for s,q >= 0 with s+q >= 1 and 2s+3q <= 2k+2
+        delta = 1 if q > 0 else 0
+        for p = 0,...,27-2k-q-4*delta
+            keep if both ceiling inequalities above hold
+survivors = 0, 0, 0, 0, 0, 0
+\end{verbatim}
+This excludes $k\ge8$, so a cycle of order $2k+2\ge18$
+suffices.
+\end{proof}
+
+\section{Keeping any one vertex off all cycles}
+\begin{theorem}\label{onevertex}
+Suppose $K$ is bipartite and \eqref{cut} holds. For every
+$x\in D$ there is a completion in which $x$ lies on a path.
+There is no restriction on the two edges used at $x$.
+\end{theorem}
+\begin{proof}
+A completion exists by \cite[Lemmas~1 and~2]{interacting}. Suppose every
+completion puts $x$ on a cycle. Take a longest such cycle
+$C$ through $x$ among all completions and write $|C|=2k$,
+identifying the cycle with its vertex set when convenient.
+Use $W=D\setminus C$ and $H=G$. Apply the assignment
+matroid of Lemma~\ref{rank} with the entire cycle available
+as senders. The outside graph still has a completion.
+
+No two consecutive vertices of $C$ can be independent.
+Otherwise delete the joining edge and realize the two
+requests outside as in Lemma~\ref{rank}. The result either
+puts $x$ on a path or gives a strictly longer cycle through
+$x$. Likewise, orient $C$ cyclically. Two independent
+vertices cannot have adjacent successors. Indeed remove
+the two edges to their successors and join the successors.
+The two remaining pieces then form one path containing
+all of $C$, with ends at the independent vertices. Again
+the outside realization gives a contradiction.
+
+Let $s,q,r,T,U,Z,z,b$ be as in Theorem~\ref{long}, now
+taking successors cyclically. Thus $g(U,T)\le q$ and
+\[
+             Z\subseteq T,\qquad z\ge s+2q,\qquad b\ge r.
+\]
+Repeat Lemma~\ref{count} with $C$ in place of
+$C\cup\{x\}$. Each color has size $k$ on $C$, and now
+$e_A+e_B\le s$. Hence
+\[
+     h+E_0\le 2q+3s-2k .
+\]
+The second cut in Theorem~\ref{long} uses at most $2k-z$
+neighbors on $C$, giving
+\[
+  3s+4q+\eta(r)\le 2b+z+\eta(b)\le 2k+2q+h .
+\]
+Thus $E_0+\eta(r)\le0$. If $r\ge2$ this is impossible.
+If $r\le1$, then $s\le1$ and
+$|S_A|+|S_B|\ge 2k-s\ge3$, so $E_0\ge1$, also impossible.
+\end{proof}
+
+\begin{corollary}\label{hitting}
+If $K$ is bipartite and contains no two vertex-disjoint
+cycles, then under \eqref{cut} there is an acyclic completion.
+\end{corollary}
+\begin{proof}
+Take any completion. If it has a cycle, take one as
+long as possible over all completions. The proof of
+Theorem~\ref{onevertex} gives a spanning path on its vertex
+set with two independent ends for the outside assignment.
+The new completion puts that path on a larger path, since
+reconnection would give a longer cycle. All remaining
+cycles would be vertex-disjoint from the original cycle.
+\end{proof}
+
+\section{Opening a member or joining two members}
+A family of pairwise vertex-disjoint cycles is called
+realizable if some completion contains all its cycles.
+This is equivalent to the existence of a completion on
+the remaining constrained vertices with all terminals
+still available.
+
+\begin{theorem}\label{family}
+Let $\mathcal C$ be any nonempty realizable family
+and let $C$ be the union of its vertex sets. There
+is a completion that retains every member except
+one or two and contains a single path spanning exactly
+the vertices of the omitted members as a subpath.
+This subpath is either in a path component or on a cycle
+that also uses a vertex outside $C$.
+
+If $C$ is inclusion-maximal among realizable unions,
+the subpath belongs to a path component. All new cycles
+are then disjoint from $C$.
+\end{theorem}
+\begin{proof}
+Orient each cycle cyclically. Use the outside assignment
+with $W=D\setminus C$ and $H=G$. If an independent
+pair is consecutive on a cycle, open that cycle there.
+If an independent pair has adjacent successors on the
+same cycle, use the reversal of Theorem~\ref{onevertex}.
+If their successors are adjacent on different cycles,
+remove the two edges to the successors and join those
+successors. This concatenates the two resulting paths.
+In all three cases realize the two free ends outside,
+with no edge between them, and keep all untouched cycles.
+This has the claimed form.
+
+If none of the operations is possible, successors of
+nonloops lie in $T$, and those from different parallel
+classes have no edge between them, including between
+different cycles. Thus $z\ge s+2q$ and $b\ge r$ using
+global parallel classes. Both counts in the proof of
+Theorem~\ref{onevertex} apply verbatim, since the union
+has $k$ vertices of each color and $|C|=2k\ge4$.
+This again gives the contradiction $E_0+\eta(r)\le0$.
+Finally a reconnection would give a realizable union
+strictly containing $C$ by retaining all the untouched
+cycles and taking the longer cycle. This proves the
+last assertion.
+\end{proof}
+
+
+\section{Arbitrarily many components sharing terminals}
+We next preserve the two cuts while reserving terminals
+for other components. The reservations are chosen together
+with the outside assignment and can change when it changes.
+
+\begin{theorem}\label{modules}
+Suppose $K$ is bipartite and \eqref{cut} holds. Remove any
+collection of connected components of $K$ that each have
+a Hamilton cycle, leaving $K_0$. For any specified vertex
+of $K_0$ some completion puts it on a path and is acyclic
+on every removed component. If $K_0$ contains no two
+vertex-disjoint cycles, there is an acyclic completion of
+the whole instance. Terminals may see arbitrary vertices
+of all components.
+\end{theorem}
+
+\begin{proof}
+Write $D_0=V(K_0)$. For each removed component $i$ fix
+a spanning cycle of order $2m_i$. Its two color classes
+$A_i,B_i$ have size $m_i\ge2$. Reserve distinct terminals
+at $m_i$ distinct vertices on it, including both colors.
+These vertices contain a consecutive pair, since the only
+independent sets of size $m_i$ in the cyclic order are the
+two color classes. Delete the edge between such a pair and
+attach its two reserved terminals. The other reservations
+can be discarded at the end.
+
+\paragraph{The network.}
+Use the assignment network of Lemma~\ref{rank} for the
+core $D_0$ and the common terminals. For each removed
+component add a node fed from the source with capacity
+$m_i$, feeding two color nodes with capacity $m_i-1$
+each. Each color node feeds the corresponding vertices
+with capacity one each. Each such vertex can send one
+unit to any terminal neighbor. Filling every component
+arc from the source gives exactly the required reservations.
+
+Let $Q_i\subseteq A_i\cup B_i$ be the vertex senders
+on the source side of a cut and put $Q=\bigcup_i Q_i$.
+Writing $a_i=|Q_i\cap A_i|$, $b_i=|Q_i\cap B_i|$,
+define
+\[
+ f_i=\max\{0,\ m_i-\min(m_i-1,m_i-a_i)
+                     -\min(m_i-1,m_i-b_i)\},\qquad
+ f=\sum_i f_i .
+\]
+For fixed $Q_i$ the least cost of the input and color
+arcs, including arcs from colors to vertices, is $m_i-f_i$.
+Indeed the component node can be put on the sink side for
+$m_i$, or on the source side with each color placed on
+its cheaper side. When $a_i,b_i>0$ we have
+$f_i=(a_i+b_i-m_i)_+$. When one is zero, $f_i$ is zero
+unless the other equals $m_i$, in which case $f_i=1$.
+In particular
+\begin{equation}\label{pay}
+         f_i\le\max\{0,2a_i-m_i,2b_i-m_i\}.
+\end{equation}
+
+\paragraph{The effective cut on the core.}
+For every fixed $Q$ and $Y\subseteq D_0$,
+\begin{equation}\label{effective}
+ |N_{K_0}(Y)|+|L(Y)\cup L(Q)|-f
+ \ \ge\ 2c(K_0[Y])+\eta(c(K_0[Y])) .
+\end{equation}
+For each $i$ with $f_i>0$, adjoin to $Y$ the larger
+color class within $Q_i$. If its size is $j_i$ this
+adds $j_i$ isolated vertices, with at most $m_i$
+additional constrained neighbors. All new terminal
+neighbors lie in $L(Q)$. Apply \eqref{cut} to the enlarged
+set and use $2j_i-m_i\ge f_i$ from \eqref{pay}, as well
+as monotonicity of $\eta$. This proves \eqref{effective}.
+
+\paragraph{Applying the two counts.}
+In the core use a cycle $C$ of order $2k$ or the empty
+set with $k=0$, and put $W=D_0\setminus C$. For
+$U\subseteq W$, $T\subseteq C$, put $V=U\cup T$ and
+\[
+ E_Q=(N^{\rm open}_{K_0}(V)\cap W)\cup L(V)\cup L(Q),
+ \qquad
+ g_Q(U,T)=|E_Q|+h-2|U|-f ,
+\]
+where the open neighborhood is the union of individual
+neighborhoods and $h$ is as in Lemma~\ref{count}.
+The network cut calculation replaces $g$ by
+$g^*(U,T)=\min_Q g_Q(U,T)$, after subtracting the
+total component demand $\sum_i m_i$. This minimum is
+submodular in the sender set. Indeed take minimizing
+source sides in the network for two given sender sets,
+and use their union and intersection as candidates.
+Directed cut capacity is submodular and the subtracted
+terms are modular. Equivalently one may omit source
+arcs to the core senders and subtract $2|U|$ directly.
+
+The first count, for a whole cycle, now reads
+\[
+  2(g_Q(U,T)+|C\setminus T|)\ge
+      2k+E_0+h+2|I\cap C|-e_A-e_B .
+\]
+In fact use \eqref{effective} for $Y_A,Y_B$ in
+Lemma~\ref{count}. The two terminal counts include
+$L(Q)$ and each subtracts $f$, giving precisely
+$2(|E_Q|-f)$ in place of $2|E|$ in that proof.
+For $C=\varnothing$ this gives $g_Q(U,\varnothing)\ge0$
+for all $U,Q$. Thus the network can simultaneously
+fill the reservations and all core demands. The degree
+realization of Lemma~\ref{rank} on the core avoids all
+reserved terminals, yielding a core completion together
+with reservations.
+
+If a specified vertex is always on a core cycle, choose
+a longest such cycle $C$ among core completions accompanied
+by reservations. If proving the acyclic assertion, choose
+a longest core cycle among all such completions, unless
+one is already acyclic. Removing $C$ leaves the outside
+demands and reservations feasible. Thus $g_Q(U,\varnothing)
+\ge0$ for every $U,Q$. The assignment matroid and its rank
+formula apply with $g^*$, since every augmentation keeps
+the outside demands and component arcs full.
+
+If no opening is possible, take the common witness
+$g^*(U,T)\le q$ as in Theorem~\ref{onevertex} and fix a
+minimizing $Q$. The first count gives $h+E_0\le 2q+3s-2k$.
+For the second cut we still have
+$y\le g_Q(U,T)-g_Q(U,\varnothing)\le q$, because those
+$y$ new receivers are constrained core vertices.
+Apply \eqref{effective} to the remaining set $Y$ of that
+cut. Its available outside count is bounded above by
+\[
+ |E_Q|-f-d-m-y=2|U|+g_Q(U,T)-h-d-m-y .
+\]
+Consequently $3s+4q+\eta(r)\le 2k+2q+h$ as before.
+This is the same contradiction. The opening obtained
+uses a fresh joint assignment with reservations, so any
+reconnection would be a longer cycle in the permitted
+family. In the acyclic assertion every other remaining
+cycle would be disjoint from $C$. Finally use the reserved
+pairs to open all removed components.
+\end{proof}
+
+\section{When one cycle meets every cycle}
+\begin{corollary}\label{feedback}
+Retain the hypotheses and notation of Theorem~\ref{modules}.
+Suppose $K_0$ has a cycle $C_0$ meeting every cycle of
+$K_0$. For $W_0=D_0\setminus V(C_0)$, assume
+\begin{equation}\label{outside}
+ |N^{\rm open}_{K_0}(U)\cap W_0|+
+ |\{w\in W_0: |N_G(w)\cap U|\ge 2\}|+
+ |L(U)\cup L(Q)|\ge 2|U|+f
+\end{equation}
+for every $U\subseteq W_0$ and every $Q$ as in the reservation
+network. Then there is an acyclic completion. With no
+removed components the last term on the left is $|L(U)|$
+and $f=0$.
+\end{corollary}
+\begin{proof}
+Condition \eqref{outside} says exactly that the outside
+demands and reservations can be filled, by the network cut
+calculation. It is testable by one maximum flow for a given
+$C_0$. Realization and insertion of $C_0$ give a core
+completion containing it. Choose a longest core cycle $C$
+among those containing every vertex of $C_0$ and occurring
+in a core completion accompanied by reservations. The
+proof of Theorem~\ref{modules} opens $C$. A reconnection
+would still contain every vertex of $C_0$ and contradict
+this choice. All remaining cycles would miss $C_0$.
+\end{proof}
+
+\paragraph{A family with unbounded cycle packing.}
+Take a complete bipartite graph $K_{m,m}$, $m\ge4$,
+and attach $p\ge2$ new constrained leaves at one vertex
+$w$. Suppose each leaf sees at least two terminals and
+\eqref{cut} holds. Take no removed components and let
+$C_0$ be any Hamilton cycle of the complete bipartite
+subgraph. The remaining constrained vertices are independent.
+For a set $U$ of at least two leaves,
+\[
+ |L(U)|\ge 2|U|+\eta(|U|)-1\ge2|U|,
+\]
+since $w$ is their only constrained neighbor. Singletons
+satisfy the same final inequality by hypothesis. Thus
+\eqref{outside} holds. The graph is non-Hamiltonian,
+has $\lfloor m/2\rfloor$ disjoint squares, and the choice
+of terminal lists is otherwise arbitrary.
+
+\section{A short obstruction with a prescribed pair}
+A fixed pair can force a return even when each possible
+middle vertex of a two-edge return has degree at least
+three. Take $A=\{x,a,b\}$, $B=\{u,v,w\}$ and five
+terminals $1,\ldots,5$. Use the following lists.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+\text{Vertex}&\text{Constrained neighbors}&\text{Terminal neighbors}\\
+\midrule
+x&u,v,w&1,2,3,4,5\\
+a&u,v&3\\
+b&u,w&2,3\\
+u&x,a,b&4\\
+v&x,a&1,5\\
+w&x,b&3\\
+\bottomrule
+\end{array}
+\]
+For a direct check, a set containing $x$ sees all
+five terminals. Its component count is at most two unless
+it consists of $x,a,b$, since any of $u,v,w$ joins $x$
+to at least one of the other two vertices if both are
+present. The triple sees eight neighbors. Without $x$,
+the constrained graph is the path $v,a,u,b,w$. A connected
+set has at least two neighbors, by inspection of its
+endpoints or by using $x$ and a terminal when a vertex
+of $B$ occurs. Three components require $v,u,w$, with
+seven neighbors. For two components meeting $v$, its
+two terminals, $x$ and at least one other terminal are
+available, as well as a vertex in the separating gap.
+For two components avoiding $v$ but containing $a$, the
+neighbors include $v$, a gap vertex, terminal $3$, and
+at least two of $x,2,4$ unless the set is $\{a,w\}$ or
+$\{a,b\}$. These pairs see $v,u,b,x,3$ and $v,u,w,2,3$,
+respectively. The only remaining disconnected
+set is $\{u,w\}$, seeing $x,a,b,3,4$.
+In a completion
+containing $xu,xv$, the vertex $w$ has to use $wb$ and
+$w3$. Thus $a$ must use $au,av$, forcing the square.
+The path $2,b,w,3$ completes the other two constrained
+vertices. With the pair free, $4,u,a,v,x,w,b,2$ gives
+a feasible path. This is a counterexample only to the
+strengthening with that pair fixed and terminal degrees
+at most one.
+
+\section{Finite checks and scope}
+Run \texttt{python3 toughness/check\_returns.py} from
+the repository root. On $K_{3,3}$ with four terminals
+each terminal must see both parts by \eqref{cut} on the
+two triples. This gives $49$ possible lists per terminal
+and $270{,}725$ multisets of lists. Of these $249{,}062$
+pass \eqref{cut}. For a fixed spanning six-cycle, the
+search finds an independent consecutive pair in $239{,}778$
+cases and a pair with adjacent successors in the remaining
+$9{,}284$. It tests the two possibilities in that order
+for each pair. A successful chord test may therefore
+precede a successful consecutive test on a later pair.
+
+For each cycle length $4,6,8$ the script also adds four
+constrained vertices and generates $1{,}200$ instances
+with eight terminals using seed $9368$. Of the $779$
+instances satisfying \eqref{cut}, $680$ have a completion
+outside the cycle. The same two operations succeed on
+all $680$, with ranks computed by enumeration of sender
+cuts. These checks are independent of the general proofs.
+
+In Theorem~\ref{family} a new cycle disjoint from $C$
+can use vertices previously lying on paths. The outside
+edges chosen for one opening can prevent a later opening
+with the earlier path retained. A simultaneous argument
+for all these vertices, and the extension beyond bipartite
+$K$, remain open here.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{interacting}\repo{interacting}{Interacting alternating cycles in the $9/4$ conjecture.}
+\bibitem{previous}\repo{recombination}{Preventing replacement cycles in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
