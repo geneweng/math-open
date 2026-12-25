@@ -1,0 +1,1804 @@
+% Compile twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_persistence toughness/persistence.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.0in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Preventing new cycles in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Preventing new cycles}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/e4592b9/toughness/#1.tex}{#2}}
+\setlength{\parskip}{0.7pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Preventing new cycles in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+In the bipartite endpoint problem for the $9/4$ conjecture,
+let $t$ count terminals adjacent to both colors. We prove
+that cycles can be removed without creating any new cycle
+until at most $2\lfloor(28t+14)/25\rfloor$ vertices remain on
+cycles for $t\ge4$, with no cycles left for $t\le3$. In particular, girth above this bound suffices for
+an acyclic completion. The proof combines
+overlapping sets obtained by rotating the two ends of a
+deleted cycle edge. A separate minimum-cut test detects
+cycles that can form entirely outside a prescribed opening.
+We exhibit an opening that forces a new disjoint square,
+and find safe openings for arbitrarily many copies of
+this example. The general conjecture remains open.
+\end{abstract}
+\section{The problem}
+Write $c$ for component count and $p$ for the minimum number of
+paths in a spanning linear forest, counting singleton paths.
+The conjecture asks whether every nonempty finite simple graph $H$
+satisfies
+\[
+    \max_{S\subseteq V(H)}(9c(H-S)-4|S|)\ge4p(H)+1 .
+\]
+By the endpoint reduction \cite{capacity}, the universal statement
+is equivalent to the following one. Partition a graph $G$ into
+constrained vertices $D$ and terminals $L$. Delete edges inside
+$L$, write $K=G[D]$, and take external neighborhoods. Assume
+\begin{equation}\label{cut}
+ |N_G(Y)|\ge2c(K[Y])+\eta(c(K[Y]))\qquad(Y\subseteq D),
+ \qquad \eta(j)=\left\lceil(j-1)/4\right\rceil .
+\end{equation}
+Does some spanning linear forest give every member of $D$ degree
+two? Such a forest is called feasible. A completion has the
+prescribed degrees on $D$ and degree at most one on $L$, but
+may contain cycles. An acyclic completion suffices. The
+endpoint question itself also allows degree two on $L$.
+
+\section{The obstruction to keeping the outside acyclic}
+Let $C$ be the vertex set of a cycle in a completion and put
+$W=D\setminus C$. The completion restricts to a completion
+on $W\cup L$. If some edge $pq$ of the cycle can be deleted
+and the ends assigned to vertices of $W\cup L$, the new outside
+degrees must accommodate the two new edges.
+Even one extra incidence can force a new cycle.
+
+\begin{proposition}\label{trap}
+There exists a bipartite constrained graph on six vertices
+with a completion, all of whose completions are acyclic,
+such that imposing degree one at one specified constrained
+vertex and retaining degree two elsewhere forces a cycle.
+This holds even though a directed assignment can send one
+extra unit to that vertex.
+\end{proposition}
+\begin{proof}
+Take the square $a,d,c,f,a$ with the attached path $d,b,e$.
+Give $a$ terminals $1,3,4$, give $c$ terminal $1$ and give
+$e$ terminal $2$. No other terminal edges occur.
+The path $2,e,b,d,a,f,c,1$ is a completion. All completions
+use $eb$ and $bd$ since $e$ and $b$ have only two neighbors
+each. Thus none contains the square.
+
+When $b$ needs only degree one it must use $be$, so $d$ must
+use $da,dc$ and $f$ must use $fa,fc$. This forces the square.
+A directed assignment with an extra incoming unit at $b$
+is possible. The following are the outgoing lists, using
+each constrained receiver at most twice and $b$ only once.
+\[
+     a\to f,3\quad c\to f,1\quad d\to a,c\quad
+     f\to a,c\quad e\to b,2\quad b\to e,d.
+\]
+The remaining place at $b$ is available to an outside sender.
+\end{proof}
+
+\paragraph{Embedding in an instance satisfying the cut.}
+Add a chordless cycle $C$ of order eighteen, numbered from zero.
+Join $0,2,4,6$ to all of $\{a,c,b\}$ and $9,11,13,15$ to
+all of $\{d,f,e\}$. Give each added vertex three private terminals.
+On subsets of the original six vertices the cut holds.
+Indeed the original six admit a perfect matching, so there
+are at most three components. A mixed set sees all eight
+attachment vertices. A set in one part of size $j$ sees at least
+$4+j$ constrained neighbors by the matching, enough for
+$j\le3$. Adding any new vertex to a tested set gains three
+terminal neighbors and loses at most one old neighbor. A
+component increase is possible only when no neighbor is lost.
+This proves \eqref{cut}. In any union of cycles covering $C$,
+all its edges must occur. Indeed every edge has an end of
+degree two in $K$. Since the original six cannot carry a
+cycle in a completion, $C$ is inclusion-maximal even if
+we allow the cycles on its vertices to change.
+Delete the edge from $0$ to $1$ and attach $0$ to $b$ and
+$1$ to a private terminal. This forces the square by the
+proposition. The operation is allowed even by the directed
+assignment test since $b$ has a free receiver slot. Opening
+into two private terminals instead gives an acyclic completion.
+
+\section{The deficiency created by a new cycle}
+Assume henceforth that $K$ is bipartite and \eqref{cut}
+holds, except where explicitly weakened.
+For any $R\subseteq D$ and $U\subseteq R$ put
+\[
+ d_R(U)=|N_G(U)\cap L|+
+ \sum_{v\in R}\min\{2,|N_G(v)\cap U|\}-2|U|,\qquad
+ \delta(R)=-\min_{U\subseteq R}d_R(U).
+\]
+Here $N_G(v)$ is the ordinary neighbor set. A completion
+on $R\cup L$ exists exactly when $\delta(R)=0$
+\cite[Lemma~2]{recombination}. Send two units from each
+member of $R$, one per ordered adjacency, with receiver
+capacities two on $R$ and one on $L$. The cut criterion is
+$d_R\ge0$. To realize an integral flow, split each sender
+into one copy for each outgoing choice and assign incoming
+choices to different copies, putting opposite choices on the
+same pair of copies. Directed paths end in terminals and
+directed cycles are even. Taking alternate edges starting at
+each source and matching around each cycle realizes the degrees.
+Opposite choices give only one edge.
+
+Call a union of vertex-disjoint cycles realizable if it occurs
+in a completion. Let $C$ denote the vertices of such a union,
+maximal under inclusion among realizable unions. Put $W=D\setminus C$.
+Then $\delta(W)=0$ but for every cycle $Q$ in $K[W]$ we have
+$\delta(W\setminus V(Q))>0$. Otherwise $Q$ could be inserted
+as another cycle disjoint from the prescribed ones.
+
+\begin{lemma}\label{defect}
+Suppose a new completion has $j$ edges from $C$ to $W$ and
+a nonempty family of cycles entirely inside $W$, with union
+of vertex sets $B$. Write $R=W\setminus B$ and let $m(v)$
+count the edges from $v\in R$ to $C$ in that completion.
+For every $U\subseteq R$,
+\[
+   -d_R(U)\le
+   \sum_{v\in U}m(v)-
+   \sum_{v\in R}\big(\min\{2,|N_G(v)\cap U|\}+m(v)-2\big)_+ .
+\]
+In particular $1\le\delta(R)\le j$.
+\end{lemma}
+\begin{proof}
+After deleting $C$ and $B$, each $v\in R$ sends and receives
+along its remaining edges, with demand and receiver capacity
+$2-m(v)$. The sender set $U$ loses the first sum in demand
+and the second in receiver capacity. The resulting cut holds.
+Maximality excludes $\delta(R)=0$.
+\end{proof}
+
+\begin{corollary}\label{simple}
+Suppose a longest realizable cycle $C$ is also maximal
+as a realizable union. If $\delta(W\setminus V(Q))\ge3$
+for every cycle $Q$ of $K[W]$, then an acyclic completion
+exists.
+\end{corollary}
+\begin{proof}
+The proof of \cite[Theorem~9]{returns} provides a path
+spanning $C$ whose ends admit two simultaneous assignments
+to $W\cup L$ with all of $W$ still supplied. Realize them
+as above, using one outgoing copy per end. The spanning
+path cannot reconnect through $W$ by maximality. At most
+two edges go from $C$ to $W$, so Lemma~\ref{defect} with
+$B=V(Q)$ excludes every new cycle.
+\end{proof}
+
+\begin{theorem}\label{exact}
+Fix a maximal realizable union $C$. Let $P$ be a path
+spanning one or more cycles of this union, retaining
+all the other cycles, with ends $p,q$. Give these ends
+two specified neighbors in $W\cup L$, one each. Assume
+the two edges lead to different terminals if both lead
+to terminals. Write $F$ for the set of terminals used,
+and $m(v)$ for the number of the two edges meeting $v\in W$.
+
+For $R\subseteq W$ containing the support of $m$, put
+\begin{align*}
+ d'_R(U)={}&d_R(U)+\sum_{v\in U}m(v)-|F\cap N_G(U)|\\
+   &-\sum_{v\in R}(\min\{2,|N_G(v)\cap U|\}+m(v)-2)_+ .
+\end{align*}
+The prescribed operation is possible precisely if
+$d'_W\ge0$. If possible, it creates no outside cycle
+under any choice of remaining edges precisely if for every
+cycle $Q$ of $K[W]$ avoiding the support of $m$ there is
+a subset $U\subseteq R=W\setminus V(Q)$ with $d'_R(U)<0$.
+\end{theorem}
+\begin{proof}
+On $R$ use demand and receiver capacity $2-m(v)$, dropping
+the terminals in $F$. Computing the cost of each receiver
+in the flow criterion gives exactly $d'_R$. Realization
+by copies works also with one or zero copies. In particular
+the test for $W$ decides existence. If an outside cycle $Q$
+is prescribed too, its vertices have no remaining capacity,
+so we simply run the test after deleting them. Conversely
+insert $Q$ after successful realization on $R$. In either
+case the ends of $P$ cannot reconnect, since this would
+enlarge the realizable union. This also excludes two edges
+to the same vertex of $W$ in any successful operation.
+\end{proof}
+
+\section{Protecting the outside by reserving receivers}
+For an outside cycle $Q$, write $R_Q=W\setminus V(Q)$.
+The minimizers of $d_{R_Q}$ are closed under union and
+intersection by submodularity of the capped neighborhood
+count. Denote their intersection and union by $I_Q$ and
+$J_Q$ respectively, and set
+\[
+ A_Q=\{v\in I_Q:|N_G(v)\cap J_Q|\le1\}.
+\]
+This set can be computed by minimum cuts. Membership in
+$I_Q$ is decided by forcing the sender to the sink side
+and testing whether the minimum increases. For $J_Q$ force
+the sender to the source side and test for equality.
+
+\begin{proposition}\label{danger}
+If an operation in Theorem~\ref{exact} has exactly
+$j=\delta(R_Q)$ edges into $W$ and can produce $Q$,
+then all $j$ constrained attachments
+lie in $A_Q$. No terminal used in the operation sees $J_Q$.
+In particular one constrained attachment cannot produce
+a new cycle unless its target belongs to
+$\bigcup_{\delta(R_Q)=1} A_Q$.
+\end{proposition}
+\begin{proof}
+Every minimizing $U$ requires all $j$ units of relief, so
+all attachments have targets in $U$ and all losses in the
+formula for $d'_{R_Q}$ must vanish. Use $I_Q$ for the
+inclusion and $J_Q$ for the two loss conditions.
+\end{proof}
+
+For any $B\subseteq W$, remove all edges between $C$ and
+$B$. Only the sender sets on $C$ lose options in the
+outside assignment. For $U\subseteq W$ and $T\subseteq C$
+write
+\begin{align*}
+ g(U,T)={}& |N_G(U\cup T)\cap L|-2|U|\\
+ &+\sum_{v\in W}\min\{2,|N_G(v)\cap(U\cup T)|\}.
+\end{align*}
+Let $g_B$ be the same function after deletion. Put
+\[
+ \omega(B)=\sum_{v\in B}
+  \begin{cases}
+    0 & |N_G(v)\cap C|=0,\\
+    1808 & |N_G(v)\cap C|=1,\\
+    2608 & |N_G(v)\cap C|\ge2.
+  \end{cases}
+\]
+For later use allow the following weaker hypothesis in place
+of \eqref{cut}, where $w\ge1$ is an integer.
+\begin{equation}\label{weak}
+  9c(K[Y])-4|N_G(Y)|\le w\qquad (Y\subseteq D).
+\end{equation}
+Write $\eta_w(j)=\lceil(j-w)/4\rceil$. The original
+condition has $w=1$.
+
+\begin{theorem}\label{avoid}
+Suppose \eqref{weak} holds and $C$ is a nonempty maximal
+realizable union of order $n=2k$. If
+\[
+                      149n>343w+\omega(B),
+\]
+there is an opening of one or two members into a single
+path in a completion, retaining all other members and
+avoiding all edges from $C$ to $B$. The two ends of
+the opened segment attach outside $C$.
+
+For a single realizable cycle it suffices that no realizable
+cycle has a vertex set strictly containing it. In this version
+there may be other cycles in the original outside completion.
+\end{theorem}
+\begin{proof}
+Use the assignment matroid from \cite[Lemma~6]{returns}
+with $g_B$. The deletion does not affect feasibility on
+$W$. For completeness the rank on $Z_0\subseteq C$ is
+\[
+ \min_{T\subseteq Z_0,\ U\subseteq W}
+        \big(g_B(U,T)+|Z_0\setminus T|\big).
+\]
+Indeed augment the assignment for $W$ from new unit
+senders at $Z_0$. Augmentations keep previous senders
+full, so every maximal set of successful requests has
+the same size. The formula follows from the network cut.
+
+Suppose no opening exists. Let $s$ count singleton
+parallel classes and $q$ larger classes of nonloops,
+$r=s+q$. Let $T$ consist of all elements other than
+the singleton classes. Some $U\subseteq W$ has
+$g_B(U,T)\le q$. To see this, take a minimizing witness
+for each loop and each larger class in the rank formula.
+For a loop the witness costs zero and includes it.
+For a larger class it costs one and includes every member,
+since omitting one leaves at least one nonloop to pay for.
+Unite witnesses using nonnegativity and submodularity.
+Hence $g(U,T)\le q+\lambda$, where
+$\lambda=g(U,T)-g_B(U,T)$. Let $\alpha,\beta$ count
+receivers in $B$ losing exactly one and two units respectively.
+Then $\lambda=\alpha+2\beta$.
+
+Orient each cycle. The successors of nonloops form a set
+$Z\subseteq T$ of size $z\ge s+2q$ with $b=c(K[Z])\ge r$.
+Indeed consecutive nonloops must be parallel. Otherwise
+open at the edge between them and realize the independent
+requests outside. Similarly if two nonloops of different
+classes have adjacent successors, delete the two edges
+to the successors and join those successors. This yields a
+single path through one or two cycles with the independent
+vertices as ends. The realization using $g_B$ cannot reconnect
+that path by maximality. Indeed the requests use receivers
+only in $W\cup L$, so the ends cannot be joined directly.
+Any reconnection must use a vertex of $W$, giving a larger
+realizable union or, in the single-cycle version, a larger
+cycle containing the original one. Both operations use edges inside
+$C$ that were unaffected by the deletion.
+
+Use the two counts of \cite[Theorems~8--9]{returns} in the
+\emph{original} graph. We detail the losses since both
+counts must refer to the same witness. Write $V=U\cup T$,
+$h=|\{v\in W:|N_G(v)\cap V|\ge2\}|$ and let $E$ be the
+union of open neighborhoods of $V$ restricted to $W\cup L$.
+Put $g=g(U,T)=|E|+h-2|U|$ for this proof. Let $I$ be
+the isolated vertices of $K[V]$. For each of the two
+colors $i$ let $S_i$ consist of $I$ and the vertices
+of $V$ of color $i$. Adjoin to $S_i$ the vertices of
+$U$ of the other color with exactly one neighbor in $V$.
+This preserves the component count $|S_i|$. In the
+two resulting neighborhoods each vertex of $U\setminus I$
+counts at most once, and the adjoined vertices count
+zero times. The two neighborhoods on $C$ have total
+size at most $2k+s$, since each member of $T$ is
+included on its own side. With $E_0=\sum_i\eta_w(|S_i|)$,
+\[
+  2(|V|+|I|)+E_0
+   \le 2|E|-2|U\setminus I|+h+2k+s,
+ \qquad h+E_0\le 2g+3s-2k.
+\]
+
+In $K[U\cup Z]$ remove the $a$ vertices of $U$ of degree
+at least two, so $a\le h$. Of the rest of $U$, count
+$i$ original isolates, $d$ vertices whose only neighbor
+was removed, $m$ vertices in isolated pairs within $U$,
+and $y$ with sole neighbor in $Z$. The remaining graph
+has $b+i+d+m/2$ components. Its external neighborhood
+has size at most $2k-z+|E|-d-m-y$, since those retained
+nonisolates or former nonisolates are already in $E$.
+Of the $y$ receivers, at most $q$ lie outside $B$, by
+$g_B(U,T)-g_B(U,\varnothing)\le q$. Each of the remaining
+receivers contributes exactly one to $\lambda$ if it
+sees just one vertex of $T$. If it sees two or more then
+it contributes one to $h-a$. Consequently
+$y\le q+\alpha+h-a$. Thus \eqref{weak} gives
+\begin{align*}
+ 3s+4q+\eta_w(r)&\le 2b+z+\eta_w(b)\\
+ &\le n+g+2a-h+y-d\le n+g+q+\alpha+a .
+\end{align*}
+
+\paragraph{A third count and the loss at each receiver.}
+Set $\ell=|U|$, $p=\ell+|I\cap W|$,
+$w_1=w+4\lambda$ and $w_2=w_1+4\alpha$.
+Since $|S_1|+|S_2|\ge n-s+p$, the first two counts give
+\begin{align}
+ \left\lceil\frac{n-s+p-2w_1}{4}\right\rceil
+   &\le 2q+3s-n-h,\label{first}\\
+ 3s+2q-n+\eta_{w_2}(s+q)
+   &\le h.\label{second}
+\end{align}
+Apply \eqref{weak} also to each color class of $V$ directly.
+The two external neighborhoods count at most $n$ on $C$ by
+color, and at most $2|E|-(\ell-|I\cap W|)$ elsewhere,
+since each nonisolated vertex of $U$ counts only once.
+Using $|E|\le2\ell+q+\lambda-h$ and
+$\ell\ge\lceil p/2\rceil$ yields
+\begin{equation}\label{third}
+ \left\lceil\frac{n-s+\lceil p/2\rceil-2w_1}{4}\right\rceil
+ \le 2(s+q)-n+p-2h .
+\end{equation}
+Dropping the ceilings gives
+\begin{align*}
+ 5n+p+4h &\le13s+8q+2w_1,\\
+ 13s+9q &\le4n+4h+w_2,\\
+ 5n+8h &\le9s+8q+7p/2+2w_1 .
+\end{align*}
+The first two give $n+p+q\le2w_1+w_2$. Multiply the
+third by $26$ and the second by $18$, add, and use this
+bound on $p$. It follows that
+\begin{align*}
+  149n+136h+45q &\le234w_1+109w_2\\
+               &=343w+1808\alpha+2744\beta.
+\end{align*}
+Every receiver losing two units sees two vertices in
+$T$, so $h\ge\beta$. This reduces the coefficient of
+$\beta$ to $2608$. A receiver with just one neighbor
+in $C$ can lose at most one unit. Hence
+$149n\le343w+\omega(B)$, a contradiction.
+\end{proof}
+
+\paragraph{Which receivers can be excluded?}
+For each cycle $Q$ of $K[W]$, choose one minimizing
+$U_Q$ in $R_Q$. When $\delta(R_Q)=1$ set
+\[
+ B_Q=\{v\in U_Q: |N_G(v)\cap U_Q|\le1\}.
+\]
+When $\delta(R_Q)=2$ set $B_Q=A_Q$.
+Otherwise set $B_Q=\varnothing$. Put
+$B=N_G(C)\cap W\cap\bigcup_Q B_Q$.
+
+\begin{corollary}\label{protect}
+Under \eqref{cut}, if $149|C|>343+\omega(B)$, the opening of Theorem~\ref{avoid}
+can be performed without creating any new cycle anywhere.
+If $C$ is a single cycle this gives an acyclic completion.
+\end{corollary}
+\begin{proof}
+Use the opening avoiding $B$. An outside cycle $Q$ of
+deficiency two would require both constrained attachments
+in $A_Q$, by Proposition~\ref{danger}. For deficiency
+one the right side of Lemma~\ref{defect} must be positive
+at $U_Q$, so some attachment must contribute positively
+there. Its target belongs to $B_Q$. Larger deficiencies
+are impossible and the opened path cannot reconnect.
+\end{proof}
+
+\section{Opening a cycle after earlier choices have been fixed}
+The next consequence does not require avoiding specific
+receivers. It allows other cycles to appear in the outside
+graph while we keep control of the one being opened.
+
+\begin{corollary}\label{weakopen}
+Let $C$ be a cycle on $n$ vertices in a completion of a
+graph satisfying \eqref{weak}, with $K$ bipartite.
+Suppose no realizable cycle has a vertex set strictly
+containing $C$. If $149n>343w$, some completion places
+all of $C$ consecutively on one path, with both ends of
+the segment attached outside $C$. For $w=5$ the conclusion
+already holds for $n\ge10$, and for $w=6$ it holds for
+$n\ge14$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{avoid} with $B=\varnothing$.
+For $w=6$ this suffices. For $w=5$ only $n=10$ requires
+a check. Here $2s+3q\le n$ since the parallel classes
+in the cyclic order must be separated by loops, unless
+a single class fills the cycle, in which case the bound
+also holds. Here $w_1=w_2=w$. In fact, for $q>0$ we have
+$y\le q-1$. Equality $y=q$ would require
+$g(U,\varnothing)=0$ and the entire increase on adding
+$T$ to come from those $q$ receivers. Each has capacity
+two, no neighbor in $U$, and hence just one in $T$ since
+its gain is one. Each nonloop in $T$ must give a positive
+gain individually at the same $U$ by the rank formula.
+There are at least $2q$ such nonloops, impossible.
+Thus we can add $\epsilon=\mathbf1_{q>0}$ to the left
+side of \eqref{second}. Combining with \eqref{first}
+gives $n+p+q+4\epsilon\le3w$, so $p\le5$.
+If $q>0$, necessarily $q=1,p=0,s\le3$. Equation
+\eqref{third} then demands a nonnegative integer be
+at most $-2$. If $q=0$, \eqref{first} gives $s\ge4$
+since $s\le3$ would give a nonnegative left side and
+negative right side. By \eqref{second}, $h\ge3s-10$ for
+$s\ge4$. The right side of \eqref{third} is therefore
+at most $15-4s$. For $s=5$ this is $-5$, impossible.
+For $s=4$ it is at most $-1$, and equality needs $p=5$,
+giving left side zero. If $s=4$ and $p<5$ the right side
+is at most $-2$ while the left is at least $-1$.
+\end{proof}
+
+\section{Freezing only the opened segments}
+There is no need to freeze the whole path component, or
+even the two attachments, at the next step. Keeping the
+internal edges of an opened segment and forbidding an
+edge between its ends suffices.
+
+\begin{lemma}\label{keep}
+Suppose $C$ is a realizable cycle and no realizable cycle
+has a vertex set strictly containing $C$. Keep a path
+spanning $C$ as a prescribed segment, requiring its two
+ends to attach outside $C$. In every completion obeying
+these restrictions, every vertex of $C$ lies on a path
+component.
+\end{lemma}
+\begin{proof}
+The segment would otherwise be contained in a cycle.
+Terminals have capacity one and its ends cannot be
+joined directly. Hence the cycle would strictly contain
+$C$, contradicting the choice of $C$.
+\end{proof}
+
+For a family $\mathcal F$ of disjoint cycles of $K$ put
+$P=\bigcup_{C\in\mathcal F}V(C)$ and $R=D\setminus P$.
+Write
+\[
+ b(P)=|P\cap N_K(R)|,\qquad
+ w(P)=1+4b(P)+10|\mathcal F| .
+\]
+The first number counts vertices on the frozen side,
+regardless of how many edges they send across the cut.
+Let $H(w)$ be the least even integer strictly exceeding
+$343w/149$, except that $H(5)=10$.
+
+\begin{theorem}\label{iterate}
+Assume \eqref{cut} and let $K$ be bipartite.
+Suppose that for each nonempty family $\mathcal F$ of
+vertex-disjoint cycles, every cycle in $K[R]$ has length
+at least $H(w(P))$. Then an acyclic completion exists.
+It suffices to test this condition on families that
+can arise in the construction below.
+\end{theorem}
+\begin{proof}
+Take any completion, which exists by the first count of
+Theorem~\ref{avoid} with $C=T=\varnothing$. If it has a
+cycle, choose a longest cycle over all completions and
+apply Corollary~\ref{weakopen} with $w=1$. Prescribe the
+resulting spanning segment, requiring its attachments to
+lie outside the segment but leaving their identities open.
+
+Inductively let $P$ be covered by prescribed segments, one
+per member of $\mathcal F$. Every completion respecting the
+prescriptions puts all of $P$ on paths. Let $X$ consist of
+the two ends of each segment. Form an auxiliary graph on
+$R\cup X\cup L$ by retaining all induced edges except those
+between the two ends of the same segment. Give each
+$x\in X$ a new constrained neighbor $z_x$ whose only other
+neighbor is a fresh terminal. This forces the two edges
+at $z_x$, so $x$ has exactly one choice left. Completions
+correspond in both directions by exchanging these auxiliary
+edges for the prescribed segments. Cycles of auxiliary
+completions avoid $X$. Conversely no cycle in a completion
+respecting the prescriptions meets $P$, by induction.
+
+For $Y\subseteq R$ the new graph loses at most
+$|(P\setminus X)\cap N_K(R)|$ neighbors. Now include
+any desired vertices from the pairs $\{x,z_x\}$, one
+pair at a time. If $x$ alone or $z_x$ alone is added,
+at most one component is gained and at least one new
+neighbor is supplied by the pair or its terminal. If
+both are added they are connected and the private
+terminal is new. In either case a component gain is
+possible only if no old external neighbor was lost.
+Otherwise the change in score is nonpositive. Thus
+each pair costs at most five. The auxiliary graph
+satisfies \eqref{weak} with
+\[
+    w=1+4|(P\setminus X)\cap N_K(R)|+5|X|\le w(P).
+\]
+
+If a cycle is still realizable, take a longest one in
+the auxiliary graph. It lies in $R$, so the length
+hypothesis and Corollary~\ref{weakopen} give a segment
+on its vertices. Prescribe this segment in addition
+to the previous ones, again leaving both attachments
+free outside the segment. The new prescriptions are
+feasible by lifting the opening. Any completion obeying
+them maps back to the preceding auxiliary graph, where
+Lemma~\ref{keep} excludes a cycle meeting the new segment.
+This proves the induction. Each step removes at least four
+vertices from $R$, so the process terminates.
+\end{proof}
+
+\begin{corollary}\label{packing}
+If the bipartite graph $K$ has at most $a$ vertex-disjoint
+cycles and each cycle has at most $b$ vertices with a
+neighbor outside it in $K$, then girth at least
+$H(1+(4b+10)(a-1))$ suffices for an acyclic completion
+under \eqref{cut}, for $a\ge1$.
+\end{corollary}
+\begin{proof}
+If a cycle remains in $R$ then $|\mathcal F|\le a-1$
+and $b(P)\le b|\mathcal F|$. Apply Theorem~\ref{iterate}.
+\end{proof}
+
+\section{Keeping earlier regions acyclic}
+Partition $D$ into ordered regions $D_1,\ldots,D_m$.
+Assume every edge of $K$ between regions is a bridge of
+$K$ and no $K[D_i]$ has two vertex-disjoint cycles.
+For the cut just before region $i$ write $P$ for all
+earlier vertices and $R=D\setminus P$. Let $b_i$ count
+edges of $K$ from $P$ to $R$, and let $t_i$ count terminals
+with neighbors in both. Among these terminals let $r_i$
+count those that see at least two earlier regions.
+Put $w_i=1+5b_i+4t_i$.
+Take the girth of a forest to be infinite.
+
+\begin{theorem}\label{regions}
+Suppose $K$ is bipartite and \eqref{cut} holds.
+If the girth of $K[D_i]$ is at least $H(w_i)$ for
+each $i$, an acyclic completion exists.
+If there are no edges of $K$ between regions, the
+weaker requirements with $w_i=1+4\lfloor(t_i+r_i)/2\rfloor$
+suffice for a feasible forest.
+\end{theorem}
+
+\begin{proof}
+Initially a completion exists, by the first count of
+Theorem~\ref{avoid} with $C=T=\varnothing$, which gives
+$d_D(U)\ge0$ for all $U$.
+
+\paragraph{Fixing all edges at earlier vertices.}
+Keep a completion that is acyclic on $P$. Freeze the
+edges incident to $P$ and remove $P$ and the terminals
+used there. At each $v\in R$, for each frozen edge from
+$v$ to $P$, insert a new constrained vertex $z$ adjacent
+only to $v$ and a new private terminal. This forces both
+edges at $z$. Completions of this auxiliary graph lift
+by replacing these two edges with the frozen edge. Its
+constrained graph is bipartite and it has a completion
+by construction.
+
+Suppose $j$ crossing edges were frozen present.
+For a set of old vertices in $R$, at most $t_i+b_i-j$
+external neighbors are lost. Each used crossing edge
+supplies a distinct new neighbor in place of its old
+endpoint. Now add any desired auxiliary vertices one
+at a time. If $v$ is already present, no component is
+gained and the private terminal compensates for losing
+$z$ from the neighborhood. Otherwise the component
+count goes up by one and at least the private terminal
+is gained. Thus the increase in score is at most five
+per new vertex. The auxiliary graph satisfies
+\eqref{weak} with
+\[
+       w=1+4(t_i+b_i-j)+5j\le w_i .
+\]
+
+If any completion of the auxiliary graph contains a
+cycle in $D_i$, choose one of maximum length there.
+Every cycle meeting it is confined to $D_i$, since
+crossing edges are bridges. Corollary~\ref{weakopen}
+puts its vertices on a path. Any other cycle in $D_i$
+would have to avoid all those vertices, which is
+impossible. If there was no such cycle we can use the
+current completion. Lift and freeze $D_i$ as well.
+No cycle is created across the cut since its edges
+are bridges. Induction finishes the proof of the
+first assertion.
+
+\paragraph{Reusing terminals at the ends of paths.}
+Now suppose there are no edges between regions.
+Keep a linear forest on $P\cup L$ with all of $P$
+internal, including unused terminals as singleton
+paths. Use one auxiliary terminal for each such
+path. A vertex in $R$ may use it if adjacent to
+a terminal at either end of the path. Maintain a
+completion on $R$ with these auxiliary terminals.
+This holds initially with all paths singletons.
+
+For $Y\subseteq R$ the loss from its original terminal
+neighborhood equals the number of internal terminals seeing
+$Y$, plus the number of nonsingleton paths whose two ends
+both see $Y$. Let $d$ be the former number. A terminal
+can become internal only by receiving edges at two distinct
+steps, so $d\le r_i$. Each path counted in the second term
+costs two different shared terminals outside the first term.
+The loss is at most $d+\lfloor(t_i-d)/2\rfloor$. Thus
+\eqref{weak} holds with $w=1+4\lfloor(t_i+r_i)/2\rfloor$.
+As before obtain a completion acyclic on $D_i$.
+Append the paths on $D_i$ to the corresponding ends
+of the earlier paths. Each earlier path is used at most
+once, so no cycle arises. Every auxiliary terminal used
+on the rest of $R$ represents a path left untouched by
+this step, since it had capacity one. Hence the rest
+still has a completion with the new auxiliary terminals.
+This proves the induction. An original terminal can
+have degree two in the final forest.
+\end{proof}
+
+\begin{corollary}\label{examples}
+Suppose $K$ has two components, each without two
+vertex-disjoint cycles. If they share at most one terminal,
+there is a feasible forest. If they share at most three,
+the same conclusion holds provided one component has
+girth at least ten.
+\end{corollary}
+\begin{proof}
+Process the component of larger girth last. At the
+second step $r_2=0$ and $t_2\le3$. Thus the required
+length is $H(1)=4$ or $H(5)=10$.
+\end{proof}
+
+The first assertion extends to arbitrarily many regions
+if each successive cut has at most one shared terminal
+and each terminal meets at most two regions. For a chain
+of regions with a single bridge across each successive
+cut and no terminal shared across regions, the first
+assertion of Theorem~\ref{regions} gives length $H(6)=14$
+after the first region.
+
+\section{Choosing both attachments by rotations}
+A prescribed opening can fail in Proposition~\ref{trap}.
+We now show that a suitable opening always exists for
+arbitrarily many copies of that example around a single
+cycle, even with chords and either orientation of each copy.
+
+\begin{lemma}\label{rotate}
+Let $C$ be a cycle in a bipartite $K$ with parts $A,B$.
+Fix a nonempty set $X\subseteq A\cap C$. There is a set
+$S\subseteq B\cap C$ of size at least $\max(2,|X|)$ such
+that each $s\in S$ is the end of a spanning path of $K[C]$
+starting in $X$, and
+\[
+        X\subseteq N_K(S)\cap C,\qquad
+        |N_K(S)\cap C|\le 2|S|-|X|.
+\]
+\end{lemma}
+\begin{proof}
+For each $x\in X$ start with either path obtained by
+deleting one cycle edge at $x$. Keep $x$ fixed and rotate
+the other end $y$ at any nonconsecutive neighbor $v$
+on the current path. Add $yv$ and delete the edge from
+$v$ toward $y$, making its released neighbor the new end.
+Take $S$ to be the union of all free ends so attained,
+including both initial paths at each $x$. It contains both cycle neighbors
+of each $x$, so has the stated lower bound by taking successors.
+
+Every neighbor $v$ of $S$ on $C$ has a neighbor in $S$
+along the original cycle. Indeed, reach an end adjacent
+to $v$. Either the edge is present or a rotation at $v$
+releases a neighbor in $S$. The number of path neighbors
+of $v$ in $S$ is invariant throughout this particular
+sequence. Each pivot at $v$ exchanges two members of $S$,
+and $v$ belongs to the opposite color from all free ends.
+Thus the initial path already had such an edge at $v$.
+Counting the $2|S|$ cycle edges out of $S$ counts every
+$x\in X$ twice, proving the upper bound.
+\end{proof}
+
+\begin{proposition}\label{route}
+Let $K$ be bipartite with parts $A,B$, let $C$ be a cycle,
+and take $T\subseteq B\setminus C$ with
+$X=N_K(T)\cap C\ne\varnothing$. Mark a set $J$ of vertices
+outside $C$ including $N_G(T)\setminus C$. If
+\[
+ |J|<2|T|+|X|+\eta\big(|T|+\max(2,|X|)\big),
+\]
+then $K[C]$ has a spanning path whose first end sees $T$
+and whose second end sees a vertex outside $C\cup J$.
+\end{proposition}
+\begin{proof}
+Use $S$ from Lemma~\ref{rotate}. The independent set
+$S\cup T$ sees at most $2|S|-|X|$ vertices of $C$.
+If all its remaining neighbors belonged to $J$ then
+\eqref{cut} would contradict the displayed inequality.
+Any neighbor outside $C\cup J$ must see some $s\in S$.
+Take a corresponding spanning path.
+\end{proof}
+
+\begin{theorem}\label{copies}
+Suppose \eqref{cut} holds, $K$ is bipartite and $C$ is
+any cycle of $K$. Let $K[W]$, for $W=D\setminus C$,
+consist of one or more disjoint copies of the square
+$a,d,c,f,a$ and path $d,b,e$ of Proposition~\ref{trap}.
+In each copy $i$ suppose $a_i,c_i$ both see a terminal
+$u_i$ and $e_i$ sees a terminal $v_i$. All $2m$ indicated
+terminals are distinct, where $m$ is the number of copies.
+The lists of $b_i,d_i,e_i,f_i,c_i$ are respectively
+$\varnothing,\varnothing,\{v_i\},\varnothing,\{u_i\}$.
+Write $L(a_i)=\{u_i\}\cup M_i$, where the $M_i$ avoid
+all the indicated $2m$ terminals. They may be empty and
+may overlap arbitrarily. Allow arbitrary chords of $C$
+and edges between $C$ and $W\cup L$.
+
+There is a feasible forest in which $C$ occurs as a single
+segment. If every $|M_i|\ge2$, one can require terminal
+degrees at most one.
+\end{theorem}
+\begin{proof}
+Choose the bipartition so that $d_i,f_i,e_i$ lie in $B$
+in $h$ copies and in $A$ in the remaining $l=m-h$ copies,
+where $h\ge l$. Call the former group $H$. Partition the
+latter group into $O$ with $M_i=\varnothing$ and $P$ with
+$M_i\ne\varnothing$. Put $o=|O|$.
+
+\paragraph{Finding two compatible attachments.}
+Take
+\[
+ T=\{e_i,f_i:i\in H\}\cup\{a_i,c_i:i\in O\},
+ \qquad X=N_K(T)\cap C.
+\]
+This independent set in $B$ has $4h+3o$ neighbors outside
+$C$. These are $a_i,b_i,c_i,v_i$ in each copy of $H$
+and $d_i,f_i,u_i$ in each copy of $O$. Therefore
+$|X|\ge o+\eta(2h+2o)$. Mark these neighbors and also mark
+$u_i$ in $H$ and $e_i,v_i$ in $O$. For this set $J$,
+\[
+ |J|-2|T|=h+o,\qquad
+ |X|+\eta(|T|+2)\ge o+\eta(2h+2o)+\eta(2h+2o+2)>h+o .
+\]
+The strict inequality follows by adding the two unrounded
+bounds and using that the two ceiling arguments are
+nonintegers. Proposition~\ref{route} supplies a spanning
+path of $K[C]$ whose first end attaches to $T$. By color
+and the exclusions, its other end attaches either to
+$d_j,f_j,e_j$ in a copy of $P$, or to a terminal other
+than the $u_i,v_i$ of $H\cup O$.
+
+\paragraph{A forest with terminal degrees at most two.}
+Use the following paths in each copy, omitting subscripts.
+The row gives the vertex already attached to $C$, if any.
+In the last row $z\in M_j$ is available since $j\in P$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Attachment & Paths in the copy\\
+\midrule
+None & $v\,e\,b\,d\,a\,f\,c\,u$\\
+$e$ & $e\,b\,d\,a\,f\,c\,u$\\
+$f$ & $f\,c\,u\,a\,d\,b\,e\,v$\\
+$a$ & $a\,f\,c\,d\,b\,e\,v$\\
+$c$ & $c\,f\,a\,d\,b\,e\,v$\\
+$d$ & $d\,b\,e\,v$ and $u\,c\,f\,a\,z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two ends enter different copies whenever both enter
+constrained vertices. If the second end attaches to a
+terminal $u_j$ or $v_j$ of $P$, that terminal is an end
+of the ordinary path in an untouched copy. If it attaches
+to an extra terminal no $d$ row is needed. Thus the two
+attachments always join distinct paths, counting an unused
+terminal as a singleton. The $f$ row uses $u$ twice.
+
+\paragraph{Distinct terminal use.}
+Suppose now that every $|M_i|\ge2$. Here $O$ is empty.
+Replace the $f$ row by $f\,c\,u$ and $z\,a\,d\,b\,e\,v$.
+To avoid using $v_j$ of $P$ twice, modify the marked set
+before applying Proposition~\ref{route}. Mark all $v_j$ of
+$P$ and unmark all $u_i$ of $H$. This changes $|J|$ by
+$l-h\le0$. No removed terminal sees $T$.
+
+The only new cases arise if the second attachment uses
+$u_i$ of the first copy itself. With first target $e_i$
+use $e\,b\,d\,c\,f\,a\,z$ there. With first target $f_i$
+use $f\,c\,d\,b\,e\,v$ and $z\,a\,z'$ there. Here $z,z'$
+are distinct members of $M_i$. If $u_j$ belongs to a
+different copy, use $v\,e\,b\,d\,c\,f\,a\,z$ there
+regardless of group. These rules require at most two extra
+terminals in total. When two are needed choose them distinctly
+from their lists of size at least two. If the second attachment
+itself uses an extra terminal, at most one more is needed
+and we can avoid the one used. This proves the stronger
+assertion.
+\end{proof}
+
+\section{Using the paths of an outside completion}
+Here we rotate through the outside graph as well as
+through the cycle. The starting point is a completion
+with one cycle $C$. No matching hypothesis is needed.
+Call the remaining paths with at least one constrained
+vertex the outside paths. Classify a path by the colors of
+its two constrained ends, counting a single constrained
+vertex twice. For example an $AA$ path has both such
+ends in $A$. Its order counts only constrained vertices.
+
+\begin{theorem}\label{launch}
+Let $K$ be bipartite with parts $A,B$ and assume \eqref{cut}.
+Take a completion with exactly one cycle $C$. On any
+nonempty set $X\subseteq A\cap C$ choose, for each $x\in X$,
+one of the following ways of attaching $x$.
+\begin{enumerate}
+\item Use a terminal unused by the completion.
+\item Use a neighbor $w\in B$ at a constrained end of
+an outside path and drop its edge to an end terminal.
+\end{enumerate}
+Let $r$ count distinct chosen unused terminals plus
+distinct chosen outside paths of type $AB$. Let $h$ count
+all outside $AA$ paths of order at least five. If
+\[
+          h < |X|-r+\eta(\max\{2,|X|\}),
+\]
+there is a feasible forest.
+\end{theorem}
+\begin{proof}
+Suppose there is no feasible forest. For each $x$
+independently delete one of its two cycle edges $xy$,
+using both directions as separate starts, and attach $x$
+as specified. Each resulting forest has one missing
+incidence, at $y\in B$. Its terminals have degree at most
+one. All rotations below preserve those two conditions.
+The count extends the single-start argument of
+\cite[Section~6]{matching}.
+
+At the moving end $y$ pivot at any unused edge $yv$
+to $v\in A$. On the current path cut the edge at $v$
+toward $y$ and add $yv$. On a different path cut either
+edge at $v$ and add $yv$. In both cases the released
+vertex belongs to $B$, since releasing a terminal would
+complete the forest. A terminal adjacent to $y$ must
+be on its path, since otherwise an edge to it would
+complete the forest using degree at most two there.
+If the far terminal is used from $B$, allow a pivot
+at that terminal along an unused edge, releasing its
+current neighbor. These rules preserve the color of the
+user of every terminal during a search.
+
+Let $S\subseteq B$ be all locations over all starts.
+It includes both neighbors of each $x$ on $C$, hence
+$|S|\ge\max(2,|X|)$. In the original completion let $a$
+count terminal edges from $S$ and $q$ count vertices
+of $A$ with two neighbors in $S$ along the completion.
+Every $x\in X$ contributes to $q$.
+
+Every vertex of $N_K(S)$ already had a neighbor in $S$
+in the original completion. Indeed, reach an adjacent
+location. The edge to that location is present or a
+pivot releases a neighbor in $S$. The count at this
+pivot is invariant back to the start of this search.
+The only vertex of $A$ whose edges changed on starting
+was $x$, already accounted for. Each rotation exchanges two members of $S$ at its pivot. Therefore
+\[
+                         |N_K(S)|=2|S|-a-q.
+\]
+Similarly every terminal seen by $S$ that is used from
+$B$ when seen has an original edge into $S$. A start
+can drop such an edge but cannot add one. Thus these
+terminals cost at most $a$.
+
+The remaining terminals seen by $S$ are used from $A$
+when seen. At most $r$ are chosen unused terminals or
+come from chosen $AB$ paths. A chosen $BB$ path contributes
+none. Any other original path touched by a search is first
+entered by pivoting at a vertex of $A$ on that untouched
+path. Both cuts are possible, so its two original neighbors
+are in $S$. Each such path uses a distinct contribution
+to $q$ outside $C$, even if the witnessing searches differ.
+Hence at most $q-|X|$ such paths are touched. Each supplies
+at most one terminal used from $A$, except that an $AA$
+path can supply two. To be touched, an $AA$ path must
+have an internal vertex of $A$ between two constrained
+neighbors, requiring order at least five. The excess
+is thus at most $h$. Altogether
+\[
+ |N_G(S)|\le 2|S|-a-q+a+r+q-|X|+h.
+\]
+Apply \eqref{cut} to the independent set $S$ to obtain
+the contradiction.
+\end{proof}
+
+\begin{corollary}
+If $h=0$, a single attachment of either type suffices.
+If $h\le1$, two distinct starting vertices reaching
+the same unused terminal or the same outside path
+suffice. A single attachment to a $BB$ path also
+suffices in this latter case.
+\end{corollary}
+\begin{proof}
+Use $\eta(2)=1$ and $r\le|X|$, with $r\le1$ for the
+two starts in the second assertion and $r=0$ in the last.
+\end{proof}
+
+\section{Several cycles and a bound on terminal reuse}
+Start with an arbitrary completion. Let $k$ be its
+number of cycles. Call a terminal double if it has degree
+two in a later state. Terminals never occur on the
+cycles in the procedure below.
+
+\begin{theorem}\label{many}
+Choose the starting vertices $X$ as in Theorem~\ref{launch}
+but now on any of the $k$ cycles, using the same side
+$A$ on all of them. Let $h,r$ have the same meanings.
+If $h<|X|-r+\eta(\max(2,|X|))$, there is a spanning
+subgraph of maximum degree two with all constrained
+degrees two, strictly fewer cycles and at most one double
+terminal. Every surviving cycle was present before the
+operation.
+\end{theorem}
+\begin{proof}
+Run the same searches, additionally allowing the moving
+end to pivot at any neighbor on an untouched cycle.
+Either incident edge at the pivot may be cut, joining
+the cycle to the moving path and moving the free end.
+There is no new cycle. Every step that would have given
+a feasible forest in the proof of Theorem~\ref{launch}
+now gives the required reduction, since any terminal
+used twice in the final step joins two different paths.
+
+If the reduction fails, all the counting arguments
+apply. In particular every $x\in X$ contributes to $q$
+on its own cycle, and the bound on $|S|$ follows by
+taking cyclic successors on all starting cycles.
+First contact with another path still gives a distinct
+contribution to $q$ outside the original cycles. Other
+cycles supply no terminal and cost nothing. The same
+contradiction proves the assertion.
+\end{proof}
+
+\paragraph{Paying for previous operations.}
+Let $u_A$ count the terminals of degree one used from $A$,
+and $d$ the terminals of degree two. We keep the latter
+on the paths and disallow pivots there. This gives a
+criterion which can be checked on the initial completion
+alone. Define $F(n)=n+\eta(\max(2,n))$ for $n\ge1$.
+
+\begin{theorem}\label{iterate2}
+Suppose a completion has $k\ge1$ cycles. Fix a side $A$
+and let $u_0$ be the initial number of terminals used
+from $A$. For each cycle $C_i$ choose a pool $U_i\subseteq L$,
+with arbitrary overlaps. Order the cycles so that for
+$i=j+1$, $0\le j<k$, the following holds. After removing
+any set of at most $2j$ terminals from $U_i$, at least
+$n_i\ge1$ vertices of $A\cap C_i$ still see a member
+of the pool, where
+\[
+            F(n_i)>u_0+2j+|U_i| .
+\]
+Then there is a feasible forest. Every intermediate cycle
+can be required to be one of the original cycles.
+\end{theorem}
+\begin{proof}
+Process cycles in the specified order, skipping any
+already opened. Before step $i$ we maintain
+$u_A+d\le u_0+2j$ and $d\le2j$. All surviving cycles
+are original ones. Choose $n_i$ starting vertices, each
+with a chosen terminal in $U_i$ of degree at most one.
+For each start independently open the cycle at that
+vertex in either direction and attach it to its chosen
+terminal. This joins two different components even
+if that terminal was used once.
+
+Apply the same search as in Theorem~\ref{many}, never
+pivoting at degree-two terminals. If a pivot at a constrained
+vertex releases a terminal, finish this step immediately,
+even when it releases a degree-two terminal. No cycle
+is formed and all remaining constrained degrees are two.
+If a moving end sees an unused terminal or a terminal
+of degree one on a different path we can also finish
+the step. Reversals through degree-two terminals cause
+no change in the colors of the released constrained
+vertices, since the two edges at a constrained pivot
+go to the opposite color or to terminals.
+
+If the step fails, use $S,a,q$ as in Theorem~\ref{launch},
+now counting all incidences to terminals in $a$. The
+identity for $|N_K(S)|$ still holds. Terminals of
+degree one used from $B$ when seen are accounted for
+by $a$ as before. All other terminal neighbors belong
+to the $d$ double terminals, the $u_A$ original single
+terminals used from $A$ at this step, or the chosen
+pool. Thus
+\[
+ |N_G(S)|\le2|S|-n_i+d+u_A+|U_i|,
+\]
+which violates \eqref{cut} by the assumed bound on
+$F(n_i)$. Hence a step succeeds.
+
+Each of the initial attachment and the final move
+increases each of $d$ and $u_A+d$ by at most one.
+Indeed releasing a double terminal
+leaves a single terminal, and a new double terminal
+arises only by attaching to a former single. All other
+rotations preserve the counts. The inductive bounds
+follow, and no cycle is ever created.
+\end{proof}
+
+\begin{corollary}
+Suppose $k\ge1$ cycles occur in a completion. Suppose
+there are $2k-1$ terminals such that on every cycle
+at least $u_0+4k-3$ vertices of $A$ see all these
+terminals. Then the cycles can be eliminated without
+ever creating another cycle.
+\end{corollary}
+\begin{proof}
+Use the same pool on every cycle. One terminal always
+remains and $F(n)\ge n+1$.
+\end{proof}
+
+\paragraph{Choosing the cycle during the search.}
+For a nonempty subfamily $\mathcal R$ of the $k$ original
+cycles put $j=k-|\mathcal R|$. For a terminal set $U$
+let $n(\mathcal R,U)$ count the vertices of $A$ on the
+cycles of $\mathcal R$ with a neighbor in $U$. We can
+drop the order, and allow the available pool to depend
+on the vertices already used twice.
+
+\begin{theorem}\label{adaptive}
+Suppose that for every such $\mathcal R$ and every
+$Z\subseteq L$ of size at most $2j$ there is a nonempty
+$U\subseteq L\setminus Z$ with $n=n(\mathcal R,U)>0$ and
+\[
+                  F(n)> u_0+2j+|U|.
+\]
+Then there is a feasible forest obtainable by successive
+openings with no replacement cycles.
+\end{theorem}
+\begin{proof}
+Take $\mathcal R$ to be all remaining cycles and $Z$
+the current double terminals. The step in the preceding
+proof can start simultaneously from all $n$ vertices,
+in separate searches. Each has both of its cycle neighbors
+in $S$ and contributes a distinct unit to $q$ in the
+common starting subgraph. This gives precisely the same
+contradiction if every search fails. A success decreases
+$|\mathcal R|$ by at least one, so the bounds on $d$
+and $u_A+d$ continue to hold.
+\end{proof}
+
+In particular, $2k-1$ common terminal choices at
+$u_0+2k-1$ vertices of side $A$ on each cycle suffice.
+Indeed, one common choice always survives. Use it as
+a singleton pool and apply $F(n)\ge n+1$.
+
+\paragraph{An example separating the bounds.}
+Take two disjoint six-cycles with all twelve vertices
+adjacent to the same eight terminals. To check \eqref{cut}
+let $c$ be the component count of a nonempty subset.
+We have $c\le6$ by the perfect matching. For $c\le3$
+the eight terminals suffice. For $c\ge4$ both cycles
+are met, and at least one is met in a proper subset.
+In a partially met cycle the runs of selected vertices
+are separated by distinct omitted neighbors. Thus for
+$c=4$ there are at least three additional neighbors,
+and for $c\ge5$ both cycles are partially met, supplying
+at least $c$. These bounds suffice.
+
+Start with both cycles intact, so $u_0=0$. In the
+ordered test the second cycle requires a pool of size
+at least three and has $F(3)=4$, insufficient for
+$4>2+3$. In the adaptive test one surviving terminal
+suffices, since $4>2+1$. This example separates two
+sufficient tests. Its cycles could also be opened
+directly at distinct terminals.
+
+\section{Starting without a terminal contact}
+There is also a way to start a search at an arbitrary
+cycle edge. It uses two successive repairs. The degree
+condition below concerns either side of the bipartition,
+and the choice of side may change at every step.
+
+Fix a completion with $k\ge1$ cycles. Write $u_A^0,u_B^0$
+for the original numbers of terminals used from the two
+sides. Given $a\ge0$, call $y\in B$ eligible if no subset
+$S\subseteq B$ containing $y$ satisfies both inequalities
+\begin{equation}\label{smallcut}
+          |N_K(S)|\le2|S|-1,\qquad
+          |N_G(S)|\le2|S|+a.
+\end{equation}
+In particular every vertex with $d_G(y)>9a+2$ or
+$d_K(y)>8a+1$ is eligible. Indeed \eqref{cut} would
+give $|S|\le4a+1$, and substitution gives these bounds.
+
+\begin{theorem}\label{two}
+Suppose for every nonempty subfamily of the original
+cycles, with $j$ cycles omitted, one can name the two
+sides $A,B$ so that the union of the subfamily contains
+at least
+\[
+          \max(1,u_B^0+2j)
+\]
+eligible vertices of $B$ for $a=u_A^0+2j$. Then the
+cycles can be eliminated without creating any new one.
+No vertex on a cycle needs to see a terminal.
+\end{theorem}
+
+\begin{proof}
+Maintain a spanning subgraph with the prescribed degrees
+and only original cycles. Terminals can have degree two
+only on paths. As above, write $d$ for their number and
+$u_A,u_B$ for the numbers of single terminals used from
+the respective sides. For either side $P$ maintain
+$u_P+d\le u_P^0+2j$ when $j$ cycles have disappeared.
+
+\paragraph{Repairing the first end.}
+Choose the guaranteed set $X$ of eligible vertices on
+surviving cycles. For each $y\in X$ separately delete
+either cycle edge $yx$. Leave the deficiency at $y$
+fixed and move the one at $x\in A$. Search as in
+Theorem~\ref{iterate2}, allowing pivots on other cycles
+but forbidding pivots at $y$ and at double terminals.
+To be explicit, on the same path cut toward the moving
+end. On a different path or cycle either cut at a
+constrained pivot is allowed. A cut releasing any
+terminal repairs the moving deficiency. So does an
+edge to a terminal of degree less than two on a
+different component. At a single terminal on the same
+path used from $A$ we may pivot to its current user.
+These moves produce no cycle. A path may be severed
+at a double terminal by a cut at its constrained neighbor,
+in which case the repair has succeeded.
+
+Suppose every first repair fails. Let $S\subseteq A$
+be the set of locations over all these searches, so
+$|S|\ge\max(2,|X|)$. Count incidences in the common
+subgraph before deleting any edge. Every member of
+$N_K(S)$ has an edge into $S$ there. For a pivot other
+than the fixed end this follows by the invariant of
+Theorem~\ref{launch}. The exceptional fixed end already
+has both cycle neighbors in $S$, since both directions
+were tried. In fact each member of $X$ counts twice.
+If $b$ incidences out of $S$ go to terminals, this gives
+\[
+                   |N_K(S)|\le2|S|-b-|X| .
+\]
+Every single terminal used from $A$ and seen by $S$
+has an original edge to $S$ by the terminal pivot rule.
+All other terminal neighbors are among the $u_B+d$
+single terminals used from $B$ and double terminals.
+Hence
+\[
+ |N_G(S)|\le2|S|-|X|+u_B+d\le2|S|,
+\]
+contradicting \eqref{cut}. Some first repair succeeds.
+
+\paragraph{Repairing the fixed end.}
+The resulting graph has just one missing incidence,
+at some $y\in X$. The first repair increased $u_A+d$
+by at most one. Now use all pivots as above with sides
+exchanged and no fixed end. Suppose the search fails,
+and let $S\subseteq B$ consist of all reached locations.
+In the graph just after the first repair let $b$ count
+terminal incidences from $S$. The same invariant gives
+\[
+  |N_K(S)|\le2|S|-1-b,\qquad
+  |N_G(S)|\le2|S|-1-b+b+(a+1).
+\]
+Since $y\in S$, this contradicts eligibility. Thus both
+ends can be repaired. Each repair increases each $u_P+d$
+by at most one, and all other moves preserve these
+counts. At least the starting cycle has been removed,
+so the inductive bounds hold. Repeat until no cycle
+remains.
+\end{proof}
+
+\begin{corollary}
+Fix the sides once. Set $a=u_A^0+2(k-1)$ and
+$b=\max(1,u_B^0+2(k-1))$. If every cycle of the
+completion contains at least $b$ vertices of $B$
+of degree at least $8a+2$ in $K$, then there is a
+feasible forest.
+\end{corollary}
+\begin{proof}
+The degree test gives eligibility for every smaller
+value of $a$ as well. Apply Theorem~\ref{two}.
+\end{proof}
+
+\section{A bound independent of the number of cycles}
+Let $L_*$ be the terminals seeing both colors, $t=|L_*|$.
+For $S$ contained in a color class put
+\[
+      \rho(S)=2|S|-|N_G(S)\setminus L_*| .
+\]
+The function $\rho$ is supermodular within a color
+class. Call a vertex safe if no set in its color class
+containing it has positive $\rho$. Write $d_A$ for the
+maximum of $\rho$ on subsets of $A$. These quantities
+are computable by minimum cuts. Use source arcs of
+capacity two to vertices of the color, arcs of capacity
+$2|D|+1$ to each of their neighbors outside $L_*$ and
+unit arcs from these receivers to the sink. The minimum
+cut costs $2|A|-d_A$. Force a specified sender to the
+source side to test safety. If $t=0$, all vertices are
+safe by \eqref{cut}.
+
+\begin{theorem}\label{side}
+Suppose that in each cycle of a completion the sides
+can be named $A,B$ so that the cycle contains more than
+$d_A$ safe vertices of $B$. Then there is an acyclic
+completion. The transformation never creates a cycle,
+uses no new edge at a shared terminal and does not
+require the choices of side to agree on different cycles.
+\end{theorem}
+\begin{proof}
+Use the two searches of Theorem~\ref{two} on a single
+cycle with $X$ its safe vertices in $B$. Allow no pivot
+or attachment at a shared terminal. On reaching a
+neighbor terminal outside $L_*$, finish if it is unused.
+If it has one user and the edge to it is unused, exchange
+that user for the moving end, even on another path.
+This preserves acyclicity on the path components since
+the terminal is an end. Its former user is in the moving
+color. Releasing any terminal at a constrained pivot
+still finishes the current repair.
+
+If all first searches fail, count all terminal incidences
+from $S$ as $b$. The invariant in the first search gives
+\[
+    |N_K(S)|\le2|S|-b-|X|,\qquad
+    |N_G(S)\setminus L_*|\le2|S|-|X|,
+\]
+since each nonshared terminal seeing $S$ had an initial
+edge to $S$. Thus $d_A\ge|X|$, a contradiction.
+Failure of the second search gives a set $S\subseteq B$
+containing the fixed end with
+$|N_G(S)\setminus L_*|\le2|S|-1$, contrary to safety.
+The surviving cycles are original cycles, so we can
+repeat with either side.
+\end{proof}
+
+\begin{corollary}\label{shared}
+Suppose $t\ge1$. Let $m$ be the least positive integer
+such that $m+\eta(\max(2,m))>t$. Suppose that in each
+cycle of some completion one can choose a side $B$
+containing at least $m$ eligible vertices for $a=t-1$.
+Then there is an acyclic completion without creating any
+new cycle.
+\end{corollary}
+\begin{proof}
+Each eligible vertex is safe, since a positive $\rho(S)$
+would give both inequalities in \eqref{smallcut}.
+Apply the preceding proof with these vertices as $X$.
+Even if $d_A\ge|X|$, the first failure would require
+\[
+ |X|\le\rho(S)\le t-\eta(|S|),\qquad
+ |S|\ge\max(2,|X|),
+\]
+contrary to the choice of $m$.
+\end{proof}
+
+\begin{corollary}\label{degree}
+Suppose $t\ge1$. If every cycle of $K$ contains, in one
+color, at least $\lfloor(4t+1)/5\rfloor+1$ vertices
+of degree at least $8t-6$ in $K$, there is an acyclic
+completion.
+\end{corollary}
+\begin{proof}
+Take any completion. The specified vertices are
+eligible at $t-1$ by the degree bound, and their
+number $s$ satisfies $s+(s-1)/4>t$.
+\end{proof}
+
+\section{How many cyclic vertices can remain?}
+Choose any completion. Partition $L$ into $L_A,L_B$,
+assigning each occupied terminal to the color using it
+and each nonshared terminal to its own color. Assign
+unused shared terminals arbitrarily and discard isolated
+terminals. Write $a=|L_A\cap L_*|$, $b=|L_B\cap L_*|$,
+so $a+b=t$. Retain this partition throughout the following
+searches. Delete terminal edges from the wrong color.
+All applications of \eqref{cut} still refer to the
+original graph.
+
+Use the two repairs in Theorem~\ref{two} in this restricted
+graph. At any occupied terminal allow a switch to its
+current user, including on another path. At a free terminal
+or upon releasing a terminal at a constrained pivot, finish
+the current repair. These rules preserve the terminal
+degree bound of one. A pair of successful repairs eliminates
+at least one cycle and creates none. Repeat until no such
+pair exists, considering both choices of moving color.
+Let $P_A,P_B$ be the cyclic vertices left in the two
+colors, of common cardinality $p$. A vertex in $P_B$ is
+\emph{exposed} if one can delete one of its two cycle
+edges and repair the other end while holding this vertex
+fixed. Write $X_B$ for the unexposed vertices in $P_B$
+and define $X_A$ symmetrically.
+
+\begin{theorem}\label{residual}
+There are sets $R_B\subseteq B$ and $R_A\subseteq A$ with
+\begin{align*}
+  P_B\setminus X_B&\subseteq R_B,\qquad
+  |R_B|+4\max\{|X_A|,\mathbf1_{R_B\ne\varnothing}\}\le4a+1,\\
+  P_A\setminus X_A&\subseteq R_A,\qquad
+  |R_A|+4\max\{|X_B|,\mathbf1_{R_A\ne\varnothing}\}\le4b+1.
+\end{align*}
+If $X_A\ne\varnothing$ then $|R_B|\ge\max(2,|X_A|)$,
+and similarly with the colors exchanged.
+\end{theorem}
+\begin{proof}
+For $S\subseteq B$ put $f(S)=2|S|-|N_G(S)\setminus L_A|$.
+The neighbors counted here are exactly those in the
+restricted graph.
+
+\paragraph{Starting with failures on the opposite side.}
+Take the set $X_A$ of unexposed vertices of $P_A$,
+and search from both cycle neighbors of every member of
+$X_A$, fixing that member. The moving color is $B$.
+Let $R_B$ initially consist of all reached locations, or
+be empty if $X_A$ is empty. Since these searches failed,
+every neighbor outside $L_A$ has an edge into $R_B$ in
+the original completion of this step, by the invariant
+in Theorem~\ref{two}. Each member of $X_A$ has two such
+edges by construction. Thus $f(R_B)\ge |X_A|$. If $X_A$
+is nonempty the starting positions include all successors
+of $X_A$ and both neighbors of any one of its members.
+
+\paragraph{Adjoining the failures of second repairs.}
+For each exposed vertex $y\in P_B$ select a successful
+first repair. In the resulting state $y$ alone has a
+missing incidence. The second search fails by the
+stopping condition. Let $S_y\subseteq B$ consist of its
+reached locations, including $y$. Let $q_y$ count vertices
+of $A$ with two neighbors in $S_y$ in the state immediately
+after this first repair. Then
+\begin{equation}\label{overlap}
+ f(S_y)\ge q_y+1,\qquad
+ f(T)\le q_y\quad\text{for every }T\subseteq S_y\setminus\{y\}.
+\end{equation}
+For the first bound, all neighbors of $S_y$ outside $L_A$
+have an edge from $S_y$ in that state, by the failed-search
+invariant. There are $2|S_y|-1$ incidences and $q_y$
+duplications. For the second bound, all $2|T|$ incidences
+are present since $y\notin T$. None goes to $L_A$ and at
+most $q_y$ are duplications. Thus they supply at least
+$2|T|-q_y$ distinct neighbors outside $L_A$.
+
+Whenever an exposed $y$ is outside the current $R_B$,
+adjoin $S_y$. The function $f$ is supermodular since
+the neighborhood count is submodular. By \eqref{overlap},
+\[
+ f(R_B\cup S_y)-f(R_B)
+ \ge f(S_y)-f(R_B\cap S_y)\ge1 .
+\]
+The requirement $y\notin R_B$ is crucial to the second
+inequality. Thus the final $R_B$ contains every exposed
+vertex and has $f(R_B)\ge |X_A|$. In addition $f(R_B)\ge1$
+whenever $R_B$ is nonempty. Applying \eqref{cut} gives
+\[
+    (|R_B|-1)/4\le\eta(|R_B|)\le a-f(R_B).
+\]
+This proves the assertion for $R_B$. Exchange the colors
+to prove the other half.
+\end{proof}
+
+\begin{corollary}\label{girth}
+From any completion we can eliminate cycles without creating
+new ones until at most
+\[
+  M(t)=
+  \begin{cases}
+        0 & 0\le t\le2,\\
+        8\lfloor t/2\rfloor-4 & t\ge3
+  \end{cases}
+\]
+vertices remain on cycles. In particular if the girth of $K$
+is greater than $M(t)$ there is an acyclic completion.
+\end{corollary}
+\begin{proof}
+Suppose $p\ge2$ and write $x=|X_A|$, $y=|X_B|$.
+If $R_B$ is empty, $x=0$ and $y=p$. Hence
+$|R_A|\ge p$ and $5p\le4b+1\le4t+1$. This excludes
+$t\le2$ and gives $p\le4\lfloor t/2\rfloor-2$ for
+$t\ge3$, by direct substitution for even and odd $t$.
+The other empty case is symmetric.
+
+Now both sets are nonempty, so $a,b\ge1$. We have
+\[
+ p-y+4\max(1,x)\le4a+1,\qquad
+ p-x+4\max(1,y)\le4b+1 .
+\]
+Since $4\max(1,x)-x\ge3$, adding gives $p\le2t-2$.
+For $t=2$ this would require $p=2$ and $x=y=1$, hence
+$|R_B|\ge2$ although $a=1$ requires $|R_B|\le1$.
+For odd $t=2r+1$ name the sides so that $a\le r$.
+If $p\ge4r-1$, the first inequality gives $y\ge2$.
+Now $4\max(1,y)-y\ge6$, so adding gives
+$2p\le4t+2-3-6=8r-3$, impossible. This proves the
+claimed bound. Any remaining cycle would have length
+at most $2p$, proving the girth assertion.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Shared terminals $t$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Upper bound on cyclic vertices & 0 & 0 & 0 & 4 & 12 & 12 & 20 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries need not be sharp. The bound concerns
+completions with terminal degrees at most one. The original
+endpoint assertion allows degree two at terminals.
+
+\section{Preserving every cycle edge except one}
+We strengthen the previous bound by restricting the first
+repair. Work with the same terminal partition and the same
+stopping condition. Let $P_A,P_B$ again be the two sides of
+the remaining cycles, with $p$ vertices each.
+
+For each $x\in P_A$, consider an auxiliary search starting
+at a new end with the neighbors of $x$ outside all the cycles.
+Work only on the paths of the completion. Treat the new
+end as a constrained vertex with one missing incidence,
+attached to an inert leaf at its other side. Use the same
+rotation rules while forbidding all pivots on the old cycles.
+Call $x$ successful if its missing incidence can be repaired
+in this search. Let $H_A$ be the successful vertices and
+$r=|H_A|$. The search can be lifted to the original graph
+by opening the cycle at either edge incident to $x$.
+Indeed the part replaced by the inert leaf is just a path
+starting at $x$ and ending at the fixed vertex. It cannot
+be entered from any other vertex because pivots on the
+cycles are forbidden. Both choices thus give the same
+operations outside the cycles.
+
+\begin{lemma}
+If some first searches fail, then
+\[
+              b\ge p-2r+\eta(p-r).
+\]
+\end{lemma}
+\begin{proof}
+Take the set $S$ of locations in all failed auxiliary
+searches, identifying each new end with its original $x$.
+It has $p-r$ vertices on the cycles. All neighbors off
+the cycles in the restricted graph have an edge from
+$S$ in the original completion, by the pivot invariant.
+There are at most $2(|S|-p+r)$ such incidences. There
+are at most $p$ further constrained neighbors on the
+cycles, and at most $b$ deleted terminal neighbors.
+Thus $2|S|+\eta(|S|)\le2(|S|-p+r)+p+b$.
+\end{proof}
+
+\begin{lemma}
+If $r>0$, then $a\ge r+\eta(\max(2,r))$.
+\end{lemma}
+\begin{proof}
+Let $Z$ be the set of both cycle neighbors of all vertices
+of $H_A$. For each $y\in Z$ fix a successful first repair
+after deleting $xy$, where $x\in H_A$. Use the resulting
+failed second search and the notation $S_y,q_y,f$ from
+Theorem~\ref{residual}. In the original cycles let $g(S)$
+count vertices of $H_A$ with both cycle neighbors in $S$.
+
+Start $R=\varnothing$. Choose $y\in Z\setminus R$,
+put $U=S_y$, $T=U\setminus R$ and $N'(S)=N_G(S)\setminus L_A$.
+The increment of $f$ is
+\[
+ f(R\cup U)-f(R)=2|T|-|N'(U)\setminus N'(R)|.
+\]
+In the state just after the first repair there are
+$2|T|-1$ edges out of $T$, since $y$ is its only
+deficient vertex. Each new neighbor in the formula
+must receive such an edge. Indeed by failure it has
+a state edge from $U$, and that edge cannot come from
+$U\cap R$ because the neighbor is new.
+
+For every $v$ newly counted in $g(R\cup U)$, except
+possibly $x$, both original cycle edges at $v$ are
+present. At least one goes to $T$. If both do, one
+is a duplicate. If just one does, the other goes to
+$R$ and $v$ is already in $N'(R)$. In both cases at
+least one of the $2|T|-1$ edges is saved. The missing
+incidence pays for the possible exception $x$. Thus
+\[
+     f(R\cup U)-f(R)\ge g(R\cup U)-g(R).
+\]
+Replace $R$ by $R\cup U$ and continue until $Z\subseteq R$.
+Then $f(R)\ge g(R)=r$, and \eqref{cut} gives
+$\eta(|R|)\le a-r$. Use $|Z|\ge\max(2,r)$.
+\end{proof}
+
+\begin{theorem}\label{linear}
+Every completion admits successive cycle removals creating
+no new cycles and leaving terminal degrees at most one,
+until the total number of vertices on cycles is at most
+\[
+                 2\left\lfloor\frac{28t+14}{25}\right\rfloor .
+\]
+The bound may be replaced by the following values for
+$t\le12$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+$t$ &0&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+Cyclic vertices &0&0&0&4&6&8&12&14&16&18&22&24&28\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+For the first color use $r$ as above, and for the second
+color write $s$ for the corresponding number of successful
+starts. Both preceding inequalities also apply for the
+empty set of starts, taking $\eta(0)=0$ and replacing
+$\eta(\max(2,r))$ by zero at $r=0$. Hence
+\[
+     5r\le4a+1,\qquad 5p\le4b+9r+1.
+\]
+Exchange colors, giving $5s\le4b+1$ and $5p\le4a+9s+1$.
+Multiplying the two inequalities for $p$ by five, adding
+and substituting gives
+\[
+              50p\le 20t+9(4t+2)+10=56t+28.
+\]
+For the small bounds retain the ceilings. For each
+$a=0,\ldots,t$, $b=t-a$ and
+$2\le p\le\lfloor(28t+14)/25\rfloor$, test whether
+some $r\in\{0,\ldots,p\}$ satisfies
+\[
+ b\ge p-2r+\eta(p-r),\qquad
+ r=0\ \text{or}\ a\ge r+\eta(\max(2,r)).
+\]
+Require the same test with $a,b$ interchanged. Taking
+the largest surviving $2p$, with default zero, gives
+the displayed row. The enumeration is reproduced in
+the accompanying script.
+\end{proof}
+
+\section{Reassigning a terminal to open the last square}
+The fixed partition in the preceding section matters.
+Three terminals adjacent to both colors can all be assigned
+to one side. We now allow a single change of assignment.
+This yields the stronger degree-one conclusion in the
+three-terminal case of \cite[Section~10]{seconds}.
+
+\begin{theorem}\label{three}
+If $t\le3$, every completion can be made acyclic without
+creating new cycles and without ever giving a terminal
+degree more than one.
+\end{theorem}
+\begin{proof}
+Only $t=3$ requires attention. If a cycle remains after
+Corollary~\ref{girth}, it is a square. Name the colors
+so that $a\le1$. In the notation of
+Theorem~\ref{residual}, $X_A$ must be empty, since
+otherwise $2\le |R_B|\le4a-3\le1$. Every exposed
+vertex of $P_B$ would lie in a nonempty $R_B$ with
+$f(R_B)\ge1$ and $|R_B|\le1$. But a singleton on the
+square has its two constrained neighbors, so cannot
+have positive $f$. Thus $X_B=P_B$ and $|X_B|=2$.
+The inequality for $R_A$ gives $2+8\le4b+1$,
+forcing $b=3$ and $a=0$.
+
+The next argument also applies whenever $a=0$ and
+any cycles remain at the stopping condition, for arbitrary
+$t$. In that case $R_B=\varnothing$ forces $X_B=P_B$.
+
+\paragraph{Recovering three choices.}
+Repeat the failed first searches from one surviving cycle,
+starting in $A$ and fixing the opposite end in $B$.
+Let $S\subseteq A$ be the union of reached locations.
+All vertices of $B$ on that cycle count twice among the
+neighbors of $S$ in the starting completion, and $|S|\ge2$.
+Consequently
+\[
+   |N_G(S)\setminus L_B|\le2|S|-2,\qquad
+   |N_G(S)|\ge2|S|+1 .
+\]
+At least three shared terminals therefore see $S$.
+At most one vertex of $B$ has degree two in $G$, by
+\eqref{cut} on pairs, and none has smaller degree.
+Choose one such terminal that is unused or
+whose current user has degree at least three. This is
+possible since a single vertex uses at most two terminals.
+
+\paragraph{Changing the assignment.}
+Follow a failed first search until it reaches a neighbor
+of the chosen terminal $z$. The old edge of $z$, if
+present, is unchanged. Indeed the search uses only
+terminals assigned to $A$ for pivots, and releasing
+any terminal would have completed a first repair.
+Drop the old edge at $z$ if present, reassign $z$ to $A$,
+and attach the moving end there. As $z$ is then isolated
+before attachment, this creates no cycle.
+
+One missing incidence remains at the fixed vertex on the
+opened cycle. If $z$ was occupied, one more is missing at its
+former user, which is distinct from the fixed vertex.
+All missing incidences are now in $B$. Repair them in
+turn, starting with the fixed vertex. The following
+argument works for either repair. The location moves
+only inside $B$, so the other missing incidence, if any,
+does not interfere with the pivots in $A$. Even if
+the two missing incidences meet at an isolated vertex,
+moving one still leaves the other there.
+
+If this search fails, its set $Y\subseteq B$ of locations
+has at most $2|Y|-1$ neighbors in the restricted graph.
+This is the same pivot invariant, with at least one
+missing incidence in $Y$. Restoring the edges at $z$
+adds at most one neighbor and there are no other
+terminals lost to $B$. Thus $|N_G(Y)|\le2|Y|$.
+By \eqref{cut} this requires a singleton of degree
+two. Such a singleton is impossible at the fixed vertex
+because both its original cycle neighbors remain
+available, so the restricted degree is at least two.
+It is impossible at the former user of $z$ by its
+degree of at least three in $G$. Hence both repairs
+succeed, and no new cycle has been created. For $t=3$
+this removes the only remaining cycle.
+\end{proof}
+
+\begin{corollary}
+When $t$ is arbitrary and a stopped partition assigns
+all shared terminals to the same color, one change of
+assignment suffices to remove at least one further cycle
+if any remain.
+\end{corollary}
+\begin{proof}
+Name that color $B$ and use the last two paragraphs of
+the proof of Theorem~\ref{three}.
+\end{proof}
+
+\section{Verification and remaining question}
+The file \texttt{toughness/check\_persistence.py} checks
+the six-vertex example, the cut on the original vertices,
+the attachment positions on the larger cycle, the small
+integer cases in Corollary~\ref{weakopen} and 36 path
+constructions from Theorem~\ref{copies}. It checks
+Lemma~\ref{rotate} on all $3{,}899$ choices of bipartite
+chord set and nonempty starting set for fixed cycles of
+orders four, six and eight. It also checks all cuts and
+75 combinations of remaining cycles and blocked terminals
+in the two-cycle example.
+
+\paragraph{Numerical bounds.}
+The script independently enumerates the necessary
+integer inequalities in Theorem~\ref{residual} for $0\le t\le16$
+and in Theorem~\ref{linear} for $0\le t\le12$. These
+checks certify the arithmetic of the tables. They do not
+establish the existence of extremal graphs.
+
+\paragraph{Fixed partitions on a square.}
+Take a square with four terminals having nonempty lists
+of neighbors. Enumerate the multisets of these lists,
+retain precisely those satisfying \eqref{cut}, and try
+every assignment of shared terminals to sides. Starting
+with the square intact, the script deletes one edge,
+tries both orders of repair and searches the resulting
+path forests. It tests whether an edge can be inserted
+by checking connectivity after the proposed removal.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$t$ & Successful assignments & Failed assignments\\
+\midrule
+2 & 1,620 & 0\\
+3 & 6,930 & 990\\
+4 & 6,930 & 990\\
+\bottomrule
+\end{tabular}
+\end{center}
+The failures are exactly the assignments leaving one
+color without a terminal neighbor. They concern a fixed
+partition of the terminals. All these instances allow
+an acyclic completion if the assignment is free.
+
+\paragraph{Outside cycles.}
+The last test compares the modified cuts with direct
+enumeration. For this comparison
+we work only on the outside graph, so the tests include
+attachment patterns which might be excluded by maximality
+in a larger instance.
+
+Starting with a square, generate random bipartite graphs
+of orders six through eight with four terminal labels,
+using seed $9368$. Include the six-vertex example separately.
+Retain graphs with a completion but no cyclic completion.
+Enumerate the two attachments as a multiset of constrained
+targets and a set of terminal targets, allowing two additional
+private terminal labels. For each profile enumerate internal
+edge subsets and injectively assign the remaining ends to
+available terminals. Compare every possible cycle with
+Theorem~\ref{exact}. The run produced the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Outside instances & 62\\
+Attachment profiles & 5,000\\
+Tests of a particular cycle & 12,402\\
+Possible with deficiency one & 475\\
+Possible with deficiency two & 74\\
+Present in every realization of a feasible profile & 75\\
+Disagreements & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each forced cycle also contributes to one of the two
+deficiency counts.
+
+Lemma~\ref{keep} shows that a maximal cycle can be kept
+open while both attachments change. The unresolved step
+is to ensure that another cycle can be opened after this
+restriction when the remaining cycles are short and the
+boundary is large. Proposition~\ref{trap} rules out using
+an arbitrary feasible attachment. Theorem~\ref{copies}
+shows how to choose compatible attachments in one infinite
+family. Theorem~\ref{adaptive} permits arbitrary overlap
+of the terminal pools. Corollary~\ref{shared} removes the
+need for any terminal contact on the cycles, but the
+cut alone has not been shown to guarantee enough eligible
+vertices. Neither the unrestricted bipartite endpoint
+problem nor the general $9/4$ conjecture is settled here.
+Theorem~\ref{linear} leaves a bounded set of cyclic
+vertices when the number of shared terminals is bounded.
+Extending Theorem~\ref{three} requires controlling failed
+repairs on both sides after a terminal changes its assignment.
+
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{matching}\repo{maximum}{Choosing a maximum matching in the $9/4$ conjecture.}
+\bibitem{recombination}\repo{recombination}{Preventing replacement cycles in the $9/4$ conjecture.}
+\bibitem{seconds}\repo{seconds}{Second incidences without terminal neighbors.}
+\bibitem{returns}\repo{returns}{Overlapping return paths in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
