@@ -1,0 +1,1232 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_reassignment toughness/reassignment.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Simultaneous terminal reassignment in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Simultaneous terminal reassignment}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/3afc091/toughness/#1.tex}{#2}}
+\setlength{\parskip}{1.2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Simultaneous terminal reassignment in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+We prove that the endpoint problem reduces exactly to any set of
+maximum matching deficiency. When two repair searches compete for
+terminals, we reserve distinct neighbors outside the neighborhood
+of that set and handle
+returns by a sequence of cuts that never undo an earlier insertion.
+Under the neighborhood inequality, for bipartite constrained
+graphs we prove feasibility at matching deficiency at most four.
+A matching between groups of vertices
+allows simultaneous reassignment for arbitrarily many cycles.
+Delaying the choice between two displaced edges prevents the
+repairs from forming a new cycle.
+We use the cut inequality on each color together with the
+isolated vertices of the other color to prove feasibility with
+at most nine terminals adjacent to both colors. At deficiency
+five this extends to ten such terminals, or arbitrary sharing
+if the smallest maximizing set induces no isolates and at most
+one leaf.
+The general conjecture remains open.
+\end{abstract}
+\section{The two sides of a repair}
+Write $c$ for component count and $p$ for the minimum number of paths
+in a spanning linear forest, including singleton paths. The conjecture
+asks whether every nonempty finite simple graph $H$ satisfies
+\[
+  \max_{S\subseteq V(H)}\bigl(9c(H-S)-4|S|\bigr)\ge 4p(H)+1.
+\]
+We use the equivalent universal endpoint problem of \cite{capacity}.
+Partition $V(G)=D\mathbin{\dot\cup}L$ into constrained vertices and
+terminals. Drop edges inside $L$, put $K=G[D]$, and write $N_G(Y)$
+for the external neighborhood. Suppose
+\begin{equation}\label{cut}
+ |N_G(Y)|\ge 2c(K[Y])+\eta(c(K[Y]))\qquad(Y\subseteq D),
+ \qquad\eta(j)=\left\lceil (j-1)/4\right\rceil.
+\end{equation}
+Is there a spanning linear forest giving every vertex of $D$ degree
+two? We call such a forest feasible. Terminals can have degree zero,
+one or two.
+
+In the bipartite case, a search that moves one missing incidence
+within a color can stop at terminals assigned to the other color
+\cite{persistence}. Changing an assignment may then obstruct the
+opposite search. We take both demands into account before changing
+any edges. Put
+\[
+  \Gamma(X)=\bigcup_{x\in X}N_G(\{x\}),\qquad
+  d(X)=2|X|-|\Gamma(X)|,\qquad q=\max_{X\subseteq D}d(X).
+\]
+Here $\Gamma(X)$ includes all nonisolated vertices of $K[X]$.
+A vertex is a possible receiver even when it also makes choices.
+The value $q$ is the number of unmatched copies in a maximum
+matching from two copies of $D$ to their neighbors \cite{seconds}.
+
+A terminal is \emph{shared} if it sees both colors of a given
+bipartition of $K$. Theorem~\ref{nine} proves feasibility with
+at most nine such terminals. Theorem~\ref{four} instead bounds
+$q$ and allows arbitrarily many shared terminals.
+
+Both conclusions allow a shared terminal to have degree two
+in the final forest. Only the constrained graph $K$ needs to
+be bipartite in these results.
+
+For $X\subseteq D$ let the problem on $X$ mean that only $X$ is
+constrained. We can delete all edges with neither end in $X$.
+In particular, vertices of $D\setminus X$ act as terminals for this
+smaller problem. Every test in \eqref{cut} on $X$ is unchanged.
+
+\begin{theorem}\label{reduce}
+For any maximizing set $X$ for $d$, feasibility on $X$ is equivalent
+to feasibility on $D$. Any feasible forest on $X$ can be extended
+after changing some edges at vertices isolated in $K[X]$.
+All other edges incident with $X$ can be kept.
+This holds without \eqref{cut} or bipartiteness.
+\end{theorem}
+
+\section{Extending a solution on a maximizing set}
+\begin{proof}[Proof of Theorem~\ref{reduce}]
+Restriction gives necessity. For sufficiency, keep only the edges
+incident with $X$ in a solution on $X$. Write
+\[
+ O=D\setminus X,\quad U=O\cap\Gamma(X),\quad
+ I=X\setminus\Gamma(X).
+\]
+The only vertices of $O$ used so far belong to $U$.
+For every $Y\subseteq O$ we have
+\[
+  0\ge d(X\cup Y)-d(X)=2|Y|-|\Gamma(Y)\setminus\Gamma(X)|.
+\]
+By Hall's theorem every vertex of $O$ can choose two neighbors
+outside $\Gamma(X)$, all choices distinct. Direct arcs from the
+choosing vertices to their choices. No arc enters $U$. An arc
+returning to $X$ goes from $U$ to $I$, and at most one such arc
+enters each $i\in I$.
+
+\paragraph{Returns to the constrained set.}
+For $u\in U$ let $r_u$ count its choices in $I$. We first give each
+$u$ degree at least $r_u$ while retaining degree two on $X$.
+Whenever $d_F(u)<r_u$, some chosen edge $ui$, $i\in I$, is absent.
+If $u,i$ are on the same path, cut the edge at $i$ toward $u$.
+Otherwise cut either edge at $i$. Add $ui$ and protect it from
+later deletion. The cut releases a vertex outside $X$ because $i$
+is isolated in $K[X]$. No previously protected edge can be cut,
+as $i$ was chosen only by $u$ and $ui$ was absent. The insertion
+joins different paths. A released vertex in $U$ may now need
+attention, but every step protects a new edge. Thus after at most
+$\sum_{u\in U}r_u$ steps all the lower bounds hold simultaneously.
+
+\paragraph{Finishing outside.}
+Discard the return arcs. Of the $2-r_u$ remaining arcs from $u$
+keep exactly $2-d_F(u)$. All their targets are fresh vertices.
+Every remaining vertex of $O\setminus U$ still has two outgoing
+arcs. Each target has indegree at most one, and every vertex of
+$U$ has indegree zero.
+
+Each weak component of these arcs is an outward tree or consists
+of a directed cycle with outward trees. This follows by tracing
+the unique incoming arc backwards. In particular a component meets
+at most one vertex of the forest constructed so far, counting only
+vertices of positive degree there. On a directed cycle delete one
+arc, keeping the remaining path, also for a pair of opposite arcs.
+At each end keep the outgoing tree arc, and at internal vertices
+drop the outgoing tree arc. In each outward tree, process the
+vertices from the root down. Keep the prescribed arcs out of $U$.
+At every other constrained tree vertex retain both child edges if
+no parent edge was retained, and one otherwise. Terminals are leaves
+or isolated. This gives every remaining constrained vertex degree
+two and cannot close a cycle, proving the theorem.
+\end{proof}
+
+\section{Assignments and their cycles}
+Assume for the rest of the paper that $K$ is bipartite with parts
+$A,B$, except where explicitly indicated. A \emph{side assignment}
+has each constrained vertex choose two distinct neighbors, with no
+receiver repeated by senders of the same color. A constrained
+vertex can only receive a choice from the other color, so it
+receives at most one in total. A terminal may receive two.
+
+\begin{lemma}\label{assign}
+Under \eqref{cut} there is a side assignment using exactly $q$
+terminals twice. If $d(D)=q$, every nonisolated vertex of $K$
+receives a choice.
+\end{lemma}
+\begin{proof}
+Start with a maximum matching of the two sender copies to receivers
+of capacity one. This leaves $q$ unmatched copies. Use an
+intermediate node of capacity one for each terminal and color,
+then raise the capacity of each terminal to two. A full flow
+exists by Hall's theorem applied on each color separately using
+\eqref{cut}. Each of $q$ augmentations preserves every occupied
+receiver and increases the number of twice-used terminals by at
+most one. At least $q$ repetitions are necessary since dropping
+one incidence per repeated terminal gives an ordinary matching.
+If $d(D)=q$ the initial matching uses every member of $\Gamma(D)$,
+giving the last assertion. This is the flow argument of
+\cite[Section 5]{maximum}.
+\end{proof}
+
+Write $R$ for the set of terminals chosen twice. Thus $R$ is
+a subset of the shared terminals. We use the following
+construction from \cite{seconds,overlap}.
+Draw choices as arcs. A vertex choosing two terminals is a
+\emph{sink}. Two vertices choosing one another and one terminal
+each form a \emph{pair}. The vertex sending an arc to a sink
+is its predecessor. Form a multigraph on terminals,
+adding an edge for the two choices of each sink and one for the
+terminal choices of each pair. Its maximum degree is two.
+Count loops and parallel pairs as cycles. Expanding a cycle
+replaces its edges with the paths through the corresponding
+sinks and pairs. The expansions are vertex-disjoint and all
+their terminals belong to $R$. On each cycle the number of
+sinks is even. Indeed the two choices at each terminal come
+from opposite colors, a pair changes color again and a sink
+does not. A cycle on just one terminal is a triangle in $G$.
+
+In fact each expansion has equally many sinks of both
+colors, since the terminals on it receive one choice of each
+color and a pair accounts for one of each. In particular its
+constrained set is balanced. Call an expansion \emph{pure}
+if it consists only of pairs and \emph{mixed} if it has sinks.
+No arc from an expansion leaves it. An arc entering it from
+outside must target a sink, since all other receivers on the
+expansion are full.
+
+\begin{lemma}\label{outside}
+For each expansion choose one of the following.
+\begin{enumerate}
+\item An incoming choice from an outside constrained vertex to
+a sink on the expansion.
+\item An edge from an outside constrained vertex to a member of
+a pair on the expansion.
+\item An edge from a terminal outside $R$ to a member of a pair
+or an isolated vertex of $K$ on the expansion.
+\end{enumerate}
+Here outside means outside all expansions. If the chosen outside
+vertices are distinct then the instance is feasible.
+\end{lemma}
+\begin{proof}
+Remove the expansions. Every choice from outside into one of
+them goes to a sink. Replace it by a fresh leaf, recording the
+target. Require such a leaf for each choice of type 1.
+For type 2 replace one outgoing arc of the outside vertex that
+is not on a directed cycle by a required fresh leaf, recording
+the pair member as target. This may discard an earlier
+nonrequired leaf. At each vertex there is at most one required
+leaf. The outside provisional multigraph is acyclic, since the
+only new edges in it meet new leaves.
+
+Use the required-leaf construction of \cite[Section 5]{overlap}.
+For clarity, replace each required leaf by a new child choosing
+two copies of its own fresh terminal. The only new cycles of the
+multigraph are these loops, with distinct predecessors. All
+directed cycles on constrained vertices are even. The selection
+rule of \cite[Section 12]{seconds}, with repeated copies as in
+\cite[Section 4]{overlap}, gives a forest entering every such
+child from its predecessor. Shortening the pendant paths gives
+a forest using the required leaves. It uses each terminal outside
+$R$ at most once.
+
+For each expansion with an outside choice, record the used
+leaves entering it and also its type 3 edge if present.
+There is at least one entry and the targets are distinct.
+Orient the expansion so that a terminal immediately precedes
+every target. This is possible since at most one target lies
+in a pair and a sink is flanked by terminals. Cut the preceding
+edge at every target. The resulting paths each run from an entry
+to a terminal. Attach them by replacing the used leaves or by
+extending at the indicated terminal outside $R$. These operations
+only extend path ends.
+
+\end{proof}
+
+\section{Reassigning terminals on arbitrarily many cycles}
+Fix any side assignment. The next result allows any number of
+shared terminals and does not require \eqref{cut}.
+
+Form a graph $J$ with one mandatory group of constrained
+vertices for each expansion. Every remaining constrained vertex
+and each terminal outside $R$ forms an optional singleton.
+Keep all edges of $G$ between different groups that touch a
+mandatory group. In particular a sink may use any such edge,
+including one from a neighbor other than its predecessor.
+
+\begin{theorem}\label{general}
+Suppose $K$ is bipartite and fix a side assignment.
+If $J$ has a matching incident with every mandatory group,
+there is a feasible forest. Equivalently, it suffices that
+every collection of $j$ expansions with no constrained edge
+between different expansions in the collection has at least
+$j$ neighbors outside its constrained union and outside $R$.
+\end{theorem}
+\begin{proof}
+The equivalence of the two hypotheses is the matching lemma
+for groups of \cite[Section 7]{digons}. Each group is independent
+in $J$ and the graph on mandatory contacts is bipartite.
+Reduce a covering matching to inclusion minimality. Its edges
+on the groups form stars. Indeed every remaining edge must
+have a mandatory end of group degree one, or it could be
+deleted. A star meeting an optional singleton is therefore
+a single edge. Call the latter
+edges requests, and the edges in stars entirely on expansions
+links. A request has just one target on its expansion.
+
+\paragraph{Preparing the outside forest.}
+For requests from constrained vertices we first improve the
+assignment. If the target $s$ is a sink with predecessor $p$,
+and $p$ is not used by any request, replace the requesting
+vertex by $p$. Each replacement increases the number of
+requests using original arcs. At termination, whenever
+$w$ requests $s$ and $p\ne w$ exists, $p$ also has a request.
+Here we only make replacements at requests from constrained
+vertices. Requests from terminals will be treated separately.
+
+As in Lemma~\ref{outside}, remove all expansions and replace
+each incoming arc from outside by a fresh leaf recording its
+target. These old entries lead only to sinks. At a constrained
+requesting vertex $p$ use a required leaf for its request.
+When the request uses an original arc, require its old leaf,
+leaving the other choice in place.
+
+Call an old entry $p\to s$ contested if a different constrained
+vertex $w$ requests $s$. By our improvement $p$ has a request.
+When $p$ needs a new required leaf, discard a contested entry
+for it if possible. Otherwise discard any choice off a directed
+cycle. If there are two contested entries, use one required
+leaf for the new request and one optional leaf, deciding
+\emph{later} which of the two old targets this optional leaf
+represents. Both choices are off directed cycles and the
+outside instance is identical for the two decisions.
+
+Construct the outside forest using every required leaf by the
+argument of Lemma~\ref{outside}. Any retained contested entry
+at $p$ is now on a path consisting of $p$ and its two leaves.
+Indeed $p$ uses its required leaf as well. Such a $p$ either
+uses an original arc for its own request or has a choice of
+two contested targets. In the former case its own request
+cannot be contested by any predecessor, since the target had
+only one incoming arc.
+
+\paragraph{Resolving all double entries at once.}
+A retained contested entry from $p$ to a sink requested by $w$
+will join the paths of $p,w$ through that sink. Draw an arrow
+$p\to w$ for this decision. Each vertex has outdegree at most
+one, and each requesting vertex has at most one possible
+incoming arrow even before the postponed decisions, because
+its target has at most one predecessor. No arrow is a loop.
+
+Make the postponed decisions arbitrarily at first. On a
+directed cycle, every tail has an incoming arrow and hence
+could not have used an original arc for its request. Thus it
+has an alternative head. This head is different, because one
+request cannot target both old sinks. It currently has
+indegree zero. Switch just this arrow. The alternative head
+was in a different weak component, since a directed cycle
+with both degree bounds is a whole component. The switch
+therefore destroys the selected cycle and creates none.
+Iterate until there is no directed cycle.
+
+Remove the two leaves corresponding to each arrow $p\to w$
+and insert the path $p,s,w$ through their common target.
+To check acyclicity, contract the outside paths before inserting
+these joins, ignoring the pendant leaves. Every path with an
+outgoing arrow consists of a single vertex after dropping its
+two leaves. Hence every contracted path has outdegree at most
+one. Any undirected cycle, including a parallel pair, would
+use one outgoing arrow per path on it and would therefore be
+directed. This would already be a directed cycle before
+contraction, since all those paths were single vertices.
+Each join uses two previously reserved incidences, so the
+degree bounds are preserved.
+
+\paragraph{Completing the expansions with requests.}
+For a terminal request at a sink, omit the request if an old
+entry there was used. Otherwise the requesting terminal has
+a free incidence, since it is outside $R$. Each expansion with
+a request now has at least one entry. If there is no double
+entry, use the orientation and cuts of Lemma~\ref{outside}.
+If there is a double entry at $s$, the two edges at $s$
+on the expansion go to terminals. Remove both. This leaves
+a path with terminal ends, and every remaining entry is at
+a distinct sink on this path. Orient it and cut immediately
+before each such sink. The first piece has terminal ends
+and the other pieces extend outside paths. This handles
+all requests without further joins between outside paths.
+
+\paragraph{Stars of links.}
+Treat each star separately. If a leaf expansion has an old
+entry used by the outside forest, drop its link and serve it
+by those old entries alone. Retain one such link if dropping
+all of them would leave the center with neither a link nor
+an old entry. If no link remains, serve the center by its
+old entries as well.
+
+Otherwise cut one incident terminal edge at every linked
+contact and insert the remaining links. Each expansion is
+opened and every link is a bridge. We must still realize the
+used old entries on these expansions. If a leaf expansion
+with old entries was retained, this is a single link and the
+center has no old entries. There is at most one linked sink
+with an old entry. If present, cut its remaining terminal edge first and
+append its piece at the designated outside leaf, while the
+star is still disjoint from the outside forest.
+
+In every other case only the center can have old entries.
+At each linked sink of the center with an old entry, cut its
+remaining terminal edge. This separates a path consisting of
+the sink and its attached leaf expansion. No other entry
+targets that path, so it can be appended at its outside leaf.
+Finally at each unlinked sink with an old entry both terminal
+edges are still present. If the sink and the outside leaf are
+on the same path, cut toward the leaf, otherwise cut either
+terminal edge. Replace the leaf by the edge into the sink.
+This joins distinct paths. All constrained degrees are two,
+as required.
+\end{proof}
+
+\begin{corollary}\label{short}
+Assume \eqref{cut}. If there is no feasible forest then for
+every side assignment there is a collection of $j\ge1$
+expansions with no links between them whose constrained union
+$Z$ satisfies
+\begin{equation}\label{obstacle}
+  2j+\eta(j)\le |N_G(Z)|\le |R|+j-1,
+  \qquad j+\eta(j)+1\le |R|.
+\end{equation}
+Here a link means an edge of $K$ between different expansions.
+\end{corollary}
+\begin{proof}
+Take a collection failing the neighborhood condition of
+Theorem~\ref{general}. Its union induces at least $j$ components
+in $K$, giving the lower bound. At most $j-1$ neighbors are
+outside $R$, giving the upper bound.
+\end{proof}
+
+\section{When three receivers must be used twice}
+
+\begin{theorem}\label{three}
+Suppose \eqref{cut} holds and $K$ is bipartite. If $q\le3$ then
+there is a feasible forest.
+\end{theorem}
+
+We first prove a reduction for a component whose ends have very
+few choices. This will handle a cycle that has no way out except
+through terminals that are already needed elsewhere.
+
+\begin{lemma}\label{merge}
+Let a component $C$ of $K$ be a single edge.
+Suppose its terminal neighborhood $T$ has at most three members.
+There is a smaller instance, still satisfying \eqref{cut}, with
+bipartite constrained graph and deficiency at most $q$, such that
+any feasible forest in it lifts to one in $G$.
+\end{lemma}
+\begin{proof}
+Each end of $C$ sees a terminal by \eqref{cut}. Applying the
+same inequality to both ends gives $|T|\ge2$.
+
+Delete $C$ and $T$. For $|T|=2$ do nothing more. For $|T|=3$
+introduce a single terminal $z$ with the union of the remaining
+neighbor lists of the three removed terminals. If an end of $C$
+has only one terminal neighbor $t$, omit $t$ from this union,
+using just the lists of the other two. At most one end has such
+a restriction when $|T|=3$.
+
+For a remaining constrained set $U$ let $j=c(K[U])$ and
+$k=|N_G(U)\cap T|$. Let $\epsilon$ be one if $U$ sees $z$
+and zero otherwise, including when there is no $z$. The loss of
+neighbors is $k-\epsilon$. If this is positive, the new neighborhood
+has size
+\[
+ |N_G(U\cup V(C))|-|T|+\epsilon
+ \ \ge\ 2j+2+\eta(j+1)-|T|+\epsilon .
+\]
+This suffices when $|T|=2$ or $\epsilon=1$. In the remaining case
+$U$ saw only the omitted terminal $t$. Add to $U$ just the end
+whose only terminal is $t$. This adds a component and exactly
+one neighbor, so losing one neighbor is safe.
+For the deficiency calculation, $\Gamma(V(C))=V(C)\cup T$.
+Consequently
+\[
+ d(U\cup V(C))=d(U)+2-|T|+k .
+\]
+For $k>0$ this bounds $d(U)+k-\epsilon$ from above except for
+$|T|=3$, $k=1$, $\epsilon=0$. In that case adjoining
+the end with only neighbor $t$ in $T$ increases $d(U)$ by one.
+When $k=0$ use $d(U)$ directly.
+
+Restore $T$ and let each old edge at $z$ use a witnessing original
+terminal. This splits a vertex of a forest and cannot create a
+cycle. With two terminals both are free, and the end lists allow
+distinct choices. With three, if one end requires $t$, it is free
+and the other end has at least one available choice among the
+other two. Otherwise both end lists have size at least two.
+If one terminal is full the other two are unused and can be
+assigned distinctly since the lists cover all three. If none is
+full, assign an unused terminal to an end seeing it and any
+different terminal to the other end. In every case the restored
+path has at least one previously unused terminal, so it cannot
+close a cycle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+Minimize $|D|$ among failures with $q\le3$. Choose the side
+assignment of Lemma~\ref{assign}. By \eqref{obstacle}, $j=1$,
+since $j\ge2$ would require at least four repeated terminals.
+The single expansion has no external neighbor outside $R$.
+Its constrained set $Z$ induces a connected component of $K$,
+since two components would require five neighbors. Let $k$
+be the size of each color in $Z$. The $k$ vertices in one
+color have at most $k+3$ neighbors. Thus $2k+\eta(k)\le k+3$,
+forcing $k\le2$.
+
+For $k=1$ use Lemma~\ref{merge} and minimality. For $k=2$
+the induced component is a path or a square. In a path,
+omitting an internal vertex gives two components with at
+most four neighbors, contradicting \eqref{cut}. In a square
+choose adjacent vertices of opposite colors whose terminal
+choices differ. Such a choice exists because each vertex has
+a terminal choice on the expansion, and at least two terminals
+occur since four choices cannot go to one terminal. Omit the
+edge between the two vertices from the square and extend the
+resulting path to the two distinct terminals.
+
+In the square case remove just this expansion, including all
+its terminals. No arc enters it, since $Z$ is a component and
+its expansion terminals are full. The remaining side assignment
+has at most one twice-chosen terminal, as the expansion uses
+at least two. Hence at most one expansion remains and it must be a
+triangle. Its constrained vertices cannot see $Z$, and if
+it has a neighbor outside $R$ this gives an entry by
+Lemma~\ref{outside}. If it has no such neighbor it is a
+two-vertex component of $K$ with at most three terminal
+neighbors, excluded by Lemma~\ref{merge} and minimality in
+the original graph. Hence the outside construction suffices
+and the square path completes the forest.
+\end{proof}
+
+\section{Two groups sharing a single neighbor}
+
+The first shortage involving more than one group can be
+removed even with arbitrarily many shared terminals.
+
+\begin{lemma}\label{unique}
+Choose a side assignment with $q$ repeated terminals minimizing
+the number of expansions subject to that condition. The pairs of
+each pure expansion form the unique perfect matching on its
+constrained vertices. The induced constrained graph of that
+expansion has a leaf of each color.
+\end{lemma}
+\begin{proof}
+A second perfect matching would give an alternating cycle
+among the pairs. On this cycle divert
+the choices from $A$ to their new mates in $B$, leaving the
+choices from $B$ unchanged. This permutes receivers and destroys
+at least one pair on the expansion. No new pair or sink is
+created. The number of expansions decreases, a contradiction
+(cf.\ \cite[Section 15]{digons}).
+
+On the pairs $a_i b_i$ of this expansion draw $i\to j$ for
+every edge $a_i b_j$ with $i\ne j$. The digraph is acyclic by
+uniqueness, so a source and a sink give a vertex of degree one
+in each color in the induced constrained graph of this expansion.
+\end{proof}
+
+\begin{proposition}\label{twogroups}
+Suppose a counterexample with bipartite $K$ and $q\le4$
+has the fewest possible constrained vertices among such
+counterexamples. Then $d(D)=q=4$. Choose a side assignment
+with four repeated terminals minimizing the number of expansions.
+There cannot be two expansions without a link whose constrained
+union has just one neighbor outside $R$ and both of which
+see that neighbor.
+\end{proposition}
+\begin{proof}
+The first assertion follows from Theorems~\ref{reduce}
+and~\ref{three}. Every nonisolated constrained vertex has a
+predecessor by the receiver count. Suppose the two groups
+exist and call their constrained union $Z$. Its neighborhood
+is exactly $H=R\cup\{w\}$ by \eqref{cut}. Each group is
+connected in $K$ and neither has a cut vertex, since three
+components would need seven neighbors and deleting one vertex
+gives at most six. A mixed group would require two distinct
+predecessors outside $R$ and $Z$, one for each color. Thus both
+are pure. By the unique matching argument of Lemma~\ref{unique}
+each has an internal leaf. The absence of a cut vertex makes
+both groups triangles. Write $t_1,t_2$ for their terminals.
+If either group misses $w$, it already gives a single-group
+shortage. By hypothesis both see $w$.
+
+\paragraph{Compressing five neighbors.}
+Delete $Z$ and replace $H$ by one terminal $z$. Its neighbors
+are the remaining constrained vertices seeing $H\setminus E$,
+where the exceptions $E$ are chosen as follows.
+\begin{itemize}
+\item If a pair end sees just its own terminal $t_i$ in $H$,
+put $t_i$ in $E$. At most one such end exists, since two in
+different pairs would be independent with at most four
+neighbors, and both ends of each pair together see $w$.
+\item If a pair sees just $t_i,w$ in $H$, put both in $E$.
+There is at most one such pair as all five neighbors occur.
+In this case no end of the other pair sees just its own terminal.
+Indeed that end together with this pair gives two components
+and at most four neighbors.
+\end{itemize}
+Let $U$ be a remaining constrained subset and put
+$l=|N_G(U)\cap H|$. Its loss in both neighborhood counts is
+$l-1$ if it sees $z$. Adding $Z$ to $U$ in the original
+problem adds two components and $5-l$ neighbors, so the
+cut allows this loss. Also $d(U\cup Z)=d(U)+l-1$.
+If $U$ loses all $l>0$ neighbors, it saw only exceptions.
+When a pair caused the second exception rule, add this pair
+to $U$, giving one more component and $2-l$ new neighbors
+and increasing $d$ by $l$. Otherwise add the single end
+causing the first exception. It adds one component and one
+neighbor and increases $d$ by one. Hence both \eqref{cut}
+and $q\le4$ persist.
+
+\paragraph{Lifting the solution.}
+Use minimality and split $z$ back into $H$ at witnesses
+outside $E$. Distinct contacts are then on distinct paths,
+since deleting $z$ separates its neighbors. There are at most two
+old incidences in total. Keep the two pair edges and view
+each as joining two contacts in $H$. When $w$ is constrained
+it must receive degree two. We distinguish the number of old incidences at $w$.
+\begin{itemize}
+\item If $w$ has no old incidence, join each $t_i$ to $w$
+by its pair. If $t_i$ is full, both ends of that pair see
+a contact other than $t_i$, and the pair sees a contact
+outside $\{t_i,w\}$ by the exceptions. Hence the pair can
+join $w$ to such a contact instead. If this alternative
+contact is the other pair's terminal $t_j$, we must avoid
+parallel edges. Assume pair $i$ cannot join $w$ to either
+extra terminal in $R\setminus\{t_i,t_j\}$. When $w$ is a
+terminal, if pair $j$ sees an extra terminal, join it to
+$t_j$ there. Otherwise pair $i$ sees both extras. An end
+seeing $w$ must then also see both extras, and the opposite
+end sees $t_j$. Join an extra terminal to $t_j$ on pair $i$
+and use $w,t_j$ on pair $j$. When $w$ is constrained, exactly one end of each pair
+sees it, by bipartiteness. The two opposite ends together must
+see an extra terminal, since otherwise this independent set has
+at most four neighbors. Use that extra terminal opposite $w$,
+and use $t_j$ opposite $w$ on the other pair.
+\item If $w$ has one old incidence, choose a pair seeing one
+of the two terminals in $R\setminus\{t_1,t_2\}$. Join that
+terminal to the pair's own terminal. Join the other pair's
+terminal to $w$.
+\item If $w$ is full, each pair sees a terminal other than
+its own and $w$. Use such a terminal and its own terminal
+for each pair. At least one pair can use a terminal outside
+$\{t_1,t_2\}$, so the two edges are not parallel.
+\end{itemize}
+These are forests on $H$ respecting all capacities and can
+be lifted since distinct contacts were in distinct paths.
+This proves the assertion when both groups see $w$.
+\end{proof}
+
+\begin{corollary}\label{lastpair}
+In a smallest counterexample as in Proposition~\ref{twogroups},
+every minimizing assignment has a triangle whose constrained
+pair forms a component of $K$ and sees precisely $R$.
+\end{corollary}
+\begin{proof}
+Take an inclusion-minimal shortage in Corollary~\ref{short}.
+There are at most two groups. Two groups would both see their
+single neighbor outside $R$, contrary to Proposition~\ref{twogroups}.
+The remaining group has constrained set $Z$ with $N_G(Z)\subseteq R$.
+It induces a connected component since two components would require
+five neighbors. It is pure since a sink would have a predecessor.
+If $|Z|=2$, Lemma~\ref{merge} gives the conclusion.
+
+Suppose $|Z|=2k\ge4$. The unique matching argument gives leaves
+of both colors. Removing the neighbor of one leaf gives at least
+two components with at most $|N_G(Z)|+1$ neighbors, so
+$N_G(Z)=R$. Applying \eqref{cut} to a color gives $k+\eta(k)\le4$,
+hence $k\le3$. The digraph on the pairs in the proof of
+Lemma~\ref{unique} has a directed spanning path. Indeed it is
+weakly connected and acyclic. The only exceptions on at most
+three vertices would be two arcs with a common head or a common
+tail. Removing the common contact in $Z$ would give three
+components with at most five neighbors. The directed path
+orders the pairs into a spanning path of $Z$ with both ends
+leaves, by traversing each pair from $B$ to $A$.
+
+Let $P,Q$ be the terminal lists of these two leaves. Each is
+nonempty and $|P\cup Q|\ge3$ by the independent pair cut.
+Delete $Z$ and replace $R$ by one terminal as in
+Lemma~\ref{merge}, omitting the list of the required terminal
+if either end has a singleton list. For an outside set $U$
+seeing $l$ members of $R$, adding $Z$ increases its deficiency
+by $2k-4+l\ge l$. For the external cut add $Z$ minus the
+neighbor of a leaf. This adds at least two components and at
+most $5-l$ external neighbors, allowing the loss of $l-1$.
+If $U$ saw only an omitted terminal, adjoin the corresponding
+leaf alone to allow loss one. Thus minimality applies.
+
+Split the new terminal as before. If one end requires a
+terminal, it is unused and the opposite list has at least two
+other options. Otherwise both lists have size at least two.
+If a terminal is full, deleting it leaves two nonempty lists
+with union of size at least two. If none is full, at least
+one terminal of the union is unused. We can therefore attach
+the spanning path at distinct terminals, at least one unused,
+a contradiction.
+\end{proof}
+
+\begin{theorem}\label{four}
+If $K$ is bipartite and \eqref{cut} holds, then $q\le4$
+implies feasibility with no restriction on terminal sharing.
+\end{theorem}
+\begin{proof}
+Suppose there is a smallest counterexample, with pair $ab$ as in
+Corollary~\ref{lastpair}. Write $P,Q$ for the terminal lists of
+$a,b$ with $|P|\le |Q|$. We have $P\cup Q=R$, $|R|=4$, and
+$P\cap Q\ne\varnothing$. In particular $|Q|\ge3$.
+Write $U$ for any constrained subset outside the pair. The
+reductions below each remove one constrained vertex.
+
+\paragraph{Both lists have at least three members.}
+Replace $a,b$ by one isolated constrained vertex $b'$ seeing
+all four terminals. Tests without $b'$ are unchanged. For
+$U\cup\{b'\}$ the cut is exactly the old cut on
+$U\cup\{a,b\}$. The deficiency is also unchanged, since two
+fewer sender copies are balanced by losing $a,b$ as receivers.
+A solution exists by minimality. Whichever two terminals are
+used at $b'$, they can be assigned distinctly to $a,b$ because
+each list misses at most one and their union is $R$. Subdivide
+the resulting path through $b'$ by the pair.
+
+\paragraph{A list of size one or two.}
+Delete $a$. If $P=\{r\}$, delete $r$ also. If $|P|=2$,
+replace these two terminals by one terminal $z$ seeing the
+union of their remaining neighbors, including $b$.
+In either case add a private terminal $f$ at $b$.
+The vertex $b$ is now isolated in the constrained graph.
+For $U$ to lose a neighbor it must see all of $P$ and
+then loses just one. Adding $a$ alone to $U$ originally
+added one component and just one neighbor, $b$, so the
+loss is allowed by \eqref{cut} and by the deficiency bound.
+On $U\cup\{b\}$ the new number of external neighbors equals
+the old number on $U\cup\{a,b\}$, since the private terminal
+compensates exactly for the deletion or merger in $R$.
+As before the component count and deficiency agree as well.
+
+Take a solution by minimality. We may require $bf$, since
+we can replace any other edge at $b$ by this pendant edge.
+Remove $bf$, leaving one edge at $b$. In the singleton case
+finish with the path $b,a,r$, since $r$ is unused.
+
+In the two-terminal case first suppose $bz$ is absent.
+Split $z$ at witnessing terminals of $P$. If either is
+unused, append $b,a$ to that terminal by the new edges.
+Otherwise the two terminals each have degree one and are
+on distinct paths after splitting $z$. At least one is on
+a different path from $b$, giving a safe attachment.
+
+Finally suppose $bz$ is present. The component containing
+$b$ now ends with $zb$, possibly preceded by one edge $vz$.
+Choose $t\in P\cap Q$ and let $u$ be the other member of $P$.
+Replace $zb$ by the path $t,b,a,u$. If $vz$ was present,
+restore it at either witnessing endpoint $t$ or $u$.
+The original path has only been extended. This completes
+the last case.
+\end{proof}
+
+\section{The size of a simultaneous obstruction}
+For $X\subseteq D$ let $X_A=X\cap A$, $X_B=X\cap B$ and define
+\[
+ T(X)=\Gamma(X_A)\cap\Gamma(X_B),\qquad
+ e(Z)=|\Gamma(Z)|-2|Z|\quad(Z\subseteq A\text{ or }Z\subseteq B).
+\]
+All of $T(X)$ consists of terminals. Write $t=|T(D)|$. We have
+the exact identity
+\begin{equation}\label{account}
+     d(X)=|T(X)|-e(X_A)-e(X_B).
+\end{equation}
+Thus the two failed demands can be measured on a single set,
+with only those terminals counted that meet both of its sides.
+
+\begin{theorem}\label{size}
+Assume \eqref{cut} and let $K$ be bipartite. If $q\ge5$, consider
+any maximizing set $X$. In $K[X]$ let $m$ and $n$ count the
+nonisolated vertices of the two colors, named so $m\le n$,
+and let $i$ be the number of isolated vertices. Then
+\begin{align}
+  m&\ge q+\eta(n+i),\label{noniso}\\
+  |X|&\le4(|T(X)|-q)+2\le4(t-q)+2.\label{sizebound}
+\end{align}
+In particular $m,n\ge7$ and $|T(X)|\ge q+4$.
+\end{theorem}
+\begin{proof}
+Work on $X$ with its exterior terminal. Write $A,B$ for its
+parts, with $m,n$ nonisolated vertices respectively. Let $I_A$
+and $I_B$ be the isolates in each part and let $u_A$ count
+terminals seeing $A$ but not $B$. Every vertex in the original
+constrained graph outside $X$ sees at most one color, so exactly
+$|T(X)|$ terminals in this problem see both. We have
+\[
+  2|A|+e(A)=n+|T(X)|+u_A .
+\]
+The set $B\cup I_A$ is independent. Its neighborhood adds at
+most $u_A$ to the neighborhood of $B$, so
+\[
+  2|B|+e(B)+u_A\ge2(|B|+|I_A|)+\eta(n+i).
+\]
+Eliminate $u_A$ by the first equality and use \eqref{account}.
+This gives $2m\ge n+q+\eta(n+i)$, proving \eqref{noniso}.
+The other side gives $2n\ge m+q+\eta(m+i)$.
+
+For any set $Z$ in one color, \eqref{cut} gives
+$e(Z)\ge\eta(|Z|)$ by independence. Thus
+\[
+  |X|\le4(e(A)+e(B))+2=4(|T(X)|-q)+2.
+\]
+Since $m\ge5$, we have $\eta(n+i)\ge1$ and $m\ge6$.
+Now $\eta(n+i)\ge2$ gives $m\ge7$. Both color excesses
+are at least two, as required.
+\end{proof}
+
+\paragraph{Finding the smallest set.}
+The function $d$ is supermodular, so its maximizing sets are closed
+under intersection and union. Their intersection $X_0$ is the
+unique smallest one. In a maximum matching of the two copies of
+$D$ to receivers, start at all unmatched copies. Follow unmatched
+edges forward and matched edges backward. Every reached receiver
+is matched, and all neighbors of reached copies are reached.
+A reached sender copy forces its twin to be reached too, since
+the twin is either unmatched or matched to a common neighbor.
+Thus the reached senders project to a set with deficiency $q$.
+For any maximizing set all $q$ unmatched copies must lie over it
+and every neighbor must be matched from it. The search therefore
+stays over every maximizing set and returns $X_0$.
+
+\begin{corollary}\label{algorithm}
+For bipartite $K$ under \eqref{cut} feasibility can be decided by
+matching and an exhaustive search on at most $4t-18$ constrained
+vertices when $t\ge9$. It suffices to consider at most
+$2(4t-18)-5$ receivers in this search.
+\end{corollary}
+\begin{proof}
+If $q\le4$ use Theorem~\ref{four}. Otherwise take $X_0$ and apply
+\eqref{account} to get $|X_0|\le4t-18$. Its receiver set has
+size $2|X_0|-q$. All edges of the smaller problem run from $X_0$
+to this set. Test pairs of distinct neighbors at each constrained
+vertex, retaining just the consistent choices that form a linear
+forest. Theorem~\ref{reduce} proves equivalence.
+\end{proof}
+
+\section{Controlling the remaining missing incidences}
+Let $h(Z)$ be the minimum of $\sum_{v\in Z}(2-d_F(v))$ over
+spanning linear forests of $G$.
+
+\begin{proposition}\label{holes}
+For any graph and any maximizing set $X$ we have $h(D)=h(X)$. Given a forest on
+$X$, one can satisfy all constraints on $D\setminus X$ without
+increasing the deficit of any individual vertex in $X$.
+\end{proposition}
+\begin{proof}
+Take the given forest. For each missing incidence
+attach a distinct new leaf at the corresponding vertex of $X$.
+Use all those edges. The choices for $O$ in the proof of
+Theorem~\ref{reduce} are still available, since none uses a new leaf.
+Apply that construction. It can cut an edge to a new leaf but
+cannot add one. Removing all new leaves now costs each vertex of
+$X$ at most its original deficit and costs the exterior nothing.
+Applying this to an optimum gives $h(D)\le h(X)$, and the reverse
+inequality follows by restriction.
+\end{proof}
+
+\begin{proposition}\label{single}
+Under \eqref{cut}, if $K$ is bipartite then $h(D)\le\max(0,q-4)$.
+If $q=5$, for every prescribed $v\in X_0$ one can satisfy all
+constraints except possibly one incidence at $v$.
+\end{proposition}
+\begin{proof}
+When $q>4$, attach a fresh terminal adjacent just to any chosen
+$v\in X_0$. The value of $d$ decreases by one on every maximizer
+and does not increase elsewhere. Hence the new maximum is exactly
+$q-1$. The cut inequalities persist. Repeat with the new smallest
+maximizer until the maximum is four. Apply Theorem~\ref{four}
+and delete the added terminals. Each deletion costs at most one
+incidence, proving both assertions.
+\end{proof}
+
+\section{Three groups at deficiency five}
+Here assume $q=5$ and either $t\le10$ or $K[X_0]$ has no
+isolates and at most one leaf. Replace $D$ by $X_0$, calling
+the new part sizes $a,b$. Every proper subset of this reduced
+constrained set has deficiency at most four.
+Call a leaf exceptional if it sees no unshared terminal.
+
+In the first case, by Theorem~\ref{size}, $a,b\ge7$ and
+\[
+  0\le(e(A)-\eta(a))+(e(B)-\eta(b))\le10-5-4=1.
+\]
+Adjoin to $A$ every exceptional leaf in $B$. This preserves
+the component count and loses at least one neighbor for
+each such leaf, since all its terminal neighbors already
+see $A$. There are at most $e(A)-\eta(a)$ such leaves in
+$B$. By symmetry there is at most one exceptional leaf in
+total. Adjoining an isolate to the opposite color increases
+the component count by one, so every isolate has at least
+one unshared terminal. In the second case both conclusions
+hold immediately.
+
+\paragraph{Contacts for each expansion.}
+Choose a side assignment with five twice-chosen terminals $R$
+minimizing the number of expansions. In a pure expansion,
+take a leaf of each color within its constrained set by
+Lemma~\ref{unique}. Each, unless exceptional, has a constrained
+neighbor outside the expansion or an unshared terminal neighbor.
+The two contacts, when both exist, are distinct since they
+serve opposite colors. In a mixed expansion take a sink of
+each color. Each has a predecessor outside all expansions,
+or is isolated and sees an unshared terminal. This gives
+two distinct contacts outside $R$. Thus each expansion has
+at least one contact, and all but at most one have two.
+
+\begin{lemma}\label{leafcount}
+In the first case take $j$ pure expansions with no links between them. Let $P$
+consist of their constrained neighbors outside their union in
+$A$, and $Q$ of their terminal neighbors seen only by $B$.
+Then
+\[
+ j\le 3|P|+|Q|+e(A)-\eta(a-|P|).
+\]
+The symmetric bound holds on the other side.
+\end{lemma}
+\begin{proof}
+Choose one vertex of $B$ in each expansion that is a leaf
+inside its own expansion, possible by the unique matching
+argument in Lemma~\ref{unique}. Adjoin these $j$ vertices to
+$A\setminus P$. Each has exactly one neighbor there, since all
+neighbors in $A$ outside its own expansion lie in $P$. Thus
+the component count stays $a-|P|$. The external neighborhood
+loses at least the $j$ selected vertices from $\Gamma(A)$.
+The only possible additions are in $P\cup Q$. Thus
+\[
+  2(a-|P|)+\eta(a-|P|)\le2a+e(A)-j+|P|+|Q|,
+\]
+as claimed.
+\end{proof}
+
+\begin{lemma}\label{pure}
+If this reduced instance is infeasible, no three pure expansions without
+links between them can have just two neighbors outside their
+constrained union and outside $R$.
+\end{lemma}
+\begin{proof}
+Suppose that three such expansions exist.
+Let $Z$ be the union of their constrained vertices.
+The two neighbors must be constrained, one in each color.
+Indeed, among the two there is one serving each color by
+the leaf argument above. They are either
+constrained or unshared terminals. In the second case choose an expansion
+avoiding the possible leaf. Its two contacts are constrained. In the first
+case, if the one serving $B$
+is a terminal then $P=\varnothing$ and $|Q|=1$, impossible
+by Lemma~\ref{leafcount} since $e(A)-\eta(a)\le1$. The other color is symmetric.
+Name the neighbors $x\in A,y\in B$. We have
+\[
+             N_G(Z)=R\cup\{x,y\}=:H,
+\]
+since $Z$ has at least three components and needs seven
+neighbors. Each expansion induces a connected constrained
+graph, since four components would require nine neighbors.
+If one has more than two constrained vertices, remove the
+neighbor of one of its leaves within this induced graph.
+This produces at least four components with at most eight
+neighbors, impossible. The three groups are therefore
+triangles. Write their pairs as $a_i b_i$ and their terminals
+as $t_i$, $1\le i\le3$. Each $a_i$ sees $y$ and each $b_i$
+sees $x$, with at most one exception, since a missing
+adjacency would give an exceptional leaf. Relabel so only
+$b_1x$ may be absent. Both remaining terminals of $R$ see at least one
+of the six vertices.
+
+\paragraph{Compressing the seven neighbors.}
+Remove $Z$ and replace all of $H$ by a single terminal $z$
+adjacent to each remaining constrained vertex that saw $H$
+outside the following exceptions. If $b_1$ sees only $t_1$
+in $H$, exclude $t_1$. If the first pair sees only $y,t_1$
+in $H$, exclude both $y,t_1$.
+For a remaining constrained subset $U$ with $j$ components
+that sees $z$,
+$U\cup Z$ had $j+3$ components and external neighborhood
+$(N_G(U)\setminus H)\cup H$. After compression the neighborhood
+of $U$ thus has size at least
+\[
+           2(j+3)+\eta(j+3)-7+1\ge 2j+\eta(j).
+\]
+If $U$ saw $l$ members of $H$ and sees $z$, the new
+deficiency is
+\[
+   d(U)+l-1=d(U\cup Z),
+\]
+because $Z$ has six vertices and $\Gamma(Z)=Z\cup H$.
+The set $U\cup Z$ omits $x,y$, so its deficiency is at most
+four. If $l=0$ both counts are unchanged. If $U$ saw only
+exceptions in $H$ and $l>0$, use the single end or first pair
+that caused the exclusion, just as in
+Proposition~\ref{twogroups}. Adjoining it adds a component,
+at most $2-l$ neighbors and exactly $l$ to the deficiency.
+The enlarged set still omits $x,y$. Thus the compressed instance
+satisfies \eqref{cut} and is feasible by Theorem~\ref{four}.
+
+\paragraph{Restoring the triangles.}
+Split $z$ back into the seven original vertices, assigning each
+of its at most two edges to a witnessing vertex in $H$. These
+vertices receive at most two incidences in total, which we
+call the old incidences. Distinct members of $H$ are on distinct
+paths at this stage, since removing $z$ separates its neighbors.
+There is no obstruction to joining different paths at these
+vertices provided the graph added on $H$ and $Z$ is a linear
+forest and respects the remaining degrees.
+
+Keep all three pair edges. The following construction gives the
+remaining incidence at each end. Temporarily contract each pair
+to one edge between the two vertices of $H$ chosen at its ends.
+Pairs two and three can each join $x$ to $y$, $x$ to $t_i$
+or $y$ to $t_i$. Pair one can join $y$ to $t_1$. Every pair
+can join its own terminal to an extra terminal seen at either end.
+\begin{itemize}
+\item If neither $x$ nor $y$ has an old incidence, join them
+by one of pairs two and three, using a pair with a full own
+terminal if present. Join $y$ to $t_1$ and $x$ to the remaining
+terminal by their pairs. If $t_1$ itself is full, $b_1$ has a
+contact in $H$ besides $t_1$ by the exclusion rule. Use this
+contact instead. If it is $x$, we can simply use pair one
+for $x,y$ and the other pairs for their own terminals.
+If it is $t_2$ or $t_3$, use the corresponding pair for
+$x,y$ to avoid a cycle.
+\item If one old incidence meets $\{x,y\}$, join $y$ to
+$t_1$. Use the other two pairs to join their terminals to
+$x$ or $y$, filling both remaining places. No $t_i$ is full.
+\item Suppose both old incidences meet $\{x,y\}$. If $y$ is
+full and $b_1x$ is absent, pair one sees a terminal outside $\{y,t_1\}$ by the
+exclusion rule. Join that terminal to $t_1$ and join both
+$t_2,t_3$ to $x$. Otherwise join an extra terminal to the
+own terminal of any pair seeing it. Use the remaining pairs
+to fill the two places at $x,y$ from their own terminals,
+assigning pair one to $y$ if still present and $b_1x$ is absent.
+\end{itemize}
+In each case the three edges form a forest. Expanding them and
+restoring the outside paths gives the required solution.
+\end{proof}
+
+\begin{theorem}\label{nine}
+Under \eqref{cut}, if $K$ is bipartite and at most nine
+terminals see both colors, the instance is feasible.
+At $q=5$ this holds for $t\le10$, and also for arbitrary
+$t$ if $K[X_0]$ has no isolates and at most one leaf.
+\end{theorem}
+\begin{proof}
+For $t\le9$, Theorems~\ref{four} and~\ref{size} leave only
+$t=q+4=9$. In both cases we can therefore use the reductions
+above. Suppose feasibility fails and apply \eqref{obstacle}
+with $|R|=5$. Every expansion has a contact outside itself and
+$R$, and all but at most one have two. Thus $j=3$ and the constrained
+union $Z$ has exactly two neighbors outside $R$. By
+Lemma~\ref{pure} at least one expansion is mixed. Each
+mixed expansion needs at least two terminals, so there are
+one or two mixed expansions. Each has exactly two sinks and
+at most one pair.
+
+A sink cannot be isolated in $K$, since $Z$ would then
+have at least four components but just seven neighbors. The predecessors $p_1,p_2$ of the two sinks
+of any mixed expansion are distinct and outside all expansions,
+so they are the two neighbors of $Z$ outside $R$.
+
+As in Lemma~\ref{pure}, $Z$ has exactly three components and
+none has a cut vertex. Otherwise a set with at least four
+components has at most eight neighbors. Every pure group is
+therefore a triangle, since a larger connected pure group has
+a leaf whose neighbor is a cut vertex. These triangles have
+all the indicated contacts to $p_1,p_2$ except possibly one,
+since every missing contact gives an exceptional leaf.
+Thus one or two triangles can be given distinct predecessors,
+renaming $p_1,p_2$ if needed. Each mixed group induces an edge or a square in $K$.
+Indeed a connected bipartite graph on four vertices with no
+cut vertex has minimum degree at least two and so is a square.
+
+\paragraph{One mixed group.}
+Give the two triangles distinct entries from $p_1,p_2$,
+replacing the two choices to sinks. The mixed expansion now
+has no incoming choices. Its induced edge or square has a
+spanning path between the two sinks. For a square omit the
+edge between them, which exists since they have opposite
+colors. Extend each end to a different terminal of the
+expansion, possible since each sink chose two distinct terminals.
+This path is disjoint from everything else.
+
+There is at most one further expansion. It has no link to $Z$,
+since all constrained neighbors of $Z$ are $p_1,p_2$.
+If present, the four expansions have at least nine neighbors
+by \eqref{cut}, hence at least four outside $R$. The last
+expansion is pure and has an outside choice different from
+$p_1,p_2$. Use Lemma~\ref{outside} for the distinct entries,
+retaining the prescribed replacements at the two predecessors.
+
+\paragraph{Two mixed groups.}
+All five twice-chosen terminals are now accounted for. Each
+mixed expansion consists of two sinks choosing the same two
+terminals, and those sinks are adjacent in $K$. Each predecessor
+has one choice into each mixed expansion. Use $p_1$ to enter
+the triangle, replacing one of its two choices. In the outside
+construction require the leaf from $p_2$ to the other mixed
+expansion. Leave the other two entries optional.
+When the resulting outside forest uses no
+entry at a mixed expansion, place its sink edge between the
+two terminals. With one entry, use the sink edge and extend
+its other end to one terminal. With two entries, omit the
+sink edge and extend each sink to a different terminal.
+Thus even entries on the same outside path cannot close a
+cycle. This finishes the last case.
+\end{proof}
+
+\section{A degree bound for arbitrary deficiency}
+
+\begin{theorem}\label{degreebound}
+Suppose \eqref{cut} holds and $K$ is bipartite. On a nonempty
+maximizing set $X$ let $\delta=\delta(K[X])$. If
+\[
+                   5\delta>2q+1 ,
+\]
+then the instance is feasible.
+\end{theorem}
+\begin{proof}
+Reduce to $X$ by Theorem~\ref{reduce}. Suppose feasibility fails
+and choose an assignment as in Lemma~\ref{unique}.
+Take a collection of $j$ expansions witnessing
+\eqref{obstacle}, with constrained union $Z$.
+There must be a pure expansion in the collection. Otherwise
+each expansion has at least two sinks with predecessors,
+since $\delta>0$. These predecessors lie outside all expansions
+and each sends at most two arcs, giving at least $j$ neighbors
+outside $Z\cup R$.
+
+Take a leaf of each color within the pure expansion by
+Lemma~\ref{unique}. Each has at least $\delta-1$ constrained
+neighbors outside it. No such neighbor lies in another expansion
+of the collection. The two sets are disjoint by bipartiteness.
+Consequently
+\[
+           2\delta-2\le j-1,\qquad
+           5j\le4q-3 ,
+\]
+where the second inequality follows from \eqref{obstacle}
+and $\eta(j)\ge(j-1)/4$. Together they imply
+$5\delta\le2q+1$, a contradiction.
+\end{proof}
+
+The same argument bounds the number of constrained neighbors
+required only at internal leaves of pure expansions, provided
+that every sink in a mixed expansion has a predecessor. For
+example, at $q=6$ every maximizing set of a counterexample
+must have minimum degree at most two.
+
+\section{Verification and scope}
+Run \texttt{python3 toughness/check\_reassignment.py} from the
+repository root. For each positive constrained size through
+order five, and for three constrained vertices at order six,
+the program enumerates all labeled graphs with a fixed constrained
+set, omitting edges between terminals. It tests every proper
+maximizing set, feasible initial forest on that set and injective
+exterior assignment. It also tests chains of reassignments
+of lengths two through thirty-two.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Count\\
+\midrule
+Labeled graphs & $6{,}993$\\
+Extensions & $12{,}011$\\
+Cuts on the same path & $2{,}688$\\
+Terminal lists on the two-vertex component & $32$\\
+Cut comparisons for compression & $912$\\
+Restorations after compression & $260$\\
+Configurations for the terminal release & $12$\\
+Restorations of the three triangles & $1{,}296$\\
+Restorations with one missing contact & $3{,}576$\\
+Replacements by an edge or a square & $104$\\
+Two mixed groups with optional entries & $5$\\
+Configurations of arrows & $13{,}450$\\
+Cycle-breaking switches & $1{,}572$\\
+Color and isolate counts & $149$\\
+Restorations of two triangles & $237{,}117$\\
+Restorations of a pair with four terminals & $780$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The compression test checks each possible intersection of the
+outside neighborhood with the deleted terminals, using four
+consecutive component counts since $\eta(j+4)=\eta(j)+1$.
+It also allows both edges of the replacement terminal to
+return to the same original terminal. The release test checks
+a further use of the cuts in Lemma~\ref{outside}. On a cycle
+of two sinks and two terminals, one can cut at a specified
+terminal next to an entering sink. The terminal then has a free
+incidence for appending a disjoint triangle, even if both
+entries came from the same outside path.
+For the three triangles the program tries all $6^2$ choices of
+one contact for each extra terminal and all $1+7+28$ multisets
+of at most two old incidences. With one missing contact it also
+allows the exceptional end to see another triangle terminal,
+and tests the resulting exclusions. The final tests vary the sink
+lists, the connections of the two outside paths and the optional
+entries in the two-group repair. For up to six requesting
+vertices we also enumerate all possible arrow heads with at
+most one possible tail per head and at most two alternatives
+per tail. A tail with one alternative has no incoming arrow.
+Each switch is checked to remove exactly its selected cycle.
+The two-triangle check enumerates $11{,}841$ contact patterns
+after ordering the two ends within each pair. It allows the
+common neighbor to be constrained or terminal and checks every
+multiset of at most two permitted old incidences. For the
+last pair we test $39$ ordered list patterns, including paths
+that already connect the surviving end to a merged terminal.
+These tests supplement the proofs.
+The proof of Theorem~\ref{nine} is independent of the
+computer-assisted component bound of \cite[Section 10]{maximum}.
+
+\paragraph{Beyond nine shared terminals.}
+Theorem~\ref{general} handles arbitrarily many interacting
+expansions when their groups have a covering matching.
+By Theorems~\ref{size}, \ref{nine} and~\ref{four}, a failure
+requires $q\ge5$ and at least ten terminals shared within
+every maximizing set. At ten shared terminals the only
+remaining deficiency is six. For $q=5$, at least eleven
+terminals are shared within every maximizing set, and the
+smallest such set induces a graph with an isolate or at
+least two leaves. In this
+case a pure expansion can lose an outside contact, allowing
+a shortage even before three groups are considered.
+For $q=6$, \eqref{obstacle} permits a shortage on four groups.
+Their constrained union can have eight vertices, nine neighbors
+and only three available neighbors outside $R$. The present
+argument does not resolve all such shortages. The unrestricted bipartite
+problem and the general inequality remain open.
+
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{persistence}\repo{persistence}{Preventing new cycles in the $9/4$ conjecture.}
+\bibitem{seconds}\repo{seconds}{Second incidences without terminal neighbors.}
+\bibitem{overlap}\repo{overlap}{Overlapping neighborhood assignments.}
+\bibitem{digons}\repo{digons}{Cycles of mutual choices.}
+\bibitem{maximum}\repo{maximum}{Choosing a maximum matching in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
