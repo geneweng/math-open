@@ -1,0 +1,736 @@
+% Run twice from repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_twelve toughness/twelve.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\hypersetup{pdftitle={Shared terminals and the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Shared terminals and the $9/4$ conjecture}
+\fancyhead[R]{\small\color{ink}Path covers}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/70b7d38/toughness/#1.tex}{#2}}
+\setlength{\parskip}{1.2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Shared terminals and the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+For a bipartite constrained graph we prove the endpoint
+formulation of the $9/4$ path-cover conjecture at matching
+deficiency at most eight, allowing arbitrary terminal sharing.
+We also prove sufficiency of fifteen shared terminals at any
+deficiency. A short separate reduction handles deficiency seven
+with twelve shared terminals. The main proof uses a second
+assignment at vertices of constrained degree at most two.
+Allowing one missing incidence forces at least two outside
+contacts of each color in a failed matching test. A finite
+calculation verifies the remaining restorations for five and
+six groups. The auxiliary assignment itself works through deficiency fifteen.
+We compare the graph threshold with the exponent
+in a preprint on matrix multiplication.
+\end{abstract}
+
+\section{The endpoint problem}
+Write $p(J)$ for the minimum number of paths in a spanning
+linear forest of a nonempty finite simple graph $J$,
+counting singletons, and $c$ for the number of components.
+The conjecture is
+\[
+   \max_{S\subseteq V(J)}\{9c(J-S)-4|S|\}\ge4p(J)+1.
+\]
+We use its equivalent universal endpoint formulation
+\cite{capacity}. Partition the vertices of a graph $G$ into
+constrained vertices $D$ and terminals $L$. Edges within $L$
+may be discarded. Put $K=G[D]$, and let $N(Y)$ be the
+external neighborhood of $Y$ in $G$. We assume
+\begin{equation}\label{cut}
+ |N(Y)|\ge 2c(K[Y])+\eta(c(K[Y]))\quad(Y\subseteq D),
+ \qquad \eta(j)=\left\lceil (j-1)/4\right\rceil.
+\end{equation}
+A solution is a spanning linear forest of $G$ giving each
+member of $D$ degree two. The universal assertion is that
+a solution always exists. We treat bipartite $K$ with
+parts $A,B$. Let $t$ count the terminals seeing both parts.
+Define the receiver set and deficiency by
+\[
+ \Gamma(U)=\bigcup_{u\in U}N(\{u\}),\qquad
+ d(U)=2|U|-|\Gamma(U)|,\qquad q=\max_{U\subseteq D}d(U).
+\]
+Unlike $N(U)$, $\Gamma(U)$ includes the nonisolated vertices
+of $K[U]$. By \cite[Theorem 1]{reassignment}, a solution
+exists if and only if one exists after restricting the constraints
+to a set maximizing $d$.
+
+
+\section{Twelve shared terminals}
+Write $X$ for a smallest maximizer of $d$. By the reduction theorem,
+we may impose constraints only on $X$. All vertices outside $X$
+become terminals. A former constrained vertex sees at most one
+color, so the new shared count $t_0$ is at most $t$.
+Let $m\le n$ be the nonisolated color sizes in $K[X]$ and let
+$i$ count its isolates. Let $a,b$ denote the full color sizes.
+The two color excesses $e_A=|\Gamma(A)|-2a$ and
+$e_B=|\Gamma(B)|-2b$ in this reduced instance satisfy
+\[
+ e_A+e_B=t_0-q,\qquad e_A\ge\eta(a),\quad e_B\ge\eta(b).
+\]
+The identity uses the fact that the receiver sets of the two
+colors intersect exactly in the shared terminals. Moreover, the
+total number of terminal neighbors is $m+n+2i-q$, by $d(X)=q$.
+The larger nonisolated color together with all isolates is
+independent and has at most $m$ constrained neighbors. Hence
+\begin{equation}\label{size}
+ 2m\ge n+q+\eta(n+i),\qquad m\ge q+\eta(n+i).
+\end{equation}
+The proof of the size bound only uses the value of $d(X)$,
+so it applies to an arbitrary $X$ with $d(X)$ in place of $q$.
+These are the counts of \cite[Theorem 12]{reassignment}.
+
+\begin{theorem}\label{twelve}
+Every bipartite constrained instance satisfying \eqref{cut} with
+at most twelve shared terminals has a solution.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. By \cite[Theorem 10 and Corollary 14]{ten},
+$q\ge7$ and $t_0=12$. By \eqref{size}, $m\ge7$ and then $m\ge9$.
+Both color excesses are at least two and their sum is at most
+five. Thus some color has excess two and size at most nine.
+It follows that $m=9$, and \eqref{size} forces $q=7$ and
+$n+i\le9$. Hence $n=9$ and $i=0$. But $X$ then has only
+$9+9-7=11$ terminal neighbors in total, a contradiction.
+\end{proof}
+
+\section{A second assignment with one missing incidence}
+We now allow unrestricted sharing.
+An ordinary assignment has each constrained vertex choose two
+different neighbors, with no receiver chosen twice from the same
+color. A repeated terminal is one chosen twice. An auxiliary
+assignment gives each vertex of $M=\{v\in D:\deg_K(v)\le2\}$
+two distinct neighbors, with at most one of the $2|M|$ choices
+missing in total, and only at a vertex of degree two in $K$.
+In this assignment a constrained receiver has
+capacity two, and a terminal has capacity one. The two assignments
+are compatible if no auxiliary choice uses a repeated terminal.
+
+\begin{theorem}\label{flow}
+Under \eqref{cut} for bipartite $K$ and $q\le15$, compatible
+assignments exist with exactly $q$ repeated terminals.
+\end{theorem}
+\begin{proof}
+For $U\subseteq A$, $V\subseteq B$, $S\subseteq M$, write
+$L(S)=\Gamma(S)\cap L$, and similarly for other subsets.
+Put $e(U)=|\Gamma(U)|-2|U|$ and likewise for $V$. Define
+\begin{align*}
+ f(S)&=2|S|-\sum_{v\in D}\min(2,|N_K(v)\cap S|),\\
+ \Delta &= f(S)-e(U)-e(V)-|L(S)\setminus(L(U)\cap L(V))|.
+\end{align*}
+Here $N_K(v)$ denotes the neighbors of the vertex $v$ in $K$.
+We will prove $\Delta\le1$ for all triples and $\Delta\le0$
+when $S$ contains no degree-two sender.
+
+As in \cite[Theorem 15]{ten}, give each ordinary constrained
+receiver one slot, and each terminal a slot for each color.
+Ordinary senders have demand two and unlimited arcs to eligible
+slots. An auxiliary sender has demand two, a unit arc to the
+common auxiliary copy of each constrained neighbor, and
+access to either slot at each neighboring terminal via a gate
+of capacity one per terminal. The auxiliary copies have capacity two. All slots have unit capacity.
+Allow the degree-two auxiliary senders collectively one unit to a dummy
+receiver. Only this receiver represents a missing choice.
+For source-side ordinary senders $U,V$ and auxiliary senders $S$,
+let $\epsilon(S)$ be one if $S$ contains a degree-two sender
+and zero otherwise. The minimum cost beyond the sender layer is
+\[
+ |\Gamma(U)|+|\Gamma(V)|+2|S|-f(S)
+  +|L(S)\setminus(L(U)\cap L(V))|+\epsilon(S).
+\]
+Indeed a gate costs one unless both slots are already counted.
+Thus the proposed bounds give a full integral flow by the
+minimum cut theorem. Keeping the auxiliary terminal choices
+protected, optimize the ordinary assignment by the augmentations
+of \cite[Theorem 3]{ten} to achieve exactly $q$ repeats.
+
+Here the second optimization keeps the auxiliary choices
+fixed. With all ordinary receivers of total capacity one,
+a maximum ordinary matching leaves $q$ copies unmatched.
+Increase the capacities of unprotected terminals to two,
+retaining the color slots. Full flow is possible by the
+first assignment, and each of the $q$ augmentations adds
+at most one repeat. Dropping one choice at each repeat
+shows that at least $q$ are needed.
+
+\paragraph{A minimal failed test.}
+Fix $U,V$ and suppose $S$ is inclusion-minimal with
+$\Delta>\epsilon(S)$.
+Call a constrained receiver heavy if it has at least three
+neighbors in $S$, and light otherwise. Write $H$ for the heavy
+set, $h=|H|$ and $b$ for the number of receivers with exactly
+two neighbors in $S$. We have $H\cap S=\varnothing$ by the
+choice of $M$. Each sender in $S$ has at most one light
+constrained neighbor, since otherwise removing the sender
+would not decrease $f$ and could only decrease the terminal
+charge. For $T\subseteq S$, let $m(T)$ count its incidences
+to light constrained receivers and put $w(T)=2|T|-m(T)$,
+using the fixed heavy set. Then $f(S)=w(S)-2h$.
+
+The graph on $S$ consists of edges and isolates. If it has
+$p$ edges then $c=|S|-p$ is its component count. Each of the
+$2p$ matched ends is light with just one neighbor in $S$.
+Consequently
+\[
+ |N(S)\cap D|=h+m(S)-2p-b,\qquad
+ |L(S)|\ge f(S)+h+b+\eta(c).
+\]
+Since $|L(U)\cap L(V)|=d(U\cup V)+e(U)+e(V)$, we get
+\begin{equation}\label{upper}
+ h+b+\eta(c)\le q-\Delta,\qquad
+ 3h+2b\le2c.
+\end{equation}
+The last inequality counts the incidences remaining after the
+$p$ edges have used $2p$ places.
+
+\paragraph{Two cuts with the same auxiliary senders.}
+For each of the two labeled sides $X=U,V$ put $h_X=|X\cap H|$, $s_X=|H\cap\Gamma(X)|$,
+$Y_X=(X\cup S)\setminus H$, $c_X=c(K[Y_X])$ and
+$r_X=|S\cap\Gamma(X)|$. Let $l_X$ count edges from
+$X\setminus H$ to $S\setminus X$ and $p_X$ the edges
+internal to $S\setminus X$. The side of $Y_X$ opposite $X$
+consists of vertices in $S$ of degree at most one there.
+In particular its induced graph is a forest. Thus
+\begin{align*}
+ c_X&=|X|-h_X+|S\setminus X|-l_X-p_X,\\
+ |N(Y_X)|&\le |\Gamma(X)|-r_X+|L(S)\setminus L(X)|+h-s_X\\
+ &\hspace{26mm}+m(S\setminus X)-l_X-2p_X .
+\end{align*}
+For the second bound, start with the old receivers, remove
+those now internal, add the new terminal and heavy receivers,
+then count the remaining light incidences. Applying \eqref{cut}
+and setting $g_X=r_X-l_X\ge0$ gives
+\begin{equation}\label{side}
+ e(X)+|L(S)\setminus L(X)|\ge
+ w(S\setminus X)-2h_X-h+s_X+g_X+\eta(c_X).
+\end{equation}
+
+Let $S_0=S\setminus(U\cup V)$, $z=|L(S)\setminus(L(U)\cup L(V))|$,
+$i=h_U+h_V$ and $s=s_U+s_V$. The sets of heavy receivers seen by the
+two colors are disjoint. Removing $S_0$ loses at least $z$
+charged terminals, and removes every incidence at each of the
+$h-s$ heavy receivers unseen by $U\cup V$. By minimality,
+\[
+ z\le f(S)-f(S\setminus S_0)\le w(S_0)-2(h-s)
+\]
+when $S_0\ne\varnothing$. The same bound holds with equality
+when $S_0$ is empty. In the sum of the two inequalities
+\eqref{side}, the terminal terms on the left count
+$|L(S)\setminus(L(U)\cap L(V))|+z$, and the $w$ terms
+on the right sum to $w(S)+w(S_0)$. Substitution gives
+\begin{equation}\label{double}
+ \Delta\le2i+s-2h-\sum_{X=U,V}(g_X+\eta(c_X))
+ \le 2i-h-\sum_{X=U,V}(g_X+\eta(c_X)).
+\end{equation}
+
+
+\paragraph{Counting components on the opposite side.}
+If $S$ has only leaves and isolates, every sender incident
+to a heavy member of $X$ has no other constrained neighbor.
+All these senders are counted by $g_X$, so $g_X\ge3h_X$.
+This contradicts \eqref{double} for $\Delta>0$. Hence
+$\Delta\ge2$.
+
+Let $P_X$ be the members of $S$ opposite $X$, and let $b_X$
+count receivers on the side of $X$ having exactly two neighbors
+in $S$. Distinct members of $P_X$ are in different components
+of $K[Y_X]$ except for pairs joined through one such receiver.
+Moreover at least $3h_X$ incidences from $P_X$ go to heavy
+members of $X$. A sender supplying two such incidences has
+no light neighbor and is counted by $g_X$. Therefore
+\[
+ c_X\ge |P_X|-b_X,\qquad |P_X|+g_X\ge3h_X.
+\]
+Since $c_X\le4\eta(c_X)+1$, putting
+$J=\sum_{X=U,V}(g_X+\eta(c_X))$ gives
+\[
+   3i-b\le c_U+c_V+g_U+g_V\le4J+2.
+\]
+By \eqref{double}, $J\le 2i-h-2$, and therefore
+$6\le5i-4h+b\le h+b$. This already suffices for $q\le9$,
+since \eqref{upper} then implies $c\ge6$ and
+$q\ge\Delta+h+b+\eta(c)\ge10$.
+
+\paragraph{The size of a failed test.}
+The same count gives a stronger conclusion. Write $D'=U\cup V$
+and $d'=d(D')$. In \eqref{upper} we may replace $q$ by $d'$.
+Also \eqref{size} applies with $q$ replaced by $d'$ in the
+graph restricted to $D'$, whether or not $D'$ maximizes $d$.
+Every component of $K[Y_X]$ contains at most one member of
+$X\setminus H$, hence
+\[
+   |D'|\le c_U+c_V+i\le4J+2+i\le 9i-4h-6\le5h-6.
+\]
+Since $h+b\ge6$, we get $c\ge6$ and $d'\ge10$. Thus
+\eqref{size} gives at least thirteen nonisolated vertices
+per color in $D'$, whence $h\ge7$. If $h=7$, then
+$c\ge11$ and $d'\ge12$, giving at least sixteen per color,
+more than $5h-6=29$ in total. If $h=9$, then $c\ge14$
+and $d'\ge15$, giving at least twenty per color, again too
+many. For $h\ge10$, $d'\ge h+\eta(15)+2\ge16$.
+
+Suppose $h=8$. Then $c\ge12$, $d'\ge13$, and each color
+in $D'$ has at least seventeen nonisolated vertices. Therefore
+$|D'|=34$ and $d'=13$. All the displayed size bounds above
+are equalities. In particular $i=h$, $J=6$, $g_U=g_V=0$,
+$c_X=4\eta(c_X)+1=|X|-h_X$, and \eqref{double} is tight.
+The latter forces $s=h$ and equality in both instances of
+\eqref{side}. It also forces $S_0=\varnothing$, since
+minimality makes the first bound on $z$ strict otherwise.
+Thus $Y_X$ consists of $X\setminus H$ and the opposite
+members of $S$. Each of those opposite members has exactly
+one light neighbor in $X\setminus H$, since otherwise it
+would be an isolated component in excess of $|X|-h_X$.
+Each heavy member of $X$ consequently has at least three
+distinct neighbors among these vertices and no two heavy
+members on that side share one, by the degree restriction.
+Thus $3h_X\le17$ and $17-h_X\equiv1\pmod4$, forcing
+$h_U=h_V=4$.
+
+By \eqref{upper}, $c\le13$. At most $2c\le26$ incidences
+go to the eight heavy receivers, so some heavy receiver $v$
+has exactly three neighbors in $S$. Let $v\in X$. Return $v$
+to $Y_X$ and remove these three neighbors. The component
+count rises from thirteen to fourteen, since the removed
+vertices were leaves and $v$ is now isolated. The neighborhood
+bound used for \eqref{side} rises by at most two. Indeed $v$
+is no longer external and the three deleted vertices may now
+be external. All neighbors of $v$ outside $Y_X$ were already
+counted in $\Gamma(X)$, and the internal ones were precisely
+the three removed. Tightness of \eqref{side} means this old
+upper bound was exact. But the required neighborhood rises
+by three, a contradiction. Thus any failed test would require
+$q\ge d'\ge16$.
+\end{proof}
+
+\section{Counting contacts of a failed collection}
+We recall the matching argument from \cite{reassignment,ten}.
+Among compatible assignments with the auxiliary choices fixed
+and $q$ repeated terminals, minimize the number of expanded
+cycles. Here is the construction. A constrained vertex choosing
+two terminals is a sink. Two vertices choosing one another
+and one terminal each form a pair. Draw one edge on the
+terminals for each sink or pair, joining the two terminal
+choices. This multigraph has maximum degree two. Expand each
+cycle, including loops and parallel pairs, back into a cycle
+through its sinks and pairs. The expansions are disjoint,
+and all their terminals are repeated. The constrained vertices
+in one expansion form its group.
+
+By \cite[Lemmas 1 and 2]{ten}, if there is no solution, there
+is a collection of $j$ groups with no edges of $K$ between
+them whose union $Z$ has fewer than $j$ neighbors outside
+the repeated terminals $R$. Each group is unsolvable using
+only the constrained vertices and terminals of its own expansion.
+In each of these groups no sink has an internal constrained neighbor. If sinks occur,
+there are equally many of both colors, by counting terminal
+choices. A group without sinks has a leaf of each color in
+its induced constrained graph. Indeed an alternating cycle
+of the pairs would let the senders of one color permute their
+internal choices and eliminate an expansion. This preserves
+all terminal choices and compatibility. Thus the matching
+of the pairs is unique. Contract the pairs, orienting each
+other edge from its $A$ end to its $B$ end. The resulting
+digraph is acyclic and its source and sink give the leaves
+\cite[Lemma 8]{reassignment}.
+
+Choose such a collection minimal by inclusion. Set $H=N(Z)$
+and call the members of $H\setminus R$ contacts. There are
+exactly $j-1$ of them. Indeed every proper subcollection
+sees at least its own size in contacts. Let $a,b$ count
+the constrained contacts of each color and $r$ the terminal
+contacts. Then
+\begin{equation}\label{jsize}
+ a+b+r=j-1,\qquad 2j+\eta(j)\le |H|\le q+j-1.
+\end{equation}
+
+\begin{lemma}\label{contacts}
+Each color has at least two constrained contacts.
+\end{lemma}
+\begin{proof}
+Suppose $a\le1$. In each group choose one $B$ leaf or, in
+the presence of sinks, one $B$ sink. Its constrained degree
+in $K$ is at most $1+a\le2$. Thus it is an auxiliary sender
+and it has at most one possible choice inside its group.
+With at most one missing choice, the $j$ senders require
+at least $j-1$ outside choices. These go only to contacts,
+so $j-1\le2a+r$, giving $b\le a$. We can now apply the
+same argument simultaneously to both colors. Together the
+senders require at least $2j-1$ choices at contacts, which have
+capacity at most $2(a+b)+r\le2j-2$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{restore}
+Suppose $j=5$ and $|H|\le13$. Then $K[Z]$ consists of
+five paths, each a pair except possibly one four-vertex path.
+Each path has a distinct designated terminal joined to both ends.
+The four contacts are constrained, two in each color.
+Delete $Z$ and merge $H$ to one terminal $z$ with the union of
+their remaining neighborhoods. Every solution of this smaller
+instance lifts to a solution of the original instance.
+\end{lemma}
+\begin{proof}
+There are exactly five connected groups, since six components
+would need fourteen neighbors. Thus there are no sinks. Each
+group has a perfect matching and opposite leaves. In a group
+larger than a pair the neighbor of a leaf is a cut vertex.
+Deleting such a vertex in two different groups would give
+seven components with at most fifteen neighbors, whereas
+sixteen are required. Within one group of at least three
+pairs, delete the neighbors of two opposite leaves. The leaves
+are nonadjacent, so we again get at least seven components
+and the same contradiction. A connected bipartite group on
+four vertices with a leaf and a perfect matching is a path.
+If $|H|\le12$, even one cut vertex is impossible.
+
+The two leaves of each group have the same chosen terminal,
+since otherwise extending its path to the two different
+chosen terminals would solve the group internally. Use this
+common terminal as its designated terminal. All five are
+distinct since expansions are disjoint. By Lemma~\ref{contacts}
+the four contacts split two and two.
+
+Split $z$ back at original witnesses for its at most two
+incident edges. This preserves acyclicity. Among the nine
+vertices needed locally, the old incidences form a multiset
+of size at most two. Distinct vertices with old incidences
+are in different components, since removing $z$ separated
+its neighbors. Thus it suffices to build a local forest
+giving each constrained contact its remaining degree and
+using each terminal at most to its remaining capacity.
+Indeed each outside component then intersects the local
+forest in at most one vertex.
+
+The first row of the calculation in Section~\ref{finite}
+verifies this assertion, using only the contacts at the
+leaves and the five designated terminals.
+\end{proof}
+
+\section{Unrestricted sharing at deficiency at most eight}
+\begin{theorem}\label{main}
+Under \eqref{cut} with $K$ bipartite, every instance of
+deficiency at most eight has a solution.
+\end{theorem}
+\begin{proof}
+Take a counterexample with the fewest constrained vertices.
+By reduction, $d(D)=q$ and $d(T)\le q-1$ for every proper
+subset $T$ of $D$. Apply Theorem~\ref{flow} and take a minimal
+collection as above. By Lemma~\ref{contacts} and \eqref{jsize}
+we have $j\ge5$, while $j=6$ already needs $q\ge9$.
+Thus $j=5$ and $11\le|H|\le12$.
+
+Use the merger of Lemma~\ref{restore}. Put
+$W=D\setminus(Z\cup H)$ and let $Y\subseteq W$ have $c$
+components. If $Y$ sees $z$ in the new graph, its new
+neighborhood has size
+\[
+ |N(Y\cup Z)|-|H|+1
+ \ge 2(c+5)+\eta(c+5)-12+1\ge 2c+\eta(c).
+\]
+Indeed $Y$ has no edges to $Z$. A set missing $z$ keeps its
+old count. Thus \eqref{cut} persists. When $Y$ sees $z$,
+its new deficiency is
+\[
+ d'(Y)=d(Y\cup Z)+|H|-|Z|-1
+       \le(q-1)+12-10-1=q.
+\]
+Here $\Gamma(Z)=Z\cup H$, and $Y\cup Z$ is proper since
+it omits the four constrained contacts. Other deficiencies
+are unchanged. Minimality gives a solution on $W$.
+Lemma~\ref{restore} lifts it, a contradiction.
+\end{proof}
+
+
+\begin{corollary}\label{fourteen}
+Under \eqref{cut} with $K$ bipartite, at most fourteen shared
+terminals suffice for a solution, with no separate bound on $q$.
+\end{corollary}
+\begin{proof}
+A failure has $q\ge9$ by Theorem~\ref{main}. In a reduced
+instance, \eqref{size} gives $m\ge9$, then $m\ge11$ and
+finally $m\ge12$. Hence the excess of each color is at least
+three and $t\ge q+6\ge15$.
+\end{proof}
+
+\section{Fifteen shared terminals}
+We will use a second cut bound
+\begin{equation}\label{floor}
+ |N(Y)|\ge 2c+\rho(c),\quad
+ \rho(c)=\max\{0,\lfloor(c-1)/4\rfloor\},\qquad c=c(K[Y]).
+\end{equation}
+
+\begin{lemma}\label{weak}
+A bipartite constrained instance satisfying \eqref{floor}
+with at most seven shared terminals has a solution.
+\end{lemma}
+\begin{proof}
+After reduction the color counts and \eqref{size} hold with
+$\rho$ in place of $\eta$. If $q\ge6$, both nonisolated color
+sizes are at least six, and the two excesses are each at least
+one, contradicting $t\le7$. Thus $q\le5$.
+
+Use induction on $|D|$. We may assume every proper subset has
+deficiency at most $q-1$. By the reservation under the bare
+cut $|N(Y)|\ge2c$ in \cite[Theorem 3 and Corollary 4]{ten},
+each group of a minimal failed collection has at least two contacts,
+so $j\ge3$. The inequalities $2j\le|H|\le j+4$ imply $j=3,4$.
+There are exactly $j$ components and no sinks. If $j=4$,
+$|H|=8$ and every group is a triangle, since deleting a
+cut vertex would give five components with at most nine
+neighbors. The four-group construction of
+\cite[Theorem 10]{ten} applies unchanged on $Z\cup H$.
+In detail, each end can use a constrained contact or its
+distinct reserved terminal. There is a constrained contact of
+each color, since four ends cannot use three reserved terminals.
+With only two constrained contacts, at most one end misses
+its opposite contact, so assign two pairs to each contact,
+extending it to their designated terminals. With three, the
+one alone in its color sees all pairs, and each of the other
+two sees at least two by minimality. Partition the pairs two
+and two between the latter contacts, use one pair from each
+class to connect them through the first contact, and extend
+through the other two to their designated terminals.
+Delete $Z\cup H$ for the outside problem. Adding $Z$ to an
+outside test gains four components at a cost of eight neighbors.
+The deficiency of $Y$ after deletion is
+$d(Y\cup Z)+|H|-|Z|\le q-1$, so induction applies.
+
+For $j=3$ we have $6\le|H|\le7$. As in
+\cite[Corollary 4]{ten} the two contacts are constrained, of
+opposite colors, and all internal leaves see the opposite one.
+When $|H|=6$, every group is a triangle. When $|H|=7$,
+at most one group can be larger and then it is a four-vertex
+path. Indeed deleting the neighbors of leaves in two larger
+groups gives five components with at most nine neighbors.
+In one group with at least three pairs delete the neighbors
+of two opposite leaves. These leaves are nonadjacent, so this
+again gives at least five components. The four-vertex case
+follows from the perfect matching and a leaf.
+
+If $|H|=6$ or there is a longer group, delete $Z\cup H$.
+For the longer group add $Z$ minus the neighbor of a leaf
+there to an outside test. Four components cost at most eight
+neighbors. With three triangles and $|H|=6$, three components
+cost six. Thus \eqref{floor} persists and the deficiency is
+at most $q-1$ by the same calculation. Use one group to join
+the two contacts and the others to extend to distinct chosen
+terminals, using the leaves as the ends of each group path.
+Finally, with three triangles and $|H|=7$, merge $H$ to one
+terminal. For a set seeing the merger, three added components
+pay for the six neighbors lost, and the deficiency is
+$d(Y\cup Z)+7-6-1\le q-1$. Use induction and the restoration
+of \cite[Lemma 7]{ten}. Throughout, deletion cannot increase
+the shared count, and this last merger removes five repeated
+terminals and adds at most one shared terminal.
+\end{proof}
+
+\begin{theorem}\label{fifteen}
+Under \eqref{cut} with $K$ bipartite, every instance with at
+most fifteen shared terminals has a solution.
+\end{theorem}
+\begin{proof}
+Suppose there is a counterexample, and reduce it as before.
+By Theorem~\ref{main} and the counts of Corollary~\ref{fourteen}
+we have $q=9$, $t=15$. Both excesses equal three, so both
+colors have size at most thirteen. Use Theorem~\ref{flow} and
+Lemma~\ref{contacts}. There are either five or six groups.
+
+\paragraph{Five groups.}
+We have $11\le|H|\le13$. If $|H|\le12$, merge as in
+Theorem~\ref{main}. The resulting instance has at most
+$15-7+1=9$ shared terminals, hence a solution. Suppose
+$|H|=13$. Lemma~\ref{restore} applies with at most
+one four-vertex path.
+
+Merge $H$ to one terminal. For an outside set seeing it the
+new neighborhood has size at least
+\[
+ 2(c+5)+\eta(c+5)-13+1=2c+\lfloor(c-1)/4\rfloor .
+\]
+Other tests are unchanged. The merger removes all nine repeated
+terminals, so at most seven shared terminals remain. Apply
+Lemma~\ref{weak}. Use the five-unit restoration in
+Lemma~\ref{restore}, treating the longer path, if present,
+as one indivisible unit with its two leaves as ends.
+
+\paragraph{Six groups.}
+Now $|H|=14$. A seventh component even after one deletion
+would require sixteen neighbors. Thus all six groups are
+triangles. The outside set $W=D\setminus(Z\cup H)$ has size
+at most $26-12-4=10$. For each $Y\subseteq W$ with $c$
+components, adjoining $Z$ gives
+\[
+ |N(Y)\setminus H|\ge2(c+6)+\eta(c+6)-14\ge2c+\eta(c)-1 .
+\]
+By \cite[Lemma 11 and Section 10]{ten}, there is an outside
+forest satisfying $W$ with at most one incidence in $H$.
+This uses the verified endpoint request certificates for
+all bipartite constrained graphs through order ten, including
+disconnected graphs. The check is reproduced by
+\texttt{python3 toughness/check\_ten.py --requests}.
+There are four or five constrained contacts, split two and
+two or two and three. The six-unit verification in
+Section~\ref{finite} restores all the pairs.
+\end{proof}
+
+\section{Finite verification of the restorations}\label{finite}
+Run \texttt{python3 toughness/check\_twelve.py} with Python 3.10
+or later. This section gives the input reduction and the
+verification procedure for both uses of the local calculation.
+
+A unit has two ends, one of each color, both joined to the
+same designated terminal. Different units have distinct
+designated terminals. For the longer unit allowed in the
+five-group case, we use only the two ends of its spanning path.
+Write $a,b$ for the two constrained contact counts, and let
+$r=j-1-a-b$ count the terminal contacts, as before. We ignore
+terminal contacts in the restoration, leaving them to the
+outside forest. Encode a unit by the subset of the $a+b$
+constrained contacts it sees at its ends. The contact color
+determines the end.
+
+\paragraph{Necessary conditions.}
+If an end sees no constrained contact, it is a leaf in $K$
+and must use an auxiliary terminal contact. Write $u$ for
+the number of such ends, so $u\le r$. For a constrained
+contact $v$ let $n_v$ count ends for which $v$ is the only
+constrained contact. Each such end has degree two in $K$,
+so its auxiliary choices must use $v$, use a terminal
+contact, or use the missing choice. The capacity at $v$ is two.
+Hence
+\[
+              u+\sum_v\max(0,n_v-2)\le r+1 .
+\]
+These restrictions apply to the path ends as well as the
+triangle ends. We enumerate multisets of $j$ masks satisfying
+these bounds. For six pairs we also require each proper
+subfamily of $k$ pairs to see at least $k-r$ constrained
+contacts, by minimality. For five units the calculation
+does not require this last restriction, since internal vertices
+of a longer path could see further contacts.
+
+\paragraph{Testing degree and connectivity.}
+On the $a+b+j$ vertices consisting of the constrained contacts
+and the designated terminals, the old incidences form a
+multiset of size at most two for five units and at most one
+for six. Only these incidences matter. For five units the
+old edges come from splitting one merged vertex, so no two
+distinct old vertices are already linked. The same property
+holds trivially for six. The free capacity at a vertex is
+two minus its old multiplicity.
+
+For each end form the list of its constrained contacts and
+its designated terminal. Keeping the unit intact amounts to
+choosing different vertices from the two lists and inserting
+one edge between them, representing the path through the unit.
+For six pairs also allow omitting the pair edge. Choose two
+distinct members of each list, making two edges, one through
+each vertex of the pair. Reject an edge if either endpoint
+has exhausted its capacity or if its endpoints are already
+connected. In the latter test maintain the connected components
+of the forest constructed so far. Accept if all units have
+been processed and every constrained contact has used its
+full remaining capacity. Expanding the edges gives the desired
+linear forest, which meets each outside component in at most
+one vertex.
+
+For six pairs the enumeration checks one representative per
+orbit under permutations within the two contact colors. It
+tries all old states for each representative, so relabeling
+does not lose any case. The counts are as follows.
+\begin{center}\small
+\begin{tabular}{@{}ccccrrrr@{}}
+\toprule
+$j$&$a$&$b$&$r$&Patterns&Checked&States each&Restorations\\
+\midrule
+5&2&2&0&755&755&55&41,525\\
+6&2&3&0&122,383&11,365&12&136,380\\
+6&2&2&1&5,441&1,511&11&16,621\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every listed state admits a restoration.
+
+\paragraph{Scope.}
+A bipartite counterexample now requires $q\ge9$ and $t\ge16$.
+At deficiency nine Theorem~\ref{flow} still applies.
+In a smallest counterexample of deficiency at most nine, a
+minimal failed collection must have $j=5$, $|H|=13$, or
+$j=6$, $|H|=14$, since the proof of Theorem~\ref{main}
+still handles smaller boundaries. For five groups it remains
+to solve the weaker cut problem after the merger with more
+than seven shared terminals. For six groups the proof works
+whenever the outside graph has the endpoint certificate of
+\cite[Lemma 11]{ten}. The general conjecture remains open.
+
+\clearpage\section{Two occurrences of nine fourths}
+The matrix multiplication preprint \cite{matrix} and the
+toughness question give different derivations of the constant.
+The former considers the price of a common label at three
+sites. For tripod arm lengths $a_1,a_2,a_3>0$, Proposition~8.1
+bounds the rate below by
+\[
+  \sum_i a_i-\left(\sum_i a_i^{-1}\right)^{-1}
+  \ \ge\ \tfrac89\sum_i a_i .
+\]
+The second inequality is arithmetic--harmonic mean. At the
+balanced extremum the three pairwise wires have total
+length six for unit arms and the common label has rate
+$8/3$. Their ratio is $9/4$. Equality of the rates is a
+substantial part of the argument. The preprint uses a
+hypothetical strict saving to obtain compression of replicated
+tensor networks, contradicting a lower bound for testing
+distinctness in independent lists (Theorems 2.1 and 2.2).
+
+For the graph problem, Bauer, Broersma and Veldman
+\cite[Theorems 3 and 4]{bbv} attach $m=2\ell+3$ copies of
+a fixed graph to a clique of order $\ell$. After deleting
+the clique, a spanning path would leave at most $2\ell+2$
+path ends. Each copy needs at least one, so there is no
+spanning path. The toughness for $\ell\ge2$ is
+\[
+       \frac{\ell+4m}{2m+1}=\frac{9\ell+12}{4\ell+7}
+             \longrightarrow\frac94 .
+\]
+This lower obstruction explains why the graph threshold is
+plausible. It does not prove sufficiency at equality.
+
+One useful comparison is the need to preserve the information
+available at an interface during compression. In Theorem~2.1 of
+\cite{matrix} each exterior bit of every copy remains accessible.
+In Lemma~\ref{restore} we instead identify a boundary, recording
+the original witnesses for its incidences. The proof requires
+every possible resulting degree pattern to lift. The original
+merger in \cite{ten} already illustrates this principle.
+No spectral inequality or tensor rank estimate is used here.
+The numerical agreement alone supplies no reduction between
+the two problems.
+
+\begin{thebibliography}{9}
+\bibitem{bbv} D.~Bauer, H.~J.~Broersma and H.~J.~Veldman.
+\href{https://ris.utwente.nl/ws/portalfiles/portal/6708998/Bauer00not.pdf}{Not every 2-tough graph is hamiltonian.}
+\emph{Discrete Applied Mathematics} 99 (2000), 317--321.
+\bibitem{matrix} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{The matrix multiplication exponent is nine fourths.}
+Preprint, November 24, 2026.
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{reassignment}\repo{reassignment}{Simultaneous terminal reassignment in the $9/4$ conjecture.}
+\bibitem{ten}\repo{ten}{Deficiency six and shared terminals in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
