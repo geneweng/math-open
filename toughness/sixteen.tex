@@ -1,0 +1,1262 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_sixteen toughness/sixteen.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A second use of a protected terminal in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A second use of a protected terminal}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/9414352/toughness/#1.tex}{#2}}
+\newcommand{\joint}{\mathcal J}
+\newcommand{\pos}[1]{(#1)_+}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A second use of a protected terminal in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+We prove the endpoint form of the $9/4$ path-cover conjecture
+for a bipartite constrained graph with matching deficiency at most
+eighteen, allowing arbitrary terminal sharing. The result also holds
+with at most thirty shared terminals at any deficiency. A deletion
+argument permits an auxiliary assignment on all constrained
+vertices. Through deficiency twelve it can miss at most one choice.
+At higher deficiency we show how to choose one terminal where
+two auxiliary choices may be made. An obstruction to that choice
+would give a second cut inside a minimum cut. The proof includes
+a small enumeration of integer inequalities. We also give sharp
+bounds on the assignment deficit at arbitrary deficiency. In
+particular some spanning linear forest lacks at most
+$\lfloor(q+4)/17\rfloor$ incidences at constrained vertices.
+We deduce feasibility when the shared-terminal lists can be
+partitioned into three chains under inclusion. The original flow has
+exact neighborhood coefficient $(1+\sqrt{13})/2$. We also prove
+the path-cover inequality for graphs consisting of a clique and
+a bipartite graph when the lists are nested on each color.
+The unrestricted conjecture remains open.
+\end{abstract}
+
+\section{Endpoint formulation and results}
+Write $c$ for component count, with $c(\varnothing)=0$, and
+$p$ for the minimum number of paths of a spanning linear forest,
+counting singletons. The conjecture for nonempty finite simple graphs is
+\[
+ \max_{S\subseteq V(J)}\{9c(J-S)-4|S|\}\ge 4p(J)+1.
+\]
+We use the equivalent universal endpoint formulation of
+\cite{capacity}. Partition $V(G)$ into constrained vertices $D$
+and terminals $L$. Discard edges within $L$, put $K=G[D]$, and
+write $N(Y)$ for the external neighborhood in $G$. Assume
+\begin{equation}\label{cut}
+ |N(Y)|\ge 2c(K[Y])+\eta(c(K[Y]))\qquad(Y\subseteq D),
+ \qquad \eta(j)=\left\lceil\frac{j-1}{4}\right\rceil .
+\end{equation}
+A solution is a spanning linear forest giving degree two to
+every vertex of $D$. Here $K$ is bipartite with fixed parts
+$A,B$. Write $t$ for the number of terminals seeing both parts.
+The receiver set $\Gamma(X)=\bigcup_{v\in X}N(\{v\})$ includes
+the nonisolated vertices of $K[X]$. Put
+\[
+ d(X)=2|X|-|\Gamma(X)|,\qquad q=\max_{X\subseteq D} d(X).
+\]
+Thus $q$ is the matching deficiency from two copies of each
+constrained vertex to their neighbors.
+\begin{theorem}\label{main}
+Under \eqref{cut}, if $K$ is bipartite and either $q\le18$
+or $t\le30$, a solution exists.
+\end{theorem}
+In particular this covers $q=9$, $t=16$. The preceding bounds
+were eight and fifteen respectively \cite{twelve}. We will prove a
+stronger assignment statement and then apply the cycle argument
+of \cite{ten}. No enumeration of graphs or of local forests is needed.
+Theorem~\ref{ratio} bounds the shortfall of the original flow
+for every $q$. Theorems~\ref{ordered} and \ref{threechains}
+handle ordered lists without a bound on $q$ or $t$.
+Theorem~\ref{clique} gives a direct result for $J$.
+
+\section{Two assignments}
+In the ordinary assignment each constrained vertex chooses two
+different neighbors. No receiver is chosen twice by one color.
+A terminal is repeated if chosen twice. In the auxiliary assignment
+each constrained vertex again chooses two different neighbors,
+with at most one choice missing in total. Each constrained receiver
+has auxiliary capacity two. Each terminal has auxiliary capacity
+one, except for at most one specified terminal of capacity two.
+No repeated terminal may receive any auxiliary choice. The two
+assignments may use the same edges. A terminal receiving at most
+one ordinary choice is called protected when we enforce this
+restriction in advance.
+
+\begin{lemma}\label{opening}
+These assignments suffice for a solution, even if every terminal
+has auxiliary capacity two.
+\end{lemma}
+\begin{proof}
+We detail the application of \cite[Lemmas 1 and 2, Theorem 15]{ten}
+to allow the missing choice. Fix the auxiliary assignment.
+Minimize ordinary repetitions subject to compatibility and then
+minimize the number of cycles defined below. The first minimum
+is $q$ by the augmentation argument of \cite[Theorem 3]{ten}.
+Indeed start with receiver capacities one, then allow a second
+choice at terminals with no auxiliary use, keeping the color
+slots. The available ordinary assignment guarantees full flow,
+and each of $q$ augmentations adds at most one repeat.
+
+A sink chooses two terminals. A pair consists of two vertices
+choosing each other and a terminal each. Draw one edge on the
+terminals per sink or pair, joining its two terminal choices.
+The multigraph has maximum degree two. Expand its cycles, including
+loops and parallel pairs, through the corresponding sinks and pairs.
+The constrained vertices of each expansion form a group.
+
+If there is no solution, the cited matching argument gives $j\ge1$
+groups with no edges of $K$ between different groups, each
+internally unsolvable on its own expansion, whose union $Z$
+has at most $j-1$ external neighbors outside the repeated terminals.
+A group with sinks has at least two of them, by color balance,
+and they are isolated inside the group. In a group without sinks
+the matching of pairs is unique. Otherwise an alternating cycle
+allows one color to permute its internal choices and destroy an
+expansion, changing no terminal choices. Contracting the pairs
+and orienting the remaining edges from their $A$ ends to their
+$B$ ends gives an acyclic digraph. A source and a sink give
+a leaf of each color.
+
+Thus each group has at least two distinct vertices with at most
+one possible internal auxiliary choice each. At least $2j-1$
+auxiliary choices from $Z$ must reach the at most $j-1$ external
+receivers available to them. Their capacity is at most $2j-2$.
+\end{proof}
+
+\subsection*{Cut functions}
+Write $L(X)=\Gamma(X)\cap L$ for any $X$, and put
+$e(X)=|\Gamma(X)|-2|X|$ on a single color. For a triple $T=(U,V,S)$ with $U\subseteq A$,
+$V\subseteq B$, $S\subseteq D$, put
+\begin{align*}
+ \joint &= L(U)\cap L(V),\qquad n_v(S)=|N(\{v\})\cap S|,\\
+ f(S)&=2|S|-\sum_{v\in D}\min(2,n_v(S)),\\
+ \Delta(T)&= f(S)-e(U)-e(V)-|L(S)\setminus\joint|.
+\end{align*}
+The sets $U,V$ are ordinary senders and $S$ consists of
+auxiliary senders. In particular $S$ may overlap both $U$ and $V$.
+Write $M=\max_T\Delta(T)$.
+
+\begin{lemma}\label{flow}
+If $M\le1$, the assignments exist with auxiliary capacity one at
+all terminals. For a specified terminal $z$, requiring at most
+one ordinary choice there and allowing two auxiliary choices
+replaces $\Delta$ by
+\begin{equation}\label{switch}
+ \Delta_z(T)=\Delta(T)-
+ \mathbf1_{n_z(S)\ge2}+\mathbf1_{z\in\joint\setminus L(S)}.
+\end{equation}
+The assignments exist whenever
+$\max_T\Delta_z(T)\le1$ and the ordinary assignment alone is possible.
+\end{lemma}
+\begin{proof}
+Use the network of \cite[Theorem 15]{ten}. Give each ordinary
+constrained receiver one slot, each terminal a slot per color,
+and join ordinary senders to eligible slots with unlimited
+capacity. Auxiliary senders have unit arcs to separate
+constrained receivers of capacity two. At a neighboring terminal
+they can use either ordinary slot through a common gate of capacity
+one per terminal. All slots have unit capacity. Each sender
+has demand two. One common dummy receiver of capacity one for
+auxiliary senders allows the missing choice.
+
+With source-side senders $U,V,S$, the terminal cost before the
+change is one per ordinary side seeing the terminal plus one
+if it sees $S$ and is not seen by both sides. All other receiver
+costs are the terms in the definitions above. Thus the deficit
+before the dummy is $\Delta(T)$. The dummy contributes one if
+$S$ is nonempty. For $S=\varnothing$ the ordinary inequalities
+hold by \eqref{cut} on independent sets. At $z$ replace both
+ordinary slots by one common slot and supply an independent
+auxiliary receiver with unit incoming arcs and capacity two.
+The cost there becomes
+$\mathbf1_{z\in L(U\cup V)}+\min(2,n_z(S))$,
+giving \eqref{switch}. Integral maximum flow proves the claims.
+\end{proof}
+
+The function $\Delta$ is supermodular on triples, with union
+and intersection taken coordinatewise. Indeed minimize cut
+capacity over all placements of the receiver nodes with the
+senders fixed, omitting the dummy. Intersecting and uniting
+minimizing source sets proves submodularity of this capacity,
+and $\Delta$ is total demand minus this capacity. Thus there
+is a unique smallest maximizing triple. At any terminal the
+individual cost is also submodular by the same argument.
+In particular the terminal cost satisfies the equality condition
+whenever the full supermodular inequality is tight.
+
+\section{The structure of a deficient cut}
+Let $\delta=\Delta(T)>0$. Throughout this section we require only
+that for fixed $U,V$ every proper subset of $S$ gives smaller
+$\Delta$. Write $a=|U|$, $b=|V|$, $d=d(U\cup V)$, and $c=c(K[S])$.
+
+\paragraph{Size of the ordinary sets.}
+The two ordinary receiver sets intersect exactly in $\joint$, so
+$|\joint|=d+e(U)+e(V)$. Define $m(d)=\lceil(4d-1)/3\rceil$,
+the least integer $m\ge d+\eta(m)$ for $d\ge0$. Then
+\begin{equation}\label{sizes}
+ a,b\ge m(d)\qquad(d\ge0).
+\end{equation}
+Indeed let $v\le w$ count the nonisolated vertices of the two
+colors in $K[U\cup V]$ and let $l$ count isolates. Outside
+$U\cup V$ there are $v+w+2l-d$ receivers. The larger
+nonisolated color together with all isolates is independent and
+sees at most $v$ additional receivers. Applying \eqref{cut}
+gives $2v\ge w+d+\eta(w+l)$, as in \cite{reassignment}.
+
+\begin{lemma}\label{disjoint}
+Let $H=\{v\in D:n_v(S)\ge3\}$ and call these receivers heavy.
+Every sender of $S$ sees at most one light constrained receiver
+in $D\setminus H$, and $S\cap H=\varnothing$.
+\end{lemma}
+\begin{proof}
+Deleting a sender with at least two light constrained neighbors
+decreases the subtracted sum in $f$ by at least two, and the
+terminal charge cannot increase. This proves the first assertion.
+
+Now delete $C=S\cap H$ all at once. Write $P=S\setminus C$
+and let $l$ count edges between $C$ and $P$. At receivers in
+$P$ the subtracted sum falls by $l$, since these receivers
+are light. At receivers in $C$ it falls by at least $2|C|-l$,
+since their original contribution was $2|C|$ and after deletion
+only $P$ can contribute. Thus $f(P)\ge f(S)$, and again the
+terminal charge cannot increase. Minimality forces $C$ empty.
+\end{proof}
+
+This deletion removes the degree restriction in the two-cut
+argument of \cite[Section 3]{twelve}. Put $h=|H|$ and for
+$Q\subseteq S$ let $l(Q)$ count incidences from $Q$ to light
+constrained receivers, using the fixed $H$. Put
+$w(Q)=2|Q|-l(Q)$. Then $f(S)=w(S)-2h$. If $K[S]$ has $p$
+edges they form a matching, so $c=|S|-p$ and $l(S)\ge2p$.
+The external constrained receivers number at most $h+l(S)-2p$.
+Using \eqref{cut} on $S$ gives
+\begin{align}
+ f(S)+h+\eta(c)&\le |L(S)|\le f(S)+d-\delta,\label{top}\\
+ d&\ge h+\eta(c)+\delta,\qquad
+ 2c\ge2h+\eta(a)+\eta(b)+\delta.\label{low}
+\end{align}
+The upper bound follows by substituting $|\joint|$ in $\Delta$.
+The last inequality uses $e(U)\ge\eta(a)$ and $e(V)\ge\eta(b)$.
+If $z\in\joint\setminus L(S)$, the upper bound in \eqref{top}
+falls by one and the lower bound on $d$ rises by one.
+
+\subsection*{Two tests with the same auxiliary senders}
+For $X=U,V$ set
+\[
+ H_X=H\cap X,\quad h_X=|H_X|,\quad s_X=|H\cap\Gamma(X)|,
+ \quad Y_X=(X\cup S)\setminus H,\quad c_X=c(K[Y_X]).
+\]
+Let $r_X=|S\cap\Gamma(X)|$, let $l_X$ count edges from
+$X\setminus H$ to $S\setminus X$ and let $p_X$ count edges
+within $S\setminus X$. The vertices of $Y_X$ opposite $X$
+are members of $S$ with at most one light neighbor. Thus the
+induced graph is a forest, $g_X=r_X-l_X\ge0$, and
+\begin{align*}
+ c_X&=|X|-h_X+|S\setminus X|-l_X-p_X\ge |X|-h_X,\\
+ |N(Y_X)|&\le |\Gamma(X)|-r_X+|L(S)\setminus L(X)|+h-s_X\\
+          &\hspace{17mm}+l(S\setminus X)-l_X-2p_X .
+\end{align*}
+In the neighborhood bound we retain the old receivers except
+for those now internal, add terminals and heavy receivers not
+previously counted, and finally count the remaining light
+incidences. Applying \eqref{cut} gives
+\begin{equation}\label{side}
+ e(X)+|L(S)\setminus L(X)|\ge
+ w(S\setminus X)-2h_X-h+s_X+g_X+\eta(c_X).
+\end{equation}
+
+Write $S_0=S\setminus(U\cup V)$, $i=h_U+h_V$, $s=s_U+s_V$.
+The two sets of heavy receivers seen by $U,V$ are disjoint.
+Deleting $S_0$ removes at least $z_0=|L(S)\setminus L(U\cup V)|$
+charged terminals and all incidences at $h-s$ heavy receivers.
+Consequently
+\[
+ z_0\le f(S)-f(S\setminus S_0)\le w(S_0)-2(h-s),
+\]
+with the first inequality strict if $S_0$ is nonempty.
+Summing \eqref{side} counts $|L(S)\setminus\joint|+z_0$
+in terminal terms and $w(S)+w(S_0)$ in weights. Hence
+\begin{align}
+ \delta+\sum_{X=U,V}(g_X+\eta(c_X))&\le 2i+s-2h\le2i-h,\label{sides}\\
+ a+b&\le5h-4\delta+2-9(h-i).\label{cap}
+\end{align}
+For \eqref{cap} use $a+b\le c_U+c_V+i$ and
+$c_X\le4\eta(c_X)+1$.
+
+\begin{lemma}\label{fan}
+Suppose $\delta+\eta(a-h_U)+\eta(b-h_V)=h$. Then
+$H,S\subseteq U\cup V$, both tests on $Y_X$ are tight, and
+for each $X=U,V$ and $J\subseteq H_X$,
+\begin{equation}\label{spread}
+ |\Gamma(J)\cap S|\ge
+ 3|J|+\eta(|X|-h_X+|J|)-\eta(|X|-h_X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All inequalities giving \eqref{sides} must be equalities.
+In particular $i=s=h$, $S_0=\varnothing$, $g_X=0$,
+$\eta(c_X)=\eta(|X|-h_X)$ and \eqref{side} is tight.
+Both the cut on $Y_X$ and its neighborhood upper bound are exact.
+Every neighbor in $S$ of $J$ is counted by $r_X$ and therefore
+has one light neighbor in $X\setminus H$ by $g_X=0$. Add $J$
+to $Y_X$ and remove these neighbors. Each removed vertex was
+a leaf, and the vertices of $J$ become isolated. Thus $c_X$
+rises by $|J|$. The old upper bound on the neighborhood
+increases by at most $|\Gamma(J)\cap S|-|J|$. Indeed $J$
+ceases to be external, its removed neighbors may now be
+external, and its other neighbors were already counted in
+$\Gamma(X)$. The cut demands a gain of at least
+$2|J|+\eta(c_X+|J|)-\eta(c_X)$. Use $c_X\ge|X|-h_X$
+and equality of the two rounded values to get \eqref{spread}.
+\end{proof}
+
+\section{The smallest maximum cut deficit}
+Suppose $M\ge2$ and take the smallest maximizing triple
+$T=(U,V,S)$. We first assume only that $d=d(U\cup V)\le18$.
+This assumption follows from $q\le18$. It also follows from
+$t\le30$, since $d\ge19$ would give $a,b\ge25$ by
+\eqref{sizes} and then $t\ge|\joint|\ge19+6+6=31$.
+
+\begin{proposition}\label{shape}
+We have $M=2$, $|U|=|V|=n$ and $h_U=h_V=s_*$.
+The set $U\cup V$ is the disjoint union of $H$ and $S$.
+The latter induces $c$ disjoint pairs. There are no constrained
+neighbors outside $U\cup V$ and $L(S)=\joint=L(U\cup V)$.
+The only possible parameters are
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$&$n$&$s_*$&$c$&$|L(S)|$&$e(U)=e(V)$\\
+\midrule
+13&17&4&13&21&4\\
+16&21&5&16&26&5\\
+16&22&5&17&28&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+Run \texttt{python3 toughness/check\_sixteen.py} to reproduce the
+two integer enumerations. We give both sets of ranges and tests.
+
+Exchange colors if necessary so $a\le b$. Loop over $2\le d\le18$,
+$0\le h\le d-2$. With $m=m(d)$ impose
+\[
+ d\ge h+2+\eta(h+\eta(m)+1),\qquad
+ m\le a\le b,\qquad a+b\le5h-6,
+\]
+by \eqref{low} and \eqref{cap}. Distribute all $h$ receivers
+between the two colors of $K$, with $k$ in $A$ and $h-k$ in $B$.
+By \eqref{sides} the integer
+\[
+ \sigma=h-2-\eta(a-k)-\eta(b-h+k)
+\]
+is nonnegative. If it is zero then $i=h$, $M=2$ and
+Lemma~\ref{fan} applies. Using all heavy receivers of one
+color at a time gives
+\[
+ 3k+\eta(a)-\eta(a-k)\le b-h+k,\qquad
+ 3(h-k)+\eta(b)-\eta(b-h+k)\le a-k .
+\]
+Keep all rows with $\sigma>0$ and the rows with $\sigma=0$
+passing these two inequalities. The routine \texttt{first}
+gives exactly
+\[
+ (d,h,a,b,k,\sigma)=(13,8,17,17,4,0),\quad
+ (16,10,21,21,5,0),\quad (16,10,22,22,5,0).
+\]
+In every row both inequalities are equalities. All vertices
+outside $H$ in the two ordinary sets therefore belong to $S$,
+and every one sees a heavy receiver. Since $g_U=g_V=0$, each
+has one light neighbor in the opposite ordinary set. This
+gives the pairs and $c=n-s_*$. Every vertex in $U\cup V$ has
+a neighbor there. Its external neighborhood thus has size
+$2n-d=2c+\eta(c)-2s_*$. The cut on $S$ alone requires
+at least this many terminals, so these exhaust the external
+neighborhood. Finally $f(S)=2c-4s_*$, and equality in the
+upper bound of \eqref{top} means $\joint\subseteq L(S)$.
+To see that all terminals are shared, note that
+$\Gamma(U)$ and $\Gamma(V)$ each contain the full opposite
+ordinary set. For the first two rows the minimum color
+excess already requires all terminals. In the last row
+$\eta(22)=6$ does the same. This gives the table.
+\end{proof}
+
+\section{Choosing the protected terminal}
+Write $s=s_*$ from now on. In the three rows of Proposition~\ref{shape}
+each color of $S$ sees at least $c+\eta(c)-s$ terminals, by
+\eqref{cut} on its $c$ independent vertices. Twice this number
+exceeds $R=|L(S)|$. Choose a terminal $z$ seeing both colors
+of $S$. An ordinary assignment with at most one choice at $z$
+is possible. The Hall conditions for the two-color network
+are $e(X)+e(Y)\ge1$ whenever $X\subseteq A$, $Y\subseteq B$
+both see $z$. This is immediate if either set has size at least
+two. If both are singletons of degree two and are nonadjacent,
+their union has at most three neighbors despite requiring five.
+If adjacent, its only external neighbor is $z$, also impossible.
+
+Every maximizing triple contains $T$ and thus sees $z$ from at
+least two auxiliary senders. If the modification of
+Lemma~\ref{flow} fails, some triple $T_1$ has $\Delta(T_1)=1$,
+both ordinary sides seeing $z$ and no auxiliary sender seeing
+it. By supermodularity,
+\[
+  1+2\le\Delta(T_1\cap T)+\Delta(T_1\cup T)\le1+2 .
+\]
+The intersection is proper in $T$, so cannot be a maximizer.
+Tightness at the terminal $z$ forces both ordinary sets in the
+intersection to see it. Indeed the two original costs and
+the union cost there are all two, and the intersection has no
+auxiliary neighbor of $z$. Fix the two ordinary sets of the
+intersection and shrink its auxiliary set to an inclusion-minimal
+one maintaining value one. Denote the result by $T'=(U',V',S')$.
+Thus
+\begin{equation}\label{nested}
+ T'\subsetneq T,\qquad \Delta(T')=1,\qquad
+ z\in L(U')\cap L(V')\setminus L(S').
+\end{equation}
+We prove that such a triple is impossible.
+
+\subsection*{Counting deletions}
+Primes indicate the quantities for $T'$. Let $x,y$ count
+auxiliary senders dropped from $A,B$ respectively. Both are
+positive. Each remaining sender still has a light constrained
+neighbor, its original mate, even if that mate was dropped.
+Thus by Lemma~\ref{disjoint} every formerly heavy receiver that
+ceases to be heavy has \emph{zero} neighbors in $S'$. Write
+$i,j$ for the numbers ceasing to be heavy in $B,A$ respectively.
+Set
+\[
+ F(k)=3k+\eta(c+k)-\eta(c),\quad h'=2s-i-j,\quad C=c-\min(x,y).
+\]
+By \eqref{spread}, $x\ge F(i)$ and $y\ge F(j)$. The surviving
+ends meet at least $C$ pairs, so $c'\ge C$. Equations
+\eqref{top}--\eqref{low} and \eqref{nested} give
+\begin{align}
+ f'&=f(S')=2c-x-y-2h',\qquad d'\ge h'+2+\eta(C),\label{nested1}\\
+ |L(S)\setminus L(S')|&\le B_0=R-(2c-x-y+\eta(C)-h').\label{nested2}
+\end{align}
+Indeed each surviving end contributes one incidence at a distinct
+light receiver. At least one missing terminal, namely $z$, is
+still seen by both ordinary sides.
+
+Let $p,q_0$ count vertices dropped from $U,V$ respectively, and
+$r,u$ count the heavy vertices among those deletions. Put
+$m=m(h'+2+\eta(C))$. Necessary bounds are
+\begin{align}
+ &n-p,n-q_0\ge m,\qquad f'\ge1+\eta(n-p)+\eta(n-q_0),\label{nestsize}\\
+ &2n-p-q_0\le5h'-2-9\big(\pos{r-j}+\pos{u-i}\big),\label{nestcap}\\
+ &\eta(\max(C,n-p-s+j))+\eta(\max(C,n-q_0-s+i))\le h'-1.\label{nestside}
+\end{align}
+These follow from \eqref{sizes}, \eqref{cap} and \eqref{sides}
+for $T'$. In \eqref{nestcap} at least the indicated number of
+still-heavy vertices are missing from the two ordinary sets.
+In \eqref{nestside} both test graphs have at least $C$ components.
+Indeed every vertex of $S'$ sees only its mate after deleting
+$H'$, so different surviving pairs cannot be joined in either
+test graph.
+
+\subsection*{Counting ordinary receivers lost}
+When $p$ ordinary vertices including $r$ heavy ones are deleted
+on the first side, at most
+\begin{equation}\label{damage}
+ D(p,r)=\min(p-r,c-F(s-r))+
+          \max\{k:0\le k\le s,\ F(k)\le p-r\}
+\end{equation}
+constrained receivers disappear. A lost pair end needs its mate
+deleted and must miss all $s-r$ retained heavy vertices. A set
+of $k$ lost heavy receivers needs all its neighbors in the
+auxiliary set $S$ deleted from the ordinary side. Both claims
+use \eqref{spread}. Define $G_A=D(p,r)-2p$ and
+$G_B=D(q_0,u)-2q_0$. Write $E=R-n$ for the common original
+excess and set $g=2E+1-f'$.
+
+Let $P=L(S)\setminus L(U')$ and $Q=L(S)\setminus L(V')$.
+The decreases of the two excesses are bounded above by
+$G_A+|P|$ and $G_B+|Q|$. Their sum less
+$|(P\cup Q)\cap L(S')|$ equals $g$ by \eqref{nested}.
+Bounding one decrease by the independent set cut and using
+\eqref{nested2} on the other gives
+\begin{align}
+ g&\le G_A+B_0-1+E-\eta(n-q_0),\label{ga}\\
+ g&\le G_B+B_0-1+E-\eta(n-p).\label{gb}
+\end{align}
+Here $z$ cannot be in $P\cup Q$. For the joint bound note
+that $|P|+|Q|=|P\cup Q|+|P\cap Q|$. A terminal in
+$P\cap Q$ is lost on deleting $p-r$ and $q_0-u$ ends from
+the original pairs. In this last test let $l=p-r+q_0-u$.
+The remaining ends meet at least $c-\min(p-r,q_0-u)$ pairs.
+If $v$ pairs are met, there are $2v-(2c-l)$ missing mates
+in the external neighborhood and at most $2s$ heavy vertices.
+Applying \eqref{cut} bounds $|P\cap Q|$ by
+$l+\eta(c)-\eta(c-\min(p-r,q_0-u))$, since $R=2c+\eta(c)-2s$.
+Therefore
+\begin{equation}\label{gab}
+ g\le G_A+G_B+B_0-1+l+\eta(c)-\eta(c-\min(p-r,q_0-u)).
+\end{equation}
+
+\subsection*{The last cases}
+For each row of Proposition~\ref{shape} the routine
+\texttt{second} takes $0\le i,j\le s$, $1\le x,y\le c$ with
+$x\ge F(i)$, $y\ge F(j)$, and $0\le p,q_0\le n-m$.
+It loops over $0\le r\le\min(s,p)$ and
+$0\le u\le\min(s,q_0)$, using
+\eqref{nestsize}--\eqref{nestside} and \eqref{ga}--\eqref{gab}.
+The early rejections $2m>5h'-2$ and $f'<1+2\eta(m)$
+follow from the same tests. The surviving tuples are
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$c$&$(i,j)$&$(x,y)$&$(p,q_0)$&$(r,u)$&Count\\
+\midrule
+13&\multicolumn{4}{c}{none}&0\\
+16&$(1,1)$&$(3,3),(3,4),(4,3)$&$(4,4)$&$(1,1)$&3\\
+17&$(1,1)$&$(4,4),(4,5),(5,4)$&$(5,5)$&$(1,1)$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In every remaining case $|U'|=|V'|=17$, $h'=8$ and $C=13$.
+Thus $d'\ge13$ by \eqref{nested1}. The argument for
+\eqref{sizes} gives at least seventeen nonisolated vertices of
+each color. Hence the external neighborhood of $U'\cup V'$
+has size $34-d'\le21$. But the common terminal receivers alone
+number $d'+e(U')+e(V')\ge13+4+4=21$. Equality holds, both
+excesses equal four, and no constrained edge leaves $U'\cup V'$.
+
+Now take $S''=S\cap(U'\cup V')$. It consists of thirteen
+complete pairs, since each retained end must retain its mate.
+The remaining eight vertices of $U'\cup V'$ are the retained
+members of $H$. Therefore $f(S'')\ge 52-26-16=10$. Every
+terminal of $S''$ is common to the two smaller ordinary
+sets. We obtain
+\[
+ \Delta(U',V',S'')\ge10-4-4=2 .
+\]
+This contradicts minimality of $T$, since $S''\subseteq S$
+and both ordinary sets have shrunk. The contradiction removes
+all six tuples, regardless of whether $S''\subseteq S'$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $M\le1$, apply Lemmas~\ref{flow} and \ref{opening}. Otherwise
+the hypothesis gives $d\le18$ for the smallest maximizing
+triple. Proposition~\ref{shape} and the preceding argument give
+a terminal $z$ for which an ordinary assignment exists and
+$\max\Delta_z\le1$. The same lemmas finish the proof.
+\end{proof}
+
+\section{Sharp bounds at arbitrary deficiency}
+The auxiliary problem has a quantitative answer without an
+upper bound on $q$ or $t$. Here the original network allows
+one auxiliary choice per terminal, with no exceptional terminal.
+Put
+\[
+ \gamma(T)=e(U)+e(V)+|L(S)\setminus\joint|,\qquad
+ \Delta(T)=f(S)-\gamma(T).
+\]
+\begin{theorem}\label{ratio}
+Under \eqref{cut} for bipartite $K$,
+\begin{equation}\label{ratioeq}
+  17M\le 2q+8,\qquad
+  17f(S)\le20\gamma(T)+10,\qquad
+  4f(S)\le5\gamma(T)
+\end{equation}
+for every triple $T$. The first two inequalities attain equality
+simultaneously for infinitely many values of $q$. The last
+inequality is also sharp.
+\end{theorem}
+\begin{proof}
+First take a positive deficit $\delta$ with $S$ minimal as in
+Section~3, and abbreviate $f=f(S)$. Using
+$4\eta(j)\ge j-1$ in \eqref{sizes}, \eqref{low} and
+\eqref{cap}, and $2c\ge f+2h$, gives
+\begin{align*}
+ 10h+f+8\delta-2&\le8d\le3(a+b)+2\le15h-12\delta+8,\\
+ f&\ge\delta+(a+b-2)/4\ge\delta+(2d-2)/3.
+\end{align*}
+Thus $5h\ge f+20\delta-10$ and
+$11f\ge10h+20\delta-10$. Eliminating $h$ gives
+\[
+ 9f\ge60\delta-30,\qquad
+ 8d\ge3f+48\delta-22\ge68\delta-32 .
+\]
+Taking a smallest maximizing triple proves the first claim.
+
+For either of the last two inequalities, if a violation exists
+fix $U,V$ and choose $S$ inclusion-minimal violating that
+inequality. In both cases the inequality has the form
+$\alpha f\le\gamma+\beta$ with $0<\alpha\le1$, $\beta\ge0$.
+For any proper $P\subset S$ we have
+\[
+ \alpha(f(S)-f(P))>\gamma(U,V,S)-\gamma(U,V,P)\ge0.
+\]
+Thus $\delta>0$ and $S$ satisfies the same strict minimality
+for $\Delta$ itself. The bound $9f\ge60\delta-30$ is exactly
+the second inequality of \eqref{ratioeq}. It also gives
+$f\ge5\delta$ if $\delta\ge2$. When $\delta=1$,
+$8d\ge36$ implies $d\ge5$, whence $a,b\ge7$ by
+\eqref{sizes} and $f\ge1+2\eta(7)=5$. Thus
+$f\ge5\delta$ in all cases, proving the last inequality.
+\end{proof}
+
+\paragraph{A fractional consequence.}
+Give each auxiliary sender demand $8/5$, each arc to an
+auxiliary constrained receiver capacity $4/5$ and each such
+receiver capacity $8/5$. Leave all ordinary slots, terminal
+gates and ordinary demands unchanged. With no dummy the
+minimum cut condition is precisely $4f\le5\gamma$.
+All demands can therefore be met in multiples of $1/5$
+by scaling and integral flow. Likewise scaling auxiliary
+demands and constrained capacities by $17/20$ instead of
+$4/5$ requires at most $1/2$ total dummy capacity. These
+fractional statements leave the problem of making simultaneous
+integral choices at the terminals.
+
+\subsection*{Equality examples}
+Generalize the example of \cite[Section 11]{ten}. For any integer
+$w\ge0$ put
+\[
+ b=52w+13,\quad k=16w+4,\quad n=b+k,\quad R=85w+21.
+\]
+Take parts $P\cup X$ and $Q\cup Y$ with $|P|=|Q|=b$,
+$|X|=|Y|=k$. Use a perfect matching between $P,Q$,
+all edges of $X$ to $Q\cup Y$, all edges of $Y$ to $P$,
+and $R$ terminals adjacent to every constrained vertex. Note
+\[
+ R=n+\eta(n)=2b+\eta(b)-2k.
+\]
+
+We verify \eqref{cut} directly. A nonempty test meeting
+both $X,Y$ is connected. A test missing both meets at most
+$b$ pairs. If it meets both colors it sees the $R$
+terminals and all $2k$ vertices of $X\cup Y$.
+If it meets one color in $j$ ends it sees $R+k+j$ neighbors,
+enough since $R+k\ge b+\eta(b)$. Suppose by symmetry that
+it meets $X$ and misses $Y$. If it misses $Q$ as well,
+it is independent of size at most $n$ and sees $R+n$
+neighbors. Otherwise there is one component containing all
+selected vertices of $X,Q$ and there are $l\le b-1$
+isolated vertices of $P$. There are at least $R+k+l$
+neighbors, counting the missing mates of these isolates.
+This suffices since $R+k\ge b+1+\eta(b)$.
+
+Take $U,V$ to be the full parts and $S=P\cup Q$. Then
+\[
+ d=51w+13,\quad f=40w+10,\quad
+ \gamma=34w+8,\quad \Delta=6w+2 .
+\]
+No set has higher deficiency, by \eqref{sizes} (the size
+argument there applies to any two ordinary sets). Thus
+$q=d$, and the first bound of Theorem~\ref{ratio} forces
+$M=\Delta$. Substitution gives equality in the first two
+bounds, and at $w=0$ also in the third.
+
+\begin{corollary}
+On the examples above, exactly $6w+1$ terminals need auxiliary
+capacity two if one auxiliary choice may be missing. In particular
+no fixed number suffices at arbitrary deficiency.
+\end{corollary}
+\begin{proof}
+At each exceptional terminal the deficit at the displayed
+triple drops by at most one by \eqref{switch}. At least
+$6w+1$ exceptions are therefore necessary.
+
+For the converse, take a perfect matching of the constrained
+graph and have each vertex choose its mate and a terminal.
+Use $n$ distinct terminals on each side, covering all $R$
+terminals between the two sides. This leaves $R-q=34w+8$
+terminals chosen just once. Double the auxiliary capacity
+of any $6w+1$ of these, giving $40w+9$ usable slots.
+
+In the auxiliary assignment have each end in $P\cup Q$ choose
+its original mate. On each side send $2k$ distinct ends to the
+opposite set of $k$ heavy vertices, twice to each such receiver.
+Use the $40w+9$ slots for all but one of the remaining
+$2b-4k=40w+10$ ends. Finally each heavy vertex chooses two
+opposite ends, distinct across the choices on its side, which
+is possible since $2k\le b$. Each end is chosen at most twice.
+
+The graph itself has a direct solution. Match $X$ to $Y$ and keep the pairs from
+$P,Q$. Arrange the $n$ pairs in a single path using $n+1$
+distinct terminals between and at the ends of the pairs.
+\end{proof}
+
+\section{Ordered lists at arbitrary deficiency}
+Let $T_L$ be the shared terminals. For $P\subseteq T_L$ define
+\begin{equation}\label{rank}
+ r(P)=\min_{U\subseteq A,\,V\subseteq B}
+   \big(e(U)+e(V)+|P\setminus (L(U)\cap L(V))|\big).
+\end{equation}
+This is the largest number of terminals of $P$ that can
+simultaneously be protected from ordinary repetition. We give
+the argument since we need compatible choices for many sets.
+
+\begin{lemma}\label{greedy}
+For any ordering of $T_L$ one ordinary assignment protects a
+set $B_*$ with $|B_*\cap P|=r(P)$ for every prefix $P$.
+Moreover $r(T_L)=t-q$.
+\end{lemma}
+\begin{proof}
+The function in \eqref{rank} is nondecreasing in $P$, is
+zero at the empty set and grows by zero or one at each step.
+It is submodular. Indeed before minimization the terminal
+contribution counts one per ordinary side seeing that terminal,
+plus one if the terminal belongs to $P$ and fewer than two
+sides see it. This is the same submodular terminal cost as in
+Lemma~\ref{flow}, with membership in $P$ replacing an auxiliary
+sender adjacent only to this terminal. The other contributions
+are neighborhood sizes minus modular terms. Take unions and
+intersections of minimizing triples to deduce submodularity
+after minimization.
+
+Select a terminal whenever the prefix value increases. For
+any $Q\subseteq T_L$, restricting the ordering to $Q$ can
+only increase the increments of its members by submodularity.
+Thus $|B_*\cap Q|\le r(Q)$. Taking $Q=L(U)\cap L(V)$ yields
+$|B_*\cap Q|\le e(U)+e(V)$. These are precisely the ordinary
+flow conditions with one common slot at each selected terminal.
+Conversely, the same conditions bound the number of protected
+terminals in any $P$ by \eqref{rank}. Finally substitute
+$|L(U)\cap L(V)|=d(U\cup V)+e(U)+e(V)$ at $P=T_L$.
+\end{proof}
+
+\begin{theorem}\label{ordered}
+Suppose $K$ is bipartite and \eqref{cut} holds. Order the shared
+terminals and for each $v\in D$ let $P_v$ be the shortest
+prefix containing $T_v=L(\{v\})\cap T_L$, possibly empty.
+If the order can be chosen so that
+\begin{equation}\label{holes}
+ 34|P_v\setminus T_v|\le 14r(P_v)+7\qquad(v\in D),
+\end{equation}
+there is a solution. In particular the conclusion holds if
+the lists $T_v$ are linearly ordered by inclusion. It also
+holds if every nonempty list misses at most
+$\lfloor(14(t-q)+7)/34\rfloor$ shared terminals.
+\end{theorem}
+\begin{proof}
+Take the assignment of Lemma~\ref{greedy}. Give the auxiliary
+senders access to the constrained receivers as before, and to
+all unshared terminals and all terminals of $B_*$, each with
+capacity two. Here we allow both choices of a single sender to
+use the same terminal. The proof of Lemma~\ref{opening} still
+applies, since distinctness is needed only on internal
+constrained choices. No auxiliary terminal belongs to a
+repeated expansion, and the external capacity count is unchanged.
+
+For $S\subseteq D$ let $Q=L(S)\cap T_L$ and
+$l=|L(S)\setminus T_L|$. Minimizing the middle inequality of
+\eqref{ratioeq} over the ordinary sets gives
+\[
+ 17 f(S)\le20(r(Q)+l)+10 .
+\]
+For $S\ne\varnothing$ take the longest $P_v$ with $v\in S$
+and call it $P$. It contains $Q$, and
+$|P\setminus Q|\le |P\setminus T_v|$. Hence
+\[
+ 34|B_*\cap Q|\ge34(r(P)-|P\setminus Q|)
+       \ge20r(P)-7\ge20r(Q)-7 .
+\]
+Together these give $f(S)\le2(|B_*\cap Q|+l)+1$.
+This is the full cut test with one auxiliary dummy unit,
+so integral flow and Lemma~\ref{opening} give the assertion.
+
+For nested lists order the terminals by their first appearance
+as the lists grow. For the last assertion use $P=T_L$ for
+any $S$ seeing a shared terminal. The same estimate holds
+because $Q$ contains a nonempty list. When $Q$ is empty the
+bound on $f(S)$ alone suffices.
+\end{proof}
+
+\subsection*{Separate orders on the two colors}
+For $S\subseteq D$ write $Q(S)=L(S)\cap T_L$,
+$l(S)=|L(S)\setminus T_L|$ and $b(S)=f(S)-2l(S)$.
+Both $b$ and $f$ are additive across the two colors, since
+their constrained receivers are disjoint and no unshared
+terminal sees both.
+
+\begin{lemma}\label{separate}
+Suppose the ordinary Hall conditions hold, and the shared lists
+are nested within each color, possibly in different orders.
+Let $Z$ be empty or a single shared terminal that sees all of
+$D$ and can be protected. Suppose
+\begin{equation}\label{sepcut}
+ b(S)\le 2r(Q(S))-2|Z|\qquad(\varnothing\ne S\subseteq D).
+\end{equation}
+Then an ordinary assignment protecting $Z$ and an auxiliary
+assignment avoiding $Z$ exist, with at most one missing choice.
+As above, auxiliary terminal capacity is two and a sender may
+use the same terminal twice.
+\end{lemma}
+\begin{proof}
+For $S$ in one color define its request count by
+\[
+ m_A(S)=\max(0,\lfloor b(S)/2\rfloor),\qquad
+ m_B(S)=\max(0,\lceil b(S)/2\rceil)
+\]
+on $A,B$ respectively. Within one color the possible sets
+$Q(S)$ form a chain. For each $j\ge1$ up through the largest
+request count on that color, create one request with list
+equal to the smallest $Q(S)$ with count at least $j$, omitting
+$Z$ from the list. Also create one singleton request for
+each member of $Z$.
+
+These requests can all be assigned distinct protected terminals.
+To see this, add them as unit senders to the ordinary network
+of Lemma~\ref{flow}, using the unit terminal gates.
+For any subfamily with union of lists $P$, minimizing the
+receiver cost less the ordinary demand over $U,V$ gives
+exactly $r(P)$ by \eqref{rank}. Thus it suffices to bound the
+size of this subfamily by $r(P)$.
+
+Enlarge a nonempty subfamily to include the singleton if
+present in the construction. Its union then includes $Z$.
+For each represented color take the largest request index
+and a witnessing set $S_A$ or $S_B$ for its list. Use the
+empty set for an absent color. If a color is represented,
+put $S=S_A\cup S_B$. The union of the enlarged lists is
+$Q(S)$, since the lists on each color are increasing.
+The number of color requests is at most
+\[
+ m_A(S_A)+m_B(S_B)
+ \le\left\lceil b(S)/2\right\rceil
+ \le r(Q(S))-|Z|.
+\]
+The middle bound holds since represented counts are positive,
+and rounding down on $A$ saves a unit when both values are odd.
+With only a singleton the claim follows by protectability.
+For a subfamily originally missing the singleton, removing it
+can decrease rank by at most one. This proves all the cuts.
+
+Allocate each assigned terminal other than $Z$ to its requesting
+color with capacity two. Every set $S$ on that color sees
+at least its request count in allocated terminals, by the
+choice of the initial lists. Supply unshared terminals as well.
+The auxiliary cut inequalities hold separately on $B$ with
+no missing choice and on $A$ with one dummy unit, since
+$b(S)\le2m_B(S)$ on $B$ and $b(S)\le2m_A(S)+1$ on $A$.
+The constrained receivers are disjoint, so integral flows on
+the two colors combine.
+\end{proof}
+
+\begin{corollary}\label{chains}
+Under \eqref{cut} for bipartite $K$, if the shared lists are
+nested separately on each color, there is a solution.
+\end{corollary}
+\begin{proof}
+Use $Z=\varnothing$. The last inequality of \eqref{ratioeq}
+gives $4f(S)\le5(r(Q(S))+l(S))$, implying \eqref{sepcut}.
+Apply Lemmas~\ref{separate} and \ref{opening}.
+\end{proof}
+
+\subsection*{Three chains with intersecting receiver sets}
+The next argument permits arbitrary overlaps of the constrained
+receivers. A chain here is any family of lists linearly ordered
+by inclusion.
+
+\begin{theorem}\label{threechains}
+Suppose $K$ is bipartite and \eqref{cut} holds. If $D$ can be
+partitioned into at most three classes such that the shared
+lists in each class form a chain, there is a solution. The
+classes need not respect the bipartition.
+\end{theorem}
+\begin{proof}
+Use the fractional network of Section~6, in integer units
+after multiplying by five. Every auxiliary sender has demand
+eight, each constrained receiver capacity eight, and each arc
+to a constrained receiver capacity four. A terminal gate has
+capacity five. Write $a_v$ for the number of units sent by
+$v$ through shared terminal gates. For $S\subseteq D$ we have
+\begin{equation}\label{weight}
+ 4 b(S)\le\sum_{v\in S}a_v\le5r(Q(S)).
+\end{equation}
+Indeed the constrained receivers take at most
+$4(2|S|-f(S))$ and the unshared terminals at most $5l(S)$.
+For the other inequality, the ordinary sets $U,V$ leave at
+most $5(e(U)+e(V))$ free units on the terminals seen by both.
+The remaining terminals in $Q(S)$ each take at most five.
+Minimize over $U,V$.
+
+Within each of three classes, order the vertices by increasing
+list inclusion. Allow empty classes. For any prefix $I_i$ of
+class $i$, put $w_i=\sum_{v\in I_i}a_v$. Write $P$ for the
+union of the shared lists on three such prefixes, including
+empty ones. We claim that some permutation $(s_1,s_2,s_3)$
+of $(3,2,2)$ satisfies
+\begin{equation}\label{round}
+ \sum_{i=1}^3\left\lceil\frac{w_i-s_i}{8}\right\rceil
+       \le r(P)
+\end{equation}
+for every triple of prefixes.
+
+Put $r=r(P)$, so $\sum w_i\le5r$. Each summand is
+nonnegative. If $j$ of them are positive and their sum
+exceeds $r$, then
+\[
+ 5r\ge\sum w_i\ge 8(r+1-j)+
+             \sum_{i:\,w_i>s_i}(s_i+1).
+\]
+For $j=1,2$ the bound is impossible whenever $r\ge j-1$.
+For $j=2$ and $r=0$ it is impossible by $\sum w_i=0$.
+For $j=3$ we need $r\ge2$ since the weights sum to at least
+ten. The display forces $r=2$ and weights exactly $(4,3,3)$
+in the order of the shifts $(3,2,2)$.
+
+If every permutation fails, take a witnessing triple for
+each. In each class use the shortest prefix of weight at
+least three. Their union of lists $P_0$ has rank at most two
+by containment in each witness and at least two by
+\eqref{weight}. Thus all three witnesses have a common
+subset of rank two. Submodularity of $r$ gives rank two for
+the union of their lists. But the longest of the witnessing
+prefixes in each class has weight at least four. Their total
+is at least twelve, contradicting \eqref{weight}. This proves
+\eqref{round}.
+
+Fix these shifts. In each class make a request whenever the
+rounded count in \eqref{round} increases, using the current
+vertex's shared list, with as many copies as the increase.
+For any subfamily, take the prefixes through the last selected
+request on each represented chain. The union of their lists
+equals that of the subfamily, so \eqref{round} supplies all
+the ordinary flow cuts as in Lemma~\ref{separate}.
+Let $F$ be the distinct protected terminals assigned.
+
+For arbitrary $S$, extend its intersection with each class
+to the shortest prefix containing that intersection. This
+does not enlarge $Q(S)$. All the corresponding requests use
+terminals there, so
+\[
+ 8|F\cap Q(S)|\ge\sum_i w_i-7\ge4b(S)-7 .
+\]
+Integrality gives $b(S)\le2|F\cap Q(S)|+1$. These are
+precisely the auxiliary cuts with one dummy, all unshared
+terminals and the protected terminals in $F$ available twice.
+Lemma~\ref{opening} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{fivechains}
+The conclusion also holds for at most five chains if every
+constrained receiver and every unshared terminal has neighbors
+in at most one class.
+\end{corollary}
+\begin{proof}
+Use the requests of Lemma~\ref{separate}, rounding down in one
+class and up in the other four, with $Z=\varnothing$.
+For a subfamily take the union $S$ of its witnessing sets
+as there. Then $b$ is additive across these sets. All
+represented classes have positive $b$ on their witnesses.
+Thus the total count is at most both $b(S)$ and
+$(b(S)+4)/2$. Write $r=r(Q(S))$. As $4b(S)\le5r$, the
+first bound suffices for $r\le3$. For $r\ge4$ the second
+is at most $5r/8+2<r+1$, which suffices by integrality.
+The remaining steps of Lemma~\ref{separate} apply unchanged.
+\end{proof}
+
+\section{A bound on missing incidences}
+For arbitrary lists, let $\rho$ be the minimum of
+$\sum_{v\in D}(2-\deg_F(v))$ over spanning linear forests $F$.
+We first give a version of Lemma~\ref{opening} that uses only
+one additional choice per relevant vertex.
+
+\begin{lemma}\label{reserve}
+Fix an ordinary assignment with repeated set $R$. From each
+sink or member of a pair on an expanded cycle, request one
+neighbor outside $R$, excluding the partner in the case of a
+pair. Each receiver can serve at most two requests. If all but
+$m$ requests can be served, then $\rho\le\lfloor m/2\rfloor$.
+\end{lemma}
+\begin{proof}
+Whenever the pairs of a pure expansion admit a second perfect
+matching, permute the internal choices of one color along an
+alternating cycle as in Lemma~\ref{opening}. This destroys
+pairs without creating any, and preserves all sinks and terminal
+choices. Thus every surviving request keeps the same exclusions.
+
+Add $\lfloor m/2\rfloor$ new terminals adjacent to all of $D$.
+At each one, serve up to two of the outstanding requests, leaving
+at most one unserved. Keep the ordinary assignment unchanged.
+Apply the group matching test in \cite[Lemma 1]{ten}, with each
+new terminal an optional singleton. If the test fails, take the
+$j$ unlinked, internally unsolvable groups witnessing failure.
+In each group choose two sinks if present, otherwise two opposite
+leaves as in Lemma~\ref{opening}. Every served request at these
+vertices has to go outside the union of the groups and outside
+$R$. At least $2j-1$ requests would have to fit at $j-1$
+receivers, which is impossible.
+
+The successful matching gives a forest by the construction in
+\cite[Theorem 4]{reassignment} and \cite[Lemma 1]{ten}.
+Each new terminal occurs at most once in this forest. Indeed
+none is used in the ordinary assignment or on any expansion,
+and the matching can use it for just one entry. Delete the new
+terminals to obtain the claimed bound.
+\end{proof}
+
+\begin{theorem}\label{missing}
+For bipartite $K$ under \eqref{cut},
+\[
+ \rho\le\lfloor M/2\rfloor\le
+ \left\lfloor\frac{q+4}{17}\right\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Give the dummy in Lemma~\ref{flow} capacity $M$. By the same
+cut calculation all ordinary choices can be made, with at most
+$M$ auxiliary choices missing. For each request of
+Lemma~\ref{reserve}, retain one of the auxiliary choices if
+eligible. Two different choices at the sender always give at
+least one eligible neighbor, since only the partner may need
+to be excluded. Every unserved request therefore accounts for
+a distinct missing auxiliary choice. Apply Lemma~\ref{reserve}
+and Theorem~\ref{ratio}.
+\end{proof}
+
+\section{An exact threshold for the original flow}
+Consider the following variation of the neighborhood condition,
+with $x\ge0$ and $c_Y=c(K[Y])$:
+\begin{equation}\label{variable}
+ |N(Y)|\ge 2c_Y+x(c_Y-1) \qquad(\varnothing\ne Y\subseteq D).
+\end{equation}
+This keeps the requirement for connected sets fixed. The
+coefficient of $c_Y$ is $2+x$, and $x=1/4$ recovers \eqref{cut}.
+
+\begin{theorem}\label{threshold}
+Let $x_*=(\sqrt{13}-3)/2$. For bipartite $K$ satisfying
+\eqref{variable} with $x\ge x_*$, the original flow has $M=0$.
+In particular, there is a solution, with no restriction on
+deficiency or terminal lists. For each $0\le x<x_*$, the
+quantity $M$ is unbounded on instances satisfying \eqref{variable}.
+\end{theorem}
+\begin{proof}
+It suffices for the upper bound to consider $x=x_*$. Suppose
+$M=\delta>0$ and take the smallest maximizing triple.
+Use Section~3 with $\eta(j)$ replaced by $\lceil x(j-1)\rceil$,
+including value zero for $j=0$. The argument for \eqref{sizes}
+shows $d\le v-x(v-1)$ where $v$ is the smaller nonisolated
+color size. By \eqref{low}, $d\ge1$. Put
+$u=(d-1)/(1-x)\ge0$. Then $a,b\ge 1+u$. The excesses give
+$f\ge\delta+2xu$. Moreover \eqref{sides} and
+$c_U+c_V\ge a+b-h$ give
+\[
+ (1+x)h\ge\delta+2xu .
+\]
+As $c\ge h+f/2$, the other bound in \eqref{low} yields
+\begin{align*}
+ 1+(1-x)u=d
+ &\ge (1+x)h+xf/2+\delta-x\\
+ &\ge (2+x/2)\delta+(2x+x^2)u-x .
+\end{align*}
+Thus $(1-3x-x^2)u\ge(2+x/2)\delta-1-x>0$.
+The coefficient on the left vanishes at $x_*$. This contradiction
+proves the assertion by Lemmas~\ref{flow} and \ref{opening}.
+
+For sharpness, use the graphs with parts $P\cup X,Q\cup Y$
+from Section~6. Let $b$ tend to infinity, with
+\[
+ k=\left\lfloor\frac{b-1}{3+x}\right\rfloor,\quad n=b+k,\quad
+ R=\left\lceil\max\{n+x(n-1),\,2b+x(b-1)-2k\}\right\rceil .
+\]
+The neighborhood verification there applies verbatim with
+these lower bounds and $k\ge1$. In particular $R+k\ge
+b+1+x(b-1)$. The two arguments of the maximum differ by
+at most $4+x$. Taking the full ordinary sides and
+$S=P\cup Q$ therefore gives
+\[
+ M\ge 2b-4k-2(R-n)
+    =\frac{2(1-3x-x^2)}{3+x}\,b+O(1).
+\]
+The coefficient is positive for $0\le x<x_*$. Again $R\ge n+1$
+for large $b$ (also at $x=0$ by the second lower bound),
+so the graphs have direct solutions. This proves sharpness
+for the flow only.
+\end{proof}
+
+\section{A direct path-cover consequence}
+We return to the inequality for $J$. Write
+\[
+ W(J)=\max_{Z\subseteq V(J)}(9c(J-Z)-4|Z|),\qquad
+ k=\left\lfloor\frac{W(J)-1}{4}\right\rfloor .
+\]
+The next result treats the rounding issue in passing from an
+endpoint statement to a bound on $p(J)$. The argument uses
+the fact that a particular terminal can be kept at degree at
+most one.
+
+\begin{theorem}\label{clique}
+Let $J$ be nonempty and let $C$ be a clique, possibly empty,
+such that $K=J-C$ is bipartite. For some bipartition of $K$,
+let $C_0$ consist of the vertices in $C$ adjacent to both
+parts. Suppose the sets $N_J(v)\cap C_0$ are linearly ordered
+by inclusion within each part separately. Then
+\[
+               p(J)\le k,\qquad W(J)\ge4p(J)+1 .
+\]
+This includes all bipartite graphs, by taking $C=\varnothing$.
+\end{theorem}
+\begin{proof}
+We have $k\ge2$ by the empty deletion. Suppose $p(J)>k$.
+Choose a largest clique $C$ admitting the stated bipartition
+and inclusion property, and fix a witnessing bipartition.
+Then $D=V(K)$ is nonempty. Add $k$ temporary terminals adjacent to every vertex
+of $D$. The terminal set $L$ consists of these and $C$, and we
+ignore terminal edges. Put $R=|L|=|C|+k$.
+
+For nonempty $Y\subseteq D$, deleting its external neighborhood
+in $J$ leaves at least $c=c(K[Y])$ components, with at least
+one more if $Y$ fails to see all of $C$. Since $W(J)\le4k+4$,
+the augmented graph satisfies
+\begin{equation}\label{weak}
+ |N(Y)|\ge2c+\lambda(c),\qquad \lambda(j)=\lceil(j-4)/4\rceil
+ \quad(j\ge1),\qquad\lambda(0)=0.
+\end{equation}
+If a vertex of $C$ is missed, the stronger bound
+$4|N(Y)|\ge9c+5$ holds.
+
+\paragraph{A consequence of the choice of $C$.}
+We have $C_0\ne C$. Otherwise in either nonempty part a largest
+list contains the union $C$ on that part. Move its vertex into $C$.
+This new clique member sees at most one of the remaining
+colors, and each old clique member shared after the move was
+already shared. The remaining lists are restrictions of the
+old ones to a common subset, hence still nested. This
+contradicts the choice of $C$.
+
+\paragraph{A cut estimate with the weaker rounding.}
+Every nonempty single-color set $U$ has $e(U)\ge1$. Indeed
+if $e(U)=0$, it has size at most four by \eqref{weak} and
+sees all of $C$ by the stronger bound. Put $u=|U|$ and
+let $a,b$ be the sizes of its own and the opposite color.
+Then $s=2u-R$ counts its constrained neighbors. The
+independent sets given by its entire color and by $U$ together
+with its opposite nonneighbors give
+\[
+ 9a\le4(b+R)+4,\qquad
+ 9(u+b-s)\le4(R+s+a-u)+4 .
+\]
+Write $a=u+i$, $b=s+j$. Substitution yields
+$9i\le4j+4-u$ and $9j\le4i+4-u$. Thus $i=j=0$.
+We have $R\ge3$ and $s=2u-R$. Since the opposite color
+misses a member of $C$, if $s>0$ then
+$9s\le4(u+R)-5$. Consequently $u+s\le7$.
+The earlier path-cover theorem for a clique with at most
+eight remaining vertices \cite[Section on insertion across
+a separator]{insertion} now applies.
+
+Moreover if $e(U)=e(V)=1$
+on opposite sides, both sets see all of $C$, contradicting
+$C_0\ne C$. Thus $e(U)+e(V)\ge3$ whenever both sets are nonempty.
+
+We claim that for every triple with $S\ne\varnothing$,
+\begin{equation}\label{twice}
+                   f(S)\le2\gamma(T)-2 .
+\end{equation}
+Suppose otherwise, fixing $U,V$ and minimizing $S$ by inclusion.
+We have $\delta=f-\gamma\ge\gamma-1$. Here $\gamma\ge2$,
+since if either ordinary set is empty, the terminal term
+counts at least the $k$ temporary terminals. As in the proof
+of Theorem~\ref{ratio}, every proper nonempty subset of $S$
+gives smaller $\Delta$, and the empty set does too. Thus
+Section~3 applies with $\lambda$ in place of $\eta$, using
+$4\lambda(j)\ge j-4$. In particular $d\ge h+\delta>0$, so
+both ordinary sets are nonempty and $\gamma\ge3$.
+For clarity the estimates are now
+\begin{align*}
+ 10h+f+8\delta-8&\le8d\le3(a+b)+8\le15h-12\delta+32,\\
+ f&\ge\delta+(a+b-8)/4\ge\delta+(2d-8)/3 .
+\end{align*}
+They imply $5h\ge f+20\delta-40$ and
+$11f\ge10h+20\delta-40$, whence $9f\ge60\delta-120$.
+Equivalently $17\delta\le3\gamma+40$, so
+$14\gamma\le57$ and $\gamma\le4$.
+At least one ordinary set misses a member of $C$. If its size
+is $a_0$, its excess is at least $(a_0+5)/4$.
+When $\gamma=3$ this excess is at most two, so $a_0\le3$.
+But \eqref{sides} gives $h\ge\delta$, hence $d\ge2\delta\ge4$.
+When $\gamma=4$ the excess is at most three, so $a_0\le7$.
+The displayed estimates give
+$8d\ge3f+48\delta-88\ge77$, since $f\ge7$ and $\delta\ge3$.
+Both cases contradict $a_0\ge d$. This proves \eqref{twice}.
+
+\paragraph{Saving an incidence.}
+Choose a temporary terminal $z$. With both colors nonempty,
+$z$ is shared and $r(\{z\})=1$. Adding the temporary terminals
+to every list preserves nesting on each side. Minimize
+\eqref{twice} over $U,V$ to obtain \eqref{sepcut} with
+$Z=\{z\}$, and use Lemma~\ref{separate}. If one color is
+empty there are no shared terminals. The ordinary assignment
+then uses $z$ at most once and \eqref{twice} gives
+$f(S)\le2|L(S)|-2$ for nonempty $S$ by taking $U=V=\varnothing$.
+This gives the auxiliary flow avoiding $z$ directly.
+
+Use the opening argument with $z$ excluded from the group
+matching. This is valid since no auxiliary choice uses $z$.
+More explicitly, keep the ordinary assignment and destroy
+alternating cycles of pairs as in Lemma~\ref{reserve}. The
+same count of $2j-1$ choices rules out a failed matching
+even without $z$. No expansion uses $z$ since it is not
+repeated. The outside forest uses it at most once, and no
+entry uses it. Hence the resulting forest has degree at
+most one at $z$.
+
+Delete the temporary terminals. At most $2k-1$ ends are in
+$D$, counting isolated vertices twice. Join different paths
+with ends in $C$ until at most one such path remains. All
+other paths use two ends in $D$, giving at most
+$1+\lfloor(2k-1)/2\rfloor=k$ paths, a contradiction.
+\end{proof}
+
+\newpage
+\section{Scope of the method}
+The proof of Theorem~\ref{main} establishes the sufficient
+condition $d(U\cup V)\le18$ at the smallest maximizing triple,
+even if some unrelated set has larger deficiency. Through
+$q=12$ the first inequality of Theorem~\ref{ratio} alone
+gives $M\le1$. At $d=13$ the example with $w=0$ shows why
+a second use can be needed.
+
+At $d=19$ the numerical tests first admit positive slack
+$\sigma$. For instance $h=12$, $a=b=25$ and $k=4$ give
+$\sigma=1$. A positive slack permits the loss of equality
+in one of the two neighborhood tests. Even with zero slack
+the pair structure requires a new argument in some rows.
+These are possibilities in the inequalities alone. No
+counterexample to the endpoint assertion follows from them.
+For arbitrary lists one sufficient condition would be a set of
+protected terminals $B_*$ satisfying the last flow test of
+Theorem~\ref{ordered} for every $S$ simultaneously. Maximizing
+protection for each list separately does not supply such a set.
+In particular a counterexample with bipartite $K$ must have
+$q\ge19$, at least $31$ shared terminals and shared lists that
+cannot be partitioned into three chains in any bipartition.
+The bound in Theorem~\ref{missing} implies that through $q=29$
+a single missing incidence would be the only possible deficit.
+
+The proof also uses the bipartition in constructing the ordinary
+slots and in opening the cycles. The general path-cover inequality
+remains open.
+
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{reassignment}\repo{reassignment}{Simultaneous terminal reassignment in the $9/4$ conjecture.}
+\bibitem{ten}\repo{ten}{Deficiency six and shared terminals in the $9/4$ conjecture.}
+\bibitem{twelve}\repo{twelve}{Shared terminals and the $9/4$ conjecture.}
+\bibitem{insertion}\repo{insertion}{Inserting one vertex in the $9/4$ toughness problem.}
+\end{thebibliography}
+\end{document}
