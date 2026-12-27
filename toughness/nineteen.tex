@@ -1,0 +1,838 @@
+% Run twice from the repository root.
+% pdflatex -output-directory=output/pdf -jobname=toughness_nineteen toughness/nineteen.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Disjoint deletions and paired vertices in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Disjoint deletions and paired vertices}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/ec71e80/toughness/#1.tex}{#2}}
+\newcommand{\joint}{\mathcal J}
+\newcommand{\pos}[1]{(#1)_+}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Disjoint deletions and paired vertices in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+We prove the endpoint form of the $9/4$ path-cover conjecture for
+bipartite constrained graphs of matching deficiency at most nineteen,
+with arbitrary terminal sharing. The conclusion also holds at any
+deficiency with at most thirty-three shared terminals. Without
+either bound, we show that a counterexample in this class needs
+an induced matching of nineteen edges among the vertices adjacent
+to shared terminals. We also prove the path-cover inequality when
+deleting a clique leaves a bipartite graph with induced matching
+number at most five. We allow an
+auxiliary sender to use a constrained edge twice while forbidding
+one ordinary direction on that edge. Failure of both such changes
+places the two auxiliary senders and the neighboring ordinary
+senders in the same maximal set whose deletion costs one unit.
+These sets are disjoint. At deficiency nineteen their required sizes
+are incompatible with the neighborhood inequality. We include the
+integer tests and a criterion for applying the argument without a
+bound on deficiency. The unrestricted conjecture remains open.
+\end{abstract}
+
+\section{Statement}
+Let $p(J)$ be the least number of paths in a spanning linear forest
+of a nonempty finite simple graph $J$, counting singleton paths.
+Write $c$ for component count, with $c(\varnothing)=0$. The conjecture is
+\[
+ \max_{X\subseteq V(J)}\{9c(J-X)-4|X|\}\ge4p(J)+1 .
+\]
+We use the equivalent universal endpoint problem of \cite{cap}.
+Partition $V(G)$ into constrained vertices $D$ and terminals $L$,
+discard edges inside $L$ and put $K=G[D]$. Write $N(Y)$ for the
+external neighborhood in $G$. Suppose
+\begin{equation}\label{cut}
+ |N(Y)|\ge 2c(K[Y])+\eta(c(K[Y])) \quad(Y\subseteq D),
+ \qquad \eta(j)=\left\lceil\frac{j-1}{4}\right\rceil .
+\end{equation}
+A solution is a spanning linear forest giving degree two to all of $D$.
+For $\Gamma(X)=\bigcup_{v\in X}N(\{v\})$ define
+\[
+ d(X)=2|X|-|\Gamma(X)|,\qquad q=\max_{X\subseteq D}d(X).
+\]
+Thus $\Gamma(X)$ includes the nonisolated vertices of $K[X]$, and
+$q$ is the matching deficiency from two copies of each constrained
+vertex to its neighbors. Here $K$ is bipartite with parts $A,B$.
+Let $t$ count terminals adjacent to both parts.
+
+\begin{theorem}\label{main}
+Under \eqref{cut}, if $K$ is bipartite and either $q\le19$ or
+$t\le33$, a solution exists.
+\end{theorem}
+The preceding bounds were eighteen and thirty \cite{sixteen}.
+The new case $q=19$, $t=31$ has a particularly short final
+contradiction. Six heavy vertices must see nineteen pairs but the
+disjoint sets accounting for them can cover only eighteen.
+
+\section{Changing the allowed choices on one edge}
+An ordinary assignment has each vertex of $D$ choose two distinct
+neighbors. No receiver may be chosen twice by one color. Let $R$
+be the terminals chosen twice. An auxiliary assignment also gives
+each vertex of $D$ two choices, with at most one missing choice in
+total. It avoids $R$, using each constrained receiver at most twice
+and each terminal at most once. At first its two choices at each
+sender must be distinct.
+
+\begin{lemma}\label{permit}
+The two assignments suffice for a solution even if an auxiliary
+sender $x$ is allowed to choose $y\in D$ twice, provided $x,y$
+cannot be an ordinary pair in the given assignment.
+This holds for any number of such permissions.
+\end{lemma}
+\begin{proof}
+Use the request lemma of \cite[Section 8]{sixteen} for the
+given ordinary assignment. For clarity, a sink chooses two
+terminals and an ordinary pair consists of two vertices choosing
+each other and a terminal each. Draw one edge between the terminal
+choices of each sink or ordinary pair. For each cycle of this
+multigraph, including loops and parallel pairs, restore its sinks
+and ordinary pairs. Each restored vertex requests one neighbor
+outside $R$, excluding its partner if in an ordinary pair. The
+lemma requires capacity two at each receiver and permits one
+unserved request. It applies to the fixed assignment, with no
+need to optimize it again. At a requesting vertex with both
+auxiliary choices, one is eligible. Indeed a doubled choice
+cannot point to its ordinary partner. Keeping one eligible
+choice per such vertex meets the request condition.
+\end{proof}
+
+\paragraph{The cut.}
+For $X\subseteq D$ write $L(X)=L\cap\Gamma(X)$ and
+$e(X)=|\Gamma(X)|-2|X|$. For $X$ in one color, $e(X)\ge\eta(|X|)$.
+Use triples $T=(U,V,S)$ of ordinary senders $U\subseteq A$, $V\subseteq B$
+and auxiliary senders $S\subseteq D$. Write
+\begin{align*}
+ W&=U\cup V,\quad \joint=L(U)\cap L(V),\quad
+ n_y(S)=|N(\{y\})\cap S|,\\
+ f(S)&=2|S|-\sum_{y\in D}\min(2,n_y(S)),\\
+ \Delta(T)&=f(S)-e(U)-e(V)-|L(S)\setminus\joint|,\qquad
+ M=\max_T\Delta(T).
+\end{align*}
+Treat the three coordinates as disjoint copies, even for a vertex
+appearing twice. By \cite[Section 2]{sixteen}, $\Delta$ is supermodular,
+and if $M\le1$ the assignments exist. In the network ordinary
+constrained receivers have one slot each and terminals have one
+slot per color. Auxiliary senders use separate constrained
+receivers of capacity two via unit arcs, or either ordinary slot
+at a neighboring terminal via a common unit gate there. A common
+auxiliary dummy of capacity one allows a missing choice. The
+deficit before the dummy for a cut with sender sets $T$ is
+$\Delta(T)$. The individual receiver costs, including the cost at
+each terminal, are submodular. Thus equality in supermodularity
+requires equality at each receiver.
+
+Let $T$ henceforth be the unique smallest maximizer. A \emph{block}
+is an inclusion-maximal nonempty set $P$ of sender copies in $T$
+such that $\Delta(T\setminus P)=M-1$.
+\begin{lemma}\label{block}
+Distinct blocks are disjoint. If $M\ge2$, the complement in $T$
+of any block has positive deficit and its auxiliary coordinate is
+inclusion-minimal for that deficit at the given ordinary sets.
+\end{lemma}
+\begin{proof}
+The loss $M-\Delta(T\setminus P)$ is submodular in $P$ and is at
+least one for every nonempty $P$. Two intersecting sets of loss
+one therefore have union of loss one. For the second assertion,
+a further deletion giving value $M-1$ contradicts maximality of
+the block, and value $M$ contradicts minimality of $T$.
+\end{proof}
+
+Call a constrained receiver heavy if it has at least three
+neighbors in $S$, and light otherwise. Denote the heavy set by
+$H$. Two elementary facts from \cite[Lemma 4]{sixteen} apply
+whenever the auxiliary set is minimal for its deficit. Each
+vertex of $S$ has at most one light constrained neighbor and
+$S\cap H=\varnothing$. In particular $K[S]$ consists of pairs
+and isolated vertices. These pairs are defined by adjacency,
+independently of any assignment.
+
+\begin{lemma}\label{stable}
+If $xy$ is a pair in $K[S]$, then for every maximizing triple
+with auxiliary coordinate $S^*$,
+\[
+ n_x(S^*)=n_y(S^*)=1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $H^*$ be the heavy receivers for $S^*$. Deleting
+$C=S^*\cap H^*$ from $S^*$ cannot decrease $\Delta$. Indeed
+if $b$ edges join $C$ to $S^*\setminus C$, the receiver sum
+in $f$ drops by $b$ at the latter vertices, which are light,
+and by at least $2|C|-b$ at $C$. The terminal charge cannot
+increase. The resulting triple still maximizes $\Delta$ and
+therefore contains $T$. So all members of $S$ are light for
+$S^*$. If $h\in H$ belonged to $S^*$, deleting $h$ would
+save at least three units at these light receivers at a cost of
+two, impossible. Thus $S^*\cap H=\varnothing$. Every constrained
+neighbor of $x$ other than $y$ belongs to $H$, and conversely
+for $y$, proving the assertion.
+\end{proof}
+
+\begin{theorem}\label{switch}
+Suppose $M=2$ and there is no solution. Both ends of every
+pair in $K[S]$ have terminal neighbors. If $xy$ is such a pair,
+$\deg_G(x)\ge3$ and $h\in W\setminus\{x\}$ sees $y$, then the ordinary
+copy of $h$ and both auxiliary copies of $x,y$ belong to the
+same block.
+\end{theorem}
+\begin{proof}
+First, if one end has no terminal neighbor, the two ends
+cannot be an ordinary pair. Allow the auxiliary arc $x\to y$
+twice. This subtracts one from the deficit of every maximizing
+triple by Lemma~\ref{stable}, and increases no deficit. The
+ordinary conditions are unchanged. Integral flow and
+Lemma~\ref{permit} give a contradiction.
+
+Now forbid the ordinary direction $x\to y$. Independently choose
+$(s,r)=(x,y)$ or $(y,x)$ and permit the auxiliary direction
+$s\to r$ twice. For a variable triple $T_1=(U_1,V_1,S_1)$,
+write $W_1=U_1\cup V_1$. Its modified deficit is
+\begin{equation}\label{cost}
+ \Delta(T_1)+
+ \mathbf1_{N(\{y\})\cap W_1=\{x\}}-
+ \mathbf1_{N(\{r\})\cap S_1=\{s\}} .
+\end{equation}
+The first change deletes one ordinary arc, the second raises
+one auxiliary arc capacity from one to two. A cut with empty
+$S_1$ still passes the ordinary test. Only the color containing
+$x$ can lose a receiver. On sets of size at least two there is
+at least one unit of excess, and the singleton $x$ has
+degree at least three by hypothesis.
+
+Every maximizing triple contains $T$, hence contains $h$ in
+its ordinary sets. By Lemma~\ref{stable}, \eqref{cost} is one
+on each maximizer. In the absence of a solution, the modified
+network must fail. Thus some triple $T_1$ has original deficit
+one, first indicator one and second indicator zero. In particular
+it omits $h$. Consequently $T_1\cap T$ is proper in $T$, and
+\[
+ 3\le\Delta(T_1\cap T)+\Delta(T_1\cup T)\le1+2 .
+\]
+The union maximizes the original deficit. By Lemma~\ref{stable}
+the union has only $s$ as an auxiliary neighbor of $r$. The
+vanishing second indicator therefore implies $s\notin S_1$.
+The deletion $T\setminus T_1$ has loss one and contains both
+the ordinary copy of $h$ and the auxiliary copy of $s$. The
+two choices of $s$ give deletions meeting at $h$. By
+Lemma~\ref{block} they lie in the same block.
+\end{proof}
+
+\section{The smallest maximizer at deficiency nineteen}
+We recall the bounds we use from \cite[Sections 3 and 6]{sixteen}.
+These apply to any triple of positive deficit $\delta$ whose
+auxiliary set is minimal for that deficit at fixed ordinary sets.
+Write $a=|U|$, $b=|V|$, $h=|H|$, $d=d(W)$, $c=c(K[S])$,
+$h_X=|H\cap X|$ for $X=U,V$, and $m(d)=\lceil(4d-1)/3\rceil$.
+Then
+\begin{align}
+ a,b&\ge m(d),&|\joint|&=d+e(U)+e(V),\label{size}\\
+ d&\ge h+\eta(c)+\delta,&2c&\ge 2h+\eta(a)+\eta(b)+\delta,\label{rough}\\
+ a+b&\le5h-4\delta+2-9(h-h_U-h_V),&17\delta&\le 2d+8.
+ \label{sum}
+\end{align}
+For the last inequality the proof in \cite[Section 6]{sixteen}
+bounds $d$ at the specified triple before maximizing over sets.
+
+For $X=U,V$ let $c_X=c(K[(X\cup S)\setminus H])$ and let $g_X$
+count the vertices of $S$ adjacent to $X$ but to no vertex of
+$X\setminus H$. The two neighborhood tests in
+\cite[Section 3]{sixteen} give $c_X\ge |X|-h_X$ and
+\begin{equation}\label{side}
+ \delta+\sum_{X=U,V}(g_X+\eta(c_X))\le 2(h_U+h_V)-h .
+\end{equation}
+If $\delta+\eta(a-h_U)+\eta(b-h_V)=h$, then $H,S\subseteq W$,
+both $g_X$ vanish, and each set of $j$ vertices in $H\cap X$
+has at least
+\begin{equation}\label{fan}
+ 3j+\eta(|X|-h_X+j)-\eta(|X|-h_X)
+\end{equation}
+neighbors in $S$, by the equality lemma \cite[Lemma 5]{sixteen}.
+
+\paragraph{Reduction to $d=19$.}
+Assume there is no solution under the hypotheses of
+Theorem~\ref{main}. Then $M\ge2$. Take the smallest maximizing
+triple $T$. If $d\le18$, the proof of \cite[Theorem 1]{sixteen}
+already gives a solution. If $d\ge20$, then $q\ge20$ and
+$a,b\ge27$, whence $t\ge|\joint|\ge20+7+7=34$. Thus $d=19$
+and $M=2$ by \eqref{sum}. Order the colors so that $a\le b$.
+
+\begin{lemma}\label{initial}
+We have $h_U=h_V=6$, $H,S\subseteq W$ and $g_U=g_V=0$.
+The possible sizes $(a,b)$ are $(25,25),(26,26),(26,27),(27,27)$.
+For $X=U,V$ each set of $j$ heavy vertices in $X$ has at least
+$F_{|X|}(j)=3j+\eta(|X|-6+j)-5$ neighbors in $S$.
+\end{lemma}
+\begin{proof}
+We specify all integer tests so the tables can also be reproduced
+by hand. The routine \texttt{first} from \cite{sixteen} uses
+$0\le h\le17$, $25\le a\le b$, $a+b\le5h-6$,
+$19\ge h+2+\eta(h+7)$ by \eqref{rough}--\eqref{sum}.
+Put $k=|H\cap A|$. Test $0\le k\le h$ and
+\[
+ \sigma=h-2-\eta(a-k)-\eta(b-h+k)\ge0 .
+\]
+If $\sigma=0$, \eqref{side} forces all heavy vertices into $W$,
+and \eqref{fan} for each whole heavy color must fit into the
+opposite ordinary set outside $H$. Explicitly test
+\[
+ 3k+\eta(a)-\eta(a-k)\le b-h+k,\qquad
+ 3(h-k)+\eta(b)-\eta(b-h+k)\le a-k.
+\]
+The eight possibilities are
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$h$&$\sigma$&$k$&$(a,b)$\\
+\midrule
+12&0&6&$(25,25),(26,26),(26,27),(27,27)$\\
+12&1&$0,4,8,12$&$(25,25)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Consider the second line. By symmetry take $k=0$ or $4$.
+Equation \eqref{side} gives $H\subseteq W$. Every vertex of $W$
+is nonisolated in $K[W]$, since \cite[Section 3]{sixteen}
+gives at least $m(19)=25$ nonisolated vertices of each color.
+The external neighborhood has size $50-19=31$. At least
+$19+6+6=31$ are common terminals. Hence $e(U)=e(V)=6$,
+there are no external constrained neighbors, and
+$L(W)=\joint$.
+
+For $Q\subseteq S$ let $w(Q)$ equal twice its size less the
+number of incidences from $Q$ to light constrained receivers.
+Put $S_0=S\setminus W$, $z_0=|L(S)\setminus\joint|$ and
+$\epsilon=w(S_0)-z_0$. Deleting $S_0$ shows $\epsilon\ge0$
+since no vertex of $S_0$ sees $H$. We have
+\[
+ w(S\cap W)+\epsilon=38
+\]
+by $\Delta(T)=2$. Each member of $S\cap W$ of weight two is
+counted by the opposite $g_X$, since it has a neighbor in $W$.
+By the individual neighborhood test in \cite[Section 3]{sixteen},
+using $|H\cap\Gamma(U)|=12-k$, we obtain
+\[
+ w(S\cap V)+\epsilon\le 6+3k-\eta(25-k).
+\]
+Also $w(S\cap U)\le25-k+g_V\le26-k$ by \eqref{side}.
+Thus $38\le32+2k-\eta(25-k)\le35$, impossible.
+Only the first line remains. The equality case of \eqref{side}
+and \eqref{fan} now gives all assertions.
+\end{proof}
+
+\section{Counting the blocks}
+Let $p$ be the number of pairs in $K[S]$. Among the unpaired
+vertices of $S$ let $u,v$ be the numbers in $A,B$, respectively,
+that see at least one heavy vertex. Let $z$ count the other
+unpaired vertices in both colors combined. Thus $c=p+u+v+z$.
+Equation \eqref{rough} gives $19\le c\le21$.
+In fact the external neighborhood test on $S$ is tight. To see
+this let $l$ be the number of incidences from $S$ to light
+constrained receivers. The number of external constrained
+neighbors is at most $h+l-2p$. Thus
+\[
+ f(S)+h+\eta(c)\le |L(S)|\le f(S)+d-M ,
+ \qquad f(S)=2|S|-l-2h .
+\]
+The upper bound follows from \eqref{size} and $\Delta(T)=M$.
+Both sides equal $f(S)+17$. In particular the external light
+receivers of the unpaired vertices are all distinct.
+
+By $g_U=g_V=0$ each of the $u+v$ vertices has a light neighbor
+in the opposite ordinary set. These neighbors are outside $S$
+and are distinct. Counting in each ordinary color, then in $W$,
+and applying Lemma~\ref{initial} gives
+\begin{align}
+ p+u&\ge F_b(6),&p+v&\ge F_a(6),\label{pfan}\\
+ p+u+v&\le \min(a,b)-6,&2(p+u+v)+z&\le a+b-12 .\label{room}
+\end{align}
+For the ten rows of Table~\ref{tab}, $u,v\le1$. In particular
+each heavy vertex sees at least two paired vertices since it
+sees at least three vertices of $S$.
+
+\paragraph{A possible exception.}
+A vertex of degree two in a pair has exactly one terminal
+neighbor by Theorem~\ref{switch}. Its other neighbor is its mate.
+It has no heavy neighbor. Two nonadjacent degree-two vertices
+would violate \eqref{cut} on their union, which requires five
+neighbors. Hence at most one pair contains such a vertex.
+Call it exceptional and put $e=1$ if present, $e=0$ otherwise.
+For $e=1$ label the colors anew so an exceptional end of degree
+two lies in $A$. We then need $p-1+u\ge F_b(6)$.
+In the table this is possible only for $a=b=27$ and
+$(p,u,v,z)=(21,0,0,0)$ or $(20,1,0,0)$, allowing exchange of
+colors. Each heavy vertex still sees a nonexceptional pair.
+
+\paragraph{Deleting a block.}
+By Theorem~\ref{switch} every ordinary heavy vertex belongs to
+a block, and every nonexceptional pair it sees has both auxiliary
+copies in that same block. Take any block containing ordinary
+heavy vertices. Let $i,j$ count them in $U,V$, respectively.
+Let $k$ count nonexceptional pairs with both auxiliary copies
+in the block, $l$ the unpaired auxiliary vertices there and $w$
+the number of exceptional pairs with both auxiliary copies there.
+An incompletely deleted pair still contributes one component.
+In particular no assumption about pairs without heavy neighbors
+is required. The complementary triple has deficit one and
+minimal auxiliary set $S'$ by Lemma~\ref{block}. We have
+\begin{equation}\label{cprime}
+ C=c(K[S'])=p+u+v+z-k-l-w,\qquad h'=12-i-j .
+\end{equation}
+Indeed every deleted heavy vertex loses all neighbors in
+nonexceptional pairs. It retains at most one unpaired neighbor
+seeing a heavy vertex and at most one exceptional end, so ceases
+to be heavy. Every retained heavy vertex keeps a neighbor in
+a nonexceptional pair. That neighbor still has its original
+light mate and cannot have a second light neighbor by auxiliary
+minimality. Thus the retained vertex stays heavy. No new
+heavy vertex can arise on deletion.
+
+Using \eqref{fan} separately on deleted and retained heavy
+vertices gives the necessary bounds
+\begin{align}
+ k+v+e&\ge F_a(i),& k+u&\ge F_b(j),\label{delfan}\\
+ p-k+v&\ge F_a(6-i),&p-k-e+u&\ge F_b(6-j).\label{keepfan}
+\end{align}
+Here the exceptional $A$ end cannot be a neighbor of a heavy
+vertex. Let $m=m(h'+1+\eta(C))$. By \eqref{size}--\eqref{side}
+at the complementary triple we obtain
+\begin{equation}\label{last}
+ 2m\le5h'-2,\qquad 2C\ge2h'+1+2\eta(m),\qquad
+ h'\ge1+2\eta(C).
+\end{equation}
+For the last inequality each of the two test graphs has at
+least $C$ components. Indeed $S'\cap H'=\varnothing$, and
+every vertex of $S'$ has at most one neighbor outside $H'$ in
+$K$. Different components of $K[S']$ cannot be joined by adding
+vertices of one color outside $H'$. Such a join would require
+two unpaired vertices with the same light neighbor. For ends
+of original pairs the only available light neighbor is the
+original mate, which sees no other member of $S$. For originally
+unpaired vertices with a light neighbor, the light receivers
+were distinct. A vertex of $S'$ that formerly saw only heavy
+vertices could acquire a new light neighbor only if a heavy
+vertex ceased to be heavy.
+In fact each unpaired vertex seeing a heavy vertex already
+had a light neighbor by $g_U=g_V=0$, so that last possibility
+is excluded as well.
+
+\begin{table}[ht]
+\centering
+\caption{Integer possibilities without an exceptional pair. Each
+entry in the last column gives $(i,k,l)$ and has $j=i$.}
+\label{tab}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$(a,b)$&$p$&$(u,v,z)$&$(i,k,l)$\\
+\midrule
+$(25,25)$&19&$(0,0,0)$&$(1,3,0),(2,6,0)$\\
+$(26,26)$&20&$(0,0,0)$&$(1,3,0),(1,4,0),(2,7,0)$\\
+$(26,27)$&20&$(0,0,0)$&$(2,7,0)$\\
+$(26,27)$&20&$(0,0,1)$&$(2,7,1)$\\
+$(27,27)$&19&$(1,1,0)$&$(1,3,1),(1,3,2),(2,6,2),(2,7,1)$\\
+$(27,27)$&20&$(0,0,0)$&$(2,7,0)$\\
+$(27,27)$&20&$(0,0,1)$&$(2,7,1)$\\
+$(27,27)$&20&$(0,1,0)$&$(2,7,1)$\\
+$(27,27)$&20&$(1,0,0)$&$(2,7,1)$\\
+$(27,27)$&21&$(0,0,0)$&$(1,4,0),(2,8,0)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducing the counts.}
+Run \texttt{python3 toughness/check\_nineteen.py} from the
+repository root. Loop over the four sizes of Lemma~\ref{initial}
+and nonnegative $p,u,v,z$ of sum at most $21$, keeping
+\eqref{pfan}--\eqref{room}. For each resulting row take
+$0\le i,j\le6$, $i+j>0$, $0\le k\le p-e$, $0\le l\le u+v+z$
+and $0\le w\le e$. Test \eqref{delfan}--\eqref{last} using
+\eqref{cprime}. With $e=0$ this gives Table~\ref{tab}. With
+$e=1$ and the two possible rows above the survivors all have
+$i=j\in\{1,2\}$ and $l+w\ge1$. Explicitly for $p=21$ the only
+$(i,k,l,w)$ is $(2,7,0,1)$. For $p=20$ they are
+\[
+ (1,3,0,1),\ (1,3,1,0),\ (1,3,1,1),\
+ (2,6,1,1),\ (2,7,0,1),\ (2,7,1,0).
+\]
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The blocks containing ordinary heavy vertices partition those
+vertices. Each such block accounts for at most two of the six
+on each side, so there are at least three blocks.
+
+If $e=1$, each block uses a whole exceptional pair or an
+unpaired auxiliary vertex. Together there are at most two of
+these objects, contradicting disjointness. With $e=0$ and
+$u+v+z>0$, every block uses an unpaired auxiliary vertex and
+there are at most two. This too is impossible.
+
+It remains to take $e=u=v=z=0$. For $p=19$ each block uses
+exactly $3i$ pairs, totaling eighteen. But $F_{25}(6)=19$
+forces nineteen pairs into the blocks. For $p=21$ each uses
+$4i$ pairs, requiring twenty-four. Finally let $p=20$. Every
+block with $i=2$ needs seven pairs. The number of blocks with
+$i=1$ is even. Group them two at a time. The two heavy vertices
+in $V$ of any such two blocks together see at least
+$F_b(2)=7$ pairs, each belonging to one of those blocks.
+We need at least $3\cdot7=21$ pairs. This exhausts the table.
+\end{proof}
+
+\section{An induced matching at arbitrary deficiency}
+Let $D_*$ consist of the members of $D$ with at least one shared
+terminal neighbor. Recall that an induced matching is a set of
+disjoint edges whose endpoints induce exactly those edges.
+
+\begin{theorem}\label{induced}
+Under \eqref{cut} for bipartite $K$, a solution exists if
+$K[D_*]$ has no induced matching of nineteen edges. There is no
+bound on $q$, $t$ or the number of other vertices.
+\end{theorem}
+
+We can restrict the auxiliary senders to $D_*$ while retaining
+all ordinary senders and all receivers. Indeed each requesting
+vertex in the proof of Lemma~\ref{permit} has a repeated
+terminal neighbor and hence belongs to $D_*$. Maximize $\Delta$
+over $S\subseteq D_*$ with $U,V$ unrestricted. The cut and
+deletion arguments above continue to hold. Supermodularity is
+preserved by restriction, and every auxiliary set used to
+prove the estimates for a fixed triple is a subset of its own
+auxiliary set. In particular the two neighborhood tests still
+use all vertices of $U,V$ outside $H$.
+
+Suppose there is no solution. At the smallest restricted
+maximizer we have $\delta=M\ge2$. If $d=19$ the entire argument
+in Sections 3 and 4 applies. For $d\le18$ the initial tests in
+\cite[Section 4]{sixteen} give only $(d,a,b,h_U,h_V)=(13,17,17,4,4)$,
+$(16,21,21,5,5)$ or $(16,22,22,5,5)$, with $\delta=2$.
+In each row $S$ consists of $c$ pairs, every end sees a heavy
+vertex and $W=S\cup H$. This follows directly from equality
+in the two whole-color bounds \eqref{fan}. The pairs have
+terminal neighbors by Theorem~\ref{switch}, so there is no
+exceptional pair. With $s=h_U=h_V$ repeat the block tests with
+$F(j)=3j+\eta(c+j)-\eta(c)$ and $h'=2s-i-j$. Specifically take
+$0\le i,j\le s$, $i+j>0$ and
+\[
+ \max(F(i),F(j))\le k\le c-\max(F(s-i),F(s-j)).
+\]
+Check \eqref{last} with $C=c-k$. The routine \texttt{earlier\_blocks}
+gives no triple $(i,j,k)$ for $(c,s)=(13,4)$, only $(1,1,3)$
+for $(16,5)$ and only $(1,1,4)$ for $(17,5)$. The latter two
+would account for fifteen and twenty pairs respectively, both
+impossible. This establishes $d\ge20$ in the restricted network.
+
+\subsection*{Two lower bounds on the number of pairs}
+Let $p$ again count edges of $K[S]$. These form an induced
+matching in $K[D_*]$. Write $n=a+b$, $E=\eta(a)+\eta(b)$,
+$i=h_U+h_V$, $s=|H\cap\Gamma(W)|$ and $g=g_U+g_V$.
+Use the weights $w$ from Lemma~\ref{initial}. Let $I$ count
+vertices in $S\cap W$ isolated in $K[W]$.
+If $v\le v'$ count the nonisolated vertices of the two colors
+in $K[W]$ and $l$ counts all its isolates, the size argument
+of \cite[Section 3]{sixteen} gives $2v\ge v'+d+\eta(v'+l)$.
+As $v\le(n-l)/2\le v'$ and $I\le l$, this gives
+\begin{equation}\label{iso}
+ 3n\ge8d+5I-2 .
+\end{equation}
+
+Let $D_0=d-\delta-h-\eta(c)\ge0$. The number of incidences
+from $S$ to external light constrained receivers minus the
+number of distinct such receivers is at most $D_0$, by the
+two bounds on $|L(S)|$ at the start of Section 4. Consequently
+$c_X\ge c-D_0$ for $X=U,V$. Adding the independent set
+$X\setminus(H\cup S)$ can merge components only through a
+light receiver hit by more than one vertex of $S$, and the
+loss is at most the indicated excess of incidences.
+Also $c_U+c_V\ge n-i+I$. Indeed each of the $I$ vertices
+has no neighbor in $W$. In the test on the opposite color it
+is isolated or lies in a pair with a vertex of $S\setminus W$.
+In the latter case its mate cannot have a second light neighbor.
+Thus each adds a distinct component beyond the $|X|-h_X$
+components already counted in that test.
+
+Put $S_0=S\setminus W$, $z_0=|L(S)\setminus L(W)|$,
+$\epsilon=w(S_0)-2(h-s)-z_0$. Deleting $S_0$ gives
+$\epsilon\ge0$ as in \cite[Section 3]{sixteen}. Retaining
+this slack in the sum of the two individual neighborhood tests
+gives
+\[
+ g+\epsilon+(h-s)+2(h-i)
+ \le h-\delta-\eta(c_U)-\eta(c_V).
+\]
+Indeed the two weight terms sum to $w(S)+w(S_0)$, the two
+additional terminal terms sum to $|L(S)\setminus\joint|+z_0$
+and $w(S)=f(S)+2h$. Thus an upper bound for the left side is
+\begin{equation}\label{budget}
+ B=\min\left\{
+ \left\lfloor\frac{5h-n-I-4\delta+2}{4}\right\rfloor,
+ h-\delta-\eta(\max(a-k,c-D_0))-\eta(\max(b-h+k,c-D_0))
+ \right\},
+\end{equation}
+where $k=|H\cap A|$. In particular $B\ge0$.
+
+\begin{lemma}\label{pairbounds}
+With this notation,
+\begin{align}
+ p&\ge 2h+\delta+E-c-I-B,\label{one}\\
+ 2p&\ge 5h+2\delta+3E+2d-2n-5B-4I-D_0 .\label{two}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $r=h-s$. Since $z_0\le |L(S)\setminus\joint|$,
+\[
+ w(S\cap W)\ge 2h+\delta+E-2r-\epsilon .
+\]
+Every weight-two vertex in $S\cap W$ is counted by $I$ or $g$.
+Also $|S|=c+p$. Hence
+$w(S\cap W)\le c+p-|S_0|+I+g$. As
+$2|S_0|\ge w(S_0)\ge2r+\epsilon$, this proves \eqref{one}.
+
+Let $P$ be the weight-one vertices in $S\cap W$ nonisolated
+in $K[W]$, and write $m_0=w(S\cap W)$. We claim that
+\[
+ |\Gamma(W)\cap D|\ge s+2m_0-4I-3g-2p-D_0.
+\]
+To see this, start with the $s$ heavy receivers and the
+nonisolated vertices of $S\cap W$. For every vertex in $P$
+count its one light neighbor as well. A nonisolated vertex of
+weight one contributes two to this count, a nonisolated vertex
+of weight two contributes one instead of four and is counted
+by $g$. Each isolated vertex costs at most four and is counted by $I$.
+Among the added light neighbors those inside $S$ account for
+at most $2p$ incidences. The others have at most $D_0$ excess
+incidences. This proves the claim. Since
+$|\Gamma(W)\cap D|\le2n-d-|\joint|\le2n-2d-E$,
+substitute $s=h-r$ and the lower bound on $m_0$. Using
+$5r+2\epsilon+3g\le5B$ gives \eqref{two}.
+\end{proof}
+
+\subsection*{Eliminating the auxiliary parameters}
+Use $E\ge(n-2)/4$ and $4B\le5h-n-I-4\delta+2$.
+In \eqref{one} substitute $c\le4(d-h-\delta)+1$,
+then $5h\ge n+I+4\delta-2$ and \eqref{iso}. This gives
+\begin{align*}
+ p&\ge\tfrac{19}{4}h+\tfrac12 n-\tfrac34 I+6\delta-4d-2\\
+  &\ge-\tfrac{2}{15}d+\tfrac{157}{60}I+
+        \tfrac{49}{5}\delta-\tfrac{73}{15}.
+\end{align*}
+In \eqref{two} use $2c\ge2h+\delta+E$ to give
+$D_0\le d-5h/4-9\delta/8+1/4$. We obtain
+\[
+ p\ge \tfrac12 d-\tfrac{11}{8}I+\tfrac{65}{16}\delta-\tfrac{17}{8}.
+\]
+Take three eighths of the first estimate and five eighths of
+the second. The coefficient of $I$ is positive, so
+\[
+ p\ge\tfrac{21}{80}d+\tfrac{3977}{640}\delta-\tfrac{1009}{320}.
+\]
+This exceeds eighteen for $d\ge34$ and $\delta\ge2$.
+
+For $20\le d\le33$ use the initial tests of Lemma~\ref{initial}
+with $m(d)$ in place of $25$, $0\le h\le d-2$ and
+$d\ge h+2+\eta(h+1+\eta(m(d)))$. For each surviving row use
+$0\le I\le\lfloor(3n-8d+2)/5\rfloor$ and
+\[
+ h+1+\lceil E/2\rceil\le c\le4(d-h-2)+1 .
+\]
+Set $\delta=2$ in $D_0$, \eqref{budget} and
+\eqref{one}--\eqref{two}, weakening the bounds if necessary.
+Discard negative $B$. Taking the larger of the two lower bounds
+on $p$ rounded up and minimizing within each $d$ gives
+\begin{center}
+\begin{tabular}{@{}c*{14}{r}@{}}
+\toprule
+$d$&20&21&22&23&24&25&26&27&28&29&30&31&32&33\\
+\midrule
+Bound&19&20&19&20&21&20&21&21&22&23&23&23&24&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the outputs of \texttt{induced\_bounds} in the same
+checker. Thus in all cases $K[D_*]$ contains an induced matching
+of at least nineteen edges, proving Theorem~\ref{induced}.
+\hfill$\square$
+
+\section{A consequence for the path-cover inequality}
+There is a useful difference between the endpoint problem and
+a direct application to path covers. In the latter we are free
+to add temporary terminals seen by every constrained vertex.
+We can balance the costs of two such terminals in every cut.
+
+\begin{theorem}\label{clique}
+If a nonempty graph $J$ has a clique $C$, possibly empty,
+such that $K=J-C$ is bipartite and has no induced matching of
+six edges, then
+\[
+              \max_{X\subseteq V(J)}(9c(J-X)-4|X|)\ge4p(J)+1 .
+\]
+There is no restriction on the edges between $C$ and $K$.
+\end{theorem}
+\begin{proof}
+Write $W_J$ for the maximum on the left and
+$r=\lfloor(W_J-1)/4\rfloor\ge2$. Suppose $p(J)>r$.
+By the clique deletion corollary of \cite{insertion} we may assume
+$|K|>8$. Adjoin $r$ temporary terminals adjacent to all of
+$D=V(K)$. The other terminals are $C$. As usual ignore all
+edges within the terminal set. For any nonempty $Y\subseteq D$,
+deleting its original external neighborhood in $J$ leaves at
+least $c=c(K[Y])$ components, with at least one more if $Y$
+misses a vertex of $C$. Since $W_J\le4r+4$, in the augmented graph
+\[
+ |N(Y)|\ge2c+\lambda(c),\qquad
+ \lambda(j)=\max(0,\lceil(j-4)/4\rceil).
+\]
+When $Y$ misses a clique vertex, $4|N(Y)|\ge9c+5$.
+
+Every nonempty set $U$ in one color satisfies $e(U)\ge1$.
+Indeed if $e(U)=0$, $u=|U|\le4$ and $U$ sees the whole clique.
+Put $R=|C|+r$ and $s=2u-R$, the number of its constrained
+neighbors. Write the sizes of its color and the opposite color
+as $u+i$ and $s+j$. Apply the neighborhood inequality to
+the first color and then to $U$ together with its $j$ opposite
+nonneighbors. The bounds on their neighborhoods are $s+j+R$
+and $R+s+i$, respectively, so
+\[
+ 9i\le4j+4-u,\qquad 9j\le4i+4-u .
+\]
+These force $i=j=0$ by taking the larger variable. The whole
+opposite color then has at most $R+u=3u-s$ neighbors, so
+$13s\le12u+4$ if $s>0$. Thus $u+s\le8$, a contradiction.
+
+\paragraph{A spare incidence.}
+Select distinct temporary terminals $z_0,z_1$. At both permit
+only one ordinary choice in total. Allow no auxiliary use of
+$z_0$ and permit two auxiliary uses of $z_1$, even by one
+sender. The request proof of Lemma~\ref{permit} allows the latter
+since a terminal cannot be an ordinary partner. For nonempty
+auxiliary set $S$ and at least one nonempty ordinary side the
+two terminal costs now sum to four, exactly as before. With
+both ordinary sides empty the total is still two. For empty
+$S$ the cost drops by two only if both ordinary sides are
+nonempty, when $e(U)+e(V)\ge2$ suffices. Thus $M\le1$ gives
+the assignments. In the construction of \cite[Sections 8 and
+10]{sixteen} one may exclude $z_0$ from the matching used to
+open cycles, as no request uses it. It is used at most once
+by the ordinary assignment and hence at most once in the forest.
+
+Deleting temporary terminals now leaves at most $2r-1$ ends
+in $D$. Join distinct paths at ends in $C$ until at most one
+path has such an end. The other paths cost two ends each in
+$D$, giving $p(J)\le1+\lfloor(2r-1)/2\rfloor=r$, impossible.
+Therefore the original maximum deficit is at least two.
+
+\paragraph{Bounding the induced matching.}
+Take the smallest maximizing triple with all auxiliary senders
+available. Use $\lambda$ in place of $\eta$ in the preceding
+neighborhood arguments. We detail the changes because the
+integer rounding matters here. In the size bound use
+$m(d)=\max(d,\lceil(4d-4)/3\rceil)$. The component tests and
+their equality argument \eqref{fan} are unchanged with this
+replacement of the rounding function. Each use of
+$4\eta(j)\ge j-1$ becomes $4\lambda(j)\ge j-4$. Consequently
+\[
+ n\le5h-4\delta+8,\quad 3n\ge8d+5I-8,\quad
+ 4B\le5h-n-I-4\delta+8,\quad c\le4(d-h-\delta)+4 .
+\]
+Use the minimum in \eqref{budget} with this new first term
+rounded down and the second using $\lambda$. Lemma~\ref{pairbounds}
+holds verbatim with $E=\lambda(a)+\lambda(b)$ and
+$D_0=d-\delta-h-\lambda(c)$. In eliminating the parameters the
+constant terms are multiplied by four, since all those terms
+came from the rounding bounds. Thus the two estimates are
+\begin{align*}
+ p&\ge-\tfrac{2}{15}d+\tfrac{157}{60}I+
+        \tfrac{49}{5}\delta-\tfrac{292}{15},\\
+ p&\ge \tfrac12 d-\tfrac{11}{8}I+\tfrac{65}{16}\delta-\tfrac{17}{2}.
+\end{align*}
+The same weighted average gives
+$p\ge21d/80+3977\delta/640-1009/80>5$ for $d\ge20$.
+
+For $2\le d\le19$, take the initial tests as in Section 5
+with the modified $m,\lambda$ and $a+b\le5h$. Use
+$5I\le3n-8d+8$, $h+1+\lceil E/2\rceil\le c\le4(d-h-2)+4$
+and $\delta=2$ as before. When the initial slack
+$h-2-\lambda(a-k)-\lambda(b-h+k)$ vanishes, also impose
+\[
+ p+c\ge 3h+E-\lambda(a-k)-\lambda(b-h+k)+I .
+\]
+Indeed the two whole-color bounds \eqref{fan} count disjoint
+sets of auxiliary vertices. They miss the $I$ isolated vertices
+since $H\subseteq W$. The checker with \texttt{clique=True}
+leaves just three rows with a bound below six,
+\[
+ (d,h,a,b,k,c)=(4,2,4,4,1,3),\ (4,2,4,4,1,4),\
+ (4,2,5,5,1,4).
+\]
+All have $\delta=2$ by \eqref{side}. The first two would require
+$2c\ge 2h+\delta+e(U)+e(V)\ge8$. At $a=b=4$ the
+whole-color bounds already use all six nonheavy vertices
+of $W$ and give three pairs, excluding $c=4$ as well.
+In the last row the equality argument gives four pairs, all
+adjacent to the single heavy vertex of each opposite color.
+
+In particular $e(U)=e(V)=1$ since $f(S)=4$. Each ordinary
+side sees all of $C$ by the stronger neighborhood bound.
+There are at least five constrained receivers on each side.
+The test on $S$ requires at least $2\cdot4-2=6$ terminals,
+so $|C|+r=6$ and exactly five constrained receivers occur on
+each side. In fact $W=D$. If the colors of $D$ have sizes
+$5+i,5+j$, testing each whole color gives
+$9i\le4j+3$ and $9j\le4i+3$, forcing $i=j=0$.
+
+Forbid one direction $x\to y$ of any of the four pairs.
+We verify that the ordinary conditions with $z_0,z_1$ protected
+still hold. Only if a set $X$ of the color of $x$ sees $y$
+solely from $x$ can it lose a receiver. It then omits the
+heavy vertex on its side. If $e(X)=1$ it sees all six terminals,
+and its constrained receivers include the $|X|$ mates and the
+opposite heavy vertex. Hence $e(X)\ge7-|X|\ge3$, impossible.
+So the ordinary cut can absorb the loss even with both sides
+present. On nonempty auxiliary sets the cost calculation for
+$z_0,z_1$ was exact. We may therefore apply the proof of
+Theorem~\ref{switch} in both auxiliary directions, retaining
+the spare incidence at $z_0$. All four pairs are forced into
+the block of the same ordinary heavy vertex. Its complement
+has empty auxiliary set and cannot have deficit one.
+\end{proof}
+
+\section{Scope}
+Theorem~\ref{switch} works at any matching deficiency when
+$M=2$. For example, on the pairs of $K[S]$ with both ends of
+degree at least three, form the incidence graph joining each
+pair to the vertices of $H\cap W$ adjacent to one of its ends.
+In a failure all sender copies represented in each nontrivial
+component lie in one block. If a component covers every
+auxiliary sender, deleting that block leaves the auxiliary
+coordinate empty, which is impossible at positive deficit.
+This gives a sufficient condition independent of the table.
+
+The proof through deficiency nineteen uses the small number of
+unpaired vertices and the equality in the two side tests. At
+$d=20$ the initial inequalities allow $a=b=27$, $h=13$ and
+six heavy vertices of one color, with one unit of slack. The
+equality argument no longer forces \eqref{fan}. Also, when
+$M>2$, a single modified edge can save only one unit at a
+maximizer. The unrestricted bipartite endpoint problem and the
+general path-cover conjecture remain open.
+
+\begin{thebibliography}{9}
+\bibitem{cap}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{sixteen}\repo{sixteen}{A second use of a protected terminal in the $9/4$ conjecture.}
+\bibitem{insertion}\repo{insertion}{Inserting one vertex in the $9/4$ toughness problem.}
+\end{thebibliography}
+\end{document}
