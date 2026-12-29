@@ -1,0 +1,815 @@
+% Compile from the repository root until cross-references stabilize.
+% pdflatex -output-directory=output/pdf -jobname=toughness_thirty_one toughness/thirty_one.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Deficiency thirty-one in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Deficiency thirty-one}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/432d66d/toughness/#1.tex}{#2}}
+\newcommand{\joint}{\mathcal J}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Deficiency thirty-one in the $9/4$ conjecture\par}
+\smallskip
+{\large Inserting vertices into a forest with prescribed ends\par}
+\end{center}
+
+\begin{abstract}
+We prove the endpoint form of the $9/4$ path-cover conjecture
+for bipartite constrained graphs when the matching deficiency
+is at most $31$ or there are at most $53$ shared terminals.
+The main step is a decomposition at equality in a neighborhood
+inequality. We replace some edges of a matching by private
+leaves, solve the remaining problem by two assignments, and
+restore the matching before inserting the remaining vertices.
+The decomposition has no bound on the total deficiency or
+the number of shared terminals. A reproducible integer check
+handles the parameter bounds. The unrestricted conjecture
+remains open.
+\end{abstract}
+
+\section{Statement and reduction}
+Write $p(J)$ for the minimum number of paths, allowing singletons,
+in a spanning linear forest of a nonempty finite simple graph $J$.
+Let $c$ count components, with $c(\varnothing)=0$. The conjecture is
+\[
+ \max_{X\subseteq V(J)}\{9c(J-X)-4|X|\}\ge4p(J)+1.
+\]
+In the equivalent universal endpoint problem \cite{capacity}, partition
+$V(G)=D\mathbin{\dot\cup}L$ into constrained vertices and terminals,
+discard edges within $L$, and put $K=G[D]$. Let $N$ denote external
+neighborhoods in $G$. Assume
+\begin{equation}\label{cut}
+ |N(Y)|\ge2c(K[Y])+\eta(c(K[Y]))\quad(Y\subseteq D),
+ \qquad \eta(n)=\left\lceil\frac{n-1}{4}\right\rceil .
+\end{equation}
+A solution is a spanning linear forest giving every member of $D$
+degree two. Set $\Gamma(X)=\bigcup_{x\in X}N(\{x\})$ and
+\[
+ d(X)=2|X|-|\Gamma(X)|,\qquad q=\max_{X\subseteq D} d(X).
+\]
+Here $q$ is the matching deficiency for two copies of each member of
+$D$ choosing distinct neighbors globally. Suppose $K$ is bipartite
+with colors $A,B$. Write $t$ for the number of shared terminals,
+those with neighbors of both colors.
+\begin{theorem}\label{main}
+Under \eqref{cut}, a solution exists if $K$ is bipartite and
+either $q\le31$ or $t\le53$.
+\end{theorem}
+The previous bounds were $30$ and $52$, respectively
+\cite[Theorem 1]{thirty}. It suffices to handle $q=31$ without
+a restriction on $t$. Indeed restrict $D$ to the smallest
+maximizer of $d$, treating all other vertices as terminals.
+This preserves feasibility, the cuts and $q$ by
+\cite[Theorem 1]{reassignment}. Every new terminal sees at most
+one color. Thus $t$ cannot increase. Now
+\begin{equation}\label{minimal}
+ d(D)=q,\qquad d(X)<q\quad(X\subsetneq D).
+\end{equation}
+Write $e(X)=|\Gamma(X)|-2|X|$. For $q\ge32$ each color has at
+least $\lceil(4q-1)/3\rceil\ge43$ nonisolated vertices
+\cite[Section 3]{sixteen}. The two color neighborhoods intersect
+precisely in the shared terminals, so
+\[
+ t=q+e(A)+e(B)\ge q+\eta(|A|)+\eta(|B|)\ge54.
+\]
+This proves the reduction. We shall argue by contradiction at
+$q=31$. Sections 2 and 6 give general forest constructions.
+
+\section{Reservations of two or three ends}
+On a singleton count two end occurrences, each with the adjacencies
+of the vertex. The following extension of \cite[Lemma 7]{thirty}
+allows some reservations to have only two members.
+
+\begin{lemma}\label{reserve}
+Let $F$ be a linear forest, and let $H$ be a disjoint set of new
+vertices with specified adjacencies to its ends. Let $P$ be a set
+of end occurrences matchable into $H$. Suppose each $h\in H$ has a
+reserved set $R_h$ of two or three adjacent end occurrences, disjoint
+across $h$. Suppose also that making all the two-end joins through
+their respective vertices in advance gives a linear forest with
+two distinct neighbors at each inserted vertex.
+Then all members of $H$ can be given degree two by joining ends
+through them, using each occurrence at most once and every member
+of $P$, while preserving a linear forest.
+\end{lemma}
+\begin{proof}
+Fix the matching of $P$ and write $p_h$ for the occurrence assigned
+to $h$ when defined. Draw $h\to g$ if $p_h\in R_g$ and $g\ne h$.
+On any directed cycle transfer each assigned end to the successor.
+This puts every transferred end in its new owner's reservation
+and deletes the cycle arrows without changing the others. Order
+the vertices so that $g$ precedes $h$ on every surviving arrow
+$h\to g$.
+
+Make the two-end joins provisionally. At the turn of $h$ remove
+its provisional join if present. No earlier final choice has used
+a member of $R_h$, since earlier vertices take only their own
+reserved ends and possibly their assigned ends. Similarly $p_h$,
+if still needed, is now free. Every unused occurrence outside
+the pending joins is an end in the current forest.
+
+For a three-end set, take $p_h$ first if defined and unused,
+and otherwise any member of $R_h$. At least two reserved ends
+remain, at most one on the same path as the first. Use one on
+a different path. For a two-end set, restore its provisional
+join if there is no outstanding $p_h$ outside $R_h$. Otherwise
+take $p_h$ and one of the two reserved ends on a different path
+from it. Such an end exists because undoing the provisional join
+separated its two paths. In every case we preserve a forest,
+use two distinct neighbors, and satisfy the obligation at $h$.
+\end{proof}
+
+Call a subgraph with degree two at constrained vertices and degree
+at most one at terminals a \emph{completion}, allowing cycles.
+For $H\subseteq D$ put $E=D\setminus H$. In the problem on $E$
+the vertices of $H$ act as additional terminals. Edges with
+neither end in $E$ are ignored. The cuts on $E$ are unchanged.
+
+\begin{proposition}\label{insert}
+Suppose there is an acyclic completion on $E$. Let $S\subseteq E$
+consist of vertices of degree at most one in $K[E]$. For each
+$h\in H$ reserve a set of two or three distinct neighbors in $S$,
+disjoint across $h$. If all reservations have size three, a
+solution exists on $D$. The same holds if every vertex in a
+two-element reservation lies on a separate component of $K[E]$
+from all other vertices in two-element reservations. In both
+cases the terminal degrees in the solution are at most one.
+\end{proposition}
+\begin{proof}
+Keep only edges within $E$ of the acyclic completion. This gives
+a forest $F$ whose ends correspond to the deleted incidences.
+Those formerly attached to $H$ form $P$ and are matched into $H$.
+All others have individual, distinct terminals in $L$ available.
+Every vertex of $S$ supplies at least one end. Take one such
+occurrence per reserved vertex. Under the separation assumption
+the provisional joins use disjoint paths of $F$, so
+Lemma~\ref{reserve} applies. Give each remaining end its original
+terminal. These terminal edges cannot make a cycle.
+\end{proof}
+
+\begin{lemma}\label{light}
+Suppose $K[E]$ is bipartite and $S$ is as above. Either of the
+following conditions suffices for an acyclic completion on $E$.
+\begin{enumerate}
+\item One color of $E\setminus S$ has size at most three.
+\item There is a matching $P_0$ in $K[E]$ each of whose edges
+has an end of degree one in $K[E]$, and at most one vertex of
+some color is missed by $P_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first case no cycle meets $S$, and two vertex-disjoint
+cycles would use at least four vertices of each color. Apply
+\cite[Corollary 10]{returns}. In the second case enlarge $P_0$
+to a maximum matching retaining all its edges. Indeed, in a
+maximum matching each specified support is matched, as otherwise
+its leaf could also be matched. Exchange the edge at the support
+for its leaf edge if needed. These operations preserve earlier
+specified edges because $P_0$ is a matching. By
+\cite[Theorem 25]{digons} there is a completion containing this
+maximum matching in which every cycle alternates with it.
+No such cycle can use a specified edge, and each cycle would
+need two missed vertices of each color.
+\end{proof}
+
+\section{The maximizing cut}
+Assume a counterexample to Theorem~\ref{main} after the reduction.
+We recall the simultaneous assignment argument
+\cite{sixteen,twenty,previous,thirty}. For $U\subseteq A$,
+$V\subseteq B$, $S\subseteq D$, put $T=(U,V,S)$, $W=U\cup V$,
+$L(X)=\Gamma(X)\cap L$, $\joint=L(U)\cap L(V)$, and
+$n_y=|N(\{y\})\cap S|$. Define
+\[
+ \Delta(T)=2|S|-\sum_{y\in D}\min(2,n_y)
+       -e(U)-e(V)-|L(S)\setminus\joint|,\qquad M=\max_T\Delta(T).
+\]
+Use the smallest maximizing triple, which exists by supermodularity.
+Let $H=\{y\in D:n_y\ge3\}$, called heavy, and let $E=D\setminus H$
+be the light vertices. Then $S\subseteq E$ and every member of $S$
+has at most one light neighbor \cite[Lemma 4]{sixteen}.
+We use the parameters
+\[
+ d=d(W),\quad h=|H|,\quad k=|H\cap A|,\quad m=h-k,
+ \quad a=|U|,\quad b=|V|,\quad c=c(K[S]).
+\]
+The ordinary assignment requires two distinct choices per constrained
+sender, with each receiver used at most once per color. The auxiliary
+assignment also requests two distinct choices per sender, permitting
+a specified number of missing choices. Its receiver capacities are two
+on $D$, one at terminals, and zero at terminals used twice by
+the ordinary assignment. In the combined flow the triple lists
+ordinary senders of each color and auxiliary senders. Its deficit
+is $\Delta(T)$ before accounting for missing choices. At equality
+each receiver attains its cut bound. In particular, every constrained
+receiver seeing $W$ must receive an ordinary choice from $W$.
+A terminal used twice that sees $S$ must receive both ordinary
+choices from $W$ \cite[Section 2]{last}.
+
+The local exclusions in \cite[Sections 6--7]{previous} and
+\cite[Section 2]{last} give $M\ge2$, $28\le d\le31$, and $M=2$
+for $d\le29$. Moreover $d=31$ exactly when $W=D$.
+
+For clarity, we describe how the numerical bounds are used.
+For $X=U,V$ let $Y_X=(X\cup S)\setminus H$ and $c_X=c(K[Y_X])$.
+Write $g_X$ for the number of members of $S$ seeing $X$ but
+no light vertex of $X$. Let $w(Q)$ for $Q\subseteq S$ sum
+$2-\deg_{K[E]}(z)$ over $z\in Q$. The side identity
+\cite[Section 3]{twenty} is
+\begin{equation}\label{side}
+\begin{split}
+ e(X)+|L(S)\setminus L(X)|={}&w(S\setminus X)-2|H\cap X|-h
+       +|H\cap\Gamma(X)|\\
+ &+g_X+\eta(c_X)+b_X,\qquad b_X\ge0 .
+\end{split}
+\end{equation}
+It follows by counting the external neighbors of $Y_X$.
+Whenever $g_X=0$, any $j>0$ heavy vertices in $X$ have at least
+\begin{equation}\label{fan}
+ 3j+\eta(c_X+j)-\eta(c_X)-b_X
+\end{equation}
+neighbors in $S$. Indeed exchange those neighbors for the $j$
+vertices in $Y_X$. Each removed vertex was a leaf, the new vertices
+are isolated, and the neighborhood upper bound increases by at
+most the number removed minus $j$. The same inequalities hold
+for the full colors with the same $H,S$ by the identical count.
+
+Our finite calculations use \texttt{python3 toughness/check\_thirty\_one.py}
+from the repository root. The routine \texttt{cuts} from
+\cite[Section 6]{previous} supplies rows
+$(h,a,b,k,c,x,y,u,v,r,s)$, with $r,s$ the counts of heavy vertices
+of the respective colors outside $W$. Here $x,y$ are lower bounds
+on $c_U,c_V$, and $u,v$ allow for $g_X+b_X+\eta(c_X)$ less the
+corresponding $\eta(x)$ or $\eta(y)$. We orient so $k\le m$, breaking ties at $M\ge3$ by
+$u\le v$ except where noted. The counts before further tests
+are
+\[
+ \begin{array}{c|rrrr}
+ d&28&29&30&31\\ \hline
+ M\ge3&2&0&5&25\\
+ M=2&74&89&119&189
+ \end{array}
+\]
+The check with lower bound four has no rows. For $d=28$ the
+two rows in the first line are impossible by the local argument
+of \cite[Section 2]{last}. We do not enumerate graphs.
+
+\section{Three missing choices}
+At $d=30,31$ use the first line of the table. For $j>0$
+heavy vertices on the respective sides, all of them in $W$
+in these rows, the bounds from \cite[Section 6]{previous} are
+\[
+ \max\{3,3j-2u+\eta(x+j-u)-\eta(x)\},\qquad
+ \max\{3,3j-2v+\eta(y+j-v)-\eta(y)\}.
+\]
+The excess of light incidences from $S$ outside $S$ over
+distinct such receivers is at most $d-h-3-\eta(c)$ by
+\cite[Section 3]{twenty}.
+
+\paragraph{The proper cut $d=30$.}
+By the five rows $a=42$, $40\le b\le43$, $h=19$, $k=9$,
+$m=10$, $c=x=y=33$, $u=v=0$. The budget inequality of
+\cite[Section 5]{previous} gives $S\subseteq W$ and
+$g_U=g_V=0$. The ten heavy vertices of $V$ see all $33$
+light vertices of $U$ in $S$. Each of the latter sees a
+light vertex of $V$ by $g_V=0$. These neighbors are distinct
+by the zero incidence excess bound. Thus $b=43$ and
+$W\setminus H$ consists of $33$ matching edges, each with an
+end of degree one in $K[E]$ in $S\cap U$. Any member of
+$S\cap V$ already has its light neighbor on its matching edge.
+Put $i=66-|S|$. Testing $S$ gives
+\[
+ 55-i\le |L(S)|\le |L(S)\cup\joint|
+ =d+|S|-2h-3=55-i.
+\]
+Here the equality in the middle uses $\Delta(T)=3$ and
+$|\joint|=d+e(U)+e(V)$. The test is tight, and
+$\joint\subseteq L(S)\subseteq L(W)$. Both neighborhood
+bounds give at least $3j$ and the two sides use disjoint
+sets of neighbors. Theorem~\ref{split} below gives a solution.
+
+\paragraph{The full cut $d=31$.}
+The $25$ rows have $m=10$, $k=9$ or $10$ and $u=0$.
+If $h=19$, both neighborhood bounds are at least $3j$,
+and the second at $j=10$ is at least $a-k-1$. Hence at most
+one light vertex of $A$ is outside $S$. Lemma~\ref{light}(1)
+gives an acyclic completion on $E$. Reserve triples by Hall's
+theorem and apply Proposition~\ref{insert}.
+
+\paragraph{Twenty heavy vertices.}
+Now $c=33$, $a\le43$, and the ten heavy vertices of $A$ see
+$33$ vertices of $S\cap B$. Each has a light neighbor because
+$g_U=0$. The incidence excess bound is zero, so their neighbors
+are distinct, giving $a=43$. Thus all light vertices of $A$
+are paired with these $33$ leaves. Any light vertex of $B$
+outside $S$ can see only those paired vertices of $A$ outside
+$S$. The lower bound for $j=10$ on the second side is at least
+$31$, so there are at most two such vertices in $A$.
+Lemma~\ref{light}(1) applies.
+
+We have an acyclic completion on $E$.
+Reserve three distinct neighbors in $S$ per heavy vertex by
+Hall's theorem on three copies, separately for each color.
+The only exception needed is the second side when $h=20$ and
+$v=1$. There $b\le43$, hence all light vertices of $B$ are the
+$33$ leaves. The light graph is exactly a matching. The second
+bound is at least $2j$ for every $1\le j\le10$, so reserve two
+neighbors in $S\cap A$ per heavy vertex of $B$. These neighbors
+are on distinct matching edges. In all cases the two sides use
+disjoint sets, and Proposition~\ref{insert} gives the contradiction.
+
+\section{Two missing choices}\label{two}
+We recall precisely the structural input when $M=2$. A block
+is a maximal nonempty set of sender copies whose deletion from
+$T$ decreases $\Delta$ by one. Ordinary and auxiliary copies
+are distinguished. Blocks are disjoint by submodularity of the
+loss. By \cite[Lemmas 2--4, Theorem 5 and Lemma 6]{previous}
+and \cite[Section 3]{thirty} we have the following properties.
+\begin{enumerate}
+\item $S\subseteq W$, $L(S)\subseteq\joint$, and each $x\in S$
+has exactly one light neighbor $l(x)$. The map $l$ is injective,
+so these edges form a matching of size $c$ after duplicates
+are removed. Both ends of each such edge have terminal neighbors.
+\item Each heavy vertex in $W$ has its ordinary copy in a block
+with the auxiliary copies of all its neighbors $x\in S$.
+For each such $x$, $l(x)\in W$. The two auxiliary copies on
+each edge of $K[S]$ are in one block. When $H\subseteq W$,
+each block containing a heavy ordinary copy contains an isolate
+of $K[S]$ as an auxiliary sender.
+\item For any nonempty $I\subseteq H$, we have
+$|\Gamma(I)\cap S|\ge 2|I|+1$. Indeed in
+\cite[Lemma 3]{previous} every weight is one. Equivalently,
+delete $\Gamma(I)\cap S$ from the auxiliary set. The loss is
+at most $|\Gamma(I)\cap S|-2|I|$ since one light incidence per
+deleted vertex and both units at each receiver in $I$ disappear.
+Minimality makes the loss positive.
+\end{enumerate}
+
+Let $i_A,i_B$ be the isolate counts of $K[S]$ in the two colors.
+Then $|S\cap A|=c-i_B$, $|S\cap B|=c-i_A$. We have $g_U=g_V=0$,
+and $|H\cap\Gamma(U)|=m$, $|H\cap\Gamma(V)|=k$ since $S\subseteq W$.
+The side allowances are exact here. In fact, adding the identities
+\eqref{side}, using $\Delta(T)=2$ and $L(S)\subseteq\joint$,
+gives
+\[
+ (b_U+\eta(c_U))+(b_V+\eta(c_V))=h-2-2(r+s)
+ =\eta(x)+u+\eta(y)+v .
+\]
+Thus equality holds separately in the two allowances, giving
+\begin{align*}
+ e(U)&=c-i_A-3k+2r+\eta(x)+u,\\
+ e(V)&=c-i_B-3m+2s+\eta(y)+v.
+\end{align*}
+We require $\eta(a)\le e(U)$ and $\eta(b)\le e(V)$.
+
+For the enumeration set
+\[
+ F(j)=\max\{2j+1,3j+\eta(x+j)-\eta(x)-u\}\quad(j>0),
+ \qquad F(0)=0,
+\]
+and use $G(j)$ with $(y,v)$ replacing $(x,u)$. By \eqref{fan}
+and item 3 we require $i_A\le c-F(k-r)$, $i_B\le c-G(m-s)$.
+We also require $c-i_B\le a-k+r$ and $c-i_A\le b-m+s$.
+When $r=s=0$ we apply the unchanged block cover test of
+\cite[Section 6]{previous}. It enumerates possible counts of
+heavy vertices of each color, whole pairs and isolates of each
+color in a block. It tests the neighborhood lower bounds in the
+block and its complement, and the deficit-one bounds in the
+complement. The counts must allow all heavy vertices to be
+covered, with components of $K[S]$ allowed to remain unused.
+We skip this test if a heavy vertex is outside $W$.
+
+\subsection*{A cut using both blocks}
+\begin{proposition}\label{both}
+At any $q,t$, a failure with $M=2$, $H\subseteq W$, $h=18$,
+$k=9$, $c=32$, $x=y=32$, $u=v=0$ and $d\ge28$ is impossible.
+\end{proposition}
+\begin{proof}
+By the block calculation in \cite[Lemma 2]{last} there are two
+blocks $P_1,P_2$ containing heavy vertices. Their auxiliary sets
+$S_1,S_2$ partition $S$ into sixteen components each. In each block
+the two heavy counts are four and five, with opposite majorities.
+The calculation depends only on the listed profile parameters,
+not on $d$ or $q$. The routine \texttt{exceptional} repeats
+the check on the profiles needed for Theorem~\ref{main}.
+
+The five heavy vertices in the majority color see at least
+$15+\eta(37)-\eta(32)=16$ vertices in their own auxiliary set,
+so they see one end of every component. Every isolate is among
+these ends and its light mate belongs to $W$. Thus $W$ contains
+all $32$ matching edges. Since $a-k,b-m\le32$ we have $a=b=41$,
+and $W$ consists of just the matching and the heavy vertices.
+
+Let $T_i=T\setminus P_{3-i}$ and let $W_i$ be its ordinary set.
+We recall two facts used in \cite[Lemma 3]{last}. The ordinary
+vertices of $W_0=W_1\cap W_2$ have degree two, and a constrained
+receiver seeing both $W_1$ and $W_2$ sees $W_0$. Indeed the
+intersection triple has no auxiliary senders, so
+\[
+ 2=\Delta(T_1)+\Delta(T_2)
+   \le 2+\Delta(T_1\cap T_2)\le2.
+\]
+The ordinary excesses at the intersection are zero, which forces
+each nonempty color there to be a degree-two singleton. Equality
+holds at each submodular receiver cost, proving the second fact.
+Also if $x\in S_i$ sees a heavy vertex of its block, then
+$x,l(x)\in W_i$. For clarity, make $x$ the missing auxiliary
+choice in its block and take the other missing choice in the
+other block. The forced ordinary pair $x,l(x)$ uses a repeated
+terminal at $x$ by \cite[Section 3]{thirty}. Tightness of $T_i$
+forces both ordinary users of this terminal into $W_i$, since
+it sees $x$ in the auxiliary set and cannot take an auxiliary
+unit. The ordinary receiver $x$ sees the heavy vertex of $W_i$,
+so its user $l(x)$ belongs to $W_i$ as well.
+
+In particular no heavy vertex can see $W_0$. Any of its light
+neighbors in $W$ already has a light mate and a terminal, while
+a heavy neighbor has degree at least three by definition. Each
+heavy vertex sees $W_i$ for its own index $i$, so it cannot see
+$W_{3-i}$. This excludes edges between the heavy vertices of
+different blocks and edges from them to the other block's
+matched vertices, since every matching edge has a touched end.
+
+In each block keep the five majority heavy vertices and the
+sixteen matched vertices of that same color. Their union $Y$
+is independent. Within a block this follows by color. Between
+blocks the only remaining possibility is an edge joining two
+light mates of isolates. Such a mate $l(x)$ already sees
+$x\in W_i$. If it saw the other block's mate it would see
+$W_0$. But a neighbor in $W_0$ cannot be heavy, and a light
+neighbor distinct from $x$ cannot belong to $S$ by injectivity
+of $l$. Any other mate has its own edge and a terminal, hence
+degree at least three if adjacent to $l(x)$. Finally $x$ itself
+sees a heavy vertex and has degree at least three.
+
+All $82$ vertices of $W$ are nonisolated in $K[W]$, so there are
+$82-d$ receivers outside $W$. We obtain the contradiction
+\[
+ 95=2\cdot42+\eta(42)\le |N(Y)|\le(82-42)+(82-d)\le94 .
+\]
+\end{proof}
+
+\section{Retaining a prescribed leaf}\label{outside}
+
+\begin{lemma}\label{roots}
+Let a bipartite constrained graph have an ordinary assignment
+with at most one user per receiver per color. Suppose each
+constrained vertex has two distinct auxiliary choices, with at
+most two users at each receiver and none at terminals chosen
+twice in the ordinary assignment. At each of a set of constrained
+vertices receiving no ordinary choice, let one ordinary choice
+be a private terminal leaf. There is a solution using all these
+private leaf edges.
+\end{lemma}
+\begin{proof}
+We detail the preservation assertion in the proof of
+\cite[Lemma 2]{sixteen}. Form the multigraph on terminals by
+putting in one edge for each vertex choosing two terminals
+and one for each pair of vertices choosing each other and
+one terminal each. The edge joins the two terminal choices.
+Expand cycles through their corresponding constrained vertices,
+which form the groups. Rotate away alternative perfect matchings
+in groups consisting of pairs. This only permutes constrained
+targets on one side and preserves every terminal choice.
+
+A prescribed owner cannot be in a group. It cannot be in a
+mutual pair and its private leaf cannot be on a cycle.
+In the group matching construction of \cite[Theorem 4]{reassignment},
+such an owner can be used for at most one request. If a new
+request at it needs a choice to be discarded, discard the
+nonprivate choice. This choice is off every directed cycle
+since the owner has indegree zero. If there is a contested
+entry to discard, it is necessarily that choice. An original
+request already uses the nonprivate choice. New entries are
+represented by temporary leaves, so the owner still has
+indegree zero in the assignment used to build the outside
+forest. Both outgoing edges at this root must be used, since
+they are its only incident edges in that construction. Restoring
+the expansions replaces temporary leaves and leaves the private
+edge intact. The same applies to the optional groups in
+\cite[Lemma 1]{ten}, which replace incoming arcs by temporary
+leaves and never contain a prescribed owner.
+
+Consequently if the assertion fails, the same matching argument
+gives $j\ge1$ internally unsolvable groups with no edges between
+them and at most $j-1$ external neighbors apart from repeated
+terminals. In a group of pairs the unique perfect matching gives
+a leaf of each color. Indeed contracting the pairs and orienting
+other edges from the first color to the second gives an acyclic
+digraph, with a source and a sink. In a group containing vertices
+choosing two terminals there are at least two such vertices by
+color balance, and each is internally isolated since a chord
+would open the cycle \cite[Lemma 2]{ten}. Thus at least $2j$
+auxiliary units must leave, whereas at most $2(j-1)$ can be
+received.
+\end{proof}
+
+\begin{theorem}\label{split}
+Suppose \eqref{cut} holds and $K$ is bipartite. At the smallest
+maximizing triple suppose the following hold.
+\begin{enumerate}
+\item $H\cup S\subseteq W$, and each member of $S$ has just
+one light neighbor $l(x)$, distinct for distinct $x\in S$.
+\item $|N(S)|=2c+\eta(c)$ and
+$\joint\subseteq L(S)\subseteq L(W)$.
+\item Every subset $I$ of $H$ has at least $3|I|$ neighbors
+in $S$.
+\end{enumerate}
+Then there is a solution. There is no bound on $q,t$ or the
+number of light vertices outside the matching.
+\end{theorem}
+\begin{proof}
+Take simultaneous assignments with $M$ missing auxiliary units,
+by the flow of \cite[Lemma 3]{sixteen} with dummy capacity $M$.
+Tightness forces all missing units into $S$. In particular
+the following restrictions hold.
+\begin{itemize}
+\item Every constrained receiver seeing $W$ receives its one
+ordinary choice from $W$. Every heavy receiver receives both
+auxiliary units from $S$.
+\item A terminal in $L(S)$ spends both slots on ordinary users
+in $W$ or auxiliary users in $S$, because it sees at least
+one ordinary color in the triple. No sender outside these
+coordinates uses it. Each terminal in $L(W)\setminus L(S)$
+sees exactly one ordinary color from $W$ and receives an
+ordinary choice of that color from $W$.
+\end{itemize}
+
+\paragraph{Removing the matching ends.}
+Put $R=l(S)\setminus S$, $D'=D\setminus(H\cup S)$ and
+$L'=L\setminus L(S)$. Keep the graph on $D'\cup L'$, giving
+each $y\in R$ a private terminal leaf $f_y$. The members of
+$R$ have just one neighbor in $S$ apiece, and no other member
+of $D'$ has a neighbor there. Keep every auxiliary choice
+from $D'$, replacing any choice from $y$ into $S$ by $f_y$.
+These choices never entered $H$ or $L(S)$ by tightness.
+Both choices at every remaining sender are therefore available.
+
+For ordinary senders in $O=D\setminus W$, retain both choices
+except at $y\in R\cap O$, where one is replaced by $f_y$.
+If one choice was in $S$, replace that one. A choice into $H$
+was impossible since each heavy vertex sees $S\subseteq W$.
+Thus the retained choices have valid targets. None enters
+$R$, since $R\subseteq\Gamma(W)$.
+
+\paragraph{Reassigning the other ordinary senders.}
+For $y\in R\cap W$ prescribe the ordinary choice $f_y$.
+The remaining demands on $W\cap D'$ are one at each of these
+vertices and two elsewhere. Fill them using only targets
+outside $S\cup N(S)$ in the original graph, separately for
+each color. Indeed let $Q\subseteq W\cap D'$ have one color,
+$p=|Q\cap R|$ and $z=|Q|-p$. In $K[S\cup Q]$ the $p$ vertices
+attach as leaves and the other $z$ are isolated. The external
+neighborhood loses $p$ members of $N(S)$ and gains only
+neighbors of $Q$ outside $S\cup N(S)$. Thus
+\[
+ |\Gamma(Q)\setminus(S\cup N(S))|
+ \ge p+2z+\eta(c+z)-\eta(c)\ge p+2z .
+\]
+Hall's theorem supplies the choices with distinct targets per
+color. Constrained targets belong to $\Gamma(W)$, so there
+is no conflict with retained choices from $O$. Each terminal
+target was already used from $W$ in the same color, by the
+second restriction above. In particular no new repetition
+is created and the retained auxiliary choices are compatible.
+No new choice enters $R\subseteq N(S)$.
+
+\paragraph{Reattaching the matching.}
+Apply Lemma~\ref{roots} with prescribed owners $R$. Delete
+the private leaves. Each owner now has degree one. Append its
+partner in $S$ and add the edges of $K[S]$ as separate paths.
+This gives a linear forest with a free end at every member of
+$S$. All terminals of $L(S)$ are still unused.
+
+If $Q\subseteq S$ meets $s$ of the matching edges $xl(x)$,
+then $K[Q]$ has $s$ components and $Q$ has $2s-|Q|$ external
+light neighbors. Hence
+\[
+ |\Gamma(Q)\cap(H\cup L(S))|\ge |Q|+\eta(s).
+\]
+Match $S$ into $H\cup L(S)$, and make the ends matched into
+$H$ compulsory. By the third hypothesis choose disjoint triples
+in $S$ for the heavy vertices. Lemma~\ref{reserve} inserts
+all of $H$. Give every unused end of $S$ its own matched
+terminal. This finishes the forest.
+\end{proof}
+
+\begin{corollary}\label{easy}
+At $M=2$, in a putative failure with $H\subseteq W$ and
+$d=h+2+\eta(c)$, some set $I\subseteq H$ must have fewer
+than $3|I|$ neighbors in $S$.
+\end{corollary}
+\begin{proof}
+Use the properties in Section~\ref{two}. With $i=i_A+i_B$,
+$N(S)$ is the disjoint union of $H$, $i$ light mates and
+$L(S)$. Since $|S|=2c-i$, the cut and deficit give
+\[
+ 2c+\eta(c)-h-i\le |L(S)|\le |\joint|
+ =d+2c-i-2h-2=2c+\eta(c)-h-i .
+\]
+Thus the first two hypotheses of Theorem~\ref{split} hold.
+\end{proof}
+
+\section{Proper ordinary cuts at deficiency thirty-one}\label{proper}
+Throughout this section assume $q=31$ after the reduction to
+the smallest maximizing set of $d$. There is no bound on $t$.
+
+\paragraph{Integer checks for $M=2$.}
+For $d=29,30$ run \texttt{proper\_cuts} in the accompanying
+script. Use the initial rows in Section 3,
+applying the tests in Section~\ref{two} through the cover test.
+Exclude the configuration of Proposition~\ref{both}.
+When $H\subseteq W$ all covers use
+two blocks and leave at most one component unused. Repeat the
+test for missing mates of \cite[Lemma 2]{thirty}. In a block with
+$i,j$ heavy vertices, $z$ pairs and $l_A,l_B$ isolates, at most
+\[
+ \min(l_A,z+l_A-G(j)),\qquad \min(l_B,z+l_B-F(i))
+\]
+isolates of the respective colors can have mates outside $W$,
+since all neighbors in $S$ of the heavy vertices have their
+mates in $W$. Sum over the two blocks, allowing unused isolates,
+and also apply the bound to the entire profile. For candidate
+counts $r_A,r_B$ of these isolates, the extra light vertices
+of $W$ outside the matching have counts
+\[
+ E_A=a-k-c+r_B,\qquad E_B=b-m-c+r_A.
+\]
+Require both counts nonnegative. Since $c_U=c+E_A$ and
+$c_V=c+E_B$, impose $\eta(c+E_A)\le\eta(x)+u$ and
+$\eta(c+E_B)\le\eta(y)+v$.
+
+There are $174$ and $190$ choices respectively, counting ordered
+blocks with multiplicity. Always $\min(E_A,E_B)=0$. If a
+component is unused, the isolates in one block have one color
+and those in the other block have the opposite color. At $d=29$
+we have $H\subseteq W$ in every row. At $d=30$ there are also
+nine choices before the block test with a heavy vertex outside
+$W$, described below.
+
+\begin{theorem}\label{thirtycut}
+A failure at $q=31$ cannot have $d(W)=30$.
+\end{theorem}
+\begin{proof}
+By Section 4 it remains to treat $M=2$.
+
+\paragraph{Two missing choices, all heavy vertices in $W$.}
+The preceding counts give exactly the two block properties
+used in \cite[Lemma 3 and Proposition 4]{thirty}. We recall
+the application since the total deficiency has changed. Take
+one hole per block at a neighbor of a heavy vertex and minimize
+ordinary repetitions subject to the auxiliary assignment.
+The failure certificate of \cite[Section 3]{thirty} contains an
+ordinary pair of extra vertices. Indeed in each block an odd
+number of its auxiliary vertices occur in the certificate.
+If every pair contains a vertex in $S$, groups with two such
+leaves contribute evenly by their common terminal. The remaining
+single leaves pair off at extra contacts, within the same block
+by the unused component condition or by the degree-two
+intersection argument of that lemma.
+
+The extra pair cannot lie wholly in $W$, as all extra vertices
+there have one color. At least $d$ repeated terminals have both
+users in $W$, leaving at most $q-d=1$ with an outside user.
+The proof of \cite[Proposition 4]{thirty} applies verbatim with
+this same gap. A pair wholly outside $W$ sees at most three
+receivers outside $\Gamma(W)$, and a single outside vertex in
+a mixed pair sees at most one. In each case adjoining these
+vertices to $W$ still gives a proper subset of $D$, contradicting
+minimality of $D$.
+
+\paragraph{Two missing choices, one heavy vertex outside $W$.}
+Orient so $r=1$. The nine rows have
+\[
+ h=20,\quad k=m=10,\quad s=0,\quad x=y=c=33,\quad
+ u=v=i_B=0,\quad a\in\{42,43\},\quad b=43 .
+\]
+All $33$ light vertices in $V$ are matched to members of
+$S\cap U$, since $G(10)=33$. In particular every vertex of
+$S\cap V$ lies on such a matching edge. The graph on
+$W\setminus H$ consists of those edges and at most one other
+vertex of $U$, which may see mates outside $S$ in $V$.
+
+Let $z$ be the missing heavy vertex. Choose $x_0\in S\cap V$
+adjacent to $z$. Work on $W$ with outside vertices as terminals.
+We need an edge from a nonisolated vertex of $W$ to $z$. In the light graph the $33$
+specified matching edges form a maximum matching since they
+saturate the second color. By \cite[Theorem 25]{digons} there
+is an acyclic completion containing them, with the heavy vertices
+of $W$ treated as terminals. Indeed every matching edge has
+a leaf in $S\cap U$. Replace the terminal edge of $x_0$ by
+$x_0z$ if $z$ is unused. If it is already used on a different
+edge, retain that edge for the moment.
+
+In either case we have an edge $wz$ at some light vertex
+$w\in V$, nonisolated in $K[W]$. Reserve triples for the heavy
+vertices of $W$ avoiding $w$. This is possible because each
+side bound $3j+\eta(33+j)-\eta(33)$ is at least $3j+1$
+for $j>0$. The proof of Proposition~\ref{insert} preserves
+$wz$, as its end is neither compulsory nor reserved. Now
+\cite[Proposition 9]{previous} extends the forest to $D$ since
+$d=q-1$.
+
+\end{proof}
+
+\begin{theorem}\label{lowercuts}
+In a failure, neither $d(W)=28$ nor $d(W)=29$ is possible.
+This exclusion holds for any $q,t$.
+\end{theorem}
+\begin{proof}
+At $d=28$, \cite[Section 2 and Lemma 2]{last} gives $M=2$,
+$H\subseteq W$, $h=18$, $c=32$ or $33$, and $u=v=0$.
+These are local tests before using the size of the gap $q-d$.
+Thus $d=h+2+\eta(c)$ and $F(j),G(j)\ge3j$ throughout their
+respective ranges. Apply Corollary~\ref{easy}.
+
+At $d=29$ we have $M=2$. The test \texttt{proper\_cuts}
+above uses only the parameters of the triple and its block
+complements, and gives $H\subseteq W$,
+$(h,c)\in\{(18,33),(19,32),(19,33)\}$ and
+$F(j),G(j)\ge3j$ throughout their respective ranges.
+For $h=19$ we again have $d=h+2+\eta(c)$, so
+Corollary~\ref{easy} applies.
+
+For $h=18$ the same test gives $r_A=r_B=E_A=E_B=0$.
+The two blocks cover $S$ and the isolates of each block
+all have one color. The larger heavy side of each block
+sees one end of each of its components, since its neighborhood
+lower bound equals its component count. Thus every isolate
+sees a heavy vertex. We have $84$ nonisolated vertices in
+$W$, and $K[W\setminus H]$ consists of just the $33$ matching
+edges. Indeed a further edge would join two mates of isolates
+in opposite blocks. Making one isolate a hole forces its
+ordinary copy into both $W_i$ by tightness, as in the proof
+of Proposition~\ref{both}. This is impossible since it sees
+its mate, a terminal and a heavy vertex. Therefore
+\[
+ 74=2\cdot33+\eta(33)\le |N(W\setminus H)|
+ \le 18+(84-29)=73 ,
+\]
+a contradiction.
+\end{proof}
+
+\section{The full cut and conclusion}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+By Section 4 and Theorems~\ref{thirtycut} and~\ref{lowercuts},
+only $M=2$ and $d=31$ remain. Thus $W=D$ by \eqref{minimal}.
+At $M=2$ we must have $r=s=0$. By \cite[Theorem 7]{previous}
+we can require $a-k>c$ and $b-m>c$, since a failure with $W=D$
+needs an extra light vertex in each color. Enumerate
+$0\le i_A\le c-F(k)$ and $0\le i_B\le c-G(m)$ and impose just
+the block cover test on the resulting profiles. Counting with
+multiplicity, the numbers of surviving choices are
+\[
+ \begin{array}{c|ccc}
+ (h,k,c)&(20,9,36)&(20,10,34)&(20,10,36)\\ \hline
+ \text{choices}&5&11&9
+ \end{array}
+\]
+Every one has $u=v=0$ and satisfies the condition
+\[
+ \min(n_A-c,n_B-c)\le1\quad\text{or}\quad
+ \min(n_A-c+i_B,n_B-c+i_A)\le3
+\]
+with $n_A=a-k$,
+$n_B=b-m$. In the first alternative the light matching misses at most
+one vertex in a color. In the second, some color of $E\setminus S$
+has at most three vertices. Lemma~\ref{light} gives an acyclic
+completion and
+\eqref{fan} allows triples for every heavy vertex. Thus
+Proposition~\ref{insert} again supplies a solution.
+\end{proof}
+
+Theorem~\ref{main} excludes the case $q=31$, $t=53$ and all
+other cases of deficiency at most $31$ in the bipartite
+endpoint problem. A bipartite counterexample now needs $q\ge32$
+and $t\ge54$. The unrestricted path-cover inequality remains
+unresolved.
+
+\begin{thebibliography}{10}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{digons}\repo{digons}{Cycles of mutual choices.}
+\bibitem{returns}\repo{returns}{Overlapping return paths in the $9/4$ conjecture.}
+\bibitem{reassignment}\repo{reassignment}{Simultaneous terminal reassignment in the $9/4$ conjecture.}
+\bibitem{sixteen}\repo{sixteen}{A second use of a protected terminal in the $9/4$ conjecture.}
+\bibitem{twenty}\repo{twenty}{Neighborhood bounds for deletion blocks in the $9/4$ conjecture.}
+\bibitem{previous}\repo{twenty_three}{Two missing choices and the parity of blocks in the $9/4$ conjecture.}
+\bibitem{last}\repo{twenty_nine}{Outside pairs and proper cuts in the $9/4$ conjecture.}
+\bibitem{thirty}\repo{thirty}{Separating the two assignments in the $9/4$ conjecture.}
+\bibitem{ten}\repo{ten}{Deficiency six and shared terminals in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
