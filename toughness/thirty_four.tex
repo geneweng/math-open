@@ -1,0 +1,489 @@
+% Compile from the repository root until cross-references stabilize.
+% pdflatex -output-directory=output/pdf -jobname=toughness_thirty_four toughness/thirty_four.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Deficiency thirty-four in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Deficiency thirty-four}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/7a9c006/toughness/#1.tex}{#2}}
+\newcommand{\joint}{\mathcal J}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Deficiency thirty-four in the $9/4$ conjecture\par}
+\smallskip
+{\large When the two color classes attain the smallest possible size\par}
+\end{center}
+\begin{abstract}
+We prove the bipartite endpoint assertion for at most $57$ shared
+terminals. This includes deficiency $34$ with $56$ shared terminals.
+In the new case the two reduced color classes have size $45$.
+We show that both ordinary sender sets in a maximum flow cut
+can be enlarged to whole color classes without changing its
+deficit. This removes the need to extend a forest across that cut.
+Seven integer cases remain. In the only case where both colors
+may need to reserve pairs of ends, omitting a single specified
+end prevents a cycle. We also give two exchanges for the allocation
+problem at arbitrary deficiency. The unrestricted conjecture remains open.
+\end{abstract}
+\section{The endpoint problem}
+For a finite nonempty simple graph $J$, let $p(J)$ be the minimum
+number of paths in a spanning linear forest, counting singletons.
+Write $c$ for component count, with $c(\varnothing)=0$. The conjecture is
+\[
+ \max_{X\subseteq V(J)}\{9c(J-X)-4|X|\}\ge4p(J)+1.
+\]
+We use the equivalent universal endpoint formulation \cite{capacity}.
+Partition $V(G)=D\mathbin{\dot\cup}L$ into constrained vertices and
+terminals. Ignore edges inside $L$. Write $K=G[D]$, let $N(Y)$
+denote the external neighborhood in $G$, and set
+$\Gamma(Y)=\bigcup_{y\in Y}N(\{y\})$, $L(Y)=L\cap\Gamma(Y)$.
+Assume
+\begin{equation}\label{cut}
+ |N(Y)|\ge 2c(K[Y])+\eta(c(K[Y]))\qquad(Y\subseteq D),
+ \qquad \eta(j)=\left\lceil (j-1)/4\right\rceil .
+\end{equation}
+A solution is a spanning linear forest giving degree two to all of
+$D$. An \emph{acyclic completion} is a solution giving degree at most
+one to all terminals. On a subset $W$ of $D$, treat $D\setminus W$
+as extra terminals and omit all edges missing $W$. Put
+\[
+ d(X)=2|X|-|\Gamma(X)|,\qquad q=\max_{X\subseteq D}d(X).
+\]
+Thus $q$ is the matching deficiency from two copies of each
+constrained vertex to distinct neighbors. Suppose that $K$ is
+bipartite with colors $A,B$ and put $t=|L(A)\cap L(B)|$.
+
+\begin{theorem}\label{main}
+Under \eqref{cut}, if $K$ is bipartite and either $q\le33$ or
+$t\le57$, a solution exists. The same holds if the smallest
+maximizer of $d$ meets one color in at most $45$ vertices.
+\end{theorem}
+
+We use the result for $q\le33$ from \cite[Theorem 1]{last}.
+Restrict $D$ to the smallest maximizer of $d$, which preserves
+feasibility, the cuts and $q$ by \cite[Theorem 1]{reassign}.
+Every newly created terminal sees at most one color, so $t$
+cannot increase. In the reduced instance,
+\[
+ d(D)=q,\qquad d(X)<q\quad(X\subsetneq D).
+\]
+From now on suppose that there is a failure with $q\ge34$.
+
+\section{The sizes forced by the cuts}
+Let $W=U\cup V$ with $U\subseteq A$, $V\subseteq B$, and write
+$a=|U|$, $b=|V|$, $d=d(W)$, $e(X)=-d(X)$. Put
+$\joint=L(U)\cap L(V)$. Since the two receiver sets intersect
+precisely in $\joint$, the independent sets $U,V$ give
+\begin{equation}\label{excess}
+ |\joint|=d+e(U)+e(V)\ge d+\eta(a)+\eta(b).
+\end{equation}
+Let $v_0\le w_0$ count the nonisolated vertices of the two
+colors in $K[W]$, and let $l$ count the isolates. There are
+$v_0+w_0+2l-d$ external receivers of $W$. The larger nonisolated
+side together with all isolates is independent and sees at most
+$v_0$ additional receivers. Hence
+\begin{equation}\label{sizes}
+ 2v_0\ge w_0+d+\eta(w_0+l),\qquad
+ v_0\ge\left\lceil(4d-1)/3\right\rceil .
+\end{equation}
+
+Take $W=D$. If $q\ge35$, both sides have size at least $47$
+and $t\ge35+2\eta(47)=59$. At $q=34$ both sides have size at
+least $45$. If both have size at least $46$, then $t\ge58$.
+Thus either remaining hypothesis of Theorem~\ref{main} forces
+$v_0=45$. Now $90\ge w_0+34+\eta(w_0+l)$ forces $w_0=45$ and
+$l=0$. There are exactly $90-34=56$ active terminals, and
+\eqref{excess} requires all of them to be shared. We have proved
+\begin{equation}\label{balanced}
+ |A|=|B|=45,\qquad e(A)=e(B)=11,\qquad L(A)=L(B).
+\end{equation}
+
+\section{Choosing the ordinary sets}
+For ordinary senders $U,V$ as above and auxiliary senders
+$S\subseteq D$ write $n_y=|N(\{y\})\cap S|$ and set
+\begin{align*}
+ f(S)&=2|S|-\sum_{y\in D}\min(2,n_y),\\
+ \Delta(U,V,S)&=f(S)-e(U)-e(V)-|L(S)\setminus\joint|,\qquad
+ M=\max_{U,V,S}\Delta(U,V,S).
+\end{align*}
+Start with the smallest maximizing triple $T=(U,V,S)$, contained
+in every maximizer by supermodularity. We recall how this cut is
+used \cite[Section 2]{sixteen}. Each constrained vertex chooses
+two different ordinary neighbors, with at most one use per
+receiver per color. It also chooses two different auxiliary
+neighbors, allowing $M$ missing choices in total. Auxiliary
+capacities are two in $D$, one at terminals and zero at terminals
+used twice by ordinary choices. Integral flow gives such assignments.
+All missing choices lie in $S$. Each terminal in $\joint$ has both
+slots occupied from the triple, by equality of the cut bound.
+
+By \cite[Lemma 1]{sixteen} and \cite[Corollary 6]{two}, a failure
+requires $M\ge2$ and $d\ge31$. Define
+\[
+ H=\{y\in D:n_y\ge3\},\quad E=D\setminus H,\quad
+ h=|H|,\quad k=|H\cap A|,\quad m=h-k,\quad c=c(K[S]).
+\]
+We call the members of $H$ heavy and those of $E$ light.
+By \cite[Lemma 4]{sixteen}, $S\subseteq E$ and each member of
+$S$ has at most one neighbor in $K[E]$. In particular, $K[S]$
+is a matching with possible isolates.
+
+\begin{lemma}\label{whole}
+In a failure satisfying \eqref{balanced}, $(A,B,S)$ is a
+maximizing triple, and no proper subset of $S$ works in its place.
+\end{lemma}
+\begin{proof}
+If $a,b\ge42$, then $e(U),e(V)\ge\eta(42)=11$. Consequently
+\[
+ \Delta(A,B,S)=f(S)-22\ge\Delta(U,V,S)=M.
+\]
+Every maximizer contains $T$, proving also the minimality assertion.
+
+Otherwise \eqref{sizes} forces $d=31$, $v_0=41$ and then
+$w_0=41$, $l=0$. Thus $a=b=41$, and all $51$ external receivers
+of $W$ belong to $\joint$ by \eqref{excess}. In particular
+there are no constrained edges leaving $W$.
+
+We verify $S\subseteq W$. For $M=2$ this is proved in
+\cite[Section 3]{thirty}. For $M\ge3$ use the local inequalities of
+\cite[Sections 2 and 4]{two}. To specify the small calculation,
+use the variables $x,y,u,v$ in that paper, recalled below,
+and write $r=|H\cap(A\setminus U)|$, $s=|H\cap(B\setminus V)|$.
+The general budget subtracts $2(r+s)$ in addition to the
+charges in \eqref{budget} and has at least one unspent unit
+if $S\nsubseteq W$. At $d=31$ the test for $M\ge4$ is empty.
+For $M=3$ and $a=b=41$ the distinct rows, up to symmetry, are
+\[
+\begin{array}{rrrrrrrrr}
+ h&k&c&x&y&u&v&r&s\\ \hline
+ 19&9&32&32&31&0&0&0&0\\
+ 20&10&33&33&33&0&1&0&0
+\end{array}
+\]
+If $S\nsubseteq W$, only the second row is possible and both
+actual allowances are zero. The bound \eqref{fan} with base $33$
+and zero allowance gives $33$ neighbors in $S$ for each heavy
+side. These are all in $W$ since $r=s=0$ and no constrained
+edge leaves $W$. Each color has at most $c=33$ vertices in $S$,
+a contradiction.
+
+Now $W$ is proper and every subset of $W$ has deficiency at
+most $33$. Apply \cite[Theorem 1]{last} on $W$. The outside
+assignments have no missing choices and avoid every terminal
+available to $W$ by tightness at $\joint$. Apply
+\cite[Lemma 1]{sixteen} to these assignments. The two forests
+are disjoint, excluding this case.
+\end{proof}
+
+\section{Seven cases for the full color classes}
+Keep the same $S,H,E$ and use the triple $(A,B,S)$ from
+Lemma~\ref{whole}. We only need minimality in the auxiliary
+coordinate for the inequalities of \cite[Section 3]{twenty}.
+When $M=2$ we also retain two facts proved for the original
+smallest maximizer \cite[Sections 3--5]{prev}. Each member of $S$
+has a unique light neighbor, distinct for distinct members.
+Also each nonempty set of $j$ heavy vertices sees at least
+$2j+1$ members of $S$. Both facts involve only $H,E,S$, which
+have not changed. In particular the distinct edges joining
+members of $S$ to their light neighbors form a matching of size
+$c$ when $M=2$.
+
+\paragraph{Bounds used in the calculation.}
+The estimates of \cite[Section 3]{twenty} give
+\[
+ 17M\le76,\qquad 2c\ge2h+M+22,\qquad
+ D_0=34-h-M-\eta(c)\ge0.
+\]
+Here $D_0$ bounds the number of light incidences from $S$ to
+vertices outside $S$ in excess of the number of such receivers.
+Use $D^*=0$ if $M=2$ and $D^*=D_0$ otherwise. Put
+\[
+ x=\max(45-k,c-D^*),\qquad y=\max(45-m,c-D^*).
+\]
+For $X=A,B$ let $Y_X=(X\cup S)\setminus H$,
+$c_X=c(K[Y_X])$. Then $c_A\ge x$ and $c_B\ge y$.
+Indeed adding the light vertices of a color can merge at most
+$D^*$ components of $K[S]$, and no two light vertices of that
+color are in the same component of $K[Y_X]$.
+
+The nonnegative integer allowances $u,v$ satisfy
+\begin{equation}\label{budget}
+ u+v=h-M-\eta(x)-\eta(y).
+\end{equation}
+For clarity, on the $A$ side $u$ covers $\eta(c_A)-\eta(x)$,
+the slack in the neighborhood estimate on $Y_A$, and the
+number $g_A$ of members of $S$ seeing $A$ but no light vertex
+of $A$. Use $v$ on the other side. Such a split exists by
+the two side inequalities of \cite[Section 3]{twenty}.
+Every $j>0$ members of $H\cap A$ see at least
+\begin{equation}\label{fan}
+ F(j)=
+ \begin{cases}
+ \max(2j+1,3j+\eta(x+j)-\eta(x)-u),&M=2,\\
+ \max(3,3j-2u+\eta(x+j-u)-\eta(x)),&M\ge3
+ \end{cases}
+\end{equation}
+members of $S$, using only $3$ if $M\ge3$ and $x+j<u$.
+This is the exchange bound of \cite[Section 5]{prev}. We remove
+their neighbors in $S$ from $Y_A$ and add the $j$ heavy
+vertices as isolates. At most $g_A$ removed vertices were
+isolated, and $g_A=0$ when $M=2$ by the light matching.
+Write $G$ for the bound using $(y,v)$ and put $F(0)=G(0)=0$.
+
+Thus we can require
+\[
+ F(k)\le\min(c,45-m),\qquad G(m)\le\min(c,45-k).
+\]
+At $M=2$ also require $c\le\min(45-k,45-m)$ by the matching.
+For $2\le M\le4$, $M\le h\le34-M$, enumerate $k\le m$,
+\[
+ h+\lceil(M+22)/2\rceil\le c\le4(34-h-M)+1
+\]
+and all splits in \eqref{budget}, taking $u\le v$ when $k=m$.
+The resulting table groups four consecutive values of $c$.
+\begin{center}
+\begin{tabular}{@{}rrrcrrrrrr@{}}
+\toprule
+$M$&$h$&$k$&$c$&$x$&$y$&$u$&$v$&$F(k)$&$G(m)$\\
+\midrule
+2&20&10&$32$--$35$&35&35&0&0&32&32\\
+2&21&10&34&35&34&0&1&32&34\\
+2&22&11&34&34&34&1&1&34&34\\
+3&21&10&35&35&34&0&0&32&35\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{python3 toughness/check\_thirty\_four.py}
+reproduces both tables and checks the reservation inequalities
+for every $j$. The enumeration uses only necessary integer bounds.
+
+\section{Joining the paths}
+We give a general observation about reserving neighbors. Suppose
+$F_0$ is a linear forest on $E$ in which each vertex in $S$
+has an available end occurrence. A singleton supplies two
+occurrences. Reserve at most one occurrence per vertex in $S$.
+A reservation for a heavy vertex consists of two or three such
+ends adjacent to it, all reservations being disjoint.
+A provisional join uses both ends of a two-element reservation,
+inserting its heavy vertex between them.
+
+\begin{lemma}\label{avoid}
+Suppose $K[E]$ is a matching, $F_0\subseteq K[E]$, and
+$H\cap A$ admits disjoint reservations of triples except for
+at most one pair. Suppose every nonempty set of $j$ members
+of $H\cap B$ sees at least $2j+1$ vertices of $S$. Then the
+remaining heavy vertices can reserve pairs so that all provisional
+joins together give a linear forest.
+\end{lemma}
+\begin{proof}
+All ends reserved by $H\cap A$ are in $B$. If there is an
+exceptional pair, choose one of its two vertices and forbid its
+mate in $K[E]$ if it has one. Hall's theorem applied to two
+copies of every member of $H\cap B$ gives disjoint pairs in
+$S\cap A$ even with this one vertex forbidden. In a cycle
+through provisional joins, the joins must alternate between
+the two colors, since each intervening edge of $F_0$ crosses
+the colors. Such a cycle needs the exceptional pair and both
+its mates, which is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The numbers of vertices of $E\setminus S$ in $A,B$ are at most
+$45-k-G(m)$ and $45-m-F(k)$ respectively. The smaller upper
+bound is at most three in every row. Since $S$ has light degree
+at most one, two disjoint cycles in $K[E]$ would require at
+least four vertices of each color outside $S$.
+By \cite[Lemma 4]{one} there is an acyclic completion on $E$,
+regarding $H$ as terminals. Delete all edges at terminals to
+obtain $F_0$. Label each end occurrence by the terminal it lost.
+The ends labelled in $H$ are compulsory and are matched into
+$H$. Every vertex of $S$ supplies at least one end.
+
+In the first and last rows, $F(j),G(j)\ge3j$ on their respective
+ranges. Hall's theorem gives disjoint triples on both sides.
+There are no provisional joins.
+
+In the second row reserve triples for $H\cap A$. We have
+$|S\cap A|=34=c$ and $|S\cap B|\ge32$. Thus at most two members
+of $S\cap A$ are isolated in $K[S]$. If any exist, forbid one.
+The bound $G(j)\ge2j+1$ gives disjoint pairs for $H\cap B$
+avoiding that vertex. All but at most one of the reserved
+vertices in $A$ belong to edges of $K[S]$. Each such edge is
+an entire component of $K[E]$ and contains only one member of
+$A$. Thus all the vertices reserved in pairs are in different
+components of $F_0$.
+
+In the third row $S=E$ and $K[E]$ consists of $34$ edges.
+We have $F(j)\ge3j-1$. Add one dummy neighbor common to all
+members of $H\cap A$ and apply Hall's theorem to three copies
+of each. Discarding the dummy gives triples with at most one
+exceptional pair. Now $G(j)\ge2j+1$, so Lemma~\ref{avoid}
+gives the reservations on the other side.
+
+In all cases the provisional joins give a linear forest.
+Apply the reservation lemma \cite[Lemma 2]{one} to $F_0$ with
+the compulsory ends. It inserts every heavy vertex with degree
+two while using all compulsory ends and preserving acyclicity.
+Give each remaining end its original terminal. These terminals
+are distinct, so no cycle is created. This proves the theorem.
+\end{proof}
+
+\section{Changing which senders may use terminals}
+We now return to an arbitrary bipartite constrained graph satisfying
+\eqref{cut}. The following two exchanges have no bound on $q$ or $t$.
+They concern a sufficient allocation condition from
+\cite[Section 5]{last}. The condition excludes a doubled reservation
+at a sender that also uses a terminal.
+
+Choose $P\subseteq B$ and put $Q=B\setminus P$. Each $a\in A$
+asks for two distinct neighbors in $B\cup L$, with all choices
+distinct across $A$. Each $b\in B$ asks for three slots.
+A member of $P$ may use only $A$, with repetition allowed.
+A member of $Q$ may use $A\cup L$, with at most one slot at
+each individual vertex of $A$. Every member of $A\cup L$ has two
+slots, and each terminal chosen by $A$ has one of them occupied.
+An allocation gives a solution by \cite[Theorem 4]{last}. Indeed,
+a member of $B$ taking exactly two internal slots is in $Q$
+and takes them at different vertices.
+
+For a pair $R=(X,Y)$ of sender sets $X\subseteq B$, $Y\subseteq A$,
+let $n_a(X)$ be the number of neighbors of $a$ in $X$, counting
+members of $P$ twice. Define
+\begin{align*}
+ C_P(R)&=\sum_{a\in A}\min(2,n_a(X))+|\Gamma(Y)\cap B|\\
+ &\hspace{9mm}+|L(X\cap Q)|+|L(X\cap Q)\cup L(Y)|,\\
+ D_P(R)&=3|X|+2|Y|-C_P(R),\qquad
+ \mu_P=\max_R D_P(R).
+\end{align*}
+This is the exact flow test. The first sum counts the internal
+receivers with incoming arc capacities one or two. The second
+term counts the receivers in $B$. At a terminal, use a unit
+gate for all choices from $A$ and allow direct access to both
+slots from $Q$. Minimizing over receiver positions gives the
+last two terms. Hence an allocation exists exactly when
+$\mu_P=0$. Each summand of $C_P$ is submodular, so the maximizers
+have a least member $R_-$ and a greatest member $R_+$, ordered
+coordinatewise. Write $X_-,X_+$ for their first coordinates.
+A neighbor of $b\in X$ in $A$ is \emph{private in $X$} if no
+other member of $X$ sees it.
+
+\begin{proposition}\label{pivot}
+The following changes cannot increase $\mu_P$.
+\begin{enumerate}
+\item Move $b\in Q\cap X_+$ to $P$ if it has at least two
+private neighbors in $X_+$. If $b\in X_-$, just one such neighbor
+suffices and two give strict decrease.
+\item Move $b\in P\cap X_-$ to $Q$ if it has no private neighbor
+in $X_-$ or if $L(\{b\})\nsubseteq L(Q\cap X_+)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $D=D_P$, $\mu=\mu_P$ and $D'$ for the changed function.
+Pairs omitting $b$ are unchanged. Write $R-b$ for deletion
+from the first coordinate.
+
+For the first change take any $R$ containing $b$, and set
+$J=(R\cap R_+)-b$. Let $p$ count the private neighbors of $b$
+in $X_+$ and put $i=\mathbf1_{b\in X_-}$. Thus $p+i\ge2$.
+Each such neighbor costs one at $R_+$ under the old rule and
+two at $R$ under the new rule. In particular,
+\[
+ C_{P\cup\{b\}}(R)\ge C_P(J)+C_P(R\cup R_+)-C_P(R_+)+p.
+\]
+At each specified neighbor the right hand side before the
+bonus counts zero at $J$ and at most one additional unit beyond
+$R_+$. At every other receiver, adding the senders of $R\setminus
+R_+$ to $J$ costs at least as much as adding them to $R_+$ by
+submodularity. These senders and $J$ omit $b$, so the changed
+rule has no effect on that comparison. The new $b$ can only
+increase their cost. Subtracting capacities from demands gives
+\[
+ D'(R)\le D(J)+D(R\cup R_+)-\mu+3-p.
+\]
+Since $D(J)\le\mu-i$, if $R\nsubseteq R_+$ the strict loss in
+the union gives $D'(R)\le\mu+2-p-i$. Otherwise the $p$ neighbors
+cost two each at $R$ and zero at $J=R-b$, giving
+$D'(R)\le\mu+3-2p-i$. Both bounds suffice and are strict if
+$p\ge2$ and $i=1$, when the unchanged pairs also fall short.
+
+For the reverse change take $R=(X,Y)$ containing $b$ and let $p$
+count its private neighbors in $X$. Write $t_0$ for the increase
+in terminal cost at $R$. Then
+\[
+ D'(R)=D(R)+p-t_0,\qquad
+ D(R)\le D(R-b)+3-2p\le\mu+2-2p.
+\]
+The last inequality uses $b\in X_-$. Thus $D'(R)>\mu$ requires
+$p=1$, $t_0=0$ and $D(R)=\mu$. In that case $X_-\subseteq X
+\subseteq X_+$, so that private neighbor is private in $X_-$ too.
+Every terminal of $b$ already belongs to $L(X\cap Q)$, since
+even a terminal seen from $Y$ alone would cost one more unit.
+This contradicts either hypothesis of the reverse change.
+\end{proof}
+
+Choose $P$ minimizing $\mu_P$. Every member of $Q\cap X_-$
+then has at most one private neighbor in $X_+$. Breaking ties by
+maximizing $|P|$ excludes even that one and gives at most one
+private neighbor in $X_+$ for every member of $Q\cap X_+$.
+Alternatively, minimizing $|P|$ among the minimizers of $\mu_P$
+ensures each member of $P\cap X_-$ has exactly
+one private neighbor in $X_-$ and all its terminals are seen
+by $Q\cap X_+$. Indeed Proposition~\ref{pivot} gives at least
+one such neighbor, and two would allow deletion of that sender
+from $R_-$ with a gain of at least one in $D_P$.
+The two extremal sets can differ. Whether one can always
+achieve $\mu_P=0$ under \eqref{cut} remains open here.
+
+\paragraph{Finite check.}
+The script \texttt{python3 toughness/check\_thirty\_four\_exchanges.py}
+tests Proposition~\ref{pivot} by computing every $D_P$ before and
+after each applicable exchange. The inputs are all labeled
+choices of edges between the colors and to the terminals.
+The proof uses no neighborhood hypothesis, so neither does this
+check. The last column counts a subset of the forward moves.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$(|A|,|B|,|L|)$&Graphs&Forward&Reverse&Strict ($i=1$, $p\ge2$)\\
+\midrule
+$(2,2,2)$&$4{,}096$&$4{,}988$&$11{,}960$&$490$\\
+$(3,3,1)$&$32{,}768$&$123{,}465$&$273{,}606$&$12{,}096$\\
+$(3,2,2)$&$65{,}536$&$106{,}808$&$127{,}238$&$15{,}534$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What remains.}
+A bipartite failure must have $q\ge34$, $t\ge58$ and at least
+$46$ vertices in each reduced color. For $q=34$ and $t=58$,
+each color has excess $12$. An ordinary set with excess $11$
+might now give a better cut than the full color. Thus
+Lemma~\ref{whole} does not settle larger terminal counts.
+The unrestricted path-cover inequality remains unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{reassign}\repo{reassignment}{Simultaneous terminal reassignment in the $9/4$ conjecture.}
+\bibitem{sixteen}\repo{sixteen}{A second use of a protected terminal in the $9/4$ conjecture.}
+\bibitem{twenty}\repo{twenty}{Neighborhood bounds for deletion blocks in the $9/4$ conjecture.}
+\bibitem{prev}\repo{twenty_three}{Two missing choices and the parity of blocks in the $9/4$ conjecture.}
+\bibitem{thirty}\repo{thirty}{Separating the two assignments in the $9/4$ conjecture.}
+\bibitem{one}\repo{thirty_one}{Deficiency thirty-one in the $9/4$ conjecture.}
+\bibitem{two}\repo{thirty_two}{Deficiency thirty-two in the $9/4$ conjecture.}
+\bibitem{last}\repo{thirty_three}{Deficiency thirty-three in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
