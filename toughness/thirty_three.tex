@@ -1,0 +1,916 @@
+% Compile from the repository root until cross-references stabilize.
+% pdflatex -output-directory=output/pdf -jobname=toughness_thirty_three toughness/thirty_three.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Deficiency thirty-three in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Deficiency thirty-three}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/69edb2e/toughness/#1.tex}{#2}}
+\newcommand{\joint}{\mathcal J}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Deficiency thirty-three in the $9/4$ conjecture\par}
+\smallskip
+{\large Extending a linear forest across a cut of deficiency one less\par}
+\end{center}
+\begin{abstract}
+We prove the bipartite endpoint form of the $9/4$ conjecture when
+the matching deficiency is at most $33$ or the number of shared
+terminals is at most $55$. The main step is an extension lemma.
+When a cut falls one short of the maximum deficiency, the outside
+choices may repeat a terminal. We separate the two uses, build a
+forest, and identify the copies again. Only two kinds of triangles
+require a further exchange. The extension lemma itself places no
+bound on the maximum deficiency. We also give a separate reduction
+for all deficiencies. In the allocation with three slots on one
+side, all reservation cycles of length at least four can be
+opened. Only doubled edges can obstruct this procedure.
+For allocating fourth slots we prove a sharp distance-six
+condition. The unrestricted conjecture remains open.
+\end{abstract}
+
+\section{The endpoint problem}
+For a finite nonempty simple graph $J$, let $p(J)$ be the minimum
+number of paths in a spanning linear forest, counting singletons.
+Write $c$ for component count, with $c(\varnothing)=0$. The conjecture is
+\[
+ \max_{X\subseteq V(J)}\{9c(J-X)-4|X|\}\ge4p(J)+1.
+\]
+We use the equivalent universal endpoint formulation \cite{capacity}.
+Partition $V(G)=D\mathbin{\dot\cup}L$ into constrained vertices and
+terminals. Ignore edges inside $L$. Write $K=G[D]$, let $N(Y)$
+denote the external neighborhood in $G$, and set
+$\Gamma(Y)=\bigcup_{y\in Y}N(\{y\})$, $L(Y)=L\cap\Gamma(Y)$.
+Assume
+\begin{equation}\label{cut}
+ |N(Y)|\ge 2c(K[Y])+\eta(c(K[Y]))\qquad(Y\subseteq D),
+ \qquad \eta(j)=\left\lceil (j-1)/4\right\rceil .
+\end{equation}
+A solution is a spanning linear forest giving degree two to all of
+$D$. An \emph{acyclic completion} is a solution giving degree at most
+one to all terminals. On a subset $W$ of $D$, treat $D\setminus W$
+as extra terminals and omit all edges missing $W$. Put
+\[
+ d(X)=2|X|-|\Gamma(X)|,\qquad q=\max_{X\subseteq D}d(X).
+\]
+Thus $q$ is the matching deficiency from two copies of each
+constrained vertex to distinct neighbors. Suppose that $K$ is
+bipartite with colors $A,B$ and put $t=|L(A)\cap L(B)|$.
+
+\begin{theorem}\label{main}
+Under \eqref{cut}, if $K$ is bipartite and either $q\le33$ or
+$t\le55$, a solution exists.
+\end{theorem}
+Restrict $D$ to the smallest maximizer of $d$. This preserves
+feasibility, the cuts and $q$ by \cite[Theorem 1]{reassign}. Each
+new terminal sees just one color at most, so $t$ cannot increase.
+From now on
+\begin{equation}\label{minimal}
+ d(D)=q,\qquad d(X)<q\quad(X\subsetneq D).
+\end{equation}
+Each color has at least $\lceil(4q-1)/3\rceil$ nonisolated vertices
+\cite[Section 3]{sixteen}. Since $\Gamma(A)\cap\Gamma(B)$ consists
+of exactly the shared terminals, writing $e(X)=-d(X)$ gives
+\[
+ q\ge34\quad\Longrightarrow\quad
+ t=q+e(A)+e(B)\ge34+2\eta(45)=56.
+\]
+In view of \cite[Theorem 1]{last} it suffices to handle $q=33$
+for arbitrary $t$.
+
+\section{Extending across a proper cut}\label{extension}
+The next argument explains the role of the terminal degree bound
+in an acyclic completion. In particular the bound is only needed
+before extending the solution.
+
+\begin{lemma}\label{extend}
+Assume \eqref{cut} and \eqref{minimal}. Let $W\subsetneq D$ satisfy $d(W)=q-1$
+and suppose there is an acyclic completion on $W$. Put
+\[
+ O=D\setminus W,\quad B_0=O\cap\Gamma(W),\quad I=W\setminus\Gamma(W).
+\]
+Suppose every vertex in $O$ chooses two distinct neighbors. All
+targets lie outside $\Gamma(W)$ and are used at most once, with
+one of the following exceptions allowed.
+\begin{enumerate}
+\item One choice goes to a terminal $z\in L(W)$. If $i\in I$
+sees $z$ and has just one neighbor in $O$, then $i$ has another
+terminal neighbor.
+\item One terminal $z\in L\setminus L(W)$ is chosen twice.
+\end{enumerate}
+Then there is a solution on $D$.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be the given acyclic completion. We first show that, unless
+we can already extend, every edge $wu$ of $F$ with $w\in W,u\in O$
+has $w\in I$ with $u$ its only neighbor in $O$.
+For $w\notin I$ this is \cite[Proposition 9]{prev}. For $w\in I$
+with a second neighbor in $O$, we adapt its proof. For $Y\subseteq O$,
+\[
+ |\Gamma(Y)\setminus\Gamma(W)|
+ =2|Y|+d(W)-d(W\cup Y)\ge2|Y|-\mathbf1_{Y=O}.
+\]
+Require two distinct fresh targets per outside vertex, except
+one at $u$, forbidding the choice $u\to w$. Hall's test holds.
+A proper set containing $u$ can afford to lose one target.
+The full set loses none because the other neighbor still sees $w$.
+Sets missing $u$ lose nothing.
+
+Protect $wu$. If some $v$ chose $w$, first replace the other edge
+at $w$ by $wv$ if necessary and protect $wv$ too. Indeed $v\ne u$,
+both have degree at most one in the original $F$, and after cutting
+the other edge, $uw$ is a whole path. For $v\in B_0$ let $r_v$
+count its choices into $I$. Require forest degree at least
+$r_v+\mathbf1_{v=u}$ at $v$. When short, take an absent choice
+$vi$ with $i\in I$. Cut at $i$ toward $v$ if on the same path,
+and cut either edge there otherwise. Insert and protect $vi$.
+The vertex $i$ is different from $w$ and has no other incoming
+choice, so no protected edge is lost. Each step protects a new
+edge and releases only a terminal of the problem on $W$. Thus
+all requirements can be met.
+
+Discard choices into $I$ and keep $2-\deg_F(v)$ remaining choices
+at $v\in B_0$, using the updated forest. All other outside
+vertices have two choices. We recall the rule for these directed
+edges from \cite[Theorem 1]{reassign}. No edge enters $B_0$.
+As indegrees are at most one, each weak component is an outward
+tree or a directed cycle with outward trees. On a cycle delete
+one arc, keeping a path even for a pair of opposite arcs.
+Keep the off-cycle choice at each end and drop those at internal
+vertices. In the trees, keep all specified choices at $B_0$.
+At every other constrained tree vertex keep one child edge
+if its parent edge was kept and two otherwise. The new paths
+meet the old forest in at most one vertex of positive degree
+per new component. This proves the claimed extension.
+
+\paragraph{The remaining returns.}
+We can now suppose every edge from $W$ to $O$ in the original
+$F$ goes from some $i\in I$ to its unique neighbor in $O$.
+Thus every used vertex of $B_0$ is on a separate path of the
+form $v,i,\ell$ with $\ell\in L$. Use the choices of the lemma.
+For each $v\in B_0$ increase its degree to $r_v$ if necessary,
+where $r_v$ again counts its choices in $I$. For each needed
+absent choice $vi$, the path at $i$ has two terminal ends in
+$L$, since any existing edge from $i$ into $O$ would go to $v$.
+Replace one terminal edge by $vi$. If $z\in L(W)$ is the
+exceptional terminal, drop the edge to $z$ whenever possible.
+No two roots of $B_0$ are joined. Every edge at a root still
+goes through an isolate to a distinct terminal.
+
+As before discard the returns and trim the remaining choices
+at the roots to the required degrees. Split off a new private
+terminal copy for each exceptional outside use of $z$. Apply the
+directed forest rule above. At any noncycle vertex outside
+$B_0$ reached by a retained parent edge, avoid the copy of $z$
+when choosing one child. On a directed cycle of length at least
+three choose the deleted arc so its two ends do not both have
+choices to $z$. This is possible since at most two vertices
+choose $z$. The rule without any exception already gives a solution.
+
+\paragraph{Identifying the copies.}
+A retained copy edge at a noncycle vertex outside $B_0$ lies
+in a tree whose top vertex has no retained parent edge, and
+that top vertex is the sender itself. Such a tree cannot meet
+another top vertex, a cycle path or the old forest. A retained
+copy edge from a cycle lies at an end of the retained cycle path.
+A root using a copy has at most one old edge, and no old path
+joins distinct roots. Consequently reidentifying copies can close
+a cycle only in the following two situations.
+\begin{enumerate}
+\item A root $u$ uses $z\in L(W)$ and the old path is $u,i,z$.
+By the choice of which edge to drop in the return step, $ui$
+was already present initially. Thus $u$ is the only neighbor of
+$i$ in $O$. Replace $iz$ by an edge to the other terminal
+$\ell$ supplied by the hypothesis. Indeed after removing $iz$
+from the triangle, its path has ends $i,z$. The terminal
+$\ell\in L(W)\setminus\{z\}$ has degree at most one elsewhere
+and lies off that path.
+\item Two vertices $a,b$ choose one another and the same fresh
+terminal $z$. Neither is in $B_0$, since both receive a choice.
+By \eqref{cut} on $\{a,b\}$, say $a$ has another neighbor
+$w\ne b,z$. It cannot be in $W$. If it is a terminal, its
+degree elsewhere is at most one. Cut $az$ and add $aw$.
+If $w\in O$, construct the forest off the triangle with a
+required private leaf at $w$. To see this is possible, no other
+outside choice enters $a,b$ or $z$. If $w\in B_0$, replace one
+of its two choices by the leaf \emph{before} handling returns.
+The initial degree at $w$ is at most one and at most one return
+remains, so the leaf can be kept. At a nonroot $w$ replace an
+off-cycle choice by the leaf. If on a directed cycle, make $w$
+an end of the retained path, and otherwise keep the leaf among
+its child edges. Replace the resulting leaf by the path $a,b,z$.
+\end{enumerate}
+In both cases all constrained degrees are two, as required.
+\end{proof}
+
+\section{The two assignments}
+We recall the notation and bounds from \cite{sixteen,twenty,prev,last}.
+Give each constrained sender two distinct ordinary choices of
+neighbors. A receiver may be used once per color. Thus only a
+terminal can be repeated. A second, auxiliary assignment also
+asks for two distinct choices per sender, with some choices
+missing. Its receiver capacities are two in $D$, one in $L$,
+and zero at repeated terminals.
+
+For ordinary sender sets $U\subseteq A,V\subseteq B$ and auxiliary
+senders $S\subseteq D$, put $T=(U,V,S)$, $W=U\cup V$,
+$\joint=L(U)\cap L(V)$ and $n_y=|N(\{y\})\cap S|$. Define
+\[
+ \Delta(T)=2|S|-\sum_{y\in D}\min(2,n_y)-e(U)-e(V)
+          -|L(S)\setminus\joint|,\qquad M=\max_T\Delta(T).
+\]
+Use the smallest maximizing triple, which exists by supermodularity.
+The integral flow in \cite[Section 2]{sixteen} gives both assignments
+with exactly $M$ missing auxiliary choices. The cut is tight. All
+missing choices are in $S$, and each receiver attains its individual
+bound from the indicated senders. In particular each constrained
+receiver seeing $W$ has its ordinary user in $W$. A terminal seeing
+$W$ receives from the triple one unit per ordinary color seeing it,
+plus one if it sees $S$ and only one such color.
+
+\begin{proposition}\label{use}
+If $S\subseteq W$, $d(W)=q-1$ and there is an acyclic completion
+on $W$, there is a solution on $D$.
+\end{proposition}
+\begin{proof}
+Fix the auxiliary choices. We may take exactly $q$ ordinary
+repetitions as in \cite[Section 4]{nine}. Start with a maximum
+matching to receivers of capacity one and allow a second use
+only at terminals avoided by the auxiliary choices, keeping one
+slot per color. A full assignment exists, and the $q$ augmentations
+each add at most one repetition. Tightness still holds.
+
+At least $d(W)$ repetitions have both users in $W$. No outside
+choice enters $\Gamma(W)\cap D$. An outside choice at a terminal
+$z$ seen by $W$ forces a repetition with a user in $W$. Indeed,
+if $z$ sees $S$ or both ordinary colors of $W$, both slots are
+full from the triple. Otherwise its one ordinary slot of the
+color seeing it is full from $W$. Hence the choices on $O$ have
+at most one exception as in Lemma~\ref{extend}.
+
+In the crossing case $z$ sees no vertex of $S$. If $i\in I$
+sees $z$ and has only one neighbor in $O$, then $i\notin S$.
+It has two auxiliary choices avoiding $z$. Since $i$ is isolated
+in $K[W]$, one of these must be another terminal. This verifies
+the last condition of Lemma~\ref{extend}.
+\end{proof}
+
+\paragraph{Parameters.}
+Let $H=\{y\in D:n_y\ge3\}$ be the heavy vertices and
+$E=D\setminus H$ the light ones. We have $S\subseteq E$ and
+each member of $S$ has at most one light neighbor
+\cite[Lemma 4]{sixteen}. Write
+\[
+ \begin{gathered}
+ d=d(W),\quad h=|H|,\quad k=|H\cap A|,\quad m=h-k,\quad
+ a=|U|,\quad b=|V|,\quad c=c(K[S]),\\
+ r=k-|H\cap U|,\qquad s=m-|H\cap V|.
+ \end{gathered}
+\]
+Suppose for a contradiction that there is a failure with $q=33$.
+Then $M\ge2$ by \cite[Lemma 1]{sixteen}, and $31\le d\le33$
+by \cite[Corollary 6]{last}. Equality $d=33$ means $W=D$.
+
+\paragraph{Numerical bounds.}
+We use the same necessary tests as \cite[Sections 2 and 5]{last}.
+To specify the calculation, take $\delta=2$ for $M=2$, or test
+$M\ge\delta$ for $\delta=3,4,5$ separately. Put
+\[
+ D_0=d-h-\delta-\eta(c),\quad
+ D^*=\begin{cases}0&M=2,\\D_0&M\ge3,\end{cases}
+ \qquad x=\max(a-k,c-D^*),\qquad y=\max(b-m,c-D^*).
+\]
+We have $D_0\ge0$. For $X=U,V$ put
+$Y_X=(S\cup X)\setminus H$, $c_X=c(K[Y_X])$.
+Then $c_U\ge x,c_V\ge y$. Split the budget
+\[
+ u+v=h-\delta-2(r+s)-\eta(x)-\eta(y)
+\]
+into nonnegative integers. Each allowance covers the increase
+in $\eta$ to the actual component count, the neighborhood slack
+$b_X$ of \cite[Section 3]{twenty}, and the number $g_X$ of
+members of $S$ seeing $X$ but no light vertex in $X$. If
+$S\nsubseteq W$ at least one unit of the total budget is unspent.
+Any $j>0$ heavy vertices in $U$ together see at least
+\[
+ F(j)=\begin{cases}
+ \max(2j+1,3j+\eta(x+j)-\eta(x)-u),&M=2,\\
+ \max(3,3j-2u+\eta(x+j-u)-\eta(x)),&M\ge3
+ \end{cases}
+\]
+members of $S$, taking just $3$ in the second line if $x+j<u$.
+Define $G(j)$ using $(y,v)$ instead and put $F(0)=G(0)=0$.
+
+The accompanying script uses \texttt{cuts} from \cite{prev}, orienting
+with $k\le m$ as in \cite{last}. It retains multiplicities. The raw
+counts are
+\[
+\begin{array}{c|rrrr}
+ d&M=2&M\ge3&M\ge4&M\ge5\\ \hline
+ 31&189&25&0&0\\
+ 32&238&6&1&0\\
+ 33&341&24&0&0
+\end{array}
+\]
+The columns overlap for larger deficits. The computation checks
+integer inequalities only. Run
+\texttt{python3 toughness/check\_thirty\_three.py} from the repository root.
+
+\section{Constructing the forest on the cut}
+We use two results from \cite[Section 2]{one}. On $E\cap W$ an
+acyclic completion exists if one color outside $S$ has at most
+three vertices, or if a matching of edges each incident with a
+leaf misses at most one vertex of one color. Here all degrees and
+edges in these two tests refer to $K[E\cap W]$. For the second
+test, a maximum matching retaining the leaf edges extends to a
+completion with alternating cycles only. Such a cycle would need
+two missed vertices of each color.
+
+To insert $H\cap W$ it suffices to reserve three distinct neighbors
+in $S\cap W$ for each of its members, disjoint across members.
+Pairs may be used for some members provided all the vertices in
+two-element reservations lie in separate components of $K[E\cap W]$.
+Indeed delete the provisional terminal edges, preserve the end
+occurrences previously matched to $H\cap W$ as compulsory ends,
+and apply the reservation lemma of \cite{one}. Each unused end
+still has its original distinct terminal. This gives an acyclic
+completion on $W$. When $S\subseteq W$ and $d\ge32$ this suffices
+by Proposition~\ref{use} or $W=D$.
+
+\subsection{At least three missing choices}
+For $d=31$ the argument of \cite[Section 4]{last} applies without
+change. To clarify the dependence on $q$, all rows there have
+$h=19$ or $20$. The decomposition at equality in that proof is
+local. In the balanced cases with $h=19$ it instead solves the
+problem on $W$ separately. Every subset of this proper $W$ has
+deficiency at most $32$ by \eqref{minimal}, so \cite[Theorem 1]{last}
+supplies that solution here. All external receivers of $W$ in
+those cases are joint terminals, unavailable to the outside
+assignments, and the two forests are disjoint.
+
+For $d=32$ we have $h=20$, $k=m=10$, $r=s=u=0$, $a=43$,
+$x=c=33$, $F(10)=33$ and $G(10)\ge31$. Either $v=0$ or
+$v=1$ with $b=43$ and $y=33$. We claim $S\subseteq W$.
+Otherwise strictness forces $v=1$ with both actual allowances
+zero. Then $g_U=g_V=0$ and the bounds with zero allowances give
+$33$ neighbors on both sides. Since $c=33$ and $K[S]$ consists
+of edges and isolates, these are $33$ edges. Each end sees a
+heavy vertex in $W$ and hence has its light partner in $W$,
+proving the claim.
+
+At most two light vertices in $U$ lie outside $S$, giving the
+light completion. Hall's theorem gives triples on both sides
+if $v=0$. If $v=1$, use triples for the first side and pairs
+for the second since $G(j)\ge2j$. All $33$ light vertices in
+$V$ belong to $S$ and have light degree at most one. Therefore
+no two members of $S\cap U$ lie in the same light component,
+as required for the pairs.
+
+For $d=33$ we have $M=3$, $h=21$, $k=10$, $r=s=u=v=0$.
+The bound $a-k-G(11)\le1$ leaves at most one light vertex of
+$A$ outside $S$. Both sides admit triples. This gives a solution.
+
+\subsection{Two missing choices}
+Here $S\subseteq W$. We use the structural conclusions of
+\cite[Section 5]{last}. Every $x\in S$ has a unique light neighbor
+$l(x)$, distinct for distinct $x$. These edges form a matching
+of size $c$ after duplicates are removed. Every nonempty subset
+of $j$ heavy vertices sees at least $2j+1$ members of $S$.
+The light mates of members of $S$ seeing a heavy vertex of $W$
+are in $W$.
+
+Let $i_A,i_B$ count the isolates of $K[S]$ of the two colors,
+and $p=c-i_A-i_B$ its edges. The exact side identities give
+\begin{align*}
+ e(U)&=c-i_A-3k+2r+\eta(x)+u,\\
+ e(V)&=c-i_B-3m+2s+\eta(y)+v .
+\end{align*}
+Test $e(U)\ge\eta(a)$, $e(V)\ge\eta(b)$ and
+\[
+ F(k-r)\le c-i_A\le b-m+s,\qquad
+ G(m-s)\le c-i_B\le a-k+r .
+\]
+When $r=s=0$ use the block test of \cite[Section 6]{prev}.
+A block is a maximal nonempty deletion from $T$ lowering $\Delta$
+by one, treating ordinary and auxiliary copies separately.
+The test enumerates heavy counts, edges of $K[S]$ and isolates
+per block. It checks the neighborhood inequalities on each
+block and its complement and the deficit-one bounds on the
+complement. Disjoint blocks must cover all heavy ordinary
+senders. At $W=D$ we also require both colors to have a light
+vertex outside the matching by \cite[Theorem 7]{prev}.
+
+Let $r_A,r_B$ count isolates of $K[S]$ whose mates are outside
+$W$, by color of the isolate. Test
+\[
+ r_A\le\min(i_A,c-i_B-G(m-s)),\qquad
+ r_B\le\min(i_B,c-i_A-F(k-r)).
+\]
+Both vanish at $W=D$. The light vertices of $W$ outside the
+original matching number
+\[
+ E_A=a-k+r-c+r_B,\qquad E_B=b-m+s-c+r_A .
+\]
+These are nonnegative. Use $c_U=c+E_A$, $c_V=c+E_B$ to test
+$\eta(c_U)\le\eta(x)+u$ and $\eta(c_V)\le\eta(y)+v$.
+For $d=31$ restrict to $h=19$ by \cite[Corollary 6]{last}.
+The resulting counts include all allowed choices of $r_A,r_B$.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$(h,c)$ & $d=31$ & $d=32$ & $d=33$\\
+\midrule
+$(19,32)$ & 1 & 0 & 0\\
+$(19,33)$ & 33 & 9 & 0\\
+$(20,33)$ & 0 & 7 & 0\\
+$(20,34)$ & 0 & 70 & 11\\
+$(20,35)$ & 0 & 107 & 0\\
+$(20,36)$ & 0 & 103 & 14\\
+$(20,37)$ & 0 & 91 & 0\\
+$(21,33)$ & 0 & 4 & 0\\
+$(21,35)$ & 0 & 4 & 0\\
+$(21,36)$ & 0 & 87 & 17\\
+$(21,37)$ & 0 & 226 & 0\\
+$(22,36)$ & 0 & 0 & 5\\
+$(22,37)$ & 0 & 0 & 15\\
+\midrule
+Total & 34 & 708 & 62\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A gap of two.}
+For $d=31$ the $34$ rows all have $H\subseteq W$. Exactly two
+blocks cover the heavy vertices, missing at most one component
+of $K[S]$. If one is missed, the two blocks use isolates of
+opposite colors, one color per block. The script checks this
+for every compatible pair of block counts. After possibly
+interchanging colors, $E_A=u=0$ and $x=c$, so $b_U=0$.
+Either $c=33$ or $c=32$ with $E_B=i_B=0$ as well.
+These are precisely the hypotheses of \cite[Proposition 3]{last},
+which requires $q-d\ge3$ in a failure. Here $q-d=2$.
+
+\paragraph{A gap of zero or one.}
+When $d=32,33$, every remaining row satisfies at least one of
+\begin{align*}
+ \min(E_A+r_A,E_B+r_B)&\le1,\\
+ \min(E_A+i_B-r_B,E_B+i_A-r_A)&\le3 .
+\end{align*}
+The first line counts the vertices missed in each color when the
+matching is restricted to $W$. The second counts the light
+vertices outside $S$ in each color of $W$. Thus the light
+completion exists. On the first side $r=0$ and $F(j)\ge3j$
+throughout, so reserve triples. On the second side use triples
+if $s=0$ and $G(j)\ge3j$ throughout. This works in $697$ rows
+at $d=32$ and $59$ at $d=33$.
+
+In the other $11$ and $3$ rows respectively, $i_A\le2$. Exclude
+one isolate of $K[S]$ in $A$ if any exists. Every $j>0$ heavy
+vertices of $V$ still see at least $2j$ available members of
+$S\cap A$. Reserve pairs by Hall's theorem. At most one reserved
+vertex is an isolate of $K[S]$. Each other one lies on an
+edge of $K[S]$ that is an entire component of $K[E\cap W]$.
+These components are distinct since the reserved vertices have
+one color. This verifies the separation needed for insertion.
+Only heavy vertices in $W$ have to be inserted, even when $s=1$.
+We have an acyclic completion on $W$ in all cases. Applying
+Proposition~\ref{use} for $d=32$ and taking $W=D$ for $d=33$
+finishes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\section{Opening cycles of reserved edges}\label{long}
+We give a second argument independent of the bounds on $q,t$.
+Return to any bipartite $K$ satisfying \eqref{cut}. By
+\cite[Section 6]{thirty} the following allocation exists.
+Each $a\in A$ chooses two neighbors in $B\cup L$, all choices
+distinct across $A$. Each $b\in B$ reserves three slots at
+neighbors in $A\cup L$. Every $a$ and every terminal has two
+slots, with one slot already taken at each terminal chosen
+by $A$. Two reservations of one sender may be at the same vertex.
+
+Write $R_b$ for the slots reserved by $b$ at $A$. Draw the
+multigraph of just the internal reservations of vertices with
+$|R_b|=2$, including both edges when the slots are at the
+same vertex. It has maximum degree two. A cycle of length two
+will be called a doubled edge.
+
+\begin{theorem}\label{longcycles}
+Suppose an allocation as above has the following property.
+On every doubled edge $ab$, $a\in A$, both choices of $a$ are
+terminals. Then there is a solution. In particular it suffices
+that there are no doubled edges. There is no restriction on
+the number or lengths of the other cycles, or on how their
+terminals are shared.
+\end{theorem}
+\begin{proof}
+Identify the slots at each $a$ with its two end occurrences,
+and label them by its two choices, in either order. The
+occurrences labeled in $B$ are compulsory. They are matched
+into $B$ by their labels. Write $p_b$ for the occurrence matched
+to $b$, if any. As in \cite[Lemma 2]{one}, draw $b\to g$ if
+$p_b\in R_g$ and $g\ne b$. On each directed cycle transfer each
+matched occurrence to the successor, now its own reservation
+owner. This preserves the set of compulsory occurrences and
+their matching to adjacent vertices, removing the cycle.
+Process the vertices in an order in which $g$ precedes $b$
+on every remaining arrow $b\to g$.
+
+Start with all the two-slot joins drawn provisionally, even
+those forming cycles. At each step the only cycles allowed
+are untouched original cycles, possibly with some joins
+already declared final. Remove the current provisional join
+if present. Every occurrence of $R_b$ is available. Indeed a
+previous vertex could take only its own reservations or a
+matched occurrence outside all reservations or reserved at
+an earlier vertex. Also $p_b$, if still needed, is available.
+A compulsory occurrence is needed until it has been used by
+a final edge. The order ensures that $p_b$ cannot belong to
+a later provisional join.
+
+\paragraph{Joins off the cycles.}
+For three internal slots use an outstanding $p_b$ first if
+there is one, and otherwise any reserved occurrence. Of the at
+least two remaining reserved occurrences at most one is on the
+same path as the first. Use one on another path. For a two-slot
+join off a cycle, restore the join unless an outstanding $p_b$
+lies outside $R_b$. In that case use $p_b$ and one reserved end
+on another path, possible since removing the join separated
+the two ends. With at most one internal slot use just an
+outstanding $p_b$ if present, and otherwise use the reserved
+occurrence if present. These rules cannot touch a remaining
+cycle, whose occurrences are all occupied.
+
+\paragraph{Joins on a cycle.}
+If an outstanding $p_b$ lies outside $R_b$, use it with either
+reserved end. Indeed removing $b$ left a path with the two
+reserved ends, so $p_b$ is off that path. This destroys the
+cycle. Otherwise restore the join, unless $b$ is the last
+vertex of $B$ on this cycle to be processed. In that last
+case keep just one of the two edges, retaining $p_b$ if
+it is in $R_b$. Write $a$ for the vertex where the other
+edge was omitted. The released occurrence cannot have been
+needed by an earlier vertex, by the order. It may still be
+used by a later one. Mark the resulting path from $b$ to $a$.
+
+At the end all compulsory occurrences are used. The internal
+graph is a linear forest, and each marked path is intact,
+possibly extended at $a$. The vertex $b$ at its other end
+still has degree one.
+
+\paragraph{Finishing the marked paths.}
+First attach every unused occurrence at $A$ to its own terminal,
+except on marked paths from doubled edges. These attachments
+extend paths to distinct new vertices.
+For a marked path from a doubled edge, both choices of $a$
+are terminals. No later vertex could have used its released
+occurrence, so $b,a$ is a whole component. Attach each such
+$b$ to its single reserved terminal. Each new edge extends
+a path by a separate pair $b,a$, even if two such $b$ use
+the same terminal. At each resulting end $a$ choose one of
+its two terminal slots off its current path. At most one
+can be on the path, as only its opposite end could offer
+a slot. Interchanging the two labels at $a$ affects no
+compulsory occurrence.
+
+For each other marked path, let $b'$ be the other neighbor
+of $a$ on the original cycle. Thus $b'\ne b$. We may keep
+the path as it is, or replace $ab'$ by $ab$. The latter
+switch traverses the same vertices from $a$ to $b'$ instead
+of from $a$ to $b$. It leaves every attachment outside the
+segment unchanged. In particular we use exactly the same
+occurrences at $A$, assigning the occurrence formerly used
+by $b'$ at $a$ to $b$. The matching was only used to ensure
+coverage of the compulsory occurrences.
+
+We may therefore finish with the reserved terminal slot of
+either $b$ or $b'$. Neither has been spent, and at most one
+is on the current path. Indeed one end is in $B$ and a
+terminal at the opposite end would have just one unoccupied
+slot. Use an off-path slot, switching if necessary. This
+argument applies successively even if other segments have
+become part of the same path.
+
+Every remaining degree-one vertex of $B$ has at least two
+reserved terminal slots. An isolated one has three, so give
+it any one first. At each end use a slot off its current
+path by the same argument. All edges are now simple and every
+constrained degree is two.
+\end{proof}
+
+\subsection{A cut test for the allocation}
+Fix $A_0\subseteq A$ and require both choices of every vertex
+of $A_0$ to be terminals. For $X\subseteq B$, write
+$n(X)=|\Gamma(X)\cap A|$ and let $s(X)$ count the vertices
+of $A\setminus A_0$ having exactly one neighbor in $X$,
+where that neighbor has at least one terminal neighbor. For
+$Y\subseteq A$ put
+\[
+ r(X,Y)=|\Gamma(Y\setminus A_0)\cap B|+|L(Y)\setminus L(X)|.
+\]
+\begin{corollary}\label{flow}
+If for every $X\subseteq B$, $Y\subseteq A$ we have
+\begin{equation}\label{simplecut}
+ 2n(X)-s(X)+2|L(X)|+r(X,Y)\ \ge\ 3|X|+2|Y|,
+\end{equation}
+there is a solution.
+\end{corollary}
+\begin{proof}
+Use the flow of \cite[Section 6]{thirty}. Send two units from
+each $a$ to neighboring receivers in $B$ of capacity one or
+to neighboring terminals through a gate of capacity one per
+terminal shared by all of $A$. Remove the arcs from $A_0$ to
+$B$. Each $b$ sends three units directly to its neighboring
+receivers in $A\cup L$, of capacity two, with the terminal
+capacity shared with the gate. Limit an arc $b\to a$ to one
+unit if $L(\{b\})\ne\varnothing$ and $a\notin A_0$.
+
+For senders $X,Y$ on the source side of a cut, the minimum
+charge at each receiver in $A$ is its capacity or the total
+capacity of entering arcs from $X$, whichever is smaller.
+This gives $2n(X)-s(X)$. Terminals seen from $X$ cost two
+each, and the remaining receivers and gates cost $r(X,Y)$.
+Hence \eqref{simplecut} is the exact test for this flow.
+An integral flow gives the desired allocation. A vertex of
+$B$ without terminal neighbors necessarily has three internal
+slots, so it cannot be on a doubled edge as defined here.
+Apply Theorem~\ref{longcycles}.
+\end{proof}
+
+\paragraph{The flow test can fail for every $A_0$.}
+Let $k\ge3$, put $j=\eta(k)$, and take $k$ disjoint paths
+$y_i,b_i,z_i$ with centers in $B$. Give the centers and
+all the $y_i$ a common set of $j$ terminals. In $K$ attach
+one leaf $d_i$ to $y_i$ and three leaves $e_{i1},e_{i2},e_{i3}$
+to $z_i$. Give each of these $4k$ leaves three private
+terminals. These graphs satisfy \eqref{cut}.
+
+Indeed, begin with centers indexed by $I$ and vertices $y_i$
+indexed by $J$. There are $c=|I\cup J|$ components. When
+$c>0$ the number of external neighbors is
+\[
+ |I|+|I\mathbin{\triangle}J|+|J|+j=2c+j\ge 2c+\eta(c).
+\]
+Add selected $z_i$ next, then selected leaves. Each vertex
+has at least three new neighbors. If its parent is present
+it costs one neighbor without increasing $c$. Otherwise it
+adds one component without losing a neighbor.
+
+No $z_i$ can be in $A_0$ since it has no terminal neighbor.
+Take $X=\{b_1,\ldots,b_k\}$ and $Y=\{y_1,\ldots,y_k\}$,
+and put $w=|Y\cap A_0|$. Then $n(X)=2k$, $s(X)=2k-w$,
+$r(X,Y)=2k-2w$. The left side of \eqref{simplecut} is
+$4k+2j-w<5k$. This rules out every $A_0$ for this orientation.
+
+Nevertheless Theorem~\ref{longcycles} applies. Let each $y_i$
+choose $b_i,d_i$, each $z_i$ choose $e_{i1},e_{i2}$, and
+each leaf reserve a slot at each of its three private terminals.
+Let $b_i$ reserve one slot at $y_i$ and two at $z_i$. All centers
+have three internal slots, so these repeated reservations never
+enter the provisional multigraph. The loss in the flow test
+comes from restricting an arc before one knows whether its
+sender actually uses a terminal.
+
+\subsection{Where doubled edges can still occur}
+The allocation can itself be improved before constructing the
+forest. We do not impose unit arc capacities in this argument.
+
+\begin{theorem}\label{four}
+Choose any family of disjoint pairs among vertices of $B$ having
+at least two neighbors in $A$. There is an allocation giving
+four slots to \emph{every} vertex of $B$ with at most one
+neighbor in $A$ and to at least one vertex in each chosen pair.
+All other vertices of $B$ receive three slots.
+\end{theorem}
+\begin{proof}
+Use the unrestricted flow of \cite[Section 6]{thirty} with
+three units at each $b$, a fourth at the specified vertices of
+internal degree at most one, and one unit for each pair that can
+go to either member. For $X\subseteq B$ and $Y\subseteq A$, write
+\[
+ x=|X|,\quad y=|Y|,\quad n=|\Gamma(X)\cap A|,\quad
+ l=|L(X)|,\quad r=|\Gamma(Y)\setminus L(X)|.
+\]
+The slack before the extra units is $D_*=2n+2l+r-3x-2y$.
+A pair charges one unit exactly when both members are in $X$,
+by minimizing over the side of the cut containing its supply node.
+We will prove
+\begin{equation}\label{localfour}
+ D_*\ \ge\ x-\lceil R/2\rceil,\qquad
+ R=|\{b\in X:|N(\{b\})\cap Y|\ge2\}|.
+\end{equation}
+Indeed if $h$ members of $X$ have at least two neighbors in
+all of $A$, the extra demand is at most
+$x-h+\lfloor h/2\rfloor\le x-\lceil R/2\rceil$.
+
+Put $m=|Y\cap\Gamma(X)|$, $z=|X\cap\Gamma(Y)|$ and $T=z-R$.
+The first independent set $X\cup(Y\setminus\Gamma(X))$ has
+$x+y-m$ components and at most $n+l+r-z$ external neighbors.
+For the second test take $Y$ together with \emph{all} vertices of
+$X$ having at most one neighbor in $Y$. The $T$ vertices having
+one such neighbor are leaves, so the component count is
+$y+x-z$. There are at most $n+l+r-m-T$ external neighbors,
+since those $T$ leaves are inside the set. Adding
+$n+l\ge 2x+\eta(x)$ to each cut gives
+\begin{align*}
+ D_*&\ge x-2m+z+2\eta(x),\\
+ D_*&\ge x-2z+m+T+\eta(x)+\eta(y+x-z).
+\end{align*}
+If $y<R$, the first line with $m\le y$, $z\ge R$ gives
+$D_*\ge x-R+2\eta(x)\ge x-R/2-1/2$.
+If $y\ge R$, take one third of the first line and two thirds
+of the second. Since $x-T\ge R$, this gives
+\begin{align*}
+ D_*&\ge x-R+\frac{4\eta(x)+2\eta(y+x-z)-T}{3}\\
+ &\ge x-R+\frac{x-T}{3}+\frac{y+x-z}{6}-\frac12
+ \ \ge\ x-\frac R2-\frac12.
+\end{align*}
+Integrality gives \eqref{localfour} in both cases. All cuts
+therefore pass and an integral flow gives the allocation.
+\end{proof}
+
+Trim each four to three internal slots if possible, and
+otherwise keep at least two terminal slots. None of these
+vertices now enters the provisional multigraph. Thus we can
+assume every remaining doubled edge $ab$ has another possible
+internal neighbor for $b$, and no prescribed pair contains
+two such senders. The additional neighbor need not have a
+free slot in this allocation.
+
+\begin{theorem}\label{component}
+As an alternative to the prescribed pairs in Theorem~\ref{four},
+specify any set $P\subseteq B$ whose distinct members are at
+distance at least six in $K$, counting infinite distances.
+We may simultaneously give all of $P$ a fourth slot and still
+give a fourth to every vertex of $B$ of internal degree at
+most one.
+\end{theorem}
+\begin{proof}
+Use the same flow, with the extra units now fixed. For each
+component of $K[X\cup Y]$ use local counts
+$x_i,y_i,m_i,z_i,R_i,T_i$ as in Theorem~\ref{four}. Let $p_i$
+count the members of $P$ among the $R_i$ vertices with at
+least two neighbors in $Y$. The members of $X$ not receiving
+a fourth slot include at least $w_i=R_i-p_i$ vertices in
+component $i$. It suffices to show $D_*\ge x-\sum_i w_i$.
+
+In each component independently use either of the two test
+sets in the proof of Theorem~\ref{four}. Take their union
+and apply \eqref{cut} just once, counting all terminal
+neighbors together. In particular $n+l+r$ bounds the
+neighborhood before subtracting the exclusions $z_i$ for
+the first choice or $m_i+T_i$ for the second. Add the test
+on $X$ as before. Using $\eta(j)\ge(j-1)/4$ twice gives
+\[
+ D_*\ge x-\tfrac12+\sum_i\max\{\alpha_i,\beta_i\},
+\]
+where, suppressing the component subscript,
+\[
+ \alpha=z-2m+\frac{2x+y-m}{4},\qquad
+ \beta=m-z-R+\frac{2x+y-z}{4}.
+\]
+We claim $\max(\alpha,\beta)+w\ge0$ in each component.
+For $R=0$ a component with an edge has $m=y=1$ and $z=x$,
+since every vertex on the $X$ side has degree one.
+Then $\alpha=3x/2-2$ and $\beta=5/4-3x/4$, which suffice.
+For isolated vertices the claim is immediate.
+
+For $R\ge1$ we have $m\ge2$, $x\ge z$, $y\ge m$. Hence
+\[
+ \alpha+w\ge 3z/2-2m+R-p,\qquad
+ \beta+w\ge 5m/4-3z/4-p.
+\]
+The $p$ vertices have disjoint neighborhoods in $Y$, so
+$2p\le m$. If $z\le m$ the second bound is nonnegative.
+If $z>m$ and $R\ge 2p$, the sum of the bounds is positive.
+For $p\ge2$ this last condition always holds. From each of the
+$p$ vertices take a shortest path in the component to another
+one. The vertex two steps along that path is counted by $R$
+because it has two neighbors on the path in $Y$. It is not
+in $P$, and different starts give distinct such vertices by
+the distance assumption. Thus $R\ge2p$.
+
+The only case left is $p=R=1$. If both lower bounds were
+negative, then $3z/4<m<(3z+4)/5$, forcing $z\le5$.
+For $z=1,2,3,4,5$ these strict intervals contain no integer
+$m\ge2$.
+This proves the claim. The total loss of $1/2$ disappears
+by integrality, proving the required cut bound.
+\end{proof}
+
+\begin{corollary}
+Suppose the vertices of $B$ with both a terminal neighbor
+and at least two neighbors in $A$ are pairwise at distance
+at least six in $K$. Then a solution exists, with arbitrary
+terminal sharing.
+\end{corollary}
+\begin{proof}
+Specify these vertices in Theorem~\ref{component} and trim
+the fourth slots as above. Every vertex left with only three
+original slots has no terminal neighbor, so uses three internal
+slots. There are no two-slot joins. Apply Theorem~\ref{longcycles}.
+\end{proof}
+
+\section{Sharpness of the distance condition for fourth slots}
+Distance four cannot replace distance six in
+Theorem~\ref{component}. We give a family where all required
+fourth slots together exceed the available capacity even
+though the endpoint problem has an elementary solution.
+
+\begin{proposition}
+For each positive integer $h$ there is a bipartite constrained
+graph satisfying \eqref{cut} and a set $P\subset B$ at pairwise
+distance four for which the fourth-slot demands of
+Theorem~\ref{component} exceed capacity by $2h$.
+\end{proposition}
+\begin{proof}
+Take $12h$ disjoint paths
+\[
+ t_i,\ u_i,\ p_i,\ v_i
+ \qquad(u_i,v_i\in A,\quad t_i,p_i\in B)
+\]
+and add $4h$ vertices $C$ to $B$, each adjacent to all of $A$.
+Give all constrained vertices the same $39h$ terminals.
+The set $P=\{p_i\}$ has pairwise distances four, since its
+members have disjoint neighborhoods in $A$ and any two of
+these neighborhoods are joined through $C$.
+
+We check \eqref{cut} for a nonempty set $Z\subseteq D$.
+If $Z\subseteq B$ and meets $C$, it sees all $24h$ vertices
+of $A$ and all $39h$ terminals, enough for $28h$ components.
+If $Z\subseteq B$ misses $C$, it sees at least $|Z|$ vertices
+in $A$ by the disjoint edges $t_iu_i,p_iv_i$. The $39h$
+terminals suffice for the balance since $|Z|\le24h$.
+If $Z$ meets both $A$ and $C$, all its vertices in these
+sets are in a single component. All selected $p_i$ with
+a selected neighbor are in it as well. In a row with neither
+$u_i$ nor $v_i$ selected, however, both $p_i$ and $t_i$
+could be isolated. Let $f$ count these rows. There are at
+most $1+12h+f$ components, and all $2f$ omitted row vertices
+of $A$ see $C$. Thus even $39h+2f$ neighbors suffice since
+$9(1+12h+f)/4\le39h+2f$ for $0\le f\le12h$.
+
+Finally suppose $Z$ meets $A$ but misses $C$. In row $i$
+let $c_i$ be its component count and $n_i$ its external
+neighborhood size within the row. Then
+$9c_i/4-n_i\le7/2$. Indeed $c_i\le2$ and two components
+require at least one omitted neighbor. The sum is at most
+$42h$, covered by the $39h$ terminals and all $4h$ members
+of $C$. This proves the cuts.
+
+Now every $t_i$ has internal degree one. Giving a fourth
+slot both to these vertices and to $P$ requires
+\[
+ 2|A|+3|B|+24h=156h
+ \quad\text{units, but}\quad
+ 2|A|+|B|+2|L|=154h
+ \quad\text{are available}.
+\]
+On the other hand the original rows and the $4h$ singleton
+vertices in $C$ form $16h$ paths. Attach their ends to $32h$
+distinct terminals to obtain a solution.
+\end{proof}
+
+\section{Scope}
+Theorem~\ref{main} includes deficiency $33$ with $55$ shared
+terminals. Any bipartite failure must have $q\ge34$ and $t\ge56$.
+Proposition~\ref{use} has no numerical restriction on $q$, but
+it requires an acyclic completion on the cut. With more than
+one exceptional terminal, identifying the split copies can
+also close a cycle running through several outside paths.
+Theorem~\ref{longcycles} reduces a different approach to the
+case of doubled edges whose $A$ endpoint chose at least one
+vertex of $B$. An arbitrary allocation need not permit the
+last step. For example, let $a$ choose $b,t$ and let $b$
+reserve twice at $a$ and once at $t$. The two required
+terminal attachments would close a triangle. Giving $b$ an
+additional neighbor $s$ in $L$ makes the cuts valid and
+allows a different allocation, as in \cite[Section 6]{thirty}.
+The unrestricted path-cover inequality remains open.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{reassign}\repo{reassignment}{Simultaneous terminal reassignment in the $9/4$ conjecture.}
+\bibitem{sixteen}\repo{sixteen}{A second use of a protected terminal in the $9/4$ conjecture.}
+\bibitem{twenty}\repo{twenty}{Neighborhood bounds for deletion blocks in the $9/4$ conjecture.}
+\bibitem{prev}\repo{twenty_three}{Two missing choices and the parity of blocks in the $9/4$ conjecture.}
+\bibitem{nine}\repo{twenty_nine}{Outside pairs and proper cuts in the $9/4$ conjecture.}
+\bibitem{thirty}\repo{thirty}{Separating the two assignments in the $9/4$ conjecture.}
+\bibitem{one}\repo{thirty_one}{Deficiency thirty-one in the $9/4$ conjecture.}
+\bibitem{last}\repo{thirty_two}{Deficiency thirty-two in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
