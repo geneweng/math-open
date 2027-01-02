@@ -1,0 +1,1285 @@
+% Compile from the repository root until cross-references stabilize.
+% pdflatex -output-directory=output/pdf -jobname=toughness_forty_two toughness/forty_two.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18394E}
+\definecolor{teal}{HTML}{006C6A}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Deficiency forty-two in the 9/4 conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Deficiency 42}
+\fancyhead[R]{\small\color{ink}The $9/4$ conjecture}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}[2]{\href{https://github.com/geneweng/math-open/blob/e5eea6b/toughness/#1.tex}{#2}}
+\newcommand{\joint}{\mathcal J}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Deficiency forty-two\par}
+\smallskip
+{\large Seventy shared terminals in the $9/4$ conjecture\par}
+\end{center}
+\begin{abstract}
+We prove the bipartite endpoint form of the $9/4$ path-cover
+conjecture with at most 70 shared terminals. The new case is
+matching deficiency 42 with exactly 70 shared terminals. At arbitrary deficiency, we give a sufficient condition for
+prescribing leaf edges and private terminal edges simultaneously.
+In six remaining configurations, adding one sender to a cut forces an edge to the unique
+private terminal of its color. Prescribing that edge
+prevents an unwanted connection between two paths.
+For proper subsets we change an outside matching at a fifth
+repetition and prove a simultaneous avoidance result for six
+private repetitions. The general conjecture remains open.
+\end{abstract}
+
+\section{The endpoint problem}
+For a finite nonempty simple graph $J$, let $p(J)$ be the minimum
+number of paths in a spanning linear forest, counting singletons.
+Write $c$ for component count, with $c(\varnothing)=0$. The conjecture is
+\[
+ \max_{X\subseteq V(J)}\{9c(J-X)-4|X|\}\ge4p(J)+1.
+\]
+We use the equivalent universal endpoint formulation \cite{capacity}.
+Partition $V(G)=D\mathbin{\dot\cup}L$ into constrained vertices and
+terminals. Ignore edges inside $L$. Write $K=G[D]$, let $N(Y)$
+denote the external neighborhood in $G$, and set
+$\Gamma(Y)=\bigcup_{y\in Y}N(\{y\})$, $L(Y)=L\cap\Gamma(Y)$.
+Assume
+\begin{equation}\label{cut}
+ |N(Y)|\ge 2c(K[Y])+\eta(c(K[Y]))\qquad(Y\subseteq D),
+ \qquad \eta(j)=\left\lceil (j-1)/4\right\rceil .
+\end{equation}
+A solution is a spanning linear forest giving degree two to all of
+$D$. A \emph{completion} is a spanning subgraph giving degree
+two to $D$ and degree at most one to $L$, with cycles allowed.
+An \emph{acyclic completion} is therefore a solution. On a subset $W$ of $D$, treat $D\setminus W$
+as extra terminals and omit all edges missing $W$. Put
+\[
+ d(X)=2|X|-|\Gamma(X)|,\qquad q=\max_{X\subseteq D}d(X).
+\]
+Thus $q$ is the matching deficiency from two copies of each
+constrained vertex to distinct neighbors. Suppose that $K$ is
+bipartite with colors $A,B$ and put $t=|L(A)\cap L(B)|$.
+
+\begin{theorem}\label{main}
+Under \eqref{cut}, if $K$ is bipartite and $t\le70$, there is a solution.
+\end{theorem}
+
+The argument builds on the deficiency 41 result of
+\cite{prior}. Sections 2--4 recall the construction and notation.
+Section 5 specifies the finite checks. Section 6 handles the
+new cases with $W=D$, and Sections 7--9 handle extensions from
+proper sets. References to the earlier arguments link to
+their sources at revision \texttt{e5eea6b}.
+
+\section{Choosing the sets}
+Suppose there is a failure and minimize $|D|$ among bipartite failures
+with $t\le70$. Restriction to the least maximizer of $d$ preserves
+the cuts, $q$ and feasibility \cite[Theorem 1]{reassign}.
+It cannot increase $t$, since each new terminal sees at most
+one color. Thus $d(D)=q$ and $d(X)<q$ for every proper subset
+$X$ of $D$.
+For $U\subseteq A$, $V\subseteq B$ put $W=U\cup V$,
+$O=D\setminus W$, $a=|U|$, $b=|V|$, $d=d(W)$, $e(X)=-d(X)$
+and $\joint=L(U)\cap L(V)$. Let $i,j$ count the isolates of
+$K[W]$ in $U,V$ respectively. An outside vertex seeing $W$
+is a \emph{root}. A private terminal of $U$ is in
+$L(U)\setminus L(V)$, and likewise for $V$. Write $B_U$
+for the number of private terminals of $U$ plus the number
+of roots in $B$, and define $B_V$ symmetrically. As in
+\cite[Section 2]{sixty}, counting the two neighborhoods
+and adding isolates to the opposite color gives
+\begin{align}
+ |\joint|&=d+e(U)+e(V)\ge d+\eta(a)+\eta(b),\label{joint}\\
+ B_U&=2a-b+j-d-e(V)\ge\max\{0,2i+\eta(b+i)-e(V)\},\notag\\
+ B_V&=2b-a+i-d-e(U)\ge\max\{0,2j+\eta(a+j)-e(U)\}.\label{places}
+\end{align}
+In particular $\min(a-i,b-j)\ge\lambda(d)=\lceil(4d-1)/3\rceil$
+for $d>0$. At $W=D$ we obtain $t\ge q+2\eta(\lambda(q))$.
+Since the result through $q=41$ is known
+\cite[Theorem 8]{prior}, we have $q=42$, $t=70$ and
+\[
+ e(A)=e(B)=14,\qquad n_A=|A|,\quad n_B=|B|,\qquad n_A,n_B\in[56,57] .
+\]
+Indeed each side has at least $\lambda(42)=56$ nonisolates,
+so both excesses are at least 14. The upper bounds follow
+from $\eta(n_A),\eta(n_B)\le14$. Write $I=W\setminus\Gamma(W)$.
+Up to exchanging the colors, \eqref{places} now gives
+exactly the following possibilities at $W=D$ in the restriction.
+\begin{center}
+\begin{tabular}{@{}rr rr rr@{}}
+\toprule
+$n_A$ & $n_B$ & $i$ & $j$ & $B_U$ & $B_V$\\
+\midrule
+56 & 56 & 0 & 0 & 0 & 0\\
+56 & 57 & 0 & 1 & 0 & 2\\
+57 & 57 & 0 & 0 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in the middle row $B_U=j-1$ and $j\le1$
+force $j=1$. The lone isolate must see both private terminals
+on its side by \eqref{cut} on $A$ together with that isolate.
+In the last row an isolate in $A$ would require
+$B_U\ge2+\eta(58)-14=3$ in \eqref{places}, whereas
+$B_U=1+j\le2$. The other color is symmetric.
+\paragraph{The assignments.}
+Each constrained vertex chooses two distinct ordinary neighbors,
+with at most one user per color at each target. It also requests
+two distinct auxiliary neighbors, with capacities two in $D$,
+one at terminals, and zero at terminals used twice ordinarily.
+For auxiliary senders $S\subseteq D$, write
+$n_z=|\Gamma(\{z\})\cap S|$. The minimum number of unfilled
+auxiliary requests is the maximum $M$ of
+\[
+ \Delta(U,V,S)=2|S|-\sum_{z\in D}\min(2,n_z)
+              -e(U)-e(V)-|L(S)\setminus\joint|.
+\]
+We can simultaneously require exactly $q$ ordinary repetitions
+\cite[Section 2]{eight}. At a maximizing triple all missing
+choices lie in $S$. Each constrained receiver seeing $W$ is
+used ordinarily by $W$. Exactly $\min(2,n_z)$ auxiliary choices
+from $S$ reach each constrained receiver $z$, so every light
+incidence from $S$ is used. Both slots at each terminal in $\joint$
+or seeing both $W$ and $S$ are filled from the triple.
+Other terminals seeing $W$ have a user in $W$ of the color
+seeing them. These are the tightness properties of the network
+in \cite[Section 2]{sixteen}.
+
+Take the least maximizing triple $(U_0,V_0,S)$, put
+$W_0=U_0\cup V_0$ and define
+\[
+ H=\{z\in D:n_z\ge3\},\quad E=D\setminus H,\quad
+ h=|H|,\quad k=|H\cap A|,\quad m=h-k,\quad c=c(K[S]).
+\]
+We call $H$ heavy and $E$ light. We have $M\ge2$,
+$S\subseteq E$ and every vertex of $S$ has at most one light
+neighbor \cite[Lemmas 1 and 4]{sixteen}. Also $S\subseteq W_0$
+by \cite[Lemma 2]{sixty} and $d(W_0)\ge36$ by
+\cite[Corollary 8]{forty}. The minimality needed for the last reduction holds since
+restriction to any subset of constrained vertices cannot
+increase the maximum of $d$ or the number of shared terminals.
+
+If $H\subseteq W_0$, choose the greatest ordinary sets $U,V$
+still attaining $M$ at fixed $S$. Otherwise keep $U_0,V_0$.
+The proof in \cite[Section 2]{sixty} gives
+\[
+ S\subseteq W,\quad 36\le d\le q,\quad e(U)\le e(A),\quad e(V)\le e(B).
+\]
+At greatest ordinary sets we have the strict Hall inequalities
+\begin{equation}\label{strict}
+ |\Gamma(X)\setminus\Gamma(U)|\ge2|X|+1
+ \qquad(\varnothing\ne X\subseteq O\cap A),
+\end{equation}
+and symmetrically in $B$. Indeed adding $X$ must lower
+$\Delta$, while the charge for $L(S)\setminus\joint$ can only
+decrease. Thus each proper side has excess strictly below
+that of its full color.
+
+\section{Parameters and reservations}
+\paragraph{Common estimates.}
+Let $\delta=\min(M,3)$, $r=k-|H\cap U|$, $s=m-|H\cap V|$.
+Before orienting the colors use
+\begin{align*}
+ \delta\le h\le d-\delta,\quad &\lambda(d)\le a\le b,\quad
+ a+b\le5h-4\delta+2,\quad 0\le k\le h,\\
+ h+\lceil(\eta(a)+\eta(b)+\delta)/2\rceil
+ &\le c\le 4(d-h-\delta)+1.
+\end{align*}
+Set $D_0=d-h-\delta-\eta(c)$, $D^*=0$ for $M=2$ and $D^*=D_0$
+otherwise. Put $x=\max(a-k,c-D^*)$, $y=\max(b-m,c-D^*)$.
+Take nonnegative $u,v$ satisfying
+\[
+ u+v=h-\delta-2(r+s)-\eta(x)-\eta(y).
+\]
+The first allowance covers the number $g_U$ of members of
+$S$ seeing $U$ but no light vertex of $U$, the increase in
+$\eta$ from $x$ to $c(K[(S\cup U)\setminus H])$ and the
+neighborhood slack there. Use $v$ likewise for $V$.
+The excess of light incidences from $S$ to $E\setminus S$
+over their distinct targets is at most $D_0$.
+For $\ell>0$ any $\ell$ heavies in $U$ see at least
+$F(\ell)$ members of $S$, where
+\[
+ F(\ell)=\begin{cases}
+ \max(2\ell+1,3\ell+\eta(x+\ell)-\eta(x)-u),&M=2,\\
+ \max(3,3\ell-2u+\eta(x+\ell-u)-\eta(x)),&M\ge3 .
+ \end{cases}
+\]
+Use just three if $x+\ell<u$ in the second line, and put
+$F(0)=0$. Define $G$ with $y,v$ for $V$. The routine
+\texttt{oriented} of \cite{two} applies these bounds with
+the tests in \texttt{cuts} of \cite{prev}. It places $k\le m$,
+breaking ties by $r\ge s$ and then $u\le v$. Retain distinct
+tuples $(h,a,b,k,c,x,y,u,v,r,s)$.
+
+\paragraph{The matching at $M=2$.}
+Every vertex of $S$ has one light mate, distinct for distinct
+vertices. These edges form a matching $P$ of size $c$. Put $P_0=P\cap E(K[W])$. We have
+$L(S)\subseteq\joint$. Write $i_A,i_B$ for the counts of
+isolates of $K[S]$, and $r_A,r_B$ for the counts among them
+whose mates are outside $W$, by color of the isolate.
+Let $E_A=a-k+r-c+r_B$, $E_B=b-m+s-c+r_A$ count the extra
+light vertices inside $W$ missed by $P$, by color.
+Use the side identities
+\begin{align*}
+ e(U)&=c-i_A-3k+2r+\eta(x)+u,& F(k-r)&\le c-i_A\le b-m+s,\\
+ e(V)&=c-i_B-3m+2s+\eta(y)+v,& G(m-s)&\le c-i_B\le a-k+r.
+\end{align*}
+For $r=s=0$ apply the deletion block test of
+\cite[Section 3]{sixty} to $(h,k,c,x,y,u,v,c-i_A-i_B,i_A,i_B)$.
+The blocks are taken at the least triple. Only the estimates on
+actual neighborhoods in the unchanged $S$ use the enlarged sets.
+Test \eqref{places}, $a-i,b-j\ge\lambda(d)$,
+$e(U)\ge\eta(a)$, $e(V)\ge\eta(b)$, $2\le i_A+i_B\le c$, and
+\begin{align*}
+ 0\le r_A&\le\min(i_A,c-i_B-G(m-s)),&
+ 0\le r_B&\le\min(i_B,c-i_A-F(k-r)),\\
+ \eta(c+E_A)&\le\eta(x)+u,&\eta(c+E_B)&\le\eta(y)+v,\\
+ r_A\le i&\le E_A+r_A,& r_B\le j&\le E_B+r_B,\\
+ B_U&\ge s+r_A,&B_V&\ge r+r_B.
+\end{align*}
+Here $E_A,E_B\ge0$, and $r=s=r_A=r_B=0$ at $d=q$.
+Indeed a sender seeing a heavy in $W$ has its mate in $W$
+\cite[Section 3]{sixty}. Hence a sender whose mate is missing
+is itself an isolate of $K[W]$. This gives the lower bounds on
+$i,j$. The upper bounds follow since no isolate is covered
+by the matching $P_0$. Each missing mate or
+heavy is a root.
+
+\paragraph{Forest tools.}
+An acyclic completion on a set of light vertices containing a
+prescribed matching of leaf edges exists when the unmatched graph
+has at most three vertices of one color on cycles
+\cite[Lemma 2]{nine}. Indeed it then has neither two disjoint
+cycles nor a cycle longer than six. Without prescribing edges,
+it suffices that the light graph have no two disjoint cycles
+\cite[Corollary 10]{returns}.
+
+To insert the heavies, remove terminal edges of the completion.
+Reserve disjoint sets of three or two adjacent end occurrences
+per heavy. The reservation lemma \cite[Lemma 2]{one} suffices
+if the two-end joins by themselves form a linear forest with
+distinct neighbors at each join. Require the ends formerly
+attached to the inserted heavies, which are matchable to them.
+All unused ends regain their original terminals. For any
+nonempty set $J$ of heavies the available end capacities
+$w(z)=2-\deg_{K[E]}(z)$ satisfy
+\begin{equation}\label{weight}
+ \sum_{z\in S}\min\{w(z),|\Gamma(\{z\})\cap J|\}\ge2|J|+1
+\end{equation}
+by minimality of $S$ \cite[Section 4.2]{sixty}. Thus pairs can
+be reserved by a flow on unit arcs even after discarding one
+unit of capacity. At $M=2$ every weight is one.
+
+Write $w_A=E_A+r_A-i$ and $w_B=E_B+r_B-j$ at $M=2$.
+These are the counts of unmatched nonisolates of $K[W]$
+in the light graph on $W$. In applying the matching $P_0$
+to $E\cap W$, these are the only vertices that can lie on
+a cycle after removing matched vertices. We write $I_*=I\setminus S$,
+so $|I_*|=i+j-r_A-r_B$ at $M=2$.
+
+For a choice of heavies to insert, a color has triples if
+$F(\ell)\ge3\ell$ (respectively $G(\ell)\ge3\ell$) throughout
+the relevant range, with all those heavies in $W$.
+Hall's theorem gives the disjoint reservations.
+At $M=2$ we also use the pair rule of \cite[Section 7.1]{five}.
+If triples are available on one side, pairs on the other
+suffice when they face at most three isolates of $K[S]$, or
+four with none of the opposite color. In the first case at
+most one pair of the available ends share a path. Omit one of
+these ends and use \eqref{weight}. In the second case an
+obstruction would require a set of heavies seeing all four
+isolates with just one unit of excess in \eqref{weight}.
+The deletion blocks give at least two units in that case
+\cite[Section 7.1]{five}. The argument uses only the paths
+pairing the ends of $S$. Thus it also works when we restore
+$S$ to a forest which may use other terminals twice, provided
+the edges of $K[S]$ are separate paths and the remaining
+members of $S$ are path ends. For pair reservations on a
+subset of the heavies the same argument applies.
+
+With $P_0$ retained, the number of paths offering two different
+ends in $S\cap A$ is at most
+\[
+ l_A=\min\{w_A,\lfloor(i_A-r_A)/2\rfloor\}.
+\]
+Indeed the ends have distinct mates, with an intervening
+vertex of $A$ outside $S$ that cannot have a matched leaf or be isolated in $K[W]$
+\cite[Section 9.1]{previous}. Count just one occurrence of each
+member of $S$, even when it is isolated after terminal deletion.
+Thus triples in $U$ and $l_A\le1$ suffice. If $l_A=l_B=0$,
+it suffices to have $F(n)\ge3n-1$ throughout, or the symmetric
+bound. Give the first color one common dummy to obtain triples.
+After deleting it there is at most one pair. Omit one offered
+opposite end of its two paths if available, then reserve pairs
+on the other side by \eqref{weight}. No cycle can use the first
+join or occur without it.
+
+\section{Choices and cycle groups}\label{groups}
+Keep the outside ordinary choices fixed. Let $R_*$ be the
+originally repeated terminals with at least one outside user.
+Counting the distinct targets of $W$ gives at least $d$
+repetitions inside $W$, hence $|R_*|\le q-d$. A member of
+$R_*$ is fresh if outside $L(W)$, and otherwise private to
+one side of $W$ and missed by $S$, by tightness. Every
+auxiliary sender outside $S$ has two choices avoiding both
+$R_*$ and $\joint$.
+
+\subsection{Extending the paths}
+For $W$ we use two separate options. Avoidance means that
+any specified private member of $R_*$ can be left unused.
+Entry means that an outside root missing $I$ and sending an
+auxiliary choice into $W$ can be used as a terminal of the
+completion on $W$. Each option requires an acyclic completion.
+
+At $M=2$, with $H\subseteq W$ and the local reservations
+of Section 3, both options hold for $\min(w_A,w_B)\le2$
+by \cite[Section 4]{four}. Insertion preserves the specified condition since it needs
+no new terminal and the entry is outside $S$.
+At $M\ge3$ we use these options when at most two light
+vertices in one color of $W$ lie outside $S$. This is
+\cite[Sections 9.2 and 10]{previous}. Use the empty matching.
+For the entry option, removing the additional root sender
+from a violating flow cut would leave a zero-surplus sender
+set saturating a light target of capacity two. Such a set has
+at most one member per color. Every cycle avoids $S$, so
+the square argument of \cite[Section 4]{four} suffices.
+If the entry ends in $S$, it uses the only light neighbor
+of that sender, outside $W$. Keep one occurrence aside and
+use the other for weight one and any insertion obligation.
+
+\subsection{The group criterion}
+We recall the precise failure test used in
+\cite[Theorem 6]{eight} and \cite[Sections 6 and 8]{five}.
+Contract the paths of an acyclic completion on $W\setminus I$
+obtained from the completion on $W$ to representatives
+choosing their attachments. Keep each isolate of $I$ as
+a vertex making its own two choices. The real vertices
+are $O\cup I$. An eligible target of an outside sender in
+$A$ is a neighbor outside $\Gamma(U)$, and symmetrically
+for $B$. Outside choices are eligible by tightness.
+A real vertex has indegree at most one and a representative
+zero. The set $R$ of repeated terminals is contained in
+$R_*$. The choice of the completion can remove private
+repetitions. It cannot change which fresh terminals repeat.
+
+A sink chooses two terminals. Each sink, and each mutual
+pair choosing one terminal apiece, gives an edge on its
+two terminal choices. Expand cycles of this multigraph
+through their senders, allowing loops and parallel edges.
+A pure pair consists of two outside vertices missing $W$,
+since each receives a choice from outside. A mixed pair
+uses an isolate and an outside root. On any expansion
+an isolate belongs to $I_*$, since it uses a repeated
+terminal. Rotate away alternative perfect matchings on
+the paired vertices as in \cite[Section 5]{sixty}. These
+rotations destroy pairs and create no pairs or sinks.
+
+If no solution exists, there are $l\ge1$ selected expansion
+groups with no real edges between different selected groups,
+at most $l-1$ contacts altogether, and no real sink adjacent
+to another real vertex in its own group. Contacts are real
+vertices outside the selection or terminals outside $R$
+adjacent to selected real vertices. Each group uses its
+own nonempty set of repetitions. Every two real senders
+sharing a terminal have opposite colors by eligibility. The group test preserves
+both choices at every representative. In particular a
+group of outside sinks and possibly representatives with a guaranteed
+entry from a representative may be left out of the test.
+Indeed if missed by the group matching, remove it before
+forest selection, replacing entering choices by temporary
+leaves. At least the recorded entry survives. Orient the
+cycle and cut the preceding terminal edge at each entered
+outside sink. The cuts preserve both edges at every representative
+on that group. Each piece then extends a path to a terminal
+\cite[Proposition 6]{five}.
+
+Call a group consisting only of root sinks and possibly
+representatives a group of type $C_0$. There is at least
+one root in it, as representatives cannot share a terminal.
+Groups outside type $C_0$ containing no mixed pairs supply
+at least two auxiliary units to contacts. Indeed a nonroot
+sink or isolate sink supplies two. If there are pairs, contract
+them and orient other real edges on their ends from $A$ to
+$B$. Uniqueness of the perfect matching makes the orientation
+acyclic. A source and a sink give two distinct ends with
+only their partners as internal real neighbors. When both
+are from pure pairs the two auxiliary targets beyond their
+partners are distinct by bipartiteness and terminal capacity.
+With just one mixed pair the same argument guarantees
+at least one unit, since at most one of the two ends can
+be its outside root. The units counted in these arguments
+come only from isolates or outside vertices missing $W$.
+None can go to $I$.
+
+\paragraph{Counting the losses.}
+Call a selected group outside type $C_0$ deficient if we cannot
+count two auxiliary units from its isolates or nonroot vertices
+to contacts outside $I$. Every deficient group contains a mixed
+pair and supplies at least one such unit. Indeed some mixed isolate
+has only its partner as an internal real neighbor. Otherwise,
+from each such isolate go to another partner and then to its mate.
+This gives an alternating cycle, since pure vertices miss $W$
+and no sink has an internal real neighbor. The isolate's auxiliary
+choice beyond its partner goes to a contact outside $I$. If it is
+in $V$, that contact is a root in $A$ or a private terminal of
+$V$ outside $R_*$. In particular any mixed pair using an isolate
+in $V$ needs $B_V\ge3$, counting its private repetition and
+the isolate's two distinct auxiliary neighbors.
+
+Let $b_0$ count the selected groups of type $C_0$, $y$ the
+deficient groups, and $a_0$ the contacts in $I$. We have
+\begin{equation}\label{loss}
+ 2(l-b_0)-y\le 2(l-1-a_0),\qquad
+ a_0\le b_0+\lfloor y/2\rfloor-1 .
+\end{equation}
+In particular for $y\le1$ some group has type $C_0$. If
+also $b_0=1$, every outside sink in it misses $I$ and makes an
+auxiliary choice into $W$. Indeed an isolate neighbor would
+be a contact, and at most one unit of capacity remains at
+contacts outside $I$. Call a root sink with these two
+properties \emph{active}. This depends only on the original
+assignments. When $b_0=2$ and $a_0=1$, every sink of type
+$C_0$ missing $I$ is again active if $y\le1$.
+
+
+\subsection{Listing the components}
+Before choosing the inner forest, list the outside root sinks
+with both choices in $R_*$. Join two listed vertices for each
+shared fresh choice. Keep a component only if every fresh
+choice of its vertices is accounted for in it. A component
+is a cycle on fresh choices or a path with two private choices,
+possibly a single vertex. Each uses at least two members of
+$R_*$, disjoint across components. Any group of type $C_0$
+consists of whole retained components and possibly representatives.
+In particular, if $y\le1$ for all completions and there is
+at most one component, the entry option suffices. Indeed the
+group test forces that component to occur with every sink active.
+Impose an entry at any one sink. No such group can remain
+mandatory.
+
+\section{Checking the parameters}\label{numbers}
+Run \texttt{python3 -B toughness/check\_forty\_two.py}
+with Python 3.10 or later and assertions enabled. The tables
+count tuples of necessary data. Some may have no realization.
+Take the ranges in Sections 2 and 3 and require
+\[
+ \eta(a)\le e(U)\le\min(14,2b-\lambda(d)-d),\qquad
+ \eta(b)\le e(V)\le\min(14,2a-\lambda(d)-d)
+\]
+by \eqref{places}. Require some full sizes in $[56,57]$,
+with $n_A\ge a+r,n_B\ge b+s$, and both equal to $a,b$
+respectively exactly when $d=42$. Apply \eqref{places} at
+the full sizes with both excesses 14 and at least 56
+nonisolates per side. A full side has excess 14, and when
+$r=s=0$ a proper side has excess below 14 by \eqref{strict}.
+
+At $M=2$ also require
+\[
+ n_A\ge a+r+r_B,\quad n_A-k\ge c,\quad
+ \eta(n_A-k)\le14-c+i_A+3k
+\]
+and the symmetric inequalities. The first two count omitted
+heavies and mates, and all matching edges. The last follows
+by testing $S\cup(A\setminus H)$, with $n_A-k$ components
+and at most $2n_A+14-(c-i_A)+k$ neighbors since
+$L(S)\subseteq\joint$.
+
+
+\subsection{Two missing choices}
+Use \texttt{two\_rows} of \cite{five} with $q=42$.
+Include $i_A,i_B,r_A,r_B,i,j$ in the tuples.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & Slack & Owners & Simultaneous & Cross & Full & Isolate & Local\\
+\midrule
+36&313&30&12&20&0&0&24\\
+37&272&22&13&50&0&0&18\\
+38&80&36&12&41&0&0&41\\
+39&50&27&7&6&0&0&25\\
+40&41&2&2&0&0&0&7\\
+41&8&1&0&15&1&0&2\\
+42&0&8&6&2&33&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first four tests of \cite[Section 8.1]{prior} give solutions on all of
+$D$ without a gap restriction. Use full reservations, meaning
+triples on both sides or triples on one and the isolate rule
+of Section 3 for pairs on the other. The successive tests are
+\begin{enumerate}
+\item $D_0\le1$ by \cite[Theorem 3]{previous},
+\item $w_A=w_B=r_AE_A+r_BE_B=0$ by \cite[Theorem 7]{two},
+\item $i=j=0$, $\max(E_A,E_B)\le1$ and the pair side,
+if needed, faces no isolates, by \cite[Theorem 7]{five},
+\item $D_0=2$ and $\min(w_A,w_B,4\eta(c)+1-c)\le1$ by
+\cite[Proposition 5]{previous}.
+\end{enumerate}
+In Full, take each compatible pair of full sizes. The
+minimum of $n_A-k-c$ and $n_B-m-c$ is at most three.
+Complete all light vertices retaining $P$. The checker
+verifies a full reservation or one of the tests in Section 3
+using $l_A,l_B$ calculated with all mates present and
+$n_A-k-c,n_B-m-c$ extra vertices. Only count triples in a
+color if the entire heavy side was in $W$. For the dummy
+test require $r=s=0$.
+
+In Isolate, $W=D$ and the single tuple has
+$(i,j,i_A,i_B,E_A,E_B)=(1,0,4,2,2,0)$.
+We have triples in $A$ and $l_A\le w_A=1$, so pairs in
+$B$ suffice. In Local, $\min(w_A,w_B)\le2$ and the
+reservations of Section 3 apply on $W$.
+\subsection{At least three missing choices}
+Put $f=F(k-r)$ and $g=G(m-s)$. Require $f\le b-m+s$,
+$g\le a-k+r$ and some compatible excesses and places with
+$B_U\ge s$, $B_V\ge r$. Count each oriented tuple once.
+Define the width to be $\min(a-k+r-g,b-m+s-f)$, an upper
+bound on the smaller number of light vertices outside $S$
+in the two sides of $W$.
+After Slack and Pairs use Omit if $r+s>0$, and Refine
+otherwise. Each Refine tuple may have several refinements.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & Slack & Pairs & Omit & Refine\\
+\midrule
+36&46&8&0&6\\
+37&54&37&0&18\\
+38&18&56&7&51\\
+39&10&18&7&60\\
+40&0&0&0&15\\
+41&0&4&6&0\\
+42&0&8&0&94\\
+\bottomrule
+\end{tabular}
+\end{center}
+Slack and Pairs use \cite[Corollary 4]{previous} with
+$D_0\le1$. In Slack $r=s=u=v=0$. In Pairs $r=u=0$
+and either $c-f\le1$ or $s=0,v=1,c-f\le3$.
+Indeed at most $c-f$ isolates are in $S\cap A$, and
+in the second case at most one weight-two vertex there
+sees a heavy of $B$.
+\subsection{Refining the remaining tuples}
+Here $r=s=0$ and $d\ge36$. We use the counts of
+\cite[Sections 6 and 9.3]{previous} and the private
+terminal test of \cite[Lemma 7]{forty}. Let $i_A$ count isolates of
+$S$ in $A$, of which $z_A$ have no light neighbor and
+$m_A'$ have a light neighbor outside $W$. Write $d_A$ for
+the number of light vertices in $W$ with two neighbors in
+$S\cap A$. Define the analogous quantities in $B$. Let
+$\ell_U,\ell_V$ count the terminals of $L(S)$ private to the
+indicated side. Set
+\[
+ c_U=a-k+z_B+m_B',\quad c_V=b-m+z_A+m_A',
+ \quad w_A'=c-i_B+z_A,\quad w_B'=c-i_A+z_B.
+\]
+The first two count the components of the two side tests,
+and the last two sum the weights. Split
+$M-3=\epsilon_U+\epsilon_V$ into nonnegative parts. The
+exact side identities are
+\begin{align*}
+ e(U)+\ell_V&=w_B'-3k+\eta(c_U)+\alpha,&
+ \alpha&=u-\epsilon_U+\eta(x)-\eta(c_U),\\
+ e(V)+\ell_U&=w_A'-3m+\eta(c_V)+\beta,&
+ \beta&=v-\epsilon_V+\eta(y)-\eta(c_V).
+\end{align*}
+Here $\alpha,\beta$ are nonnegative. For $n$ heavies in
+$U$ the refined bound on neighbors in $S$ is
+\[
+ T_U(n)=\max\{3,3n-\alpha-l+\eta(c_U+n-l)-\eta(c_U)\},
+ \qquad l=\min(\alpha,z_B+m_B').
+\]
+Indeed $g_U\le l$. Use $T_V$ symmetrically.
+
+Take all edges of $K[S]$ and one incident edge to $S$
+from each light vertex in $W\setminus S$ seeing $S$.
+This is a leaf matching. The numbers of light vertices
+outside $S$ missed in $W$ are
+$p_A=c_U-c+d_B$ and $p_B=c_V-c+d_A$.
+Set $\xi=d-h-M-\eta(c)-d_A-d_B$. By
+\cite[Section 5]{previous}, $\xi$ is the sum of the
+slack in the cut on $S$, $|\joint\setminus L(S)|$ and
+the excess of light incidences over distinct receivers
+outside $W$. In particular $\xi\ge0$.
+
+\begin{lemma}\label{extra}
+In these parameters
+\[
+ i_A-z_A-m_A'-2d_A+2p_B+\eta(c+p_B)-\eta(c)
+ \le p_A+B_V-\ell_V+\xi .
+\]
+The same bound holds with colors exchanged. Moreover
+$\ell_V\le B_V-\mathbf1_{m_B'>0}$ and symmetrically for $U$.
+\end{lemma}
+\begin{proof}
+Add to $S$ the light vertices in $V\setminus S$ with at
+most one neighbor in $S$. Those with one neighbor remove
+$i_A-z_A-m_A'-2d_A$ external neighbors without changing
+the components. The $p_B$ remaining vertices add one
+component each. New neighbors outside $S\cup N(S)$ are
+among the $p_A$ missed vertices, roots in $A$, terminals
+private to $V$ outside $L(S)$ and joint terminals outside
+$L(S)$. The first three classes together number at most
+$p_A+B_V-\ell_V$. The joint contribution and the initial
+slack are covered by $\xi$. Apply \eqref{cut}. Finally a
+missing mate of any sender in $S\cap B$ accounts for a
+root in $A$. We charge only one even if several senders
+have missing mates.
+\end{proof}
+
+The checker enumerates $0\le\epsilon_U\le u$,
+$0\le\epsilon_V\le v$ and distinct cost pairs
+$(e(U)+\ell_V,e(V)+\ell_U)$ for all compatible places.
+It computes the weights, tries $0\le z_A\le w_A'-g$,
+$0\le z_B\le w_B'-f$, recovers the isolate counts and tries
+$0\le m_A'\le i_A-z_A$ and its counterpart, both zero
+at $d=42$. Require $i_A+i_B\le c$, $c_U\ge x,c_V\ge y$,
+$T_U(k)\le w_B'-z_B$, $T_V(m)\le w_A'-z_A$ and
+nonnegative costs. Enumerate $d_A,d_B\ge0$ with
+$2d_A\le i_A-z_A-m_A'$, $2d_B\le i_B-z_B-m_B'$,
+$\xi,p_A,p_B\ge0$. The Cut column rejects a refinement
+only if no compatible choice satisfies Lemma~\ref{extra}
+on both sides.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & Cut & Triples & Pairs & Dummy & Exchange & Unequal & Equal\\
+\midrule
+36&5&7&2&0&0&0&0\\
+37&38&0&137&0&0&0&0\\
+38&350&138&183&17&0&0&0\\
+39&201&112&113&12&0&0&0\\
+40&22&9&14&2&0&0&0\\
+42&314&100&116&3&6&7&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every surviving refinement has $\min(p_A,p_B)\le3$.
+Complete the light graph retaining the leaf matching.
+The number of paths offering two distinct ends of $S\cap A$
+is bounded by
+\[
+ t_A=\min\{d_A+p_A,\lfloor(i_A-z_A-m_A')/2\rfloor\}.
+\]
+Indeed they need two isolates with mates inside. A path of
+length two uses a common receiver, and any longer one needs
+an internal missed vertex of $A$ as in Section 3. The number
+of weight-two vertices usable by the $B$ heavies is bounded
+by $b_A=\min(\beta,z_A)$. Define $t_B,b_B$ symmetrically.
+
+Use the reservation tests of \cite[Section 6]{previous}.
+Triples means $T_U(n),T_V(n)\ge3n$ throughout their respective
+ranges. In Pairs one side, say $U$, has triples and either
+$t_A,b_A\le1$ or $t_A=0,b_A=2$. Discard one end on the
+possible paired path or one doubled occurrence respectively.
+Use \eqref{weight} for pairs. In Dummy $t_A=t_B=0$ and,
+up to exchange, $T_U(n)\ge3n-1$ throughout with $b_A\le1$.
+The dummy construction of Section 3 applies. A singleton of
+weight two can supply two occurrences, and after omitting
+an end on one of the paths joined by the first pair there
+is no way to close that join. These arguments give an acyclic
+completion of $W$.
+
+\paragraph{Exchange.}
+Suppose $W=D$, $t_A=t_B=0$, $\alpha\le1$, $b_A\le1$.
+Then any $n$ heavies in $A$ see at least $3n-1$ occurrences.
+Indeed, letting $R'$ be their neighbors in $S$ and $l'$ the
+number of these with weight two, the side exchange in
+\cite[Section 8.3]{prior} gives
+\[
+ |R'|+l'\ge3n-\alpha+g_U-l'
+     +\eta(c_U+n-l')-\eta(c_U)\ge3n-1,
+\]
+since $l'\le g_U\le\alpha$. Only a singleton can offer two occurrences on a common
+path. Thus \eqref{weight} gives the second hypothesis of
+\cite[Lemma 5]{prior}. This
+gives triples and at most one pair on distinct paths in $A$.
+Omit one offered end in $S\cap A$ on the two paths of the
+pair, if available. Now \eqref{weight} supplies pairs in $B$.
+They cannot close the first join, and at most one singleton
+can receive two joins. Thus insertion succeeds.
+
+\section{The last thirteen refinements on the full graph}\label{last}
+In each of them $W=D$, $p_A=1$, $p_B=d_B=0$. Write $x_0$
+for the extra vertex in $A$. A light vertex outside $S$ with
+just one neighbor in $S$ is an \emph{owner}. The numbers
+of owners in $A,B$ are respectively
+\[
+ o_A=i_B-z_B,\qquad o_B=i_A-z_A-2d_A .
+\]
+Each owner has a mate in $S$ and needs at least one auxiliary
+choice beyond it. An owner can receive at most one such choice,
+since its mate sends to it. A vertex with two neighbors in
+$S$ receives no further auxiliary choice. Light vertices of
+$S$ cannot receive a choice from a nonmate outside $S$.
+
+\paragraph{Unequal colors.}
+Seven refinements have $(a,b)=(57,56)$, $\ell_U<2$ and
+$o_B>o_A$. The isolate in $A$ sees both private terminals,
+so it does not belong to $S$. As every heavy has neighbors in
+$S$, that isolate must be $x_0$. But $B$ has no private terminal.
+Every owner in $B$ therefore needs an auxiliary choice into
+an owner in $A$. This contradicts $o_B>o_A$.
+
+\subsection{A matching lemma at arbitrary deficiency}
+The next lemma uses only \eqref{cut} and bipartiteness.
+It applies to any constrained set $C$ by treating its complement
+as terminals. It lets us prescribe the first edge at some
+vertices while retaining a matching of leaf edges.
+
+\begin{lemma}\label{leafmatch}
+Let $P'$ be a matching in $K[C]$ with a leaf end on
+each edge. Let $Z$ be a set of unmatched vertices.
+For each $z\in Z$ suppose there is a terminal $p_z$ with
+$N(\{p_z\})\cap C=\{z\}$. Suppose that the unmatched vertices outside $Z$ form
+an independent set in $K[C]$.
+Then $C$ has an acyclic completion containing $P'$ and
+all edges $zp_z$.
+\end{lemma}
+\begin{proof}
+Delete $P'$ and all the terminals $p_z$. Keep one copy of
+each matched vertex and each member of $Z$. Give each other
+vertex of $C$ two copies with identical neighborhoods.
+We need a matching covering the copies, with all remaining
+terminals optional. In particular, no edge joins two
+vertices that were both doubled.
+
+For an independent set of copies we may include both copies
+whenever one occurs. Let $Y$ be the original vertices it
+represents, $n=c(K[Y])$ and $m'$ the number of copies.
+The only edges induced by $Y$ belong to $P'$. A matched
+edge with just one end in $Y$ costs at most one external
+neighbor. A vertex in $Y\cap Z$ costs just its own private
+terminal, and an unmatched doubled vertex costs nothing.
+Counting per component, these losses total at most $2n-m'$.
+Thus the independent set has at least
+\[
+ 2n+\eta(n)-(2n-m')=m'+\eta(n)
+\]
+neighbors. For any set of copies its nonisolates account
+for themselves in the open neighborhood, and its isolates
+have their neighbors outside the set. Hence Hall's inequalities
+hold for injective choices from all copies to their neighbors.
+
+Orient each choice from its sender. The components are paths
+ending at terminals and even cycles, including digons.
+The cycles are even since only constrained copies send and
+$K[C]$ is bipartite. Take alternate edges from the beginning
+of every path and a perfect matching on every cycle.
+After identifying copies no edge is repeated, because
+no two doubled vertices are adjacent. Restore $P'$ and
+the prescribed terminal edges. A cycle cannot use a vertex
+of $Z$, or either end of an edge of $P'$ since its leaf
+has degree at most one inside $C$. All remaining vertices
+are independent.
+\end{proof}
+
+\paragraph{Application to the light graph.}
+Take $C=E$ and $W=D$, and take the leaf matching of
+Section 5.3. If each extra light vertex has a terminal
+seeing only it in $E$, take the extra vertices as $Z$.
+The remaining unmatched vertices are in $S$ and independent.
+After deleting terminals a path joining distinct members
+of $S$ of the same color cannot go through an extra vertex.
+Every internal vertex outside $S$ on such a path must be
+matched to a leaf in $S$, which must itself be one of the
+two ends. Two consecutive internal vertices of this kind
+would force opposite colors at the ends. Hence there is
+only one internal vertex, with two neighbors in $S$.
+Consequently $t_A,t_B$ may be replaced by $d_A,d_B$.
+This argument imposes no bound on $q$, $t$ or the number
+of extra vertices.
+
+\paragraph{Equal colors.}
+The checker gives $a=b=57$, $p_A=1$, $p_B=d_B=o_A=0$,
+$\xi=1$ and $\ell_U=0$ in all six remaining refinements.
+Write $p$ for the unique private terminal of $A$.
+Adding $x_0$ to $S$ adds a component and loses no neighbors.
+Every constrained neighbor of $x_0$ already belongs to $N(S)$.
+Apart from $p$, the only possible new neighbors are in
+$\joint\setminus L(S)$. Their number plus the slack on $S$
+is at most one. Since the required neighborhood grows by
+at least two, \eqref{cut} forces $x_0p$. This terminal
+misses $S$ by $\ell_U=0$. It misses $B$ by privacy and
+the only light vertex in $A$ outside $S$ is $x_0$.
+Thus Lemma~\ref{leafmatch} applies.
+Replace $t_A,t_B$ by $d_A,0$. Either $U$ has triples and
+$d_A,b_A\le1$ or $d_A=0,b_A\le2$ with triples in $U$,
+or $d_A=0$, $\alpha\le1$, $b_A\le1$. These are precisely
+the Pairs and Exchange constructions above.
+\section{Extending a proper set}\label{extend}
+The gap is $42-d$. We consider Local for $M=2$ and Omit
+or Refine for $M\ge3$. These are the only cases still needing
+an extension. The checker tests conditions for every compatible
+choice of the places, including the isolate counts.
+
+\paragraph{The two options.}
+For $M\ge3$ in Refine we need avoidance and entry with the
+prescribed leaf matching when the gap is at least three.
+The width is at most two there. Avoidance follows from
+\cite[Section 9]{prior}. For entry the same residual flow
+works. A target in $S$ of a light root is unmatched and
+has capacity two, so a zero-surplus set cannot saturate it.
+Outside $S$ a target of residual capacity one has already
+received a choice from its matched neighbor in $S$ and now
+one from the root. It has no other neighbor in $S$, by
+capacity. Thus a residual user in the tight set would be
+outside $S$ and would need both its auxiliary choices as
+well, by \cite[Lemma 3]{lastpaper}. This is impossible.
+Apply the square argument with the matching retained. The
+entry survives as described in Section~\ref{groups}.
+
+\paragraph{Gaps one and two.}
+At gap one apply \cite[Proposition 3]{last}. At gap two
+a failure requires $n_A-a,n_B-b\le1$, $e(U)=e(V)=14$
+by \cite[Lemma 3]{eight}. Greatest sets exclude this.
+The two remaining Local tuples have $r=0,s=1$,
+$a=56$, $b=55$ or $56$, $E_A=E_B=0$, $i_A=2$,
+$i_B=0$ and $F(n)\ge3n-1$, $G(n)\ge3n$ throughout
+for the present heavies. At $b=55$ the checker gives
+$n_B=57$. At $b=56$ use the two alternatives of the cited
+lemma. For a single outside vertex, avoid one of its two
+terminal choices as in \cite[Section 9.1, Outside]{prior}.
+For two outside vertices the light vertex in $A$ must send
+both auxiliary choices into $W$. It misses $S$ and its
+entry at an owner can be imposed as in the same proof.
+The reservations in Section 3 preserve the entry, and the
+two fresh terminals finish the paths as there.
+
+\paragraph{Omit for $M\ge3$.}
+At $d=38$ the proof of \cite[Section 8.2, Omit]{prior}
+applies on all of $D$, independently of the gap. Here
+$r=u=v=D_0=0$, $s=1$, $c-f\le2$.
+At $d=41$ both present sides have triples, with width at
+most one. At $d=39$ we have width at most two,
+$u=0$, $v\le1$, $c-f\le2$. Complete the light vertices
+of $W$ and use triples in $U$ and pairs in $V$ as in that
+proof. At most one doubled vertex in $S\cap A$ sees a
+heavy in $V$. If $v=0$ both present sides have triples.
+For gap three at $d=39$ we give the extension below.
+
+\paragraph{Gaps three and four with greatest sets.}
+At gap three use \cite[Proposition 3]{five}. At gap four
+use \cite[Lemma 2]{four} with $|I_*|\le3$. For $M\ge3$
+we have $i+j\le3$. At $M=2$ when $|I_*|>3$ one of the
+place counts is at most two. All candidates then have the
+same color, so \cite[Lemma 5]{forty} applies. Here a
+candidate is an outside sender choosing an isolate of
+$I_*$ and a private repetition. The isolate needs two
+places besides the repetition for its auxiliary choices.
+
+\paragraph{Omitted heavies at gap three.}
+Here $\min(B_U,B_V)\le1$ and $\max(B_U,B_V)\le3$.
+In fact either one count vanishes or both equal one.
+There is at most one possible listed component and $y\le1$.
+If it is a singleton, avoid one of its private choices.
+In the case $(1,1)$ the only possibility is a pair of
+root sinks sharing two fresh terminals. They would both
+have to be active. At $M\ge3$ choose the entry at the
+light root, since only one heavy is omitted. Use the empty
+matching and the argument of Section~\ref{groups}. In the
+pair rule only one occurrence is needed at a sender in $S$
+with a missing light mate. At $M=2$ this case has
+$r=s=i_A=i_B=1$ and both present sides have triples.
+Use the entry argument of \cite[Section 8.1, Entry]{prior}.
+In particular when an omitted heavy uses a matched end in
+$S$, exclude this end from reservations and use pairs on
+the affected side. There is no same-color pair of distinct
+isolates to exclude. Avoidance in all cases follows by the
+same residual flow as in Section~\ref{groups}, since only
+tightness was used.
+
+\paragraph{Omitted heavies at gap four for $M=2$.}
+Both present sides have triples, $I_*=\varnothing$, and
+the entry argument just cited applies unchanged. The
+isolate counts are at most one each except for
+$(i_A,i_B,r,s)=(2,0,1,0)$, when the omitted heavy faces
+no isolates. Unless $B_U=B_V=2$ the small-place test of
+\cite[Lemma 6]{forty} applies. For equal counts two,
+two listed components require four root sinks exhausting
+the places. If $I\ne\varnothing$, every root sees $I$
+by equality in \eqref{places}, and the same lemma applies.
+Otherwise $E_A=E_B=0$, $i_A=i_B=r=s=1$. No component
+containing a light sink can be necessary alone. Such a
+sink would have to make two auxiliary choices inside,
+where it can only use the single owner of opposite color.
+At most one component uses only omitted heavies.
+The list argument of \cite[Section 4.3]{prior} suffices.
+
+\newpage
+\section{Changing the fifth repetition}\label{fresh}
+\begin{lemma}\label{switch}
+Assume greatest sets, $|R_*|\le5$, $I=\varnothing$ and
+$B_U=B_V=2$. Suppose the entry option holds.
+Then a solution exists.
+\end{lemma}
+\begin{proof}
+There are at most two listed components. For $b_0=1$,
+inequality \eqref{loss} with $y=0$ shows that every sink
+in the selected component sends both auxiliary choices into
+$W$. For zero or one component Section~\ref{groups} suffices.
+Assume there are two. If a component can be the only one in the selected
+groups, we call it necessary alone. If just one is necessary
+alone, impose an entry there. Since any witness that uses
+both components also uses this one, this suffices.
+
+Two components each need one root of each color and exhaust
+the places. Thus each is a pair on two fresh terminals
+and all repetitions are fresh. If neither is necessary
+alone, any witness uses both. At most one other group can
+occur, and the four root sinks can send at most four of
+their eight auxiliary choices into at most two contacts.
+Impose an entry at one of the other choices, excluding
+such a witness. We may therefore suppose both are necessary
+alone.
+
+A witness with just one of them has no contacts. Indeed
+at most one further group, using a fifth repetition, can occur.
+It would be a pure loop needing two distinct contacts.
+In particular all eligible lists of the four sinks are
+contained in $R_*$. By \eqref{strict} the two sinks in $A$
+together see at least five eligible targets. Hence there
+is a fifth fresh repetition $t_0$ adjacent to one of them,
+say $x_1$. Impose an entry in the other cycle. We now change
+the outside ordinary assignment in $A$.
+
+Match all outside senders in $A$ except the two root sinks
+to eligible targets outside $R_*$. Hall's inequalities follow
+by adjoining both root sinks to any test set, applying
+\eqref{strict} and subtracting five. Only one old choice,
+at $t_0$, needs replacement, so one augmenting path suffices.
+At most one previously unused target of this color becomes
+used. Now replace one of $x_1$'s two choices by $t_0$.
+There is at most one repetition outside the original $R_*$.
+
+The changed choices still have distinct targets within
+the color and enter no root. The provisional cycles and
+the group matching argument therefore apply with the new
+set of repetitions. Every repetition remains fresh, since
+all places are roots.
+The only possible cycle consisting of root sinks alone
+is the one with the prescribed entry. Indeed the other two
+sinks now share just one choice, and their other choices
+miss that cycle. Pair rotations cannot create sinks. In a
+failure witness excluding the entered cycle, each group
+therefore supplies two units from nonroot sinks or pure pairs,
+as in Section~\ref{groups}. All auxiliary choices
+remain fixed for this count. The only possible loss is at
+the new repetition, whose original auxiliary capacity was one. Thus $2l-1$ units would
+fit at $l-1$ contacts. This contradiction proves the lemma.
+\end{proof}
+\paragraph{A contact bound independent of the gap.}
+In any witness with $y=0$, the sinks in groups of type $C_0$
+together send at most $2(b_0-1)$ auxiliary choices outside
+$W\setminus I$. Indeed the other groups already consume
+$2(l-b_0)$ units at contacts outside $I$. Count at most
+two more units at each contact in $I$. In particular, when
+$b_0=1$, each sink there misses $I$ and sends both choices
+into $W$. This conclusion holds even when the other groups
+use more than three repetitions.
+
+\section{The cases with five or six possible repetitions}
+\paragraph{Places.}
+For $r=s=0$ use \cite[Lemma 6]{forty}, with colors
+interchangeable. Its cases are $B_U\le1,B_V\le3$,
+or else all roots see $I$ and we have either
+$(i,j,B_U,B_V)=(1,1,2,2)$ or $B_U=0$, $B_V\le7$,
+$i+j\le3$. Equality on each side in the isolate bound
+of \eqref{places} ensures that all roots see $I$.
+Also use \cite[Section 4.3]{prior} for $(1,2,2,4)$
+with these equalities. The latter proof uses $b_0\le2$,
+which follows here even at gap six. Three components
+would each require both colors, impossible since $B_U=2$,
+or include a singleton in $A$ using three of the four
+places of $V$ and leaving at most one for the other two
+components. A singleton in $B$ would need three places of $U$.
+
+\paragraph{List at gap five.}
+We use the two-component argument of \cite[Section 4.3]{prior}
+when $y\le1$. In particular it suffices to rule out two
+components necessary alone. Each must consist of active sinks.
+A component with sinks in both colors needs at least $(1,1)$
+places, and a singleton needs $(3,0)$ or $(0,3)$. With
+an isolate in $U$ in the cases below, at least two places of
+$U$ cannot be used for these counts. For an isolate outside $S$ take
+its two auxiliary choices. They are roots seeing $I$ or
+private terminals outside $R_*$, since joint terminals are full. For an isolate in $S$
+apply \eqref{cut} to $V$ together with this isolate.
+It has at least $2+\eta(b+1)-e(V)\ge2$ neighbors
+outside $\Gamma(V)$ in the cases below. These are roots
+seeing $I$ or private terminals outside $R_*$. The same
+argument applies to $V$. Thus $(0,1,0,5)$ and $(1,0,2,3)$
+and their color exchanges admit at most one necessary
+component, and $y\le1$ by the isolate counts.
+
+For $(1,1,3,3)$, suppose each isolate can see a private
+repetition on its side and lies outside $S$. The two
+auxiliary choices exhaust the other two places on each
+side, so every root sees an isolate. Avoid the unique
+private repetition on one side. Then $y\le1$.
+One group of type $C_0$ would give an isolate contact.
+Two would have to use roots of both colors, giving two
+isolate contacts, contrary to \eqref{loss}. If the initial
+supposition fails we already have $y\le1$ and at most
+one component necessary alone by the two-place deduction.
+
+\paragraph{Further checks at $M\ge3$.}
+All remaining tuples at gap six have already passed Places.
+At gap five and $M\ge3$ keep the individual places in
+the refinements, requiring
+\[
+ i\le p_A+z_A+m_A',\qquad j\le p_B+z_B+m_B'.
+\]
+Indeed every isolate is extra or in $S$ with no light
+neighbor inside. This eliminates $(0,2,1,5)$ and $(1,2,3,5)$. For $(0,0,1,4)$ and $(0,1,2,4)$ we obtain
+\[
+ a-k-c+i_B+m_A'\le1.
+\]
+The inner auxiliary targets of a sink in $B$ lie among the
+$a-k-c+i_B$ light vertices of $U$ outside $S$ and the
+$m_A'$ senders with a light mate outside. Hence there is at
+most one such target. Suppose two components
+are necessary alone. The first pattern has no isolates.
+In the second the two components need at least two active
+roots in $A$, besides two places in $B_V$ excluded by
+the isolate. Thus there is no private repetition available
+to the isolate. In both cases $y=0$. At least one component
+contains a sink in $B$ since $B_V<6$. That sink must send
+both auxiliary choices inside by the contact bound,
+a contradiction. The remaining $(0,0,2,2)$ case is
+Lemma~\ref{switch}, also used at $M=2$.
+
+\paragraph{Direct.}
+For $M=2$, $d\in\{36,37\}$ and $r+s>0$, we have
+$r=0$, $s=1$, $E_A=E_B=r_B=j=0$, $i=r_A$, $i_A=5$,
+$i_B\le1$, $B_U\le3$, $B_U-r_A\le2$, $B_V\le5$.
+All present heavies have triples. Every isolate is in $S$,
+so $y=0$. A root sink of color $A$ missing $I$ that sends
+into $W$ sends to an owner in $B$. There are at most five
+such owners, each accepting at most one such auxiliary choice.
+
+We can impose entries at all these active listed sinks in
+$A$ with at most one exception, and that exception sends
+just one choice inside. To see this, start with any acyclic light completion
+retaining $P_0$. Such a sink already used as a terminal can
+only be attached to a $B$ owner. At most one $B$ owner
+uses its residual edge at an $A$ owner since $i_B\le1$.
+Keep this edge fixed. Select one auxiliary owner target
+per active listed sink in $A$, avoiding the fixed owner.
+The targets are distinct. At most one sink loses its only
+option at the fixed owner. Augment the current matching of
+sinks to the other owners by the selected edges, covering the
+specified sinks and keeping all previously covered owners
+matched. This is possible by taking alternating paths from
+uncovered specified sinks. Each newly covered owner drops
+its former terminal attachment. All new edges are terminal
+edges, so acyclicity is preserved. Insertion preserves them.
+
+By the contact bound, if there are $n$ selected root sinks
+in $A$ in groups of type $C_0$, then $2n-1\le2(b_0-1)$.
+Indeed $j=0$, and aside from the one possible exception
+each sends both choices outside $W\setminus I$. Thus at
+least one such group contains no $A$ sink. It needs a singleton
+component in $B$, costing three places in $B_U$. This
+exhausts $B_U$, so the unique root in $B$ is a missing
+mate and sees $I$. No second group without an $A$ sink is
+possible. The isolate contact uses two units of the contact
+budget since none of the units counted from other groups
+can reach it, nor can any of the $A$ sinks. This leaves
+at most $2(b_0-1)-2$ units for the $A$ sinks, contradicting
+$n\ge b_0-1$.
+
+\paragraph{Private.}
+The tuple with $M=2,d=36,B_V=11$ has $V=B$, $|O|=4$,
+$i=0$, $j=E_B=2$, $E_A=i_B=r_A=r_B=0$, and triples
+in $A$. All repetitions are private to $V$. Call an outside
+sender choosing an isolate and a private repetition a candidate.
+Its isolate and terminal are unique to it among the candidates.
+There are at most two candidates. Every mixed pair on an
+expansion uses one of them. The listed sinks choose two private
+repetitions each. We may avoid one private repetition and at
+the same time require entries at all active listed sinks by
+\cite[Lemma 4]{prior}. The matching argument there does not
+depend on the number of repetitions. It is the same augmentation
+as in Direct, starting with a completion avoiding the specified
+repetition. There is no owner in $A$ here, hence no exception.
+
+If at most one sink is listed,
+avoid one candidate choice if present. With two listed sinks
+and at most one candidate avoid a choice of one listed sink.
+Then $y\le1$, $b_0\le1$ and the only possible group of
+type $C_0$ must have an active sink. Its entry excludes it.
+
+There remain three listed sinks, or two listed sinks and two
+candidates. Both cases use all six repetitions. In both we
+can avoid two repetitions from different sinks, or one from
+a sink and one from a candidate, respectively.
+
+Indeed delete $P$. The residual inner light graph is edgeless.
+We must match one copy of each member of $S$, one of each
+of five owners, and two of each of the two isolates to
+distinct targets. By single avoidance,
+any sender subset seeing a repetition has neighborhood surplus
+at least one over its demand. If no desired pair can be avoided,
+for each such pair there is a set of surplus one seeing both.
+The graph of desired pairs on the six repetitions is connected.
+Two sets of surplus one sharing a neighbor among the repetitions
+have union of surplus one. In fact if the intersection sees a
+repetition, use submodularity. Otherwise the shared neighbor
+is missing from the neighborhood of the intersection, giving
+one unit of strictness in submodularity, and the intersection
+has nonnegative surplus. Taking unions yields a set of surplus
+one seeing all six.
+
+Let $Y$ be its part in $S$ and $m'$ the total demand of its
+other vertices. We may take whole sets of identical copies,
+since adding a missing copy would contradict single avoidance.
+The senders in $Y$ see at least $|Y|$ targets in $H\cup L(S)$.
+The remaining senders see at least $\lceil m'/2\rceil$
+targets outside this set and the repetitions, by their
+auxiliary choices beyond the mates. Thus
+\[
+  |Y|+m'+1\ge |Y|+6+\lceil m'/2\rceil,
+\]
+impossible since $m'\le9$. This proves the two avoidances.
+The matching gives an acyclic light completion after restoring
+$P$. Augment for active sinks as before. Now at most one listed
+sink and at most one candidate survive, which suffices.
+
+\paragraph{Thin and Square.}
+Suppose $M=2$, $d\in\{36,37\}$, $r=s=0$, $I=\varnothing$.
+The following tuples remain after the place and list tests
+and Lemma~\ref{switch}. Here $E_A=E_B=e_0$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$d$&$i_A$&$i_B$&$e_0$&$B_U$&$B_V$&$D_0$\\
+\midrule
+36&1&1&0&2&2&0\\
+36&2&2&2&2&2&2\\
+36&3&3&2&3&3&2\\
+37&3&1&2&1&4&2\\
+37&4&0&2&1&4&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row no two components can be necessary alone,
+since a sink has only one possible inner auxiliary target.
+For the remaining rows both colors have triples. We first
+justify reducing to two components necessary alone, including
+at gap six. When there are at most two components and one
+is necessary alone, impose its entry. This suffices unless
+the other is also necessary alone. When neither is necessary
+alone, both must appear. Avoid a private choice if possible.
+Otherwise both are fresh cycles and each must be a separate
+group. At most two of their at least eight auxiliary choices
+miss $W$ by the contact bound. Impose one active entry.
+
+Three components are possible only in the third row, where
+each must use one place of each color. Indeed a singleton
+would exhaust the places of one color and force two singletons
+in the other color. All three are therefore fresh cycles.
+Each cycle has one sink of each color. There are no
+other expansions. Call a sink available if both its auxiliary
+choices enter $W$. At most two cycles can occur alone, since
+the three sinks in $A$ together need seven eligible targets
+by \eqref{strict}. If two cycles can occur alone, give both
+entries. Their four sinks are available. If just one can
+occur alone, give it an entry. A further entry is needed only
+if the other two can occur together. In that witness at most
+one contact is possible, so at least one color has both its
+sinks available. Indeed a real contact has just one color
+and a terminal can receive just one auxiliary choice.
+Use either of those two sinks for the further entry.
+If none can occur alone, one available entry suffices unless
+all three pairs can occur as witnesses. To see this, choose
+an available sink on a cycle common to the possible pairs.
+The preceding observation gives such a sink. If no pair is
+possible the only potential witness uses all three cycles
+and at most four of the twelve choices miss $W$.
+Finally if all three pairs are possible, all three cycles
+have the very same single contact. This follows by taking
+the union of the contact lists for each pair, since there
+are no edges between cycles and none is without a contact.
+Thus one color has all three sinks available. The contact
+cannot be real, since the sinks in one color would have
+only six eligible targets in total. Hence at most one of the
+six sinks is unavailable. Give two distinct cycles entries.
+
+Here is the choice of colors in these constructions.
+By \cite[Proposition 5]{previous} the four extra vertices $Q$
+have no edge to any owner, as in \cite[Lemma 3]{prior}.
+Of two available sinks of one color, at least one sends
+to $Q$, since there are just three owners of the opposite
+color, each with one free auxiliary slot. In the three-cycle
+case select that sink and an available opposite sink on
+a different required cycle. This is possible in each case
+above. In particular, when only one cycle can occur alone,
+choose the sender to $Q$ from the two available same-color
+sinks of the other cycles. Either color on the first cycle
+is available.
+For two components necessary alone in the second and third
+rows use the selection rule in \cite[Lemma 3]{prior}.
+In the last two rows two necessary components must be a
+fresh cycle on two sinks and a singleton in $A$. Select the
+$B$ sink on the fresh cycle and the singleton. The $B$ sink
+sends to $Q$ since there is at most one $A$ owner.
+In all cases use the two-entry proof of \cite[Lemma 3]{prior}.
+In that construction the bound on repetitions served to obtain four
+auxiliary choices entering $W$, now supplied by the contact
+count. The two new uses are exactly the case of opposite
+sinks with at least one sending to $Q$. In the square
+matching this gives a new neighbor when no side of $Q$
+is selected. In the nonsquare flow a cut of surplus one
+would have a saturated extra vertex, which is excluded
+by separation as in that proof.
+
+This exhausts the cases and proves Theorem~\ref{main}.
+\hfill$\square$
+
+\section{Scope}
+A bipartite failure requires $q\ge42$ and $t\ge71$.
+If $q=42$ and $t=71$ still holds on the least maximizer,
+the excesses there are 14 and 15, up to exchange.
+At $q=43$ and $t=71$ in the restriction both excesses are 14 and
+$\lambda(43)=57$, so both colors have size 57.
+In the latter case there are no isolates and both sets
+of private terminals are empty. These statements follow
+from \eqref{joint} and \eqref{places}. The argument does
+not settle arbitrary sharing at deficiency 42, or the
+general path-cover conjecture.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+\bibitem{prior}\repo{forty_one}{Deficiency forty-one in the $9/4$ conjecture.}
+\bibitem{capacity}\repo{capacity}{Maximal bad vectors and the $9/4$ toughness conjecture.}
+\bibitem{reassign}\repo{reassignment}{Simultaneous terminal reassignment in the $9/4$ conjecture.}
+\bibitem{sixteen}\repo{sixteen}{A second use of a protected terminal in the $9/4$ conjecture.}
+\bibitem{prev}\repo{twenty_three}{Two missing choices and the parity of blocks in the $9/4$ conjecture.}
+\bibitem{one}\repo{thirty_one}{Deficiency thirty-one in the $9/4$ conjecture.}
+\bibitem{two}\repo{thirty_two}{Deficiency thirty-two in the $9/4$ conjecture.}
+\bibitem{last}\repo{thirty_three}{Deficiency thirty-three in the $9/4$ conjecture.}
+\bibitem{returns}\repo{returns}{Overlapping return paths in the $9/4$ conjecture.}
+\bibitem{eight}\repo{fifty_eight}{Fifty-eight shared terminals in the $9/4$ conjecture.}
+\bibitem{nine}\repo{fifty_nine}{Fifty-nine shared terminals in the $9/4$ conjecture.}
+\bibitem{sixty}\repo{sixty}{Deficiency thirty-five with sixty shared terminals.}
+\bibitem{five}\repo{thirty_five}{Deficiency thirty-five with arbitrary terminal sharing.}
+\bibitem{lastpaper}\repo{sixty_two}{Deficiency thirty-six or sixty-two shared terminals.}
+\bibitem{four}\repo{sixty_four}{Deficiency thirty-seven in the $9/4$ conjecture.}
+\bibitem{twenty}\repo{twenty}{Neighborhood bounds for deletion blocks in the $9/4$ conjecture.}
+\bibitem{previous}\repo{thirty_eight}{Deficiencies thirty-eight and thirty-nine.}
+\bibitem{forty}\repo{forty}{Deficiency forty. Opening two paths in the $9/4$ conjecture.}
+\bibitem{interacting}\repo{interacting}{Interacting alternating cycles in the $9/4$ conjecture.}
+\end{thebibliography}
+\end{document}
